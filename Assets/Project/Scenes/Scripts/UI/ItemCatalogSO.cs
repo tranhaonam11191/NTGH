@@ -22,9 +22,9 @@ namespace NTGH.UI
         public string Subtitle => m_subtitle;
         public string GroupLabel => m_groupLabel;
         public Sprite PreviewSprite => m_previewSprite;
-        public CustomizeUnlockMethod UnlockMethod => m_unlockMethod;
-        public int PriceGold => Mathf.Max(0, m_priceGold);
-        public int AdsRequired => Mathf.Max(1, m_adsRequired);
+        public CustomizeUnlockMethod UnlockMethod => NTGH.Economy.CurrencyConfig.GetUnlockMethod(m_id, m_unlockMethod);
+        public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
+        public int AdsRequired => NTGH.Economy.CurrencyConfig.GetAdsRequired(m_id, Mathf.Max(1, m_adsRequired));
         public string Payload => m_payload;
 
         public SelectableItemEntry() { }

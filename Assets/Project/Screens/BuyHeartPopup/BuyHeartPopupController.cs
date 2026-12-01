@@ -55,7 +55,7 @@ namespace NTGH.UI
         private Tween m_autoCloseTween;
 
         public static void Open(
-            int fullRefillCoinCost = DefaultFullRefillCoinCost,
+            int fullRefillCoinCost = 0,
             Action onHeartsUpdated = null,
             Canvas callerCanvas = null)
         {
@@ -138,15 +138,18 @@ namespace NTGH.UI
         }
 
         public void Setup(
-            int fullRefillCoinCost = DefaultFullRefillCoinCost,
+            int fullRefillCoinCost = 0,
             Action onHeartsUpdated = null,
             Canvas callerCanvas = null)
         {
             KillTweens();
             m_isClosing = false;
+            int defaultCost = NTGH.Economy.CurrencyConfig.GetRuleGold(
+                NTGH.Economy.CurrencyConfig.RuleIds.HeartFullRefillCost,
+                m_defaultFullRefillCoinCost > 0 ? m_defaultFullRefillCoinCost : DefaultFullRefillCoinCost);
             m_fullRefillCoinCost = fullRefillCoinCost > 0
                 ? fullRefillCoinCost
-                : Mathf.Max(1, m_defaultFullRefillCoinCost);
+                : Mathf.Max(1, defaultCost);
             m_onHeartsUpdated = onHeartsUpdated;
             m_callerCanvas = callerCanvas;
 
@@ -285,9 +288,12 @@ namespace NTGH.UI
                 return;
             }
 
+            int adReward = Mathf.Max(
+                NTGH.Economy.CurrencyConfig.GetRuleGold(NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault, 400),
+                m_fullRefillCoinCost);
             NotEnoughGoldPopupController.Open(
                 requiredGold: m_fullRefillCoinCost,
-                adRewardGold: Mathf.Max(500, m_fullRefillCoinCost),
+                adRewardGold: adReward,
                 onRewardClaimed: RefreshUI,
                 callerCanvas: m_callerCanvas);
         }

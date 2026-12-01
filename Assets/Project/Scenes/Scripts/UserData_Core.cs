@@ -25,6 +25,12 @@ public partial class UserData
         }
     }
 
+    // Sets gold without raising OnGoldChanged; callers notify once setup is complete.
+    internal void InitStartingGold(int amount)
+    {
+        _gold = Mathf.Max(0, amount);
+    }
+
     public void GoldTransaction(int amount)
     {
         gold += amount;
@@ -215,6 +221,7 @@ public static partial class User
         {
             legacy_migrated = true
         };
+        data.InitStartingGold(NTGH.Economy.CurrencyConfig.GetRuleGold(NTGH.Economy.CurrencyConfig.RuleIds.StartingGold, 0));
         data.EnsureInventoryInitialized();
         data.EnsureConversationsInitialized();
         data.EnsureHomeDefaults();

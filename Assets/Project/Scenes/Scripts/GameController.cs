@@ -493,6 +493,8 @@ public class GameController : MonoBehaviour
             return;
         }
         Data = level;
+        m_BattleLevelNumber = SOManager.instance != null ? SOManager.instance.CurrentLevelNumber : 1;
+        AdsController.EnsureInstance().ShowBanner();
         User.BeginBattleHeartReservationAndSave();
         m_PlayerLoadout = playerLoadout ?? (SOManager.instance != null ? SOManager.instance.BuildPlayerBattleLoadout() : new BattleLoadout());
         m_EnemyLoadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(Data.enemy) : new BattleLoadout();
@@ -615,9 +617,23 @@ public class GameController : MonoBehaviour
 
         if (m_Result == resultType.win)
         {
+            int winReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
+                NTGH.Economy.CurrencyConfig.RuleIds.BattleWinBase,
+                m_winRewardGold);
+            bool shouldShowInterstitial = m_BattleLevelNumber >= 4;
             GameWinPopupController.Open(
-                m_winRewardGold,
-                onNext: () => SOManager.instance?.PlayCurrentLevel(),
+                winReward,
+                onNext: () =>
+                {
+                    if (shouldShowInterstitial)
+                    {
+                        AdsController.EnsureInstance().ShowInterstitial(() => SOManager.instance?.PlayCurrentLevel());
+                    }
+                    else
+                    {
+                        SOManager.instance?.PlayCurrentLevel();
+                    }
+                },
                 callerCanvas: battleCanvas);
 
             if (Data != null && Data.itemReward != null &&
@@ -629,13 +645,19 @@ public class GameController : MonoBehaviour
         }
 
         User.EnsureLoaded();
+        int configuredPenalty = NTGH.Economy.CurrencyConfig.GetRuleGold(
+            NTGH.Economy.CurrencyConfig.RuleIds.BattleLosePenalty,
+            m_loseGoldPenalty);
+        int reviveCost = NTGH.Economy.CurrencyConfig.GetRuleGold(
+            NTGH.Economy.CurrencyConfig.RuleIds.BattleReviveCost,
+            m_reviveGoldCost);
         int actualPenalty = User.data != null
-            ? Mathf.Min(User.data.gold, Mathf.Max(0, m_loseGoldPenalty))
+            ? Mathf.Min(User.data.gold, Mathf.Max(0, configuredPenalty))
             : 0;
 
         LoseWarningPopupController.Open(
             actualPenalty,
-            m_reviveGoldCost,
+            reviveCost,
             onRevive: HandleReviveFromWarning,
             onCloseToLose: () => HandleConfirmDefeat(actualPenalty),
             callerCanvas: battleCanvas);
@@ -692,6 +714,7 @@ public class GameController : MonoBehaviour
 
     void OnDestroy()
     {
+        AdsController.instance?.HideBanner();
         RestoreBattleHudImmediate();
         Player?.KillTweens();
         Enemy?.KillTweens();
@@ -1135,6 +1158,7 @@ public class GameController : MonoBehaviour
 
 
     bool endGame;
+    int m_BattleLevelNumber = 1;
 
     #region PlayerAction
     public void AttackWithMatch(int clearedItems, Vector3 boardPosition)

@@ -1,174 +1,522 @@
-using UnityEngine;
-using GoogleMobileAds.Api;
 using System;
+using System.Collections.Generic;
+using GoogleMobileAds.Api;
+using UnityEngine;
 
 public class AdsController : MonoBehaviour
 {
-
     public static AdsController instance;
+
+    private const string TestBannerAndroid = "ca-app-pub-3940256099942544/6300978111";
+    private const string TestBannerIOS = "ca-app-pub-3940256099942544/2934735716";
+    private const string TestRewardAndroid = "ca-app-pub-3940256099942544/5224354917";
+    private const string TestRewardIOS = "ca-app-pub-3940256099942544/1712485313";
+    private const string TestInterstitialAndroid = "ca-app-pub-3940256099942544/1033173712";
+    private const string TestInterstitialIOS = "ca-app-pub-3940256099942544/4411468910";
+    private const string TestOpenAppAndroid = "ca-app-pub-3940256099942544/3419835294";
+    private const string TestOpenAppIOS = "ca-app-pub-3940256099942544/5662855259";
+
+    private RewardedAd rewardedAd;
+    private BannerView bannerView;
+    private InterstitialAd interstitialAd;
+
+    private string adReward;
+    private string adOpenApp;
+    private string adBanner;
+    private string adInterstitial;
+
+    [SerializeField] private string adRewardAndroid;
+    [SerializeField] private string adRewardIOS;
+    [SerializeField] private string adOpenAppAndroid;
+    [SerializeField] private string adOpenAppIOS;
+    [SerializeField] private string adBannerAndroid;
+    [SerializeField] private string adBannerIOS;
+    [SerializeField] private string adInterstitialAndroid;
+    [SerializeField] private string adInterstitialIOS;
+
+    private readonly Queue<Action> m_mainThreadActions = new Queue<Action>();
+    private readonly object m_queueLock = new object();
+
+    private bool m_initialized;
+    private bool m_bannerLoaded;
+    private bool m_bannerShouldBeVisible;
+
+    private Action m_rewardCallback;
+    private Action m_rewardClosedOrFailedCallback;
+    private bool m_rewardEarned;
+
+    private Action m_interstitialClosedCallback;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void AutoInitialize()
+    {
+        EnsureInstance();
+    }
+
+    public static AdsController EnsureInstance()
+    {
+        if (instance != null)
+        {
+            return instance;
+        }
+
+        var existing = FindFirstObjectByType<AdsController>();
+        if (existing != null)
+        {
+            instance = existing;
+            return instance;
+        }
+
+        var go = new GameObject(nameof(AdsController));
+        instance = go.AddComponent<AdsController>();
+        DontDestroyOnLoad(go);
+        return instance;
+    }
 
     private void Awake()
     {
-        instance = this;
-    }
-    private RewardedAd rewardedAd;
-    private BannerView bannerView;
-
-#if TEST
-    string adReward = "ca-app-pub-3940256099942544/5224354917";
-    string adOpenApp = "ca-app-pub-3940256099942544/3419835294";
-    string adBanner = "ca-app-pub-3940256099942544/6300978111";
-#else
-        string adReward;
-        string adOpenApp;
-        string adBanner;
-#endif
-
-
-    [SerializeField] string adRewardAndroid, adRewardIOS, adOpenAppAndroid, adOpenAppIOS, adBannerAndroid, adBannerIOS;
-
-    public void Start()
-    {
-        Debug.Log("AdsManager");
-
-        DontDestroyOnLoad(gameObject);
-
-#if UNITY_ANDROID && !TEST
-            adReward = adRewardAndroid;
-            adOpenApp = adOpenAppAndroid;
-            adBanner = adBannerAndroid;
-#elif UNITY_IOS && !TEST
-            adReward = adRewardIOS;
-            adOpenApp = adOpenAppIOS;
-            adBanner = adBannerIOS;
-#endif
-
-        // Initialize the Mobile Ads SDK.
-        MobileAds.Initialize((initStatus) =>
+        if (instance != null && instance != this)
         {
-            Debug.Log("init mobile ads complete: " + initStatus);
+            // The auto-created instance (BeforeSceneLoad) has no serialized ad unit IDs.
+            // Hand the real IDs configured on this scene instance over before destroying it.
+            instance.AdoptAdUnitIdsFrom(this);
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        ResolveAdUnitIds();
+    }
+
+    private void Start()
+    {
+        if (m_initialized)
+        {
+            return;
+        }
+
+        Debug.Log("[AdsController] Initializing Google Mobile Ads...");
+        MobileAds.Initialize(_ =>
+        {
+            EnqueueMainThread(() =>
+            {
+                m_initialized = true;
+                Debug.Log("[AdsController] Mobile Ads initialized.");
+                CreateAndLoadRewardedAd();
+                CreateAndLoadInterstitial();
+
+                if (m_bannerShouldBeVisible)
+                {
+                    ShowBanner();
+                }
+            });
         });
+    }
 
-        CreateAndLoadRewardedAd();
+    private void Update()
+    {
+        while (true)
+        {
+            Action action;
+            lock (m_queueLock)
+            {
+                if (m_mainThreadActions.Count == 0)
+                {
+                    break;
+                }
 
-        //RequestBanner();
+                action = m_mainThreadActions.Dequeue();
+            }
+
+            try
+            {
+                action?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex);
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            DestroyBanner();
+            DestroyRewardedAd();
+            DestroyInterstitial();
+            instance = null;
+        }
+    }
+
+    private void ResolveAdUnitIds()
+    {
+#if TEST || UNITY_EDITOR || DEVELOPMENT_BUILD
+        bool useTestIds = true;
+#else
+        bool useTestIds = false;
+#endif
+
+#if UNITY_IOS
+        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardIOS) ? TestRewardIOS : adRewardIOS;
+        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppIOS) ? TestOpenAppIOS : adOpenAppIOS;
+        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerIOS) ? TestBannerIOS : adBannerIOS;
+        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialIOS) ? TestInterstitialIOS : adInterstitialIOS;
+#else
+        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardAndroid) ? TestRewardAndroid : adRewardAndroid;
+        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppAndroid) ? TestOpenAppAndroid : adOpenAppAndroid;
+        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerAndroid) ? TestBannerAndroid : adBannerAndroid;
+        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialAndroid) ? TestInterstitialAndroid : adInterstitialAndroid;
+#endif
+    }
+
+    private void AdoptAdUnitIdsFrom(AdsController source)
+    {
+        if (source == null) return;
+
+        bool changed = false;
+        changed |= AdoptId(ref adRewardAndroid, source.adRewardAndroid);
+        changed |= AdoptId(ref adRewardIOS, source.adRewardIOS);
+        changed |= AdoptId(ref adOpenAppAndroid, source.adOpenAppAndroid);
+        changed |= AdoptId(ref adOpenAppIOS, source.adOpenAppIOS);
+        changed |= AdoptId(ref adBannerAndroid, source.adBannerAndroid);
+        changed |= AdoptId(ref adBannerIOS, source.adBannerIOS);
+        changed |= AdoptId(ref adInterstitialAndroid, source.adInterstitialAndroid);
+        changed |= AdoptId(ref adInterstitialIOS, source.adInterstitialIOS);
+        if (!changed) return;
+
+        string oldReward = adReward;
+        string oldBanner = adBanner;
+        string oldInterstitial = adInterstitial;
+        ResolveAdUnitIds();
+
+        // Ads may already have been requested with fallback IDs; reload with the real ones.
+        if (!m_initialized) return;
+        if (oldReward != adReward) CreateAndLoadRewardedAd();
+        if (oldInterstitial != adInterstitial) CreateAndLoadInterstitial();
+        if (oldBanner != adBanner && bannerView != null)
+        {
+            bool visible = m_bannerShouldBeVisible;
+            DestroyBanner();
+            if (visible) ShowBanner();
+        }
+    }
+
+    private static bool AdoptId(ref string target, string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || target == value) return false;
+        target = value;
+        return true;
+    }
+
+    private void EnqueueMainThread(Action action)
+    {
+        if (action == null) return;
+        lock (m_queueLock)
+        {
+            m_mainThreadActions.Enqueue(action);
+        }
     }
 
     #region BANNER
+
     public void RequestBanner()
     {
-        // Create a 320x50 banner at the top of the screen.
-        this.bannerView = new BannerView(adBanner, AdSize.Banner, AdPosition.Bottom);
-        AdRequest request = new AdRequest.Builder().Build();
+        ShowBanner();
+    }
 
-        // Called when an ad request has successfully loaded.
-        this.bannerView.OnAdLoaded += this.HandleOnAdLoaded;
-        // Called when an ad request failed to load.
-        this.bannerView.OnAdFailedToLoad += this.HandleOnAdFailedToLoad;
-        // Called when an ad is clicked.
-        this.bannerView.OnAdOpening += this.HandleOnAdOpened;
-        // Called when the user returned from the app after an ad click.
-        this.bannerView.OnAdClosed += this.HandleOnAdClosed;
-        // Load the banner with the request.
-        this.bannerView.LoadAd(request);
+    public void ShowBanner()
+    {
+        m_bannerShouldBeVisible = true;
+        if (!m_initialized)
+        {
+            return;
+        }
+
+        if (bannerView == null)
+        {
+            m_bannerLoaded = false;
+            bannerView = new BannerView(adBanner, AdSize.Banner, AdPosition.Bottom);
+            bannerView.OnAdLoaded += HandleOnAdLoaded;
+            bannerView.OnAdFailedToLoad += HandleOnAdFailedToLoad;
+            bannerView.OnAdOpening += HandleOnAdOpened;
+            bannerView.OnAdClosed += HandleOnAdClosed;
+
+            AdRequest request = new AdRequest.Builder().Build();
+            bannerView.LoadAd(request);
+            return;
+        }
+
+        if (m_bannerLoaded)
+        {
+            bannerView.Show();
+        }
+    }
+
+    public void HideBanner()
+    {
+        m_bannerShouldBeVisible = false;
+        if (bannerView != null)
+        {
+            bannerView.Hide();
+        }
+    }
+
+    public void DestroyBanner()
+    {
+        m_bannerShouldBeVisible = false;
+        m_bannerLoaded = false;
+        if (bannerView != null)
+        {
+            bannerView.OnAdLoaded -= HandleOnAdLoaded;
+            bannerView.OnAdFailedToLoad -= HandleOnAdFailedToLoad;
+            bannerView.OnAdOpening -= HandleOnAdOpened;
+            bannerView.OnAdClosed -= HandleOnAdClosed;
+            bannerView.Destroy();
+            bannerView = null;
+        }
     }
 
     public void HandleOnAdLoaded(object sender, EventArgs args)
     {
-        MonoBehaviour.print("HandleAdLoaded event received");
+        EnqueueMainThread(() =>
+        {
+            m_bannerLoaded = true;
+            if (bannerView == null) return;
+
+            if (m_bannerShouldBeVisible)
+                bannerView.Show();
+            else
+                bannerView.Hide();
+        });
     }
 
     public void HandleOnAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
     {
-        MonoBehaviour.print("HandleFailedToReceiveAd event received with message: ");
+        EnqueueMainThread(() =>
+        {
+            m_bannerLoaded = false;
+            Debug.LogWarning("[AdsController] Banner failed to load: " + args.LoadAdError?.GetMessage());
+        });
     }
 
     public void HandleOnAdOpened(object sender, EventArgs args)
     {
-        MonoBehaviour.print("HandleAdOpened event received");
+        Debug.Log("[AdsController] Banner opened");
     }
 
     public void HandleOnAdClosed(object sender, EventArgs args)
     {
-        MonoBehaviour.print("HandleAdClosed event received");
+        Debug.Log("[AdsController] Banner closed");
     }
 
     #endregion
 
     #region REWARD
+
     public void CreateAndLoadRewardedAd()
     {
+        DestroyRewardedAd();
 
-        this.rewardedAd = new RewardedAd(adReward);
+        rewardedAd = new RewardedAd(adReward);
+        rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
+        rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
+        rewardedAd.OnAdOpening += HandleRewardedAdOpening;
+        rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
+        rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
+        rewardedAd.OnAdClosed += HandleRewardedAdClosed;
 
-        // Called when an ad request has successfully loaded.
-        this.rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
-        // Called when an ad request failed to load.
-        this.rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
-        // Called when an ad is shown.
-        this.rewardedAd.OnAdOpening += HandleRewardedAdOpening;
-        // Called when an ad request failed to show.
-        this.rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
-        // Called when the user should be rewarded for interacting with the ad.
-        this.rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
-        // Called when the ad is closed.
-        this.rewardedAd.OnAdClosed += HandleRewardedAdClosed;
-
-        // Create an empty ad request.
         AdRequest request = new AdRequest.Builder().Build();
-        // Load the rewarded ad with the request.
-        this.rewardedAd.LoadAd(request);
+        rewardedAd.LoadAd(request);
+    }
+
+    private void DestroyRewardedAd()
+    {
+        if (rewardedAd == null) return;
+
+        rewardedAd.OnAdLoaded -= HandleRewardedAdLoaded;
+        rewardedAd.OnAdFailedToLoad -= HandleRewardedAdFailedToLoad;
+        rewardedAd.OnAdOpening -= HandleRewardedAdOpening;
+        rewardedAd.OnAdFailedToShow -= HandleRewardedAdFailedToShow;
+        rewardedAd.OnUserEarnedReward -= HandleUserEarnedReward;
+        rewardedAd.OnAdClosed -= HandleRewardedAdClosed;
+        rewardedAd = null;
     }
 
     public void HandleRewardedAdLoaded(object sender, EventArgs args)
     {
-        Debug.Log("HandleRewardedAdLoaded event received");
+        Debug.Log("[AdsController] Rewarded ad loaded");
     }
 
     public void HandleRewardedAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
     {
-        Debug.Log("HandleRewardedAdFailedToLoad event received with message: " + args.LoadAdError.GetMessage());
+        Debug.LogWarning("[AdsController] Rewarded ad failed to load: " + args.LoadAdError?.GetMessage());
     }
 
     public void HandleRewardedAdOpening(object sender, EventArgs args)
     {
-        Debug.Log("HandleRewardedAdOpening event received");
+        Debug.Log("[AdsController] Rewarded ad opening");
     }
 
     public void HandleRewardedAdFailedToShow(object sender, AdErrorEventArgs args)
     {
-        Debug.Log(
-            "HandleRewardedAdFailedToShow event received with message: "
-                             + args.Message);
+        EnqueueMainThread(() =>
+        {
+            Debug.LogWarning("[AdsController] Rewarded ad failed to show: " + args.Message);
+            var closedCb = m_rewardClosedOrFailedCallback;
+            m_rewardCallback = null;
+            m_rewardClosedOrFailedCallback = null;
+            m_rewardEarned = false;
+            CreateAndLoadRewardedAd();
+            closedCb?.Invoke();
+        });
     }
 
     public void HandleRewardedAdClosed(object sender, EventArgs args)
     {
-        Debug.Log("HandleRewardedAdClosed event received");
-        this.CreateAndLoadRewardedAd();
+        EnqueueMainThread(() =>
+        {
+            Debug.Log("[AdsController] Rewarded ad closed");
+            var closedCb = m_rewardClosedOrFailedCallback;
+            if (!m_rewardEarned)
+            {
+                m_rewardCallback = null;
+            }
+            m_rewardClosedOrFailedCallback = null;
+            m_rewardEarned = false;
+            CreateAndLoadRewardedAd();
+            closedCb?.Invoke();
+        });
     }
 
     public void HandleUserEarnedReward(object sender, Reward args)
     {
-        //string type = args.Type;
-        //double amount = args.Amount;
-        //Debug.Log(
-        //   "HandleRewardedAdRewarded event received for "
-        //                + amount.ToString() + " " + type);
-        if (this.callback != null) callback();
+        EnqueueMainThread(() =>
+        {
+            m_rewardEarned = true;
+            var cb = m_rewardCallback;
+            m_rewardCallback = null;
+            cb?.Invoke();
+        });
     }
 
     public bool checkReward() => rewardedAd != null && rewardedAd.IsLoaded();
 
-    callback callback;
-
-    public void UserChoseToWatchAd(callback callback)
+    public void UserChoseToWatchAd(callback onRewarded)
     {
-        if (this.rewardedAd.IsLoaded())
+        ShowRewardedAd(onRewarded != null ? new Action(onRewarded.Invoke) : null);
+    }
+
+    public bool ShowRewardedAd(Action onRewarded, Action onClosedOrFailed = null)
+    {
+        if (rewardedAd != null && rewardedAd.IsLoaded())
         {
-            this.rewardedAd.Show();
-            this.callback = callback;
+            m_rewardEarned = false;
+            m_rewardCallback = onRewarded;
+            m_rewardClosedOrFailedCallback = onClosedOrFailed;
+            rewardedAd.Show();
+            return true;
         }
+
+        if (m_initialized && rewardedAd == null)
+        {
+            CreateAndLoadRewardedAd();
+        }
+
+        onClosedOrFailed?.Invoke();
+        return false;
+    }
+
+    #endregion
+
+    #region INTERSTITIAL
+
+    public void CreateAndLoadInterstitial()
+    {
+        DestroyInterstitial();
+
+        interstitialAd = new InterstitialAd(adInterstitial);
+        interstitialAd.OnAdLoaded += HandleInterstitialLoaded;
+        interstitialAd.OnAdFailedToLoad += HandleInterstitialFailedToLoad;
+        interstitialAd.OnAdOpening += HandleInterstitialOpening;
+        interstitialAd.OnAdFailedToShow += HandleInterstitialFailedToShow;
+        interstitialAd.OnAdClosed += HandleInterstitialClosed;
+
+        AdRequest request = new AdRequest.Builder().Build();
+        interstitialAd.LoadAd(request);
+    }
+
+    private void DestroyInterstitial()
+    {
+        if (interstitialAd == null) return;
+
+        interstitialAd.OnAdLoaded -= HandleInterstitialLoaded;
+        interstitialAd.OnAdFailedToLoad -= HandleInterstitialFailedToLoad;
+        interstitialAd.OnAdOpening -= HandleInterstitialOpening;
+        interstitialAd.OnAdFailedToShow -= HandleInterstitialFailedToShow;
+        interstitialAd.OnAdClosed -= HandleInterstitialClosed;
+        interstitialAd.Destroy();
+        interstitialAd = null;
+    }
+
+    public bool IsInterstitialReady() => interstitialAd != null && interstitialAd.IsLoaded();
+
+    public void ShowInterstitial(Action onComplete = null)
+    {
+        if (IsInterstitialReady())
+        {
+            m_interstitialClosedCallback = onComplete;
+            interstitialAd.Show();
+            return;
+        }
+
+        if (m_initialized)
+        {
+            CreateAndLoadInterstitial();
+        }
+
+        onComplete?.Invoke();
+    }
+
+    private void HandleInterstitialLoaded(object sender, EventArgs args)
+    {
+        Debug.Log("[AdsController] Interstitial ad loaded");
+    }
+
+    private void HandleInterstitialFailedToLoad(object sender, AdFailedToLoadEventArgs args)
+    {
+        Debug.LogWarning("[AdsController] Interstitial ad failed to load: " + args.LoadAdError?.GetMessage());
+    }
+
+    private void HandleInterstitialOpening(object sender, EventArgs args)
+    {
+        Debug.Log("[AdsController] Interstitial ad opening");
+    }
+
+    private void HandleInterstitialFailedToShow(object sender, AdErrorEventArgs args)
+    {
+        EnqueueMainThread(() =>
+        {
+            Debug.LogWarning("[AdsController] Interstitial ad failed to show: " + args.Message);
+            var cb = m_interstitialClosedCallback;
+            m_interstitialClosedCallback = null;
+            CreateAndLoadInterstitial();
+            cb?.Invoke();
+        });
+    }
+
+    private void HandleInterstitialClosed(object sender, EventArgs args)
+    {
+        EnqueueMainThread(() =>
+        {
+            Debug.Log("[AdsController] Interstitial ad closed");
+            var cb = m_interstitialClosedCallback;
+            m_interstitialClosedCallback = null;
+            CreateAndLoadInterstitial();
+            cb?.Invoke();
+        });
     }
 
     #endregion

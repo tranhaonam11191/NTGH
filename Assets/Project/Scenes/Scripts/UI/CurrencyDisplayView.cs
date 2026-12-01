@@ -73,9 +73,12 @@ namespace NTGH.UI
             if (GetComponentInParent<NotEnoughGoldPopupController>() != null)
                 return;
 
+            int adReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
+                NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault,
+                m_adRewardGold);
             NotEnoughGoldPopupController.Open(
                 requiredGold: 0,
-                adRewardGold: Mathf.Max(1, m_adRewardGold),
+                adRewardGold: Mathf.Max(1, adReward),
                 onRewardClaimed: RefreshFromUserData,
                 callerCanvas: GetComponentInParent<Canvas>());
         }

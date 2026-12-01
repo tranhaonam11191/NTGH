@@ -456,8 +456,11 @@ namespace NTGH.UI
             {
                 if (card.PriceGold > 0 && !User.data.TrySpendGold(card.PriceGold))
                 {
+                    int adReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
+                        NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault, 400);
                     NotEnoughGoldPopupController.Open(
                         card.PriceGold,
+                        adRewardGold: Mathf.Max(adReward, card.PriceGold),
                         onRewardClaimed: RefreshAll,
                         callerCanvas: GetComponentInParent<Canvas>());
                     return;

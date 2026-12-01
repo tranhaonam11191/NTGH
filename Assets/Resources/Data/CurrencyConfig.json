@@ -1,0 +1,347 @@
+{
+  "version": "1.0.0",
+  "spreadsheetId": "1xvVKO6L9wsy1OsKBTWrtI_VUTwpXamtO94OYbE3r82Y",
+  "currencyUnit": "Gold",
+  "rules": [
+    {
+      "id": "battle_win_base",
+      "category": "battle",
+      "flowType": "source",
+      "displayName": "Thắng trận (Cơ bản)",
+      "goldAmount": 350,
+      "multiplier": 1,
+      "notes": "Tiền thưởng cơ bản khi thắng màn chơi"
+    },
+    {
+      "id": "battle_win_ad_multiplier",
+      "category": "battle",
+      "flowType": "source",
+      "displayName": "Thắng trận (Xem QC x2)",
+      "goldAmount": 350,
+      "multiplier": 2,
+      "notes": "Hệ số nhân khi xem quảng cáo sau thắng trận"
+    },
+    {
+      "id": "battle_lose_penalty",
+      "category": "battle",
+      "flowType": "sink",
+      "displayName": "Phạt thua trận",
+      "goldAmount": 150,
+      "multiplier": 1,
+      "notes": "Số tiền bị trừ tối đa khi thua trận"
+    },
+    {
+      "id": "battle_revive_cost",
+      "category": "battle",
+      "flowType": "sink",
+      "displayName": "Hồi sinh trong trận",
+      "goldAmount": 200,
+      "multiplier": 1,
+      "notes": "Chi phí hồi sinh 100% HP khi hết máu"
+    },
+    {
+      "id": "heart_full_refill_cost",
+      "category": "hearts",
+      "flowType": "sink",
+      "displayName": "Hồi đầy 5 Tim",
+      "goldAmount": 400,
+      "multiplier": 1,
+      "notes": "Mua đầy 5/5 tim bằng tiền"
+    },
+    {
+      "id": "ad_free_gold_default",
+      "category": "ads",
+      "flowType": "source",
+      "displayName": "Xem QC nhận tiền miễn phí",
+      "goldAmount": 400,
+      "multiplier": 1,
+      "notes": "Tiền thưởng mặc định khi bấm + hoặc thiếu tiền"
+    },
+    {
+      "id": "starting_gold",
+      "category": "core",
+      "flowType": "source",
+      "displayName": "Tiền khởi đầu",
+      "goldAmount": 0,
+      "multiplier": 1,
+      "notes": "Số tiền ban đầu khi tạo tài khoản mới"
+    }
+  ],
+  "items": [
+    {
+      "id": "booster_hammer",
+      "category": "booster",
+      "displayName": "Búa Phá Ô",
+      "unlockMethod": "Gold",
+      "priceGold": 150,
+      "pack3Gold": 380,
+      "adsRequired": 1,
+      "effectOrStats": "Phá hủy 1 ô bất kỳ (Unlock Lv 1)",
+      "notes": "Initial free: 2"
+    },
+    {
+      "id": "booster_free_swap",
+      "category": "booster",
+      "displayName": "Đổi Chỗ Tự Do",
+      "unlockMethod": "Gold",
+      "priceGold": 200,
+      "pack3Gold": 500,
+      "adsRequired": 1,
+      "effectOrStats": "Đổi chỗ 2 ô kề nhau tự do (Unlock Lv 2)",
+      "notes": "Initial free: 2"
+    },
+    {
+      "id": "booster_line_blast",
+      "category": "booster",
+      "displayName": "Phá Hàng & Cột",
+      "unlockMethod": "Gold",
+      "priceGold": 250,
+      "pack3Gold": 650,
+      "adsRequired": 1,
+      "effectOrStats": "Phá sạch hàng ngang & cột dọc (Unlock Lv 3)",
+      "notes": "Initial free: 2"
+    },
+    {
+      "id": "booster_shuffle",
+      "category": "booster",
+      "displayName": "Xáo Trộn Bàn",
+      "unlockMethod": "Gold",
+      "priceGold": 150,
+      "pack3Gold": 380,
+      "adsRequired": 1,
+      "effectOrStats": "Xáo trộn toàn bộ bàn cờ (Unlock Lv 4)",
+      "notes": "Initial free: 2"
+    },
+    {
+      "id": "tm_tran_hao_nam",
+      "category": "teammate",
+      "displayName": "Trần Hạo Nam",
+      "unlockMethod": "StoryOnly",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Attack +18 ST",
+      "notes": "Mở qua cốt truyện (Lv3)"
+    },
+    {
+      "id": "tm_a_dung",
+      "category": "teammate",
+      "displayName": "A Dũng",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Support -8 ST",
+      "notes": "Mở khóa mặc định"
+    },
+    {
+      "id": "tm_dieu_duong",
+      "category": "teammate",
+      "displayName": "Diệu Dương",
+      "unlockMethod": "Gold",
+      "priceGold": 350,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Support -12 ST",
+      "notes": "Chiêu mộ tại Đội Hình"
+    },
+    {
+      "id": "tm_thai_tu",
+      "category": "teammate",
+      "displayName": "Thái Tử",
+      "unlockMethod": "StoryOnly",
+      "priceGold": 400,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Attack +25 ST",
+      "notes": "Nhận miễn phí qua cốt truyện"
+    },
+    {
+      "id": "tm_qua_den",
+      "category": "teammate",
+      "displayName": "Quạ Đen",
+      "unlockMethod": "Gold",
+      "priceGold": 800,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Attack +35 ST",
+      "notes": "Chiêu mộ tại Đội Hình"
+    },
+    {
+      "id": "Katana",
+      "category": "weapon",
+      "displayName": "Kiếm Nhật",
+      "unlockMethod": "Gold",
+      "priceGold": 300,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Vũ khí cơ bản mua bằng Gold"
+    },
+    {
+      "id": "MaLoan",
+      "category": "weapon",
+      "displayName": "Mã Loan",
+      "unlockMethod": "WatchAd",
+      "priceGold": 600,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Vũ khí mở khóa bằng QC"
+    },
+    {
+      "id": "outfit_lv1_tucuu",
+      "category": "outfit",
+      "displayName": "Đồ Bán Báo",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Tứ Cửu (Mặc định)"
+    },
+    {
+      "id": "outfit_lv2_hongcon",
+      "category": "outfit",
+      "displayName": "Áo Khoác Đường Phố",
+      "unlockMethod": "Gold",
+      "priceGold": 500,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hồng Côn"
+    },
+    {
+      "id": "outfit_lv3_songhoa",
+      "category": "outfit",
+      "displayName": "Áo Khoác Da",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1200,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Song Hoa Hồng Côn"
+    },
+    {
+      "id": "outfit_lv4_nhilo",
+      "category": "outfit",
+      "displayName": "Vest Xanh Navy",
+      "unlockMethod": "Gold",
+      "priceGold": 2500,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Nhị Lộ Nguyên Soái"
+    },
+    {
+      "id": "outfit_lv5_longdau",
+      "category": "outfit",
+      "displayName": "Vest Long Đầu",
+      "unlockMethod": "WatchAd",
+      "priceGold": 5000,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Long Đầu"
+    },
+    {
+      "id": "house_Awning_1",
+      "category": "house",
+      "displayName": "Mái Bạt Rách",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Awning Lv 1",
+      "notes": "Cũ nát (Mặc định)"
+    },
+    {
+      "id": "house_Awning_2",
+      "category": "house",
+      "displayName": "Mái Hiên Chắp Vá",
+      "unlockMethod": "Gold",
+      "priceGold": 300,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Awning Lv 2",
+      "notes": "Nâng cấp"
+    },
+    {
+      "id": "house_Awning_3",
+      "category": "house",
+      "displayName": "Mái Sọc Xanh Trắng",
+      "unlockMethod": "WatchAd",
+      "priceGold": 700,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Awning Lv 3",
+      "notes": "Khang trang"
+    },
+    {
+      "id": "house_Door_1",
+      "category": "house",
+      "displayName": "Cửa Sắt Rỉ Sét",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Door Lv 1",
+      "notes": "Cũ nát (Mặc định)"
+    },
+    {
+      "id": "house_Door_2",
+      "category": "house",
+      "displayName": "Cửa Sắt Sơn Lại",
+      "unlockMethod": "Gold",
+      "priceGold": 450,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Door Lv 2",
+      "notes": "Nâng cấp"
+    },
+    {
+      "id": "house_Door_3",
+      "category": "house",
+      "displayName": "Cửa Cuốn Xanh Mới",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1000,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "Door Lv 3",
+      "notes": "Khang trang"
+    },
+    {
+      "id": "house_Wall_1",
+      "category": "house",
+      "displayName": "Tường Loang Lổ",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Wall Lv 1",
+      "notes": "Cũ nát (Mặc định)"
+    },
+    {
+      "id": "house_Wall_2",
+      "category": "house",
+      "displayName": "Tường Trát Xi Măng",
+      "unlockMethod": "Gold",
+      "priceGold": 600,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "Wall Lv 2",
+      "notes": "Nâng cấp"
+    },
+    {
+      "id": "house_Wall_3",
+      "category": "house",
+      "displayName": "Tường Gạch Men Mới",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1400,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "Wall Lv 3",
+      "notes": "Khang trang"
+    }
+  ]
+}

@@ -40,7 +40,8 @@ public class Item_Reward : MonoBehaviour
             isUnlock = User.data.IsItemUnlocked(itemId);
             m_imgLock.gameObject.SetActive(!isUnlock);
 
-            m_textPrice.text = itemReward.ItemReward.Price + "$";
+            int price = NTGH.Economy.CurrencyConfig.GetItemPrice(itemId, itemReward.ItemReward.Price);
+            m_textPrice.text = price + "$";
 
             if (!string.IsNullOrEmpty(User.data.current_weapon_id) && User.data.current_weapon_id == itemId)
             {

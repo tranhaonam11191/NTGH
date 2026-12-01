@@ -44,7 +44,7 @@ public class PopupReward : PopupBase
 
     public void OnClickAds()
     {
-        AdsController.instance.UserChoseToWatchAd(callbackOnCompleteAds);
+        AdsController.EnsureInstance().UserChoseToWatchAd(callbackOnCompleteAds);
     }
 
     public void callbackOnCompleteAds()

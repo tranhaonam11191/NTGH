@@ -83,21 +83,31 @@ public sealed class HomeHouseTheme : MonoBehaviour
 
     public static HouseItemSpec GetItemSpec(Part part, Level level)
     {
-        return (part, level) switch
+        HouseItemSpec fallback = (part, level) switch
         {
             (Part.Awning, Level.Dilapidated) => new HouseItemSpec(part, level, "Mái Bạt Rách", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
             (Part.Awning, Level.Patched) => new HouseItemSpec(part, level, "Mái Hiên Chắp Vá", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 300, 1),
-            (Part.Awning, Level.Renovated) => new HouseItemSpec(part, level, "Mái Sọc Xanh Trắng", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 800, 1),
+            (Part.Awning, Level.Renovated) => new HouseItemSpec(part, level, "Mái Sọc Xanh Trắng", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 700, 1),
 
             (Part.Door, Level.Dilapidated) => new HouseItemSpec(part, level, "Cửa Sắt Rỉ Sét", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
             (Part.Door, Level.Patched) => new HouseItemSpec(part, level, "Cửa Sắt Sơn Lại", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 450, 1),
-            (Part.Door, Level.Renovated) => new HouseItemSpec(part, level, "Cửa Cuốn Xanh Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1200, 2),
+            (Part.Door, Level.Renovated) => new HouseItemSpec(part, level, "Cửa Cuốn Xanh Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1000, 2),
 
             (Part.Wall, Level.Dilapidated) => new HouseItemSpec(part, level, "Tường Loang Lổ", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
             (Part.Wall, Level.Patched) => new HouseItemSpec(part, level, "Tường Trát Xi Măng", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 600, 1),
-            (Part.Wall, Level.Renovated) => new HouseItemSpec(part, level, "Tường Gạch Men Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1600, 2),
+            (Part.Wall, Level.Renovated) => new HouseItemSpec(part, level, "Tường Gạch Men Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1400, 2),
             _ => new HouseItemSpec(part, level, $"{part} {(int)level}", $"Cấp {(int)level}", CustomizeUnlockMethod.Free, 0, 1)
         };
+
+        string itemId = $"house_{part}_{(int)level}";
+        return new HouseItemSpec(
+            part,
+            level,
+            fallback.DisplayName,
+            fallback.TierLabel,
+            NTGH.Economy.CurrencyConfig.GetUnlockMethod(itemId, fallback.UnlockMethod),
+            NTGH.Economy.CurrencyConfig.GetItemPrice(itemId, fallback.PriceGold),
+            NTGH.Economy.CurrencyConfig.GetAdsRequired(itemId, fallback.AdsRequired));
     }
 
     public Sprite GetPartSprite(Part part, Level level) => GetLayer(part).GetSprite(level);

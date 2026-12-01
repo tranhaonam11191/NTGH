@@ -38,7 +38,7 @@ public class HomeController : MonoBehaviour
         User.ResolveAbandonedBattleHeartAndSave();
         SetData();
 
-        //AdsController.instance.RequestBanner();
+        AdsController.EnsureInstance().ShowBanner();
     }
 
     private void OnOutfitUpgraded(int rank) => SetData();
@@ -47,6 +47,7 @@ public class HomeController : MonoBehaviour
     {
         if (m_outfitView && Outfits != null)
             Outfits.RankChanged -= OnOutfitUpgraded;
+        AdsController.instance?.HideBanner();
     }
 
     public void SetData()

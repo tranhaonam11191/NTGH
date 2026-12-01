@@ -77,7 +77,8 @@ namespace NTGH.Teammates
                 loadout.WeaponId = fallbackWeapon.ItemReward.ID;
                 loadout.WeaponName = fallbackWeapon.ItemReward.Name;
                 loadout.WeaponIcon = fallbackWeapon.ItemReward.Sprite;
-                loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(fallbackWeapon.ItemReward.ID, fallbackWeapon.ItemReward.Price);
+                int fallbackPrice = NTGH.Economy.CurrencyConfig.GetItemPrice(fallbackWeapon.ItemReward.ID, fallbackWeapon.ItemReward.Price);
+                loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(fallbackWeapon.ItemReward.ID, fallbackPrice);
             }
 
             // 2. Outfit

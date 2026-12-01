@@ -165,9 +165,12 @@ namespace NTGH.UI
                 return;
             }
 
+            int adReward = Mathf.Max(
+                NTGH.Economy.CurrencyConfig.GetRuleGold(NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault, 400),
+                m_reviveGoldCost);
             NotEnoughGoldPopupController.Open(
                 requiredGold: m_reviveGoldCost,
-                adRewardGold: Mathf.Max(200, m_reviveGoldCost),
+                adRewardGold: adReward,
                 onRewardClaimed: () =>
                 {
                     GameController.instance?.GetGameCurrencyDisplay()?.RefreshFromUserData();

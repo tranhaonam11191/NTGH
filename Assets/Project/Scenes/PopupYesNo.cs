@@ -24,15 +24,17 @@ public class PopupYesNo : PopupBase
         User.EnsureLoaded();
         Data = data;
 
-        m_btnMoney.interactable = Data.ItemReward.Price <= User.data.gold;
+        int price = NTGH.Economy.CurrencyConfig.GetItemPrice(Data.ItemReward.ID, Data.ItemReward.Price);
+        m_btnMoney.interactable = price <= User.data.gold;
 
-        m_btnAds.interactable = AdsController.instance.checkReward();
+        m_btnAds.interactable = AdsController.EnsureInstance().checkReward();
     }
 
     public void OnClickBuyItemByMoney()
     {
         User.EnsureLoaded();
-        if (!User.data.TrySpendGold(Data.ItemReward.Price))
+        int price = NTGH.Economy.CurrencyConfig.GetItemPrice(Data.ItemReward.ID, Data.ItemReward.Price);
+        if (!User.data.TrySpendGold(price))
         {
             return;
         }
@@ -41,7 +43,7 @@ public class PopupYesNo : PopupBase
 
     public void OnClickBuyItemByAds()
     {
-        AdsController.instance.UserChoseToWatchAd(Callback);
+        AdsController.EnsureInstance().UserChoseToWatchAd(Callback);
     }
 
     void Callback()

@@ -40,7 +40,7 @@ namespace NTGH.Teammates
         public string SkillDetail => m_skillDetail;
         public Sprite Avatar => m_avatar;
         public int EffectValue => Mathf.Max(0, m_effectValue);
-        public int PriceGold => Mathf.Max(0, m_priceGold);
+        public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
         public bool UnlockedByDefault => m_unlockedByDefault;
         public bool StoryOnly => m_storyOnly;
 

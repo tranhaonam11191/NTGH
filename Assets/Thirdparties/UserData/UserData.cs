@@ -30,6 +30,7 @@ public static partial class User
         if (data == null)
         {
             data = new UserData();
+            data.InitStartingGold(NTGH.Economy.CurrencyConfig.GetRuleGold(NTGH.Economy.CurrencyConfig.RuleIds.StartingGold, 0));
             changed = true;
         }
 

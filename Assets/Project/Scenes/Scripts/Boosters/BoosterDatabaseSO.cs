@@ -32,7 +32,8 @@ namespace NTGH.Boosters
 
         public int GetPriceForPack(int packSize)
         {
-            return packSize >= 3 ? Mathf.Max(1, pricePack3) : Mathf.Max(1, pricePack1);
+            int fallback = packSize >= 3 ? Mathf.Max(1, pricePack3) : Mathf.Max(1, pricePack1);
+            return NTGH.Economy.CurrencyConfig.GetBoosterPackPrice(id, packSize, fallback);
         }
     }
 
