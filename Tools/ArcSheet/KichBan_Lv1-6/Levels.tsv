@@ -1,0 +1,7 @@
+levelId	levelOrder	displayName	defaultPlayerId	enemyId	finalStandEnemyHealth	itemRewardId	videoClipName	textJsonName	notes
+Level01	1	Sạp báo nhỏ ven đường	DauBu	TuongChay	0		NTGH_Full_Intro_Clean_Lite	NTGH_Full_Intro_Cues	Tường Chảy ép nhượng sạp báo
+Level02	2	Công đạo của Quạ Đen	ADung	TuongChay	0				A Dũng tay đôi với Tường Chảy, Quạ Đen giữ silhouette tới khi xưng tên
+Level03	3	Người cũ dưới đèn đường	DauBu	TranHaoNam	0				Mở thẻ Hân Hân; Đầu Bự gặp lại Trần Hạo Nam, thắng thì mở thẻ THN
+Level04	4	Món nợ 80.000	DauBu	ALac	0				A Phúc nợ tiền cược đấu quyền chui
+Level05	5	Thập Nhị Đê Hồng Hưng	DaiThienNhi	ADung	0				Mở thẻ Đại Thiên Nhị; Đại Thiên Nhị đấu A Dũng
+Level06	6	Hắc Hổ Quyền Quán	DauBu	QuaDen	0				Level Hard. Đầu Bự theo Hạo Nam (Level Up => Hồng Côn). Quạ Đen có thẻ support Tiếu Diện Hổ + A Dũng

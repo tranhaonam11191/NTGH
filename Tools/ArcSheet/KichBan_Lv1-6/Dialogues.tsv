@@ -1,0 +1,89 @@
+levelId	groupId	trigger	healthThreshold	delaySeconds	lineOrder	isPlayer	imageId	imagePreview	speaker	content	rewardCard1	rewardCard2	rewardCard3	stageDirection	defaultPlayer	enemy	videoClipName
+Level01	G1	Start			1	FALSE				Tại một sạp báo nhỏ ven đường...				Bối cảnh: sạp báo của Đầu Bự	DauBu	TuongChay	
+Level01	G1	Start			2	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Hôm nay ngày đầu đi luyện quyền, mệt muốn xỉu. Đại sư huynh khen tao, nói sẽ chừa cơ hội cho tao lên võ đài.							
+Level01	G1	Start			3	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Hay mày cũng đi theo tao đi.							
+Level01	G1	Start			4	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Thôi khỏi.							
+Level01	G1	Start			5	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Sao thế, tao biết mày cũng tập rất nghiêm túc.							
+Level01	G1	Start			6	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Chẳng phải chúng ta đều muốn được như thần tượng — Thái Tử ca hay sao?							
+Level01	G1	Start			7	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Chuyện trẻ con, nói chơi thôi.							
+Level01	G1	Start			8	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Nói lại thì bây giờ quyền quán hay lôi kéo người vào xã hội đen lắm, mày phải cẩn thận là hơn.							
+Level01	G1	Start			9	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Mày không muốn thành người xấu thì ai làm gì được mày.							
+Level01	G1	Start			10	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Thôi không xàm với mày nữa, có người đến mua báo.							
+Level01	G1	Start			11	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Đầu Bự, mày làm ăn được quá nhỉ, bán đắt như tôm tươi.							
+Level01	G1	Start			12	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Anh Tường, nhờ phúc anh cả.							
+Level01	G1	Start			13	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Hay tao cho mày 10.000, nhượng lại sạp báo này cho tao.							
+Level01	G1	Start			14	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Không được đâu đại ca, sạp này nuôi cả nhà tôi đấy.							
+Level01	G1	Start			15	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: XCMN, không nhường cho tao thì tao đốt sạp báo của mày!							
+Level01	G2	EnemyHealth	0.99		1	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: X, mày tưởng tao là thằng vô dụng à!				Enemy mất máu lần đầu			
+Level01	G3	PlayerHealth	0.99		1	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Anh em, tẩn nó!				Player mất máu lần đầu			
+Level01	G4	Victory			1	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Thằng đó dám tìm mày gây rắc rối, tao phải tìm đám anh em tính sổ với chúng nó.							
+Level01	G4	Victory			2	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Thôi, xem như tao xui xẻo.							
+Level01	G4	Victory			3	FALSE	a_dung_l01_giao_bao		A Dũng	A Dũng: Để tao tìm Đại sư huynh của tao, để xem thằng nào dám láo với anh em tao.							
+Level01	G4	Victory			4	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: ...							
+Level02	G1	Start			1	FALSE								Cảnh phim: đám người từ từ bao vây Tường Chảy	ADung	TuongChay	Cutscene_Lv2_Surround
+Level02	G1	Start			2	TRUE	qua_den_silhouette		???	???: Mày có biết mình đã làm gì không?				Quạ Đen chưa xưng tên -> silhouette			
+Level02	G1	Start			3	TRUE	qua_den_silhouette		???	???: Mày phá bạn của A Dũng, giờ tao chủ trì công đạo cho nó.							
+Level02	G1	Start			4	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Bọn mày đông người, nói sao chẳng được.							
+Level02	G1	Start			5	TRUE	qua_den_silhouette		???	???: Hê, ăn hiếp bọn mày là dĩ nhiên, nhưng tao là người có phong độ.							
+Level02	G1	Start			6	TRUE	qua_den_silhouette		???	???: A Dũng sẽ tay đôi với mày.							
+Level02	G2	EnemyHealth	0.99		1	TRUE	a_dung_l02_dong_anh		A Dũng	A Dũng: Động đến anh em tao, mày đi chết đi!				Enemy mất máu lần đầu			
+Level02	G3	PlayerHealth	0.99		1	TRUE	a_dung_l02_dong_anh		A Dũng	A Dũng: Hổ báo, tao đập chết mày!				Player mất máu lần đầu			
+Level02	G4	Victory			1	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Đại ca, bọn em có mắt không tròng, xin đại ca rộng lượng.							
+Level02	G4	Victory			2	TRUE	qua_den_silhouette		???	???: Xin tha à? Được, để xem bọn mày theo băng nào.							
+Level02	G4	Victory			3	FALSE	tuong_chay_l01		Tường Chảy	Tường Chảy: Em thuộc Hòa Hưng Hòa.							
+Level02	G4	Victory			4	TRUE	qua_den_silhouette		???	???: Đệch, đồ tép riu.							
+Level02	G4	Victory			5	TRUE	qua_den_dac_y		Quạ Đen	Quạ Đen: Sau này đi theo tao, làm đàn em của Quạ Đen Đông Anh.				Quạ Đen xưng tên -> đổi sang ảnh qua_den_dac_y			
+Level03	G1	Start			1	FALSE	a_dung_l02_dong_anh		A Dũng	A Dũng: Xử lý xong rồi, tao đã nói mà.					DauBu	TranHaoNam	
+Level03	G1	Start			2	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: ...							
+Level03	G1	Start			3	FALSE	a_dung_l02_dong_anh		A Dũng	A Dũng: Thôi quên bọn nó đi, nhìn em gái kìa.							
+Level03	G1	Start			4	FALSE	a_dung_l02_dong_anh		A Dũng	A Dũng: Nhận ra anh không? Anh là người ở Hắc Hổ Quyền Quán.	HanHan			=> Mở thẻ Hân Hân			
+Level03	G1	Start			5	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: Hắc Hổ? Còn đây là ai? Bạn anh à?							
+Level03	G1	Start			6	FALSE	a_dung_l02_dong_anh		A Dũng	A Dũng: Ừ, nó là Đầu Bự, anh em tốt của anh.							
+Level03	G1	Start			7	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Hai người đi chơi đi, tao có cái hẹn.							
+Level03	G1	Start			8	FALSE								Cảnh phim: Đầu Bự gặp Trần Hạo Nam			Cutscene_Lv3_MeetTHN
+Level03	G1	Start			9	FALSE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Mấy năm nay mày cực khổ rồi. Sao lại tránh mặt tao, mày còn trách tao à?							
+Level03	G1	Start			10	TRUE	dau_bu_l03_vong_loai		Đầu Bự	Đầu Bự: Em quên sạch rồi.							
+Level03	G1	Start			11	FALSE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Bất đắc dĩ tao phải làm vậy, tao biết tao nợ mày...							
+Level03	G2	Victory			1	TRUE	dau_bu_l03_vong_loai		Đầu Bự	Đầu Bự: Sai. Em nợ xã hội, nhưng bao năm trong nhà đá, em trả nợ sạch rồi. Giữa chúng ta không ai nợ ai.							
+Level03	G2	Victory			2	TRUE	dau_bu_l03_vong_loai		Đầu Bự	Đầu Bự: Đàn em của anh là Quỷ Tử Thiêm đã chết trong tù, giờ chỉ còn Đầu Bự.	TranHaoNam			=> Mở thẻ Trần Hạo Nam			
+Level04	G1	Start			1	FALSE	a_phuc_l02_bi_thuong		A Phúc	A Phúc: Em à, anh nợ người ta 80 ngàn, giờ chúng dọa đốt nhà nếu không trả đủ tiền.					DauBu	ALac	
+Level04	G1	Start			2	TRUE	dau_bu_l02_cuu_anh		Đầu Bự	Đầu Bự: Bọn chó, thiếu tiền thôi, có cần đốt nhà không!							
+Level04	G1	Start			3	FALSE	a_lac_l02_canh_cua		A Lạc	A Lạc: Anh mày thua tiền cược đấu quyền chui đấy, tao phải cho nó một bài học.							
+Level04	G2	Victory			1	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: Dũng ca, Đầu Bự cần tiền, anh cho anh ấy mượn 80.000 đi.							
+Level04	G2	Victory			2	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Chỉ cần em tốt với anh, muốn gì cũng được.							
+Level04	G2	Victory			3	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: ...							
+Level05	G1	Start			1	TRUE	dai_thien_nhi_binh_thuong		Đại Thiên Nhị	Đại Thiên Nhị: Quỷ Tử Thiêm!	DaiThienNhi			Mở thẻ: Đại Thiên Nhị	DaiThienNhi	ADung	
+Level05	G1	Start			2	FALSE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Ế, Đại Thiên Nhị!							
+Level05	G1	Start			3	FALSE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Giờ không ai gọi tao là Quỷ Tử Thiêm nữa, gọi tao Đầu Bự đi.							
+Level05	G1	Start			4	TRUE	dai_thien_nhi_binh_thuong		Đại Thiên Nhị	Đại Thiên Nhị: Bạn gái mày à?							
+Level05	G1	Start			5	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: ...							
+Level05	G1	Start			6	TRUE	dai_thien_nhi_binh_thuong		Đại Thiên Nhị	Đại Thiên Nhị: Đã lâu không gặp, ngồi làm vài ly nhé.							
+Level05	G1	Start			7	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Đầu Bự, và cả Hân Hân.							
+Level05	G1	Start			8	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Trùng hợp thế, cũng ra đây chơi à?							
+Level05	G1	Start			9	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Sao không tìm tao, không xem tao là bạn à?							
+Level05	G1	Start			10	FALSE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Đâu có.							
+Level05	G1	Start			11	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Nhưng tao bỏ qua, vì mày chăm sóc tốt con hàng của tao.							
+Level05	G1	Start			12	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: Eh...							
+Level05	G1	Start			13	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Hân Hân, mày có biết Đầu Bự nợ tiền của ai không? Nó nợ tiền đại ca tao, tao cũng có phần.							
+Level05	G1	Start			14	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Mày làm vậy là lấy tiền của tao trả cho tao.							
+Level05	G1	Start			15	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Mày có thấy mày ngu lắm không?							
+Level05	G1	Start			16	FALSE	han_han_l03_bar		Hân Hân	Hân Hân: Anh là thằng khốn, cả anh em của mình cũng không giúp!							
+Level05	G1	Start			17	TRUE	dai_thien_nhi_binh_thuong		Đại Thiên Nhị	Đại Thiên Nhị: Nợ 80.000 có cần nặng lời thế không?							
+Level05	G1	Start			18	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Ồ, có chuyện của mày à? Ngồi xuống.							
+Level05	G1	Start			19	TRUE	dai_thien_nhi_cang_thang		Đại Thiên Nhị	Đại Thiên Nhị: Bảo tao ngồi là ngồi? Mày xem tao là ai? Đại Thiên Nhị, Thập Nhị Đê Hồng Hưng là tao!							
+Level05	G2	EnemyHealth	0.99		1	TRUE	dai_thien_nhi_cang_thang		Đại Thiên Nhị	Đại Thiên Nhị: X con mẹ mày!				Enemy mất máu lần đầu			
+Level05	G3	Victory			1	FALSE	qua_den_dac_y		Quạ Đen	Quạ Đen: Mày đánh đã tay chưa?							
+Level05	G3	Victory			2	FALSE	qua_den_dac_y		Quạ Đen	Quạ Đen: Có gan đánh với tao, để xem Tứ Nhị Lục của mày có phải dùng tiền mua về không.							
+Level05	G3	Victory			3	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Con ph* thối, mày đừng hối hận.							
+Level05	G3	Victory			4	FALSE	a_dung_l04_hop_bao		A Dũng	A Dũng: Còn Đầu Bự mày, tiền nợ tao không bỏ qua đâu.							
+Level06	G1	Start			1	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Nam ca, anh hai em có nạn, nợ tiền bọn Đông Anh, bị chúng bắt đi rồi.					DauBu	QuaDen	
+Level06	G1	Start			2	TRUE	dau_bu_l01_giao_bao		Đầu Bự	Đầu Bự: Em muốn đi theo anh.							
+Level06	G1	Start			3	FALSE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Mày không theo, tao cũng giúp mày.							
+Level06	G1	Start			4	FALSE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Quay đầu được lần đầu, chưa chắc được lần nữa.							
+Level06	G1	Start			5	TRUE	dau_bu_l03_vong_loai		Đầu Bự	Đầu Bự: Em đã nghĩ kỹ, anh hãy cho em theo anh.				Note: Level Up => Hồng Côn			
+Level06	G1	Start			6	FALSE								Cảnh phim: Hắc Hổ Quyền Quán			Cutscene_Lv6_HacHoGym
+Level06	G1	Start			7	TRUE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Bọn mày, thằng nào là đại ca, đứng lên nói chuyện với Trần Hạo Nam tao.							
+Level06	G1	Start			8	TRUE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Bọn mày bắt thằng Phúc, Hồng Hưng bọn tao đến đòi người. Tiền đây.							
+Level06	G1	Start			9	FALSE	tieu_dien_ho_dac_y		Tiếu Diện Hổ	Tiếu Diện Hổ: Tiền thì đã đủ số, nhưng mày đến quá thời hạn 2 tiếng. Muốn lấy người thì thêm 20.000 ra.							
+Level06	G1	Start			10	TRUE	hao_nam_binh_tinh		Trần Hạo Nam	Trần Hạo Nam: Huynh đệ, đàng hoàng ra chơi, đừng nên giở trò.							
+Level06	G1	Start			11	FALSE	qua_den_dac_y		Quạ Đen	Quạ Đen: Tao chơi mày không được à? Thằng Phúc trong tay tao, tao muốn chơi gì mà chẳng được!				Quạ Đen có thẻ support Tiếu Diện Hổ và A Dũng			

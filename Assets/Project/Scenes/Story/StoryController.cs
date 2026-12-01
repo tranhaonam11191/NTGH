@@ -23,6 +23,11 @@ public class StoryController : MonoBehaviour, IKeyBack
     [SerializeField] Conversation _playerConversation;
     [SerializeField] Conversation _enemyConversation;
 
+    [Header("Inline Cutscene Video")]
+    [Tooltip("Overlay RawImage + VideoPlayer phát ConversationData.videoClip. Nếu để trống sẽ tự tạo lúc chạy.")]
+    [SerializeField] StoryInlineVideoView m_InlineVideo;
+    bool m_PlayingVideo;
+
     Conversation _currentConversation;
     ConversationPool _conversationPool;
     readonly List<Conversation> _activeConversations = new List<Conversation>();
@@ -49,6 +54,7 @@ public class StoryController : MonoBehaviour, IKeyBack
         m_CurrentLineData = null;
         m_WaitingForReward = false;
         m_Closing = false;
+        m_PlayingVideo = false;
         _conversationPool = ConversationPool.Instance;
         if (lines != null)
         {
@@ -78,19 +84,58 @@ public class StoryController : MonoBehaviour, IKeyBack
                 continue;
             }
 
-            m_CurrentLineData = conversationData;
-            Conversation prefab = conversationData.isPlayer ? _playerConversation : _enemyConversation;
-            Conversation conversation = _conversationPool.Rent(prefab, _storyPanel.transform);
-            _activeConversations.Add(conversation);
-            _currentConversation = null;
-            conversation.Visibility.alpha = 0f;
-            conversation.Setup(conversationData);
-            StartCoroutine(ScrollAndReveal(conversation));
+            if (conversationData.HasVideo)
+            {
+                PlayLineVideo(conversationData);
+                return;
+            }
+
+            ShowLineDialogue(conversationData);
             return;
         }
 
         m_Closing = true;
         StartCoroutine(CloseStory());
+    }
+
+    void PlayLineVideo(ConversationData conversationData)
+    {
+        m_CurrentLineData = conversationData;
+        _currentConversation = null;
+        m_PlayingVideo = true;
+
+        if (m_InlineVideo == null)
+        {
+            m_InlineVideo = StoryInlineVideoView.Build(transform);
+        }
+
+        m_InlineVideo.Play(conversationData.videoClip, () =>
+        {
+            m_PlayingVideo = false;
+            if (m_Closing) return;
+
+            if (conversationData.HasText)
+            {
+                ShowLineDialogue(conversationData);
+            }
+            else
+            {
+                // Video-only line: grant its reward cards (if any) then move to the next line.
+                TryShowPendingRewardsAndContinue();
+            }
+        });
+    }
+
+    void ShowLineDialogue(ConversationData conversationData)
+    {
+        m_CurrentLineData = conversationData;
+        Conversation prefab = conversationData.isPlayer ? _playerConversation : _enemyConversation;
+        Conversation conversation = _conversationPool.Rent(prefab, _storyPanel.transform);
+        _activeConversations.Add(conversation);
+        _currentConversation = null;
+        conversation.Visibility.alpha = 0f;
+        conversation.Setup(conversationData);
+        StartCoroutine(ScrollAndReveal(conversation));
     }
 
     void ReturnConversations()
@@ -110,6 +155,8 @@ public class StoryController : MonoBehaviour, IKeyBack
     void OnDisable()
     {
         StopAllCoroutines();
+        m_PlayingVideo = false;
+        if (m_InlineVideo != null) m_InlineVideo.StopAndRelease();
         ReturnConversations();
     }
 
@@ -144,7 +191,7 @@ public class StoryController : MonoBehaviour, IKeyBack
     }
     void Update()
     {
-        if (m_Closing || m_WaitingForReward || _currentConversation == null) return;
+        if (m_Closing || m_WaitingForReward || m_PlayingVideo || _currentConversation == null) return;
         if (Input.GetMouseButtonDown(0))
         {
             Advance();
@@ -155,11 +202,19 @@ public class StoryController : MonoBehaviour, IKeyBack
         }
     }
 
-    public void OnKeyBack() => Advance();
+    public void OnKeyBack()
+    {
+        if (m_PlayingVideo)
+        {
+            if (m_InlineVideo != null) m_InlineVideo.RequestSkip();
+            return;
+        }
+        Advance();
+    }
 
     void Advance()
     {
-        if (m_Closing || m_WaitingForReward || _currentConversation == null) return;
+        if (m_Closing || m_WaitingForReward || m_PlayingVideo || _currentConversation == null) return;
         if (!_currentConversation.IsComplete) _currentConversation.SkipTyping();
         else TryShowPendingRewardsAndContinue();
     }

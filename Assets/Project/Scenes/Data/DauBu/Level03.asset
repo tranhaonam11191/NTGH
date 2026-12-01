@@ -11,89 +11,87 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
   m_Name: Level03
-  m_EditorClassIdentifier:
-  displayName: "Đôi găng của Hồng Hưng"
+  m_EditorClassIdentifier: 
+  displayName: "Ng\u01B0\u1EDDi c\u0169 d\u01B0\u1EDBi \u0111\xE8n \u0111\u01B0\u1EDDng"
   defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
-  enemy: {fileID: 11400000, guid: e1772aea82bc463f84318a522fa312cc, type: 2}
+  enemy: {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
   finalStandEnemyHealth: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Hạo Nam: Cường Lông Vàng với A Kiên mất rồi. Suất thi đấu của Hồng Hưng đang bỏ trống."
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+    - content: "A D\u0169ng: X\u1EED l\xFD xong r\u1ED3i, tao \u0111\xE3 n\xF3i m\xE0."
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: ..."
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: Cho em lên đài."
-      imgCharacter: {fileID: 21300000, guid: ae76b3ea1a17412479e55a6af32b79d0, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Th\xF4i qu\xEAn b\u1ECDn n\xF3 \u0111i, nh\xECn em g\xE1i k\xECa."
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Nh\u1EADn ra anh kh\xF4ng? Anh l\xE0 ng\u01B0\u1EDDi \u1EDF H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n."
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 0
+      rewardTeammateCards:
+      - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}
+      videoClip: {fileID: 0}
+    - content: "H\xE2n H\xE2n: H\u1EAFc H\u1ED5? C\xF2n \u0111\xE2y l\xE0 ai? B\u1EA1n anh \xE0?"
+      imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: \u1EEA, n\xF3 l\xE0 \u0110\u1EA7u B\u1EF1, anh em t\u1ED1t c\u1EE7a anh."
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: Hai ng\u01B0\u1EDDi \u0111i ch\u01A1i \u0111i, tao c\xF3 c\xE1i h\u1EB9n."
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
-    - content: "Thái Tử: Đây không phải đánh nhau ngoài phố. Mày chịu nổi không?"
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
-    - content: "Đầu Bự: Anh cứ dạy. Em sẽ tập."
-      imgCharacter: {fileID: 21300000, guid: ae76b3ea1a17412479e55a6af32b79d0, type: 3}
-      isPlayer: 1
-    - content: "Thái Tử: Đeo găng vào. Để tao xem mày giữ lời được bao lâu."
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
-  - trigger: 0
-    healthThreshold: 0
-    delaySeconds: 0
-    lines:
-    - content: "Ngày thi đấu vòng loại."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: 
       imgCharacter: {fileID: 0}
       isPlayer: 0
-    - content: "Thái Tử: Lang Khánh sẽ ép mày đánh theo nhịp của hắn. Đừng nóng."
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
-    - content: "Đầu Bự: Em chờ được."
+      rewardTeammateCards: []
+      videoClip: {fileID: 32900000, guid: 62b1faceba1ef2f49bbac357d6250a26, type: 3}
+    - content: "Tr\u1EA7n H\u1EA1o Nam: M\u1EA5y n\u0103m nay m\xE0y c\u1EF1c kh\u1ED5 r\u1ED3i. Sao l\u1EA1i tr\xE1nh m\u1EB7t tao, m\xE0y c\xF2n tr\xE1ch tao \xE0?"
+      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: Em qu\xEAn s\u1EA1ch r\u1ED3i."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Tr\u1EA7n H\u1EA1o Nam: B\u1EA5t \u0111\u1EAFc d\u0129 tao ph\u1EA3i l\xE0m v\u1EADy, tao bi\u1EBFt tao n\u1EE3 m\xE0y..."
+      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Hạo Nam: Lương Hoa rút lui. Mày vào chung kết rồi."
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
-      isPlayer: 1
-    - content: "Đầu Bự: Vậy người bên kia là…"
+    - content: "\u0110\u1EA7u B\u1EF1: Sai. Em n\u1EE3 x\xE3 h\u1ED9i, nh\u01B0ng bao n\u0103m trong nh\xE0 \u0111\xE1, em tr\u1EA3 n\u1EE3 s\u1EA1ch r\u1ED3i. Gi\u1EEFa ch\xFAng ta kh\xF4ng ai n\u1EE3 ai."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
-    - content: "Thái Tử: A Dũng."
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
-    - content: "Thiên Thu: Ta đã nói rồi. Dương Thiêm có tướng vô địch."
-      imgCharacter: {fileID: 21300000, guid: 8517eb9381a852446bc0d5337744310e, type: 3}
-      isPlayer: 0
-    - content: "Về đến nhà, bà ngoại đặt bát mì xuống rồi khẽ chạm vào bàn tay quấn băng của Đầu Bự."
-      imgCharacter: {fileID: 21300000, guid: a4023b5114c75444dbd3d530a781e0a6, type: 3}
-      isPlayer: 0
-  - trigger: 1
-    healthThreshold: 0.7
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Đau thật. Thảo nào anh Thái Tử bắt tập thủ mãi."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: \u0110\xE0n em c\u1EE7a anh l\xE0 Qu\u1EF7 T\u1EED Thi\xEAm \u0111\xE3 ch\u1EBFt trong t\xF9, gi\u1EDD ch\u1EC9 c\xF2n \u0110\u1EA7u B\u1EF1."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
-  - trigger: 1
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Còn nghe được tiếng chuông. Mình còn một hiệp."
-      imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
-      isPlayer: 1
-  - trigger: 2
-    healthThreshold: 0.7
-    delaySeconds: 0
-    lines:
-    - content: "Lang Khánh: Sao mày cứ chờ tao đánh trước?"
-      imgCharacter: {fileID: 21300000, guid: 28d5a8abe2a3db042a7d4dc1f5f2d5d2, type: 3}
-      isPlayer: 0
-  - trigger: 2
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "Lang Khánh: Tao nghe góc đài gọi rồi. Hiệp này dài thật."
-      imgCharacter: {fileID: 21300000, guid: 28d5a8abe2a3db042a7d4dc1f5f2d5d2, type: 3}
-      isPlayer: 0
+      rewardTeammateCards:
+      - {fileID: 11400000, guid: 2cc0f763af9ccf04b84202491aceea25, type: 2}
+      videoClip: {fileID: 0}
   itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}

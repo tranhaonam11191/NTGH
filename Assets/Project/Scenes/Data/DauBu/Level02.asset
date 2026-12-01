@@ -11,86 +11,93 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
   m_Name: Level02
-  m_EditorClassIdentifier:
-  displayName: "Người bạn đứng bên kia cửa"
-  defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
-  enemy: {fileID: 11400000, guid: a63f1f66235d4a688592dbee9411af23, type: 2}
+  m_EditorClassIdentifier: 
+  displayName: "C\xF4ng \u0111\u1EA1o c\u1EE7a Qu\u1EA1 \u0110en"
+  defaultPlayer: {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
+  enemy: {fileID: 11400000, guid: ed1f5c959ddd40046ab7254e3506ce34, type: 2}
   finalStandEnemyHealth: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: A Dũng! Tao nghe người của Quạ Đen bắt anh Phúc đến đây."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
-      isPlayer: 1
-    - content: "A Dũng: Anh mày thiếu tiền. Đến hạn thì phải trả."
-      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
-      isPlayer: 0
-    - content: "Đầu Bự: Cho tao gặp ảnh. Chuyện tiền bạc mình tính sau."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
-      isPlayer: 1
-    - content: "A Dũng: Mày vẫn tưởng tao đứng đây để giúp mày à?"
-      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
-      isPlayer: 0
-    - content: "A Phúc: Đầu Bự… đừng xin nó. Chính nó đánh anh!"
-      imgCharacter: {fileID: 21300000, guid: d28a2aa1898654f48a6cbfe7a07b52a3, type: 3}
-      isPlayer: 1
-  - trigger: 0
-    healthThreshold: 0
-    delaySeconds: 0
-    lines:
-    - content: "Trước nhà Hạo Nam."
+    - content: 
       imgCharacter: {fileID: 0}
       isPlayer: 0
-    - content: "Đầu Bự: Anh Nam… em cần anh giúp cứu anh trai."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 32900000, guid: aef1fe7392d8eb143bf8ae5cb32daa0a, type: 3}
+    - content: "???: M\xE0y c\xF3 bi\u1EBFt m\xECnh \u0111\xE3 l\xE0m g\xEC kh\xF4ng?"
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
-    - content: "Hạo Nam: Năm đó mày ngồi tù thay tao. Bây giờ có chuyện, sao còn đứng ngoài cửa?"
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "???: M\xE0y ph\xE1 b\u1EA1n c\u1EE7a A D\u0169ng, gi\u1EDD tao ch\u1EE7 tr\xEC c\xF4ng \u0111\u1EA1o cho n\xF3."
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: Em từng nghĩ mình sẽ không phải quay lại nữa."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "T\u01B0\u1EDDng Ch\u1EA3y: B\u1ECDn m\xE0y \u0111\xF4ng ng\u01B0\u1EDDi, n\xF3i sao ch\u1EB3ng \u0111\u01B0\u1EE3c."
+      imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "???: H\xEA, \u0103n hi\u1EBFp b\u1ECDn m\xE0y l\xE0 d\u0129 nhi\xEAn, nh\u01B0ng tao l\xE0 ng\u01B0\u1EDDi c\xF3 phong \u0111\u1ED9."
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "???: A D\u0169ng s\u1EBD tay \u0111\xF4i v\u1EDBi m\xE0y."
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  - trigger: 2
+    healthThreshold: 0.99
+    delaySeconds: 0
+    lines:
+    - content: "A D\u0169ng: \u0110\u1ED9ng \u0111\u1EBFn anh em tao, m\xE0y \u0111i ch\u1EBFt \u0111i!"
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  - trigger: 1
+    healthThreshold: 0.99
+    delaySeconds: 0
+    lines:
+    - content: "A D\u0169ng: H\u1ED5 b\xE1o, tao \u0111\u1EADp ch\u1EBFt m\xE0y!"
+      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "A Dũng: Mang người Hồng Hưng tới… Mày chọn bên rồi đấy."
-      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+    - content: "T\u01B0\u1EDDng Ch\u1EA3y: \u0110\u1EA1i ca, b\u1ECDn em c\xF3 m\u1EAFt kh\xF4ng tr\xF2ng, xin \u0111\u1EA1i ca r\u1ED9ng l\u01B0\u1EE3ng."
+      imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
       isPlayer: 0
-    - content: "Đầu Bự: Tao tới đưa anh tao về. Chính mày bắt tao phải đánh."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "???: Xin tha \xE0? \u0110\u01B0\u1EE3c, \u0111\u1EC3 xem b\u1ECDn m\xE0y theo b\u0103ng n\xE0o."
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
-    - content: "Hạo Nam: Đưa A Phúc đi chữa trước. Chuyện còn lại có anh em."
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
-      isPlayer: 1
-  - trigger: 1
-    healthThreshold: 0.7
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Anh Phúc, em còn ở đây!"
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
-      isPlayer: 1
-  - trigger: 1
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Cánh cửa mở rồi… anh bám lấy em."
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
-      isPlayer: 1
-  - trigger: 2
-    healthThreshold: 0.7
-    delaySeconds: 0
-    lines:
-    - content: "A Lạc: Mày dẫn cả Hồng Hưng tới thật à?"
-      imgCharacter: {fileID: 21300000, guid: 08aef3051f5cb4149bf543f5eac6e62e, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "T\u01B0\u1EDDng Ch\u1EA3y: Em thu\u1ED9c H\xF2a H\u01B0ng H\xF2a."
+      imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
       isPlayer: 0
-  - trigger: 2
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "A Lạc: Thằng Phúc ở trong. Tự vào mà đón!"
-      imgCharacter: {fileID: 21300000, guid: 08aef3051f5cb4149bf543f5eac6e62e, type: 3}
-      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "???: \u0110\u1EC7ch, \u0111\u1ED3 t\xE9p riu."
+      imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: Sau n\xE0y \u0111i theo tao, l\xE0m \u0111\xE0n em c\u1EE7a Qu\u1EA1 \u0110en \u0110\xF4ng Anh."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}

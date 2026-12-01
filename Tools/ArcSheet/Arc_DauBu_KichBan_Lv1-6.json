@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": 1,
+  "arcId": "DauBu",
+  "arcName": "Đầu Bự — Cái giá của tình nghĩa",
+  "outputFolder": "Assets/Project/Scenes/Data/DauBu",
+  "arcsDataPath": "Assets/Project/Scenes/Data/ArcsData.asset",
+  "defaultPlayerId": "DauBu",
+  "imageCatalog": [],
+  "characters": [
+    {
+      "characterId": "DauBu",
+      "name": "Đầu Bự",
+      "imageId": "dau_bu_l01_giao_bao",
+      "health": 100,
+      "attack": 7,
+      "defence": 5,
+      "isPlayer": true,
+      "equippedWeaponId": "",
+      "equippedOutfitId": "",
+      "rewardCardId": "",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "TuongChay",
+      "name": "Tường Chảy",
+      "imageId": "tuong_chay_l01",
+      "health": 60,
+      "attack": 6,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "Katana",
+      "equippedOutfitId": "outfit_lv2_hongcon",
+      "rewardCardId": "",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "ADung",
+      "name": "A Dũng",
+      "imageId": "a_dung_l02_dong_anh",
+      "health": 100,
+      "attack": 12,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "Katana",
+      "equippedOutfitId": "outfit_lv2_hongcon",
+      "rewardCardId": "Card_ADung",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "TranHaoNam",
+      "name": "Trần Hạo Nam",
+      "imageId": "hao_nam_binh_tinh",
+      "health": 90,
+      "attack": 9,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "",
+      "equippedOutfitId": "",
+      "rewardCardId": "Card_TranHaoNam",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "HanHan",
+      "name": "Hân Hân",
+      "imageId": "han_han_l03_bar",
+      "health": 80,
+      "attack": 5,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "",
+      "equippedOutfitId": "",
+      "rewardCardId": "Card_HanHan",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "ALac",
+      "name": "A Lạc",
+      "imageId": "a_lac_l02_canh_cua",
+      "health": 75,
+      "attack": 8,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "Katana",
+      "equippedOutfitId": "outfit_lv2_hongcon",
+      "rewardCardId": "",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "DaiThienNhi",
+      "name": "Đại Thiên Nhị",
+      "imageId": "dai_thien_nhi_cang_thang",
+      "health": 110,
+      "attack": 11,
+      "defence": 5,
+      "isPlayer": true,
+      "equippedWeaponId": "",
+      "equippedOutfitId": "",
+      "rewardCardId": "Card_DaiThienNhi",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "TieuDienHo",
+      "name": "Tiếu Diện Hổ",
+      "imageId": "tieu_dien_ho_dac_y",
+      "health": 120,
+      "attack": 10,
+      "defence": 5,
+      "isPlayer": false,
+      "equippedWeaponId": "",
+      "equippedOutfitId": "",
+      "rewardCardId": "Card_TieuDienHo",
+      "equippedCardIds": []
+    },
+    {
+      "characterId": "QuaDen",
+      "name": "Quạ Đen",
+      "imageId": "qua_den_dac_y",
+      "health": 150,
+      "attack": 13,
+      "defence": 7,
+      "isPlayer": false,
+      "equippedWeaponId": "Katana",
+      "equippedOutfitId": "outfit_lv2_hongcon",
+      "rewardCardId": "Card_QuaDen",
+      "equippedCardIds": [
+        "Card_TieuDienHo",
+        "Card_ADung"
+      ]
+    },
+    {
+      "characterId": "ThaiTu",
+      "name": "Thái Tử",
+      "imageId": "ThaiTu",
+      "health": 150,
+      "attack": 15,
+      "defence": 10,
+      "isPlayer": true,
+      "equippedWeaponId": "Katana",
+      "equippedOutfitId": "outfit_lv2_hongcon",
+      "rewardCardId": "Card_ThaiTu",
+      "equippedCardIds": []
+    }
+  ],
+  "levels": [
+    {
+      "levelId": "Level01",
+      "levelOrder": 1,
+      "displayName": "Sạp báo nhỏ ven đường",
+      "defaultPlayerId": "DauBu",
+      "enemyId": "TuongChay",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "NTGH_Full_Intro_Clean_Lite",
+      "textJsonName": "NTGH_Full_Intro_Cues",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "",
+              "speaker": "",
+              "content": "Tại một sạp báo nhỏ ven đường...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Hôm nay ngày đầu đi luyện quyền, mệt muốn xỉu. Đại sư huynh khen tao, nói sẽ chừa cơ hội cho tao lên võ đài.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Hay mày cũng đi theo tao đi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Thôi khỏi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Sao thế, tao biết mày cũng tập rất nghiêm túc.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 6,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Chẳng phải chúng ta đều muốn được như thần tượng — Thái Tử ca hay sao?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 7,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Chuyện trẻ con, nói chơi thôi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 8,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Nói lại thì bây giờ quyền quán hay lôi kéo người vào xã hội đen lắm, mày phải cẩn thận là hơn.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 9,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Mày không muốn thành người xấu thì ai làm gì được mày.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 10,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Thôi không xàm với mày nữa, có người đến mua báo.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 11,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Đầu Bự, mày làm ăn được quá nhỉ, bán đắt như tôm tươi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 12,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Anh Tường, nhờ phúc anh cả.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 13,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Hay tao cho mày 10.000, nhượng lại sạp báo này cho tao.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 14,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Không được đâu đại ca, sạp này nuôi cả nhà tôi đấy.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 15,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: XCMN, không nhường cho tao thì tao đốt sạp báo của mày!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G2",
+          "trigger": "EnemyHealth",
+          "healthThreshold": 0.99,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: X, mày tưởng tao là thằng vô dụng à!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G3",
+          "trigger": "PlayerHealth",
+          "healthThreshold": 0.99,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Anh em, tẩn nó!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G4",
+          "trigger": "Victory",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Thằng đó dám tìm mày gây rắc rối, tao phải tìm đám anh em tính sổ với chúng nó.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Thôi, xem như tao xui xẻo.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "a_dung_l01_giao_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Để tao tìm Đại sư huynh của tao, để xem thằng nào dám láo với anh em tao.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: ...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "Level02",
+      "levelOrder": 2,
+      "displayName": "Công đạo của Quạ Đen",
+      "defaultPlayerId": "ADung",
+      "enemyId": "TuongChay",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "",
+      "textJsonName": "",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "",
+              "speaker": "",
+              "content": "",
+              "videoClipName": "Cutscene_Lv2_Surround",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: Mày có biết mình đã làm gì không?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: Mày phá bạn của A Dũng, giờ tao chủ trì công đạo cho nó.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Bọn mày đông người, nói sao chẳng được.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: Hê, ăn hiếp bọn mày là dĩ nhiên, nhưng tao là người có phong độ.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 6,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: A Dũng sẽ tay đôi với mày.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G2",
+          "trigger": "EnemyHealth",
+          "healthThreshold": 0.99,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Động đến anh em tao, mày đi chết đi!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G3",
+          "trigger": "PlayerHealth",
+          "healthThreshold": 0.99,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Hổ báo, tao đập chết mày!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G4",
+          "trigger": "Victory",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Đại ca, bọn em có mắt không tròng, xin đại ca rộng lượng.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: Xin tha à? Được, để xem bọn mày theo băng nào.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "tuong_chay_l01",
+              "speaker": "Tường Chảy",
+              "content": "Tường Chảy: Em thuộc Hòa Hưng Hòa.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": true,
+              "imageId": "qua_den_silhouette",
+              "speaker": "???",
+              "content": "???: Đệch, đồ tép riu.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": true,
+              "imageId": "qua_den_dac_y",
+              "speaker": "Quạ Đen",
+              "content": "Quạ Đen: Sau này đi theo tao, làm đàn em của Quạ Đen Đông Anh.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "Level03",
+      "levelOrder": 3,
+      "displayName": "Người cũ dưới đèn đường",
+      "defaultPlayerId": "DauBu",
+      "enemyId": "TranHaoNam",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "",
+      "textJsonName": "",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Xử lý xong rồi, tao đã nói mà.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: ...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Thôi quên bọn nó đi, nhìn em gái kìa.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": false,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Nhận ra anh không? Anh là người ở Hắc Hổ Quyền Quán.",
+              "videoClipName": "",
+              "rewardCardIds": [
+                "Card_HanHan"
+              ]
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: Hắc Hổ? Còn đây là ai? Bạn anh à?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 6,
+              "isPlayer": false,
+              "imageId": "a_dung_l02_dong_anh",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Ừ, nó là Đầu Bự, anh em tốt của anh.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 7,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Hai người đi chơi đi, tao có cái hẹn.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 8,
+              "isPlayer": false,
+              "imageId": "",
+              "speaker": "",
+              "content": "",
+              "videoClipName": "Cutscene_Lv3_MeetTHN",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 9,
+              "isPlayer": false,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Mấy năm nay mày cực khổ rồi. Sao lại tránh mặt tao, mày còn trách tao à?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 10,
+              "isPlayer": true,
+              "imageId": "dau_bu_l03_vong_loai",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Em quên sạch rồi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 11,
+              "isPlayer": false,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Bất đắc dĩ tao phải làm vậy, tao biết tao nợ mày...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G2",
+          "trigger": "Victory",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "dau_bu_l03_vong_loai",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Sai. Em nợ xã hội, nhưng bao năm trong nhà đá, em trả nợ sạch rồi. Giữa chúng ta không ai nợ ai.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "dau_bu_l03_vong_loai",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Đàn em của anh là Quỷ Tử Thiêm đã chết trong tù, giờ chỉ còn Đầu Bự.",
+              "videoClipName": "",
+              "rewardCardIds": [
+                "Card_TranHaoNam"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "Level04",
+      "levelOrder": 4,
+      "displayName": "Món nợ 80.000",
+      "defaultPlayerId": "DauBu",
+      "enemyId": "ALac",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "",
+      "textJsonName": "",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "a_phuc_l02_bi_thuong",
+              "speaker": "A Phúc",
+              "content": "A Phúc: Em à, anh nợ người ta 80 ngàn, giờ chúng dọa đốt nhà nếu không trả đủ tiền.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "dau_bu_l02_cuu_anh",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Bọn chó, thiếu tiền thôi, có cần đốt nhà không!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "a_lac_l02_canh_cua",
+              "speaker": "A Lạc",
+              "content": "A Lạc: Anh mày thua tiền cược đấu quyền chui đấy, tao phải cho nó một bài học.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G2",
+          "trigger": "Victory",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: Dũng ca, Đầu Bự cần tiền, anh cho anh ấy mượn 80.000 đi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Chỉ cần em tốt với anh, muốn gì cũng được.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: ...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "Level05",
+      "levelOrder": 5,
+      "displayName": "Thập Nhị Đê Hồng Hưng",
+      "defaultPlayerId": "DaiThienNhi",
+      "enemyId": "ADung",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "",
+      "textJsonName": "",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_binh_thuong",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: Quỷ Tử Thiêm!",
+              "videoClipName": "",
+              "rewardCardIds": [
+                "Card_DaiThienNhi"
+              ]
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": false,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Ế, Đại Thiên Nhị!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Giờ không ai gọi tao là Quỷ Tử Thiêm nữa, gọi tao Đầu Bự đi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_binh_thuong",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: Bạn gái mày à?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: ...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 6,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_binh_thuong",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: Đã lâu không gặp, ngồi làm vài ly nhé.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 7,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Đầu Bự, và cả Hân Hân.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 8,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Trùng hợp thế, cũng ra đây chơi à?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 9,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Sao không tìm tao, không xem tao là bạn à?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 10,
+              "isPlayer": false,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Đâu có.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 11,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Nhưng tao bỏ qua, vì mày chăm sóc tốt con hàng của tao.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 12,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: Eh...",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 13,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Hân Hân, mày có biết Đầu Bự nợ tiền của ai không? Nó nợ tiền đại ca tao, tao cũng có phần.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 14,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Mày làm vậy là lấy tiền của tao trả cho tao.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 15,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Mày có thấy mày ngu lắm không?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 16,
+              "isPlayer": false,
+              "imageId": "han_han_l03_bar",
+              "speaker": "Hân Hân",
+              "content": "Hân Hân: Anh là thằng khốn, cả anh em của mình cũng không giúp!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 17,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_binh_thuong",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: Nợ 80.000 có cần nặng lời thế không?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 18,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Ồ, có chuyện của mày à? Ngồi xuống.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 19,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_cang_thang",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: Bảo tao ngồi là ngồi? Mày xem tao là ai? Đại Thiên Nhị, Thập Nhị Đê Hồng Hưng là tao!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G2",
+          "trigger": "EnemyHealth",
+          "healthThreshold": 0.99,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "dai_thien_nhi_cang_thang",
+              "speaker": "Đại Thiên Nhị",
+              "content": "Đại Thiên Nhị: X con mẹ mày!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        },
+        {
+          "groupId": "G3",
+          "trigger": "Victory",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": false,
+              "imageId": "qua_den_dac_y",
+              "speaker": "Quạ Đen",
+              "content": "Quạ Đen: Mày đánh đã tay chưa?",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": false,
+              "imageId": "qua_den_dac_y",
+              "speaker": "Quạ Đen",
+              "content": "Quạ Đen: Có gan đánh với tao, để xem Tứ Nhị Lục của mày có phải dùng tiền mua về không.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Con ph* thối, mày đừng hối hận.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": false,
+              "imageId": "a_dung_l04_hop_bao",
+              "speaker": "A Dũng",
+              "content": "A Dũng: Còn Đầu Bự mày, tiền nợ tao không bỏ qua đâu.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "Level06",
+      "levelOrder": 6,
+      "displayName": "Hắc Hổ Quyền Quán",
+      "defaultPlayerId": "DauBu",
+      "enemyId": "QuaDen",
+      "finalStandEnemyHealth": 0,
+      "itemRewardId": "",
+      "videoClipName": "",
+      "textJsonName": "",
+      "conversations": [
+        {
+          "groupId": "G1",
+          "trigger": "Start",
+          "healthThreshold": 0,
+          "delaySeconds": 0,
+          "lines": [
+            {
+              "lineOrder": 1,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Nam ca, anh hai em có nạn, nợ tiền bọn Đông Anh, bị chúng bắt đi rồi.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 2,
+              "isPlayer": true,
+              "imageId": "dau_bu_l01_giao_bao",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Em muốn đi theo anh.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 3,
+              "isPlayer": false,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Mày không theo, tao cũng giúp mày.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 4,
+              "isPlayer": false,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Quay đầu được lần đầu, chưa chắc được lần nữa.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 5,
+              "isPlayer": true,
+              "imageId": "dau_bu_l03_vong_loai",
+              "speaker": "Đầu Bự",
+              "content": "Đầu Bự: Em đã nghĩ kỹ, anh hãy cho em theo anh.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 6,
+              "isPlayer": false,
+              "imageId": "",
+              "speaker": "",
+              "content": "",
+              "videoClipName": "Cutscene_Lv6_HacHoGym",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 7,
+              "isPlayer": true,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Bọn mày, thằng nào là đại ca, đứng lên nói chuyện với Trần Hạo Nam tao.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 8,
+              "isPlayer": true,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Bọn mày bắt thằng Phúc, Hồng Hưng bọn tao đến đòi người. Tiền đây.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 9,
+              "isPlayer": false,
+              "imageId": "tieu_dien_ho_dac_y",
+              "speaker": "Tiếu Diện Hổ",
+              "content": "Tiếu Diện Hổ: Tiền thì đã đủ số, nhưng mày đến quá thời hạn 2 tiếng. Muốn lấy người thì thêm 20.000 ra.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 10,
+              "isPlayer": true,
+              "imageId": "hao_nam_binh_tinh",
+              "speaker": "Trần Hạo Nam",
+              "content": "Trần Hạo Nam: Huynh đệ, đàng hoàng ra chơi, đừng nên giở trò.",
+              "videoClipName": "",
+              "rewardCardIds": []
+            },
+            {
+              "lineOrder": 11,
+              "isPlayer": false,
+              "imageId": "qua_den_dac_y",
+              "speaker": "Quạ Đen",
+              "content": "Quạ Đen: Tao chơi mày không được à? Thằng Phúc trong tay tao, tao muốn chơi gì mà chẳng được!",
+              "videoClipName": "",
+              "rewardCardIds": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NTGH.Teammates;
 using UnityEngine;
+using UnityEngine.Video;
 
 [CreateAssetMenu(fileName = "StoryConversation", menuName = "NTGH/Story Conversation")]
 public class StoryConversations : ScriptableObject
@@ -22,6 +23,12 @@ public class ConversationData
     [Tooltip("Kéo 1-3 thẻ đồng đội tặng miễn phí khi thoại chạy đến dòng này.")]
     public List<TeammateCardSO> rewardTeammateCards = new List<TeammateCardSO>();
 
-    public bool HasDialogueContent => !string.IsNullOrWhiteSpace(content) || imgCharacter != null;
+    [Header("Inline Cutscene Video (Optional)")]
+    [Tooltip("Phát video này trong screen Story trước khi hiện câu thoại của dòng (nếu có).")]
+    public VideoClip videoClip;
+
+    public bool HasText => !string.IsNullOrWhiteSpace(content) || imgCharacter != null;
+    public bool HasVideo => videoClip != null;
+    public bool HasDialogueContent => HasText || HasVideo;
     public bool HasRewardCards => rewardTeammateCards != null && rewardTeammateCards.Count > 0;
 }

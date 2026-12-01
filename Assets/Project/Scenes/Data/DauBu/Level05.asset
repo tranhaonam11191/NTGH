@@ -11,98 +11,145 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
   m_Name: Level05
-  m_EditorClassIdentifier:
-  displayName: "Trận chung kết đã được định đoạt"
-  defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
+  m_EditorClassIdentifier: 
+  displayName: "Th\u1EADp Nh\u1ECB \u0110\xEA H\u1ED3ng H\u01B0ng"
+  defaultPlayer: {fileID: 11400000, guid: 4724a2937e7ec6d4aae946f30fe8d7b6, type: 2}
   enemy: {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
-  finalStandEnemyHealth: 0.3
+  finalStandEnemyHealth: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "A Dũng: Hồi giao báo, mày có nghĩ sẽ đứng đây với tao không?"
-      imgCharacter: {fileID: 21300000, guid: 346ead0fe9a464a4983c52de28b80153, type: 3}
-      isPlayer: 0
-    - content: "Đầu Bự: Có. Nhưng tao tưởng mình sẽ đứng dưới cổ vũ mày."
-      imgCharacter: {fileID: 21300000, guid: b1b4bd6f6fe697541882237b2758fe5f, type: 3}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: Qu\u1EF7 T\u1EED Thi\xEAm!"
+      imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
       isPlayer: 1
-    - content: "A Dũng: Tiếc thật. Đêm nay chỉ một thằng được nâng cúp."
-      imgCharacter: {fileID: 21300000, guid: 346ead0fe9a464a4983c52de28b80153, type: 3}
+      rewardTeammateCards:
+      - {fileID: 11400000, guid: ce4b75d821ce44fdbc4e9042d8845490, type: 2}
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: \u1EBE, \u0110\u1EA1i Thi\xEAn Nh\u1ECB!"
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 0
-    - content: "Hạo Nam: Đầu Bự. Nhìn đối thủ, giữ mình."
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: Gi\u1EDD kh\xF4ng ai g\u1ECDi tao l\xE0 Qu\u1EF7 T\u1EED Thi\xEAm n\u1EEFa, g\u1ECDi tao \u0110\u1EA7u B\u1EF1 \u0111i."
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: B\u1EA1n g\xE1i m\xE0y \xE0?"
+      imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\xE2n H\xE2n: ..."
+      imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: \u0110\xE3 l\xE2u kh\xF4ng g\u1EB7p, ng\u1ED3i l\xE0m v\xE0i ly nh\xE9."
+      imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: \u0110\u1EA7u B\u1EF1, v\xE0 c\u1EA3 H\xE2n H\xE2n."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Tr\xF9ng h\u1EE3p th\u1EBF, c\u0169ng ra \u0111\xE2y ch\u01A1i \xE0?"
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Sao kh\xF4ng t\xECm tao, kh\xF4ng xem tao l\xE0 b\u1EA1n \xE0?"
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: \u0110\xE2u c\xF3."
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Nh\u01B0ng tao b\u1ECF qua, v\xEC m\xE0y ch\u0103m s\xF3c t\u1ED1t con h\xE0ng c\u1EE7a tao."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\xE2n H\xE2n: Eh..."
+      imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: H\xE2n H\xE2n, m\xE0y c\xF3 bi\u1EBFt \u0110\u1EA7u B\u1EF1 n\u1EE3 ti\u1EC1n c\u1EE7a ai kh\xF4ng? N\xF3 n\u1EE3 ti\u1EC1n \u0111\u1EA1i ca tao, tao c\u0169ng c\xF3 ph\u1EA7n."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: M\xE0y l\xE0m v\u1EADy l\xE0 l\u1EA5y ti\u1EC1n c\u1EE7a tao tr\u1EA3 cho tao."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: M\xE0y c\xF3 th\u1EA5y m\xE0y ngu l\u1EAFm kh\xF4ng?"
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\xE2n H\xE2n: Anh l\xE0 th\u1EB1ng kh\u1ED1n, c\u1EA3 anh em c\u1EE7a m\xECnh c\u0169ng kh\xF4ng gi\xFAp!"
+      imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: N\u1EE3 80.000 c\xF3 c\u1EA7n n\u1EB7ng l\u1EDDi th\u1EBF kh\xF4ng?"
+      imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: \u1ED2, c\xF3 chuy\u1EC7n c\u1EE7a m\xE0y \xE0? Ng\u1ED3i xu\u1ED1ng."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: B\u1EA3o tao ng\u1ED3i l\xE0 ng\u1ED3i? M\xE0y xem tao l\xE0 ai? \u0110\u1EA1i Thi\xEAn Nh\u1ECB, Th\u1EADp Nh\u1ECB \u0110\xEA H\u1ED3ng H\u01B0ng l\xE0 tao!"
+      imgCharacter: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
+      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 2
-    healthThreshold: 0.7
+    healthThreshold: 0.99
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: Vai mày hỏng rồi. Dừng đi!"
-      imgCharacter: {fileID: 21300000, guid: b1b4bd6f6fe697541882237b2758fe5f, type: 3}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: X con m\u1EB9 m\xE0y!"
+      imgCharacter: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
       isPlayer: 1
-    - content: "A Dũng: Tao mà thua… mày tưởng chúng để tao yên sao?"
-      imgCharacter: {fileID: 21300000, guid: b496540625159ef4a9100233954415f9, type: 3}
-      isPlayer: 0
-  - trigger: 2
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "Trên màn hình nhà thi đấu hiện lên bản tin từ Bắc Giác."
-      imgCharacter: {fileID: 0}
-      isPlayer: 0
-    - content: "Đầu Bự: Khoan… đó là nhà tao."
-      imgCharacter: {fileID: 21300000, guid: 8c3cc8eb245ab2e4d8b1c0389efcebd6, type: 3}
-      isPlayer: 1
-    - content: "Bản tin: Một cụ bà đã tử vong khi tìm cách thoát khỏi đám cháy…"
-      imgCharacter: {fileID: 0}
-      isPlayer: 0
-    - content: "Đầu Bự: Bà… cháu bảo bà chờ cháu về mà."
-      imgCharacter: {fileID: 21300000, guid: 8c3cc8eb245ab2e4d8b1c0389efcebd6, type: 3}
-      isPlayer: 1
-    - content: "Hạo Nam: Đầu Bự! Nhìn anh! Đừng đứng yên!"
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
-      isPlayer: 1
-    - content: "Ngoài căn nhà cháy, Nghiêm Phong và Tiếu Diện Hổ lặng lẽ rời đi."
-      imgCharacter: {fileID: 21300000, guid: 6d62693f833119d4a88c3da04de57ea7, type: 3}
-      isPlayer: 0
-    - content: "Thái Tử: Giữ tay lên! Qua được đòn này rồi xuống đài!"
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Hân Hân: Anh Nam… đưa anh ấy xuống đi!"
-      imgCharacter: {fileID: 21300000, guid: df153ab8a26c2714b8c6e54d3d5bd4b2, type: 3}
-      isPlayer: 1
-    - content: "Thái Tử: Đợi đã! Nó còn đánh được!"
-      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
-      isPlayer: 1
-    - content: "Hạo Nam: Đủ rồi. Tao đưa nó về."
-      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
-      isPlayer: 1
-  - trigger: 5
-    healthThreshold: 0
-    delaySeconds: 0
-    lines:
-    - content: "Chiếc khăn trắng rơi xuống sàn. A Dũng nhận cúp. Đêm đó, tại nhà xác…"
-      imgCharacter: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: M\xE0y \u0111\xE1nh \u0111\xE3 tay ch\u01B0a?"
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
       isPlayer: 0
-    - content: "Đầu Bự: Cháu về rồi."
-      imgCharacter: {fileID: 21300000, guid: 8c3cc8eb245ab2e4d8b1c0389efcebd6, type: 3}
-      isPlayer: 1
-  - trigger: 1
-    healthThreshold: 0.7
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Tao nhớ hồi mình tập ở sạp. Cú đó mày đánh trúng suốt."
-      imgCharacter: {fileID: 21300000, guid: b1b4bd6f6fe697541882237b2758fe5f, type: 3}
-      isPlayer: 1
-  - trigger: 1
-    healthThreshold: 0.3
-    delaySeconds: 0
-    lines:
-    - content: "Đầu Bự: Anh Nam… em còn nghe tiếng anh."
-      imgCharacter: {fileID: 21300000, guid: b1b4bd6f6fe697541882237b2758fe5f, type: 3}
-      isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: C\xF3 gan \u0111\xE1nh v\u1EDBi tao, \u0111\u1EC3 xem T\u1EE9 Nh\u1ECB L\u1EE5c c\u1EE7a m\xE0y c\xF3 ph\u1EA3i d\xF9ng ti\u1EC1n mua v\u1EC1 kh\xF4ng."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: Con ph* th\u1ED1i, m\xE0y \u0111\u1EEBng h\u1ED1i h\u1EADn."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "A D\u0169ng: C\xF2n \u0110\u1EA7u B\u1EF1 m\xE0y, ti\u1EC1n n\u1EE3 tao kh\xF4ng b\u1ECF qua \u0111\xE2u."
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
+      isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}

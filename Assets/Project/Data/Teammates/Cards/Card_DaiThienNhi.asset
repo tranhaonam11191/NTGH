@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 409fae2ec8308344891683ffa066baba, type: 3}
+  m_Name: Card_DaiThienNhi
+  m_EditorClassIdentifier: Assembly-CSharp::NTGH.Teammates.TeammateCardSO
+  m_id: tm_dai_thien_nhi
+  m_displayName: "Đại Thiên Nhị"
+  m_cardType: 0
+  m_description: "Thập Nhị Đê Hồng Hưng. Ra đòn nặng tay, cộng mạnh sát thương."
+  m_title: "Thập Nhị Đê Hồng Hưng"
+  m_faction: "Hồng Hưng"
+  m_detail: "Bạn tù cũ của Đầu Bự, nóng tính nhưng trọng nghĩa. Đại Thiên Nhị không chịu nổi cảnh anh em bị chèn ép và sẵn sàng ra tay vì bằng hữu."
+  m_skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +20 sát thương."
+  m_avatar: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
+  m_effectValue: 20
+  m_priceGold: 0
+  m_unlockedByDefault: 0
+  m_storyOnly: 1

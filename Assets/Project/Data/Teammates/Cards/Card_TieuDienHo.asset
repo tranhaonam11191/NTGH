@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 409fae2ec8308344891683ffa066baba, type: 3}
+  m_Name: Card_TieuDienHo
+  m_EditorClassIdentifier: Assembly-CSharp::NTGH.Teammates.TeammateCardSO
+  m_id: tm_tieu_dien_ho
+  m_displayName: "Tiếu Diện Hổ"
+  m_cardType: 1
+  m_description: "Chủ Hắc Hổ Quyền Quán, che chắn cho đàn em Đông Anh."
+  m_title: "Chủ Hắc Hổ Quyền Quán"
+  m_faction: "Đông Anh"
+  m_detail: "Tiếu Diện Hổ cười nói nhỏ nhẹ nhưng tính toán từng đồng. Hắc Hổ Quyền Quán là nơi hắn lôi kéo thanh niên vào Đông Anh."
+  m_skillDetail: "Khi xuất trận, Tiếu Diện Hổ giảm 10 sát thương từ mỗi đòn đánh của đối thủ."
+  m_avatar: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+  m_effectValue: 10
+  m_priceGold: 0
+  m_unlockedByDefault: 0
+  m_storyOnly: 1

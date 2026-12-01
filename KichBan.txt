@@ -1,0 +1,137 @@
+Kịch bản
+
+Level 1
+Vảo game:
+Tại 1 sạp báo nhỏ ven đường
+A Dũng: Hôm nay ngày đầu đi luyện quyền, mệt muốn xỉu, đại sư huynh khen tao, nói sẽ chừa cơ hội cho tao lên võ đài
+A Dũng: Hay mày cũng đi theo tao đi
+Đầu Bự: THôi khỏi
+A Dũng: Sao thế, tao biết mày cũng tập rất nghiêm túc
+A Dũng: Chẳng phải chúng ta đều muốn được như thần tượng - Thái Tử ca hay sao
+Đầu Bự: Chuyện trẻ con, nói chơi thôi
+Đầu Bự: Nói lại thì bây giờ quyền quán hay lôi kéo người vào xhd lắm, mày phải cẩn thận là hơn
+A Dũng: Mày không muốn thành người xấu thì ai làm gì được mày
+Đầu Bự: THôi không xàm với mày nữa, có người đến mua báo 
+Tường Chảy: Đầu Bự mày làm ăn được quá nhỉ, bán đắt như tôm tươi
+Đầu Bự: anh Tường, nhờ phúc anh cả
+Tường Chảy: Hay tao cho mày 10.000, nhượng lại sạp báo này cho tao
+Đầu Bự: Không được đâu đại ca, sạp này nuôi cả nhà tôi đấy
+Tường Chảy: XCMN không nhường cho tao, tao đốt sạp báo của mày 
+
+enemy mất máu lần đầu:
+Đầu Bự: X, mày tưởng tao là thằng vô dụng
+
+player mất máu lần đầu: 
+Tường Chảy: Anh em tẩn nó
+
+Cuối game: 
+A Dũng: Thằng đó dám tìm mày gây rắc rối, tao phải tìm đám anh em tính sổ với chúng nó
+Đầu Bự: Thôi xem như tao xui xẻo
+A Dũng: Để tao tìm Đại sư huynh của tao, để xem thằng nào dám láo với anh em tao
+Đầu Bự: ...
+
+Cảnh phim lv 2
+Đám người từ từ bao vây Tường Chảy
+Đối thoại
+Quạ Đen: Mày có biết mình đã làm gì
+Mày phá bạn A Dũng, giờ tao chủ trì công đạo cho nó
+Tường Chảy: Bọn mày đông người, nói sao chẳng được
+Quạ Đen: Hê, Ăn hiếp bọn mày là dĩ nhiên, nhưng tao là người có phong độ
+A Dũng sẽ tay đôi với mày
+enemy mất máu lần đầu:
+A Dũng: Động đến anh em tao, mày đi chết đi
+player mất máu lần đầu: 
+A Dũng: Hổ báo, tao đập chết mày
+
+Cuối game
+Tường Chảy: Đại ca, bọn em có mắt không tròng, xin đại ca rộng lượng
+Quạ Đen: Xin tha à, được, để xem bọn mày theo băng nào
+Tường Chảy: Em thuộc Hòa Hưng Hòa
+Quạ Đen: Đệch, đồ tép riu
+Sau này đi theo tao, làm đàn em của QUạ Đen Đông Anh
+Note: Quạ Đen trước khi xưng tên, cần giữ dạng silhouette
+
+lv3:
+Đối thoại:
+A Dũng: Xử lý xong rồi, tao đã nói mà
+Đầu Bự: ...
+A DŨng: Thôi quên bọn nó đi, nhìn e gái kìa
+Nhận ra anh không, a là người ở Hắc Hổ quyền quá
+=> Mở thẻ Hân Hân
+Hân Hân: Hắc hổ? Còn đây là ai? bạn anh à
+A DŨng: Uh nó là Đầu Bự, anh em tốt của anh
+Đầu Bự: 2 người đi chơi đi, tao có cái hẹn
+...
+Cảnh phim : Đầu Bự gặp Trần Hạo Nam
+THN: mấy năm nay mày cực khổ rồi, sao lại tránh mặt tao, mày còn trách tao à
+Đầu Bự: Em quên sạch rồi
+THN: Bất đắc dĩ tao phải làm vậy, tao biết tao nợ mày ...
+Đầu Bự: Sai, em nợ xh, nhưng bao năm trong nhà đá, em trả nợ sạch rồi, giữa chúng ta không ai nợ ai
+Đàn em của anh là Quỷ Tử Thiêm đã chết trong tù, giờ chỉ còn Đầu Bự
+=> Mở thẻ Trần Hạo Nam
+Lv4: 
+A Phúc: Em à, a nợ người ta 80 ngàn, giờ chúng dọa đốt nhà nếu không trả đủ tiền
+Đầu Bự; Bọn chó, thiếu tiền thôi, có cần đốt nhà không
+A Lạc: Anh mày thua tiền cược đấu quyền chui, tao phải cho nó bài học
+
+Cuối lv: 
+Hân Hân: Dũng ca, Đầu Bự cần tiền anh cho anh ấy mượn 80.000
+A Dũng: Chỉ cần em tốt với anh, muốn gì cũng được
+Hân Hân ...
+
+lv5: 
+Mở thẻ: Đại Thiên Nhị
+Đại Thiên Nhị: Quỷ Tử Thiêm
+Đầu Bự: Ế, Đại Thiên Nhị
+Giờ không ai gọi tao là Quỷ Tử Thiêm nữa, gọi tao Đầu Bự Đi
+Đại Thiên Nhị: Bạn gái mày à
+Hân Hân: ...
+Đại Thiên Nhị: Đã lâu không gặp, ngồi làm vài ly nhé
+A Dũng: Đầu bự và cả Hân Hân
+A Dũng: Trùng hợp thế, cũng ra đây chơi à
+sao  tìm tao, không xem tao là bạn à
+Đầu Bự: đâu có
+A Dũng: Nhưng tao bỏ qua, vì mày chăm sóc tốt con hàng của tao
+Hân Hân: Eh
+A Dũng: Hân Hân, mày có biết Đầu Bự nợ tiền của ai không, nó nợ tiền đại ca tao, tao cũng có phần
+mày làm vậy là lấy tiền của tao trả cho tao
+mày có thấy mày ngu lắm không
+Hân Hân: Anh là thằng khốn, cả anh em của mình cũng không giúp
+Đại Thiên Nhị: Nợ 80.000 có cần nặng lời thế không
+A Dũng: oo có chuyện của mày, ngồi xuống
+Đại Thiên Nhị: Bảo tao ngồi là ngồi, mày xem tao là ai, Đại Thiên Nhị, Thập Nhị Đê Hồng Hưng là tao
+
+enemy mất máu lần đầu:
+Đại Thiên Nhị: X con mẹ mày
+
+Cuối game:
+Quạ Đen: Mày đánh đã tay chưa
+Có gan đánh với tao, để xem tứ nhị lục của mày có phải dùng tiền mua về không
+A Dũng: Con ph* thối, mày đừng hối hận
+Còn Đầu Bự mày, tiền nợ tao không bỏ qua đâu
+
+lv6 - Lv hard: cảnh phim
+Đầu Bự:Nam Ca, anh hai em có nạn, nợ tiền bọn Đông Anh, bị chúng bắt đi rồi
+Em muốn đi theo anh
+Trần Hạo Nam: Mày không theo, tao cũng giúp mày
+Quay đầu được lần đầu chưa chắc được lần nữa
+Đầu Bự: Em đã nghĩ kỹ, anh hãy cho em theo anh
+Note: Level Up => Hồng Côn
+... Hắc hổ quyền quán
+Trần Hạo Nam: Bọn mày, thg nào là đại ca, đứng lên nói chuyện với Trần Hạo Nam tao
+Bọn yy bắt thằng Phúc, Hồng Hưng bon tao đến đòi người, tiền đây
+Tiếu Diện Hổ: Tiền thì đã đủ số nhưng mày đến quá thời hạn 2 tiếng, muốn lấy người thì thêm 20.000 ra
+Trần Hạo Nam: Huynh đệ, đều ra chơi, đừng nên giở trò ch
+Quạ Đen: Tao chơi mày không được à, thawngf Phúc trong tay tao, tao muốn chơi gì mà éo được
+
+note: Quạ Đen, có thẻ support Tiếu Diện Hổ và A Dũng
+
+//note: tạm thời dừng ở lv6
+lv7: mở thẻ Thái Tử Ca
+sự kiện sang Ma Cao        
+đánh võ đài chapter 165, 187
+Cường Lông Vàng dại diện Thái Tử quyền quán bị phục kích
+Đầu Bự đấu thay
+
+lv7 luyện tập cùng Thái Tử
+

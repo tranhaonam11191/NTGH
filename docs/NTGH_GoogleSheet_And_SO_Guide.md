@@ -1,0 +1,240 @@
+# NTGH — Tài liệu Google Sheet & Hệ thống ScriptableObject (Arc, Level, Character, Conversation, Card SO)
+
+> Tài liệu tham khảo dành cho Game Designer, Writer và Developer khi chỉnh sửa kịch bản trên Google Sheet, quản lý ảnh trên Google Drive, và đồng bộ sang các ScriptableObject trong Unity.
+
+---
+
+## 1. Tài nguyên & Công cụ liên kết
+
+| Thành phần | Đường dẫn / Link |
+|---|---|
+| **Google Sheet (Live)** | https://docs.google.com/spreadsheets/d/1pmCkKezDFQ56PJN6PwLM2lf39SJFN2K6IZ-Cd3wl0Vo/edit |
+| **Google Drive Folder (`NTGH_Images`)** | https://drive.google.com/drive/folders/1_vYd9c7z3Yqw0ZfSNIKaV_rJC7g3t4-c |
+| **Google Apps Script (Exporter + Uploader)** | [ArcSheetExporter.gs](file:///D:/Projects_UNITY/NTGH2/ntgh/Tools/ArcSheet/ArcSheetExporter.gs) |
+| **Unity Editor Importer** | [ArcJsonImporterWindow.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Editor/ArcJsonImporterWindow.cs) |
+| **JSON mẫu export từ Sheet Live** | [Arc_DauBu_LiveExport.json](file:///D:/Projects_UNITY/NTGH2/ntgh/Tools/ArcSheet/Arc_DauBu_LiveExport.json) |
+| **Kịch bản gốc (Arc Đầu Bự - 9 Level)** | [Arc_DauBu_Vol05_KichBanThoai_9Level.txt](file:///D:/Projects_UNITY/NTGH2/ntgh/Arc_DauBu_Vol05_KichBanThoai_9Level.txt) |
+| **Báo cáo kiểm toán SO hiện có** | [Arc_Character_Level_SO_Report.md](file:///D:/Projects_UNITY/NTGH2/ntgh/Docs/Arc_Character_Level_SO_Report.md) |
+
+---
+
+## 2. Sơ đồ luồng dữ liệu tổng thể
+
+```mermaid
+flowchart LR
+    GD["Google Drive\n(Folder NTGH_Images)"] -->|"driveFileId + =IMAGE()"| GS["Google Sheet\n(7 Tabs)"]
+    GS -->|"NTGH Arc Tools -> Export Arc JSON\n(kèm ảnh Base64)"| JSON["Arc_*.json"]
+    JSON -->|"Unity: NTGH -> Arc -> Import Arc from JSON"| IMP["ArcJsonImporterWindow.cs"]
+
+    IMP -->|"Auto tạo PNG -> Sprite"| TEX["Assets/Project/Textures/LevelTextures/"]
+    IMP -->|"Tạo/Cập nhật"| LD["LevelData.asset\n(Levels + Conversations)"]
+    IMP -->|"Gắn danh sách Level"| AD["ArcsData.asset"]
+
+    LD -->|"defaultPlayer / enemy"| CD["CharacterData.asset"]
+    LD -->|"lines[].imgCharacter"| TEX
+    LD -->|"lines[].rewardTeammateCards"| CARD["TeammateCardSO.asset"]
+    CD -->|"equippedTeammates (tối đa 4)"| CARD
+```
+
+---
+
+## 3. Chi tiết cấu trúc Google Sheet (7 Tabs)
+
+> **Locale của Sheet**: `en_US` (`Asia/Ho_Chi_Minh`) — dùng dấu chấm `.` cho số thập phân (ví dụ `0.3`, `0.7`) và dấu phẩy `,` trong công thức.
+
+### 3.1. Tab `ArcInfo` — Thông tin cấu hình Arc
+| Key | Ý nghĩa | Ví dụ |
+|---|---|---|
+| `arcId` | Mã Arc (không dấu, không khoảng trắng) | `DauBu` |
+| `arcName` | Tên hiển thị của Arc trong `ArcsData.asset` | `Đầu Bự — Cái giá của tình nghĩa` |
+| `outputFolder` | Thư mục lưu các `LevelData.asset` trong Unity | `Assets/Project/Scenes/Data/DauBu` |
+| `arcsDataPath` | Đường dẫn `ArcsData.asset` cần cập nhật | `Assets/Project/Scenes/Data/ArcsData.asset` |
+| `defaultPlayerId` | `CharacterData` mặc định cho Player *(Dropdown từ `Characters`)* | `DauBu` |
+| `schemaVersion` | Phiên bản schema JSON (giữ nguyên `1`) | `1` |
+
+### 3.2. Tab `Levels` — Danh sách màn chơi trong Arc
+| Cột | Tên cột | Kiểu / Dropdown | Mô tả |
+|---|---|---|---|
+| A | `levelId` | String (Unique) | Tên file `.asset` (vd: `Level01`..`Level09`) |
+| B | `levelOrder` | Int | Thứ tự sắp xếp level trong Arc |
+| C | `displayName` | String | Tên màn chơi hiển thị trong game |
+| D | `defaultPlayerId` | Dropdown (`Characters!A2:A200`) | Nhân vật Player mặc định của màn |
+| E | `enemyId` | Dropdown (`Characters!A2:A200`) | Đối thủ của màn |
+| F | `finalStandEnemyHealth` | Float (`0.0` → `1.0`) | Mốc HP địch kích hoạt cơ chế trụ vững để thắng (`0` = tắt; Level 5 = `0.3`) |
+| G | `itemRewardId` | Dropdown (`Catalog_Refs!J2:J500`) | Vật phẩm thưởng cũ (tùy chọn) |
+| H | `videoClipName` | String | Tên file `VideoClip` intro/story nếu có |
+| I | `textJsonName` | String | Tên file `TextAsset` cue phụ đề video nếu có |
+| J | `notes` | String | Ghi chú mục tiêu/bối cảnh (chỉ tham khảo) |
+
+### 3.3. Tab `Characters` — Danh sách nhân vật & thẻ đồng đội
+| Cột | Tên cột | Kiểu / Dropdown | Mô tả |
+|---|---|---|---|
+| A | `characterId` | String (Unique) | ID chuẩn dùng làm nguồn dropdown cho `Dialogues` & `Levels` |
+| B | `name` | String | Tên hiển thị nhân vật |
+| C | `imageId` | Dropdown (`Catalog_Images!A2:A500`) | ID ảnh chân dung nhân vật |
+| D | `imagePreview` | Công thức tự động | Hiển thị ảnh theo `imageId` qua `VLOOKUP` + `=IMAGE(...)` |
+| E–G | `health`, `attack`, `defence` | Int | Chỉ số cơ bản trong trận |
+| H | `isPlayer` | Dropdown (`TRUE` / `FALSE`) | Phe mặc định của nhân vật |
+| I–J | `equippedWeaponId`, `equippedOutfitId` | String | Trang bị preset (chủ yếu cho Enemy) |
+| K | `rewardCardId` | String | Mã `TeammateCardSO` tương ứng (vd: `Card_ThaiTu`, `Card_DieuDuong`, `Card_QuaDen`) |
+| L | `note` | String | Ghi chú phân loại |
+| M | `equippedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn)* Thẻ đồng đội trang bị cho nhân vật (tối đa 4, nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `CharacterData.equippedTeammates` |
+
+### 3.4. Tab `Dialogues` — Kịch bản thoại chi tiết
+| Cột | Tên cột | Kiểu / Dropdown | Mô tả |
+|---|---|---|---|
+| A | `levelId` | Dropdown (`Levels!A2:A200`) | Màn chơi chứa câu thoại |
+| B | `groupId` | String | Mã nhóm hội thoại (vd `G1`, `G2`...). Các dòng cùng `levelId` + `groupId` gộp thành 1 `LevelConversation` |
+| C | `trigger` | Dropdown (`Catalog_Refs!A2:A20`) | Thời điểm kích hoạt hội thoại (xem bảng Trigger ở mục 4.3) |
+| D | `healthThreshold` | Float (`0.0` → `1.0`) | Ngưỡng máu (chỉ dùng cho `PlayerHealth` / `EnemyHealth`, vd `0.7`, `0.3`) |
+| E | `delaySeconds` | Float (`>= 0`) | Số giây sau cú click đầu (chỉ dùng cho `TimeAfterFirstClick`) |
+| F | `lineOrder` | Int | Thứ tự câu thoại trong nhóm (`1, 2, 3...`) |
+| G | `isPlayer` | Dropdown (`TRUE` / `FALSE`) | `TRUE` = khung thoại bên Player/đồng minh; `FALSE` = khung bên Enemy/dẫn chuyện |
+| H | `imageId` | Dropdown (`Catalog_Images!A2:A500`) | ID ảnh đại diện hiển thị cùng câu thoại (để trống nếu là dẫn chuyện không ảnh) |
+| I | `imagePreview` | Công thức tự động | Tự hiển thị ảnh nhân vật tương ứng với cột `H` |
+| J | `speaker` | String | Tên người nói (tham khảo/lọc) |
+| K | `content` | String | Nội dung câu thoại hiển thị trong game |
+| L–N | `rewardCard1..3` | Dropdown (`Characters!A2:A200`) | Tối đa **3 thẻ đồng đội** tặng miễn phí khi thoại chạy tới dòng này |
+| O | `stageDirection` | String | Chỉ dẫn hình ảnh `[...]` / ghi chú Twist (tham khảo, không xuất vào lời thoại) |
+| P | `defaultPlayer` | Dropdown (`Characters!A2:A200`) | Khai báo/ghi đè Player cho level ngay tại tab Dialogues |
+| Q | `enemy` | Dropdown (`Characters!A2:A200`) | Khai báo/ghi đè Enemy cho level ngay tại tab Dialogues |
+| R | `videoClipName` | String | *(Tùy chọn)* Tên `VideoClip` cắt cảnh (vd `Cutscene_Lv2_Surround`) phát full-screen trong screen Story trước câu thoại của dòng. Dòng chỉ có video (không `content`/`imageId`) sẽ phát xong rồi tự chuyển dòng. Map vào `ConversationData.videoClip` |
+
+### 3.5. Tab `Catalog_Images` — Kho ID ảnh (đồng bộ Google Drive)
+- Cấu trúc: `imageId | preview | driveFileId | characterName | note` (không cần `assetPath`).
+- Thêm/xóa dòng tại đây sẽ **tự động cập nhật dropdown** cho cột `imageId` ở cả `Dialogues` và `Characters`.
+- Cột `preview` dùng công thức:
+  `=IF(C2="","",IMAGE("https://drive.google.com/thumbnail?id="&C2&"&sz=w256"))`
+
+### 3.6. Tab `Catalog_Refs` & `HuongDan`
+- `Catalog_Refs`: Lưu danh sách chuẩn cho `trigger`, `rewardId`, `boolValue` (`TRUE`/`FALSE`).
+- `HuongDan`: Tóm tắt quy trình 6 bước trực tiếp trên Google Sheet.
+
+---
+
+## 4. Chi tiết kỹ thuật các ScriptableObject trong Unity
+
+### 4.1. `ArcsData` — [ArcsData.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/ArcsData.cs)
+- **Menu tạo mới**: `Create → NTGH → Arcs Data`
+- **Asset chính**: [ArcsData.asset](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Data/ArcsData.asset) (được gắn vào `SOManager.prefab`).
+- **Cấu trúc**:
+  - `m_Arcs` (`List<Arc>`): danh sách các Arc trong game.
+  - Mỗi `Arc` gồm:
+    - `string name`: tên Arc.
+    - `List<LevelData> levels`: danh sách các màn chơi theo thứ tự.
+- **Hàm chính**: `GetOrderedLevels()`, `GetTotalLevelCount()`, `TryGetLevelByArcAndIndex(...)`, `TryGetArcAndLevelIndex(...)`, `TryParseLevelInput(...)`.
+
+---
+
+### 4.2. `LevelData` — [LevelData.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/LevelData.cs)
+- **Menu tạo mới**: `Create → NTGH → Level Data`
+- **Thư mục dữ liệu hiện tại**: `Assets/Project/Scenes/Data/DauBu/Level01.asset` → `Level09.asset`
+- **Các trường dữ liệu**:
+
+| Trường | Kiểu | Mô tả |
+|---|---|---|
+| `displayName` | `string` | Tên màn chơi |
+| `defaultPlayer` | `CharacterData` | Nhân vật người chơi mặc định |
+| `enemy` | `CharacterData` | Nhân vật đối thủ của màn |
+| `finalStandEnemyHealth` | `float` (`0..1`) | Nếu `> 0`: khi HP địch tụt tới mốc này, địch không chết ngay; người chơi cần trụ qua đòn kế tiếp để thắng |
+| `conversations` | `List<LevelConversation>` | Danh sách các nhóm hội thoại kích hoạt trước/trong/sau trận |
+| `itemReward` | `CreateItemReward` | Thưởng vật phẩm legacy (tùy chọn) |
+| `videoClip` | `VideoClip` | Video cốt truyện phát trước khi vào Home/Level (tùy chọn) |
+| `textJson` | `TextAsset` | File JSON cue phụ đề cho `videoClip` (tùy chọn) |
+
+---
+
+### 4.3. `Conversation` (`LevelConversation` & `ConversationData`)
+- **Định nghĩa tại**: [LevelData.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/LevelData.cs) & [StoryConversation.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scripts/StoryConversation.cs)
+- **Bộ điều khiển hiển thị**: [StoryController.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Story/StoryController.cs)
+
+#### `LevelConversation` (Nhóm hội thoại)
+| Trường | Kiểu | Mô tả |
+|---|---|---|
+| `trigger` | `ConversationTrigger` | Điều kiện kích hoạt nhóm thoại |
+| `healthThreshold` | `float` (`0..1`) | Mốc tỉ lệ HP còn lại (chỉ dùng cho `PlayerHealth` / `EnemyHealth`) |
+| `delaySeconds` | `float` (`>= 0`) | Số giây chiến đấu sau cú click đầu tiên (chỉ dùng cho `TimeAfterFirstClick`) |
+| `lines` | `List<ConversationData>` | Danh sách từng câu thoại chạy tuần tự |
+
+#### Bảng 6 giá trị `ConversationTrigger`
+| Giá trị Enum | Ý nghĩa | Tham số đi kèm |
+|---|---|---|
+| `Start` (0) | Mở màn trước khi vào trận (chạy trong `StoryIntro`) | Không cần |
+| `PlayerHealth` (1) | Khi HP Player giảm cắt qua mốc `<= healthThreshold` | `healthThreshold` (`0..1`) |
+| `EnemyHealth` (2) | Khi HP Enemy giảm cắt qua mốc `<= healthThreshold` | `healthThreshold` (`0..1`) |
+| `End` (3) | Khi trận đấu kết thúc (dù thắng hay thua) | Không cần |
+| `TimeAfterFirstClick` (4) | Giữa trận sau `delaySeconds` giây kể từ cú click đầu | `delaySeconds` (`>= 0`) |
+| `Victory` (5) | Khi người chơi giành chiến thắng | Không cần |
+
+#### `ConversationData` (Từng dòng thoại)
+| Trường | Kiểu | Mô tả |
+|---|---|---|
+| `content` | `string` | Nội dung câu thoại |
+| `imgCharacter` | `Sprite` | Ảnh chân dung nhân vật hiển thị (có thể `null` với câu dẫn chuyện) |
+| `isPlayer` | `bool` | `true` dùng prefab thoại phía Player, `false` dùng prefab thoại phía Enemy |
+| `rewardTeammateCards` | `List<TeammateCardSO>` | Tối đa `MaxRewardCardsPerLine = 3` thẻ đồng đội tặng miễn phí khi thoại chạy tới dòng này (tự bỏ qua thẻ người chơi đã sở hữu) |
+| `videoClip` | `VideoClip` | Cắt cảnh phát trong overlay `StoryInlineVideoView` (RawImage + VideoPlayer + RenderTexture runtime) trước khi hiện thoại; chạm để bỏ qua |
+
+*(Ngoài ra có `StoryConversations` SO trong [StoryConversation.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scripts/StoryConversation.cs) dùng làm container mảng `ConversationData[]` độc lập nếu cần.)*
+
+---
+
+### 4.4. `CharacterData` — [CharacterData.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/CharacterData.cs)
+- **Menu tạo mới**: `Create → ScriptableObjects → CharacterData`
+- **Thư mục dữ liệu hiện tại**: `Assets/Project/Scenes/Data/Character/DauBu/` (8 asset) và `Player/ThaiTu.asset` (1 asset) — tổng **9 asset đang hoạt động**.
+- **Các trường dữ liệu**:
+
+| Nhóm | Trường | Kiểu | Mô tả |
+|---|---|---|---|
+| **Core (`Character`)** | `Name` | `string` | Tên nhân vật |
+| | `avatar` | `Sprite` | Ảnh đại diện trong trận |
+| | `attack`, `health`, `defence` | `int` | Chỉ số chiến đấu cơ bản |
+| | `isPlayer` | `bool` | Cờ phe mặc định |
+| **Battle Loadout** | `equippedWeaponId` / `weaponIcon` / `weaponBonusAttack` | `string` / `Sprite` / `int` | Vũ khí preset & sát thương cộng thêm (dùng cho Enemy) |
+| | `equippedOutfitId` / `outfitIcon` / `outfitBonusHealth` | `string` / `Sprite` / `int` | Trang phục preset & máu cộng thêm |
+| | `equippedTeammates` | `List<TeammateCardSO>` | Tối đa 4 thẻ đồng đội trang bị cùng nhân vật |
+
+---
+
+### 4.5. `TeammateCardSO` (Card SO) & `TeammateCardDatabaseSO`
+- **Định nghĩa tại**: [TeammateCardSO.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/Teammates/TeammateCardSO.cs), [TeammateCardDatabaseSO.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/Teammates/TeammateCardDatabaseSO.cs)
+- **Menu tạo mới**: `Create → NTGH → Teammates → Teammate Card` / `Card Database`
+- **Thư mục dữ liệu hiện tại**: `Assets/Project/Data/Teammates/Cards/` (`Card_ADung`, `Card_DieuDuong`, `Card_QuaDen`, `Card_ThaiTu`, `Card_TranHaoNam`).
+
+#### Các trường trên `TeammateCardSO`
+| Nhóm | Trường | Kiểu | Mô tả |
+|---|---|---|---|
+| **Identity** | `m_id` | `string` | Mã thẻ duy nhất (lưu trong save user & tra cứu qua `TeammateCardDatabaseSO.GetCardById`) |
+| | `m_displayName` | `string` | Tên hiển thị trên thẻ |
+| | `m_cardType` | `TeammateCardType` | `Attack` (cộng sát thương khi đánh) hoặc `Support` (giảm sát thương địch) |
+| | `m_description` | `string` | Mô tả ngắn |
+| **Detail Info** | `m_title`, `m_faction`, `m_detail`, `m_skillDetail` | `string` | Danh hiệu, phe phái, tiểu sử và chi tiết kỹ năng hiển thị trong popup xem chi tiết thẻ |
+| **Visual** | `m_avatar` | `Sprite` | Ảnh chân dung nhân vật (tách riêng với khung thẻ trong `TeammateCardThemeSO`) |
+| **Combat Effect** | `m_effectValue` | `int` (`>= 0`) | Giá trị hiệu ứng (`+X ST` với `Attack`, `-Y ST` với `Support`) |
+| **Shop / Unlock** | `m_priceGold` | `int` | Giá chiêu mộ bằng vàng |
+| | `m_unlockedByDefault` | `bool` | Mở khóa sẵn ngay khi tạo save mới |
+| | `m_storyOnly` | `bool` | Nếu `true`: ẩn khỏi shop khi chưa sở hữu, **chỉ nhận được qua `ConversationData.rewardTeammateCards`** |
+
+#### `TeammateCardDatabaseSO`
+- Quản lý danh sách toàn bộ `m_cards` (`List<TeammateCardSO>`), `m_attackTheme`, `m_supportTheme` và giới hạn đội hình `MaxSquadSlots = 4`.
+
+---
+
+## 5. Quy trình làm việc hằng ngày (Workflow)
+
+1. **Thêm ảnh mới**:
+   - Trên Google Sheet chọn **NTGH Arc Tools → Upload Image (NTGH_Images)** → kéo thả file `.png`/`.jpg` (hoặc kéo trực tiếp vào folder Drive `NTGH_Images` rồi bấm **Sync Folder NTGH_Images**).
+   - Ảnh tự được thêm vào `Catalog_Images` kèm `driveFileId` và ảnh xem trước; dropdown `imageId` ở `Dialogues` và `Characters` tự cập nhật ngay.
+2. **Soạn / chỉnh sửa kịch bản**:
+   - Nhập nhân vật mới (nếu có) tại tab `Characters`, cấu hình màn tại `Levels`, và nhập thoại tại `Dialogues` (chọn `trigger`, `healthThreshold`/`delaySeconds`, `imageId`, `rewardCard1..3`, `defaultPlayer`, `enemy`).
+3. **Kiểm tra & xuất JSON**:
+   - Chọn **NTGH Arc Tools → Validate Sheet** để soát lỗi.
+   - Chọn **NTGH Arc Tools → Export Arc JSON** để tải file `.json` (đã nhúng sẵn Base64 ảnh từ Drive).
+4. **Import vào Unity**:
+   - Mở **NTGH → Arc → Import Arc from JSON** → chọn file `.json` → bấm **Preview & Validate JSON** → bấm **Import & Build Arc SO**.
+   - Tool tự động:
+     - Tự tạo `CharacterData` còn thiếu từ tab `Characters` vào `Assets/Project/Scenes/Data/Character/<arcId>/` (kèm `equippedCardIds`).
+     - Giải mã ảnh mới từ Base64 lưu vào `Assets/Project/Textures/LevelTextures/` và cấu hình `TextureImporterType.Sprite`.
+     - Tạo/cập nhật toàn bộ `LevelData.asset` (giữ nguyên GUID & reference).
+     - Cập nhật danh sách level vào `ArcsData.asset`.
+   - Có thể kiểm tra đối chiếu nhanh bất cứ lúc nào bằng menu **NTGH → Arc → Verify Round-Trip Import (Live Export JSON)**.

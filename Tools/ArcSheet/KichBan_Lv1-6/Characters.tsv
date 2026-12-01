@@ -1,0 +1,11 @@
+characterId	name	imageId	imagePreview	health	attack	defence	isPlayer	equippedWeaponId	equippedOutfitId	rewardCardId	note	equippedCardIds
+DauBu	Đầu Bự	dau_bu_l01_giao_bao		100	7	5	TRUE				Nhân vật chính (Lv1, Lv3, Lv4, Lv6)	
+TuongChay	Tường Chảy	tuong_chay_l01		60	6	5	FALSE	Katana	outfit_lv2_hongcon		Hòa Hưng Hòa — Enemy Lv1, Lv2 (MỚI)	
+ADung	A Dũng	a_dung_l02_dong_anh		100	12	5	FALSE	Katana	outfit_lv2_hongcon	Card_ADung	Player Lv2, Enemy Lv5	
+TranHaoNam	Trần Hạo Nam	hao_nam_binh_tinh		90	9	5	FALSE			Card_TranHaoNam	Enemy Lv3 (đụng độ khi gặp lại), mở thẻ Lv3	
+HanHan	Hân Hân	han_han_l03_bar		80	5	5	FALSE			Card_HanHan	Chỉ thoại — mở thẻ Lv3 (MỚI)	
+ALac	A Lạc	a_lac_l02_canh_cua		75	8	5	FALSE	Katana	outfit_lv2_hongcon		Enemy Lv4	
+DaiThienNhi	Đại Thiên Nhị	dai_thien_nhi_cang_thang		110	11	5	TRUE			Card_DaiThienNhi	Player Lv5, mở thẻ Lv5 (MỚI)	
+TieuDienHo	Tiếu Diện Hổ	tieu_dien_ho_dac_y		120	10	5	FALSE			Card_TieuDienHo	Thẻ support của Quạ Đen Lv6 (MỚI)	
+QuaDen	Quạ Đen	qua_den_dac_y		150	13	7	FALSE	Katana	outfit_lv2_hongcon	Card_QuaDen	Enemy Lv6 (Hard) — support Tiếu Diện Hổ + A Dũng	Card_TieuDienHo, Card_ADung
+ThaiTu	Thái Tử	ThaiTu		150	15	10	TRUE	Katana	outfit_lv2_hongcon	Card_ThaiTu	Giữ nguyên (Lv7+)	
