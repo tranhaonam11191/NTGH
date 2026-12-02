@@ -47,4 +47,5 @@ Legacy match-3 assets are in `Assets/MathThreeGame/`. Third-party libraries incl
 - Never rename serialized fields unless you add `[FormerlySerializedAs]` or another way to keep the data.
 - New UI text uses TextMeshPro. Cache component lookups. Kill DOTween tweens in `OnDestroy`/`OnDisable`.
 - Keep `.meta` files in step with their assets. Don't commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, build outputs (`*.apk`, `build/`), or signing material (`user.keystore`, passwords).
+- After each task, update the backlog at https://claude.ai/artifact/6Gho5acuvy33aBZroRNQpW (Claude Sheets, via the Claude Docs connector; see README). On sheet `Backlog`, add or update the feature's row: version (current `bundleVersion`, or `Chưa xếp` if not planned), status, area, commit hash (written as text with a leading `'`), date, and a note on how to test. When `bundleVersion` changes, add a row to sheet `Phiên bản`.
 - Commits are short imperative sentences (`Fix game layout`), one change each. PRs should describe the behavior change and how it was tested, with screenshots for UI changes.
