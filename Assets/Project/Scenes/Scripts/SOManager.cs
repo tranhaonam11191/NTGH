@@ -159,12 +159,14 @@ public class SOManager : MonoBehaviour
 
     void OnStoryIntroCompleted(LevelData level, IReadOnlyList<string> newlyUnlockedIds, Canvas callerCanvas)
     {
-        if (newlyUnlockedIds != null && newlyUnlockedIds.Count > 0 && m_teammateDatabase != null)
+        if (newlyUnlockedIds != null && newlyUnlockedIds.Count > 0 && m_teammateDatabase != null
+            && TeammateFeatureGate.IsSquadUnlocked && (level == null || !level.overridePlayerTeammates))
         {
             TeammateSquadPopupController.OpenForPreBattle(
                 m_teammateDatabase,
                 newlyUnlockedIds,
                 onConfirmBattle: () => LoadBattle(level),
+                level: level,
                 callerCanvas: callerCanvas);
             return;
         }
@@ -174,7 +176,7 @@ public class SOManager : MonoBehaviour
 
     void LoadBattle(LevelData level)
     {
-        var playerLoadout = BuildPlayerBattleLoadout();
+        var playerLoadout = BuildPlayerBattleLoadout(level);
         Core.Load<GameController>(GameController.SCENE_NAME, onSceneLoaded: game =>
         {
             m_Loading = false;
@@ -222,13 +224,64 @@ public class SOManager : MonoBehaviour
 
     public BattleLoadout BuildPlayerBattleLoadout()
     {
+        return BuildPlayerBattleLoadout(CurrentLevelData);
+    }
+
+    public BattleLoadout BuildPlayerBattleLoadout(LevelData level)
+    {
         User.EnsureLoaded();
-        return BattleLoadout.FromUserData(
+        var loadout = BattleLoadout.FromUserData(
             User.data,
             m_weaponCatalog,
             m_outfitCatalog,
             m_teammateDatabase,
             GetWeapon());
+        ApplyLevelTeammateRules(level, loadout);
+        return loadout;
+    }
+
+    /// <summary>
+    /// Story levels can force a fixed support list (Lv1-2: none, Lv3: Hân Hân).
+    /// Before the squad feature unlocks the player never brings their own teammates.
+    /// </summary>
+    static void ApplyLevelTeammateRules(LevelData level, BattleLoadout loadout)
+    {
+        if (loadout == null) return;
+
+        bool useFixed = level != null && level.overridePlayerTeammates;
+        if (useFixed || !TeammateFeatureGate.IsSquadUnlocked)
+        {
+            for (int i = 0; i < loadout.Teammates.Length; i++)
+            {
+                TeammateCardSO card = null;
+                if (useFixed && level.fixedPlayerTeammates != null && i < level.fixedPlayerTeammates.Count)
+                {
+                    card = level.fixedPlayerTeammates[i];
+                }
+                loadout.Teammates[i] = card;
+            }
+        }
+
+        RemoveLockedTeammates(level, loadout);
+    }
+
+    /// <summary>
+    /// A character can never fight on both sides of one level: cards that are on the enemy side
+    /// (or absent per story) are dropped from this battle only. The saved squad is left untouched,
+    /// so the card returns automatically in later levels.
+    /// </summary>
+    static void RemoveLockedTeammates(LevelData level, BattleLoadout loadout)
+    {
+        if (level == null) return;
+
+        for (int i = 0; i < loadout.Teammates.Length; i++)
+        {
+            var card = loadout.Teammates[i];
+            if (card != null && level.IsPlayerTeammateLocked(card))
+            {
+                loadout.Teammates[i] = null;
+            }
+        }
     }
 
     public BattleLoadout BuildEnemyBattleLoadout(CharacterData enemyData)
@@ -240,8 +293,10 @@ public class SOManager : MonoBehaviour
     {
         if (completed == null || completed != CurrentLevelData) return;
         User.EnsureLoaded();
+        int completedLevelNumber = m_LevelIndex + 1;
         m_LevelIndex = (m_LevelIndex + 1) % m_Levels.Count;
         User.data.level = m_LevelIndex;
+        User.data.OnTeammateLevelCompleted(completedLevelNumber);
         User.Save();
     }
 

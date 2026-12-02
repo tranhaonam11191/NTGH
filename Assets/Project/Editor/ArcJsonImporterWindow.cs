@@ -38,6 +38,8 @@ namespace NTGH.Editor
             public string equippedWeaponId;
             public string equippedOutfitId;
             public string rewardCardId;
+            // Card that represents this character itself (exporter falls back to rewardCardId).
+            public string linkedCardId;
             public List<string> equippedCardIds = new List<string>();
         }
 
@@ -63,6 +65,7 @@ namespace NTGH.Editor
             public string itemRewardId;
             public string videoClipName;
             public string textJsonName;
+            public List<string> lockedCardIds = new List<string>();
             public List<ConversationGroupJson> conversations = new List<ConversationGroupJson>();
         }
 
@@ -99,6 +102,8 @@ namespace NTGH.Editor
         private bool m_OverwriteExistingImages = false;
         private bool m_CreateMissingCharacters = true;
         private bool m_UpdateExistingCharacters = false;
+        // Headless imports (menus / MCP / batch) log instead of opening modal dialogs that block the editor.
+        private bool m_Headless;
         private ArcExportJson m_PreviewData;
         private readonly List<string> m_PreviewWarnings = new List<string>();
         private Vector2 m_ScrollPos;
@@ -119,6 +124,7 @@ namespace NTGH.Editor
             {
                 window.m_JsonFilePath = jsonPath;
                 window.m_UpdateExistingCharacters = updateExistingCharacters;
+                window.m_Headless = true;
                 window.ImportArcFromCurrentSource();
             }
             finally
@@ -328,7 +334,8 @@ namespace NTGH.Editor
 
             if (!File.Exists(fullPath))
             {
-                EditorUtility.DisplayDialog("File Not Found", $"Không tìm thấy file JSON:\n{fullPath}", "OK");
+                if (m_Headless) Debug.LogError($"[ArcJsonImporter] Không tìm thấy file JSON: {fullPath}");
+                else EditorUtility.DisplayDialog("File Not Found", $"Không tìm thấy file JSON:\n{fullPath}", "OK");
                 return null;
             }
 
@@ -349,7 +356,8 @@ namespace NTGH.Editor
             }
             catch (Exception ex)
             {
-                EditorUtility.DisplayDialog("JSON Parse Error", ex.Message, "OK");
+                if (m_Headless) Debug.LogError($"[ArcJsonImporter] JSON Parse Error: {ex.Message}");
+                else EditorUtility.DisplayDialog("JSON Parse Error", ex.Message, "OK");
                 return;
             }
 
@@ -454,7 +462,8 @@ namespace NTGH.Editor
                 $"- Cảnh báo còn lại: {m_PreviewWarnings.Count}";
 
             Debug.Log($"[ArcJsonImporter] {summary}");
-            EditorUtility.DisplayDialog("Import Thành Công", summary, "OK");
+            if (!m_Headless)
+                EditorUtility.DisplayDialog("Import Thành Công", summary, "OK");
         }
 
         private static int ImportEmbeddedImagesToProject(List<ImageCatalogEntryJson> catalog, bool overwriteExisting)
@@ -559,6 +568,21 @@ namespace NTGH.Editor
             if (!string.IsNullOrWhiteSpace(src.textJsonName))
             {
                 target.textJson = resolver.FindTextAsset(src.textJsonName);
+            }
+
+            // The sheet is the source of truth for story locks, like conversations.
+            target.lockedPlayerTeammates = new List<TeammateCardSO>();
+            if (src.lockedCardIds != null)
+            {
+                foreach (var cardId in src.lockedCardIds)
+                {
+                    if (string.IsNullOrWhiteSpace(cardId)) continue;
+                    var card = resolver.FindTeammateCard(cardId);
+                    if (card != null && !target.lockedPlayerTeammates.Contains(card))
+                    {
+                        target.lockedPlayerTeammates.Add(card);
+                    }
+                }
             }
 
             target.conversations = new List<LevelConversation>();
@@ -693,6 +717,15 @@ namespace NTGH.Editor
                 if (!string.IsNullOrWhiteSpace(lv.itemRewardId) && resolver.FindItemReward(lv.itemRewardId) == null)
                     warnings.Add($"{lv.levelId}: Không tìm thấy CreateItemReward '{lv.itemRewardId}'.");
 
+                if (lv.lockedCardIds != null)
+                {
+                    foreach (var cid in lv.lockedCardIds)
+                    {
+                        if (!string.IsNullOrWhiteSpace(cid) && resolver.FindTeammateCard(cid) == null)
+                            warnings.Add($"{lv.levelId}: Không tìm thấy TeammateCardSO '{cid}' trong lockedCardIds.");
+                    }
+                }
+
                 if (lv.conversations == null) continue;
                 foreach (var conv in lv.conversations)
                 {
@@ -759,7 +792,16 @@ namespace NTGH.Editor
 
                 var asset = resolver.FindCharacter(id);
                 bool isNew = asset == null;
-                if (!isNew && !updateExisting) continue;
+                if (!isNew && !updateExisting)
+                {
+                    // Stats stay untouched, but the side-lock link is safe to keep in sync.
+                    if (ApplyLinkedCard(asset, entry, resolver, id))
+                    {
+                        EditorUtility.SetDirty(asset);
+                    }
+                    resolver.RegisterCharacter(id, asset);
+                    continue;
+                }
 
                 if (isNew)
                 {
@@ -785,6 +827,7 @@ namespace NTGH.Editor
                 asset.Character.isPlayer = entry.isPlayer;
                 asset.equippedWeaponId = entry.equippedWeaponId ?? string.Empty;
                 asset.equippedOutfitId = entry.equippedOutfitId ?? string.Empty;
+                ApplyLinkedCard(asset, entry, resolver, id);
 
                 if (entry.equippedCardIds != null && (entry.equippedCardIds.Count > 0 || isNew))
                 {
@@ -808,7 +851,29 @@ namespace NTGH.Editor
             }
         }
 
-        private static void EnsureAssetFolderExists(string folderPath)
+        /// <summary>
+        /// Sets CharacterData.linkedCard from linkedCardId (falls back to rewardCardId).
+        /// Returns true when the asset changed. An empty id never clears an existing link.
+        /// </summary>
+        private static bool ApplyLinkedCard(CharacterData asset, CharacterEntryJson entry, AssetLookup resolver, string id)
+        {
+            string linkedId = !string.IsNullOrWhiteSpace(entry.linkedCardId) ? entry.linkedCardId : entry.rewardCardId;
+            if (string.IsNullOrWhiteSpace(linkedId)) return false;
+
+            var linked = resolver.FindTeammateCard(linkedId);
+            if (linked == null)
+            {
+                Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy TeammateCardSO '{linkedId}' cho linkedCard.");
+                return false;
+            }
+
+            if (asset.linkedCard == linked) return false;
+            Undo.RecordObject(asset, "Link CharacterData card from JSON");
+            asset.linkedCard = linked;
+            return true;
+        }
+
+                private static void EnsureAssetFolderExists(string folderPath)
         {
             if (string.IsNullOrWhiteSpace(folderPath) || AssetDatabase.IsValidFolder(folderPath))
                 return;

@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using NTGH.Teammates;
 using NTGH.UI;
 using TMPro;
@@ -21,6 +23,11 @@ public class HomeController : MonoBehaviour
     [SerializeField] private ItemCatalogSO m_weaponCatalog;
     [SerializeField] private TeammateCardDatabaseSO m_teammateDatabase;
 
+    [Header("Teammate Onboarding")]
+    [Tooltip("Nút ĐỘI HÌNH. Để trống sẽ tự tìm GameObject tên BtnTeammates.")]
+    [SerializeField] private GameObject m_teammateButton;
+    private const string TeammateButtonName = "BtnTeammates";
+
     public HomeHouseTheme HouseTheme => m_houseTheme;
     public OutfitProgression Outfits => m_outfitView != null ? m_outfitView.Progression : null;
 
@@ -37,6 +44,13 @@ public class HomeController : MonoBehaviour
             Outfits.RankChanged += OnOutfitUpgraded;
         User.ResolveAbandonedBattleHeartAndSave();
         SetData();
+        RefreshTeammateFeatureVisibility();
+
+        User.EnsureLoaded();
+        if (User.data != null && User.data.HasPendingTeammateOnboarding())
+        {
+            StartCoroutine(RunTeammateOnboarding());
+        }
 
         AdsController.EnsureInstance().ShowBanner();
     }
@@ -226,11 +240,120 @@ public class HomeController : MonoBehaviour
         OnClickTeammates();
     }
 
-    public void OnClickTeammates()
+    private TeammateCardDatabaseSO ResolveTeammateDatabase()
     {
-        var db = m_teammateDatabase != null
+        return m_teammateDatabase != null
             ? m_teammateDatabase
             : (SOManager.instance != null ? SOManager.instance.TeammateDatabase : null);
+    }
+
+    private GameObject ResolveTeammateButton()
+    {
+        if (m_teammateButton == null)
+        {
+            m_teammateButton = FindChildRecursive(transform, TeammateButtonName);
+        }
+        return m_teammateButton;
+    }
+
+    private static GameObject FindChildRecursive(Transform parent, string childName)
+    {
+        if (parent == null) return null;
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            var child = parent.GetChild(i);
+            if (child.name == childName) return child.gameObject;
+            var found = FindChildRecursive(child, childName);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    /// <summary>The squad button stays hidden while the story-only levels are being played.</summary>
+    private void RefreshTeammateFeatureVisibility()
+    {
+        var button = ResolveTeammateButton();
+        if (button != null)
+        {
+            button.SetActive(TeammateFeatureGate.IsSquadUnlocked);
+        }
+    }
+
+    private IEnumerator RunTeammateOnboarding()
+    {
+        // Let Home finish its first layout pass so the tutorial can measure the button.
+        yield return null;
+        yield return null;
+
+        var db = ResolveTeammateDatabase();
+        if (db == null || User.data == null) yield break;
+
+        Canvas callerCanvas = GetComponentInChildren<Canvas>();
+
+        if (!User.data.teammate_intro_cards_claimed)
+        {
+            var cards = new List<TeammateCardSO>();
+            for (int i = 0; i < TeammateFeatureGate.IntroCardIds.Length; i++)
+            {
+                var card = db.GetCardById(TeammateFeatureGate.IntroCardIds[i]);
+                if (card != null && !User.data.IsTeammateUnlocked(card.Id))
+                {
+                    cards.Add(card);
+                }
+            }
+
+            bool claimed = false;
+            TeammateCardRewardController.Open(
+                db,
+                cards,
+                onClaimed: () => claimed = true,
+                callerCanvas: callerCanvas,
+                openSquadOnClose: false,
+                claimButtonLabel: "TIẾP TỤC");
+
+            while (!claimed) yield return null;
+
+            User.data.teammate_intro_cards_claimed = true;
+            User.data.EnsureTeammateDefaults(db);
+            User.Save();
+        }
+
+        if (!User.data.teammate_squad_tutorial_done)
+        {
+            ShowSquadTutorial(db, callerCanvas);
+        }
+    }
+
+    private void ShowSquadTutorial(TeammateCardDatabaseSO db, Canvas callerCanvas)
+    {
+        var button = ResolveTeammateButton();
+        if (button != null) button.SetActive(true);
+
+        HomeSquadTutorialOverlay.Show(
+            button != null ? button.transform as RectTransform : null,
+            "Bạn vừa có đồng đội mới!\nChạm <color=#FFD147>ĐỘI HÌNH</color> để xếp đội trước khi vào trận.",
+            () => TeammateSquadPopupController.OpenForTutorial(
+                db,
+                TeammateFeatureGate.IntroCardIds,
+                onClosed: () =>
+                {
+                    User.EnsureLoaded();
+                    if (User.data != null)
+                    {
+                        User.data.teammate_squad_tutorial_done = true;
+                        User.Save();
+                    }
+                    SetData();
+                },
+                onChanged: SetData,
+                callerCanvas: callerCanvas));
+    }
+
+    public void OnClickTeammates()
+    {
+        if (!TeammateFeatureGate.IsSquadUnlocked) return;
+
+        var db = ResolveTeammateDatabase();
 
         if (db == null)
         {

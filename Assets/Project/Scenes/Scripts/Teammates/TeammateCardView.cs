@@ -323,6 +323,20 @@ namespace NTGH.Teammates
             if (m_portraitImage != null) m_basePortraitColor = m_portraitImage.color;
         }
 
+        /// <summary>
+        /// Fades the card out (e.g. the character is on the enemy side this level). Call after Bind.
+        /// </summary>
+        public void SetDimmed(bool dimmed)
+        {
+            var group = GetComponent<CanvasGroup>();
+            if (group == null)
+            {
+                if (!dimmed) return;
+                group = gameObject.AddComponent<CanvasGroup>();
+            }
+            group.alpha = dimmed ? 0.4f : 1f;
+        }
+
         public void PlaySupportGlow()
         {
             PlayCardHighlight(

@@ -39,8 +39,7 @@ MonoBehaviour:
     - content: "A D\u0169ng: Nh\u1EADn ra anh kh\xF4ng? Anh l\xE0 ng\u01B0\u1EDDi \u1EDF H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n."
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 0
-      rewardTeammateCards:
-      - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}
+      rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE2n H\xE2n: H\u1EAFc H\u1ED5? C\xF2n \u0111\xE2y l\xE0 ai? B\u1EA1n anh \xE0?"
       imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
@@ -95,3 +94,6 @@ MonoBehaviour:
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  overridePlayerTeammates: 1
+  fixedPlayerTeammates:
+  - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}

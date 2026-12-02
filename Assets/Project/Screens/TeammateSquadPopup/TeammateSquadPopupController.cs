@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using NTGH.Teammates;
 using SS.UI;
 using TMPro;
@@ -48,17 +49,23 @@ namespace NTGH.UI
         private Action m_onChanged;
         private Action m_onClosed;
         private bool m_isPreBattle;
+        private LevelData m_level;
         private bool m_isClosing;
         private FilterMode m_filterMode = FilterMode.All;
         private readonly HashSet<string> m_sessionNewCardIds = new HashSet<string>();
         private readonly List<GameObject> m_spawnedItems = new List<GameObject>();
+        private readonly List<string> m_tutorialCardIds = new List<string>();
+        private readonly List<Tween> m_tutorialTweens = new List<Tween>();
+
+        private bool IsTutorial => m_tutorialCardIds.Count > 0;
 
         public static void Open(
             TeammateCardDatabaseSO database,
             Action onChanged = null,
             Canvas callerCanvas = null,
             IReadOnlyList<string> highlightedNewCardIds = null,
-            Action onClosed = null)
+            Action onClosed = null,
+            LevelData level = null)
         {
             if (database == null)
             {
@@ -79,7 +86,8 @@ namespace NTGH.UI
                     onChanged: onChanged,
                     isPreBattle: false,
                     highlightedNewCardIds: highlightedNewCardIds,
-                    onClosed: onClosed),
+                    onClosed: onClosed,
+                    level: ResolveLevel(level)),
                 hasShield: true,
                 hideTopScreen: false);
         }
@@ -88,7 +96,8 @@ namespace NTGH.UI
             TeammateCardDatabaseSO database,
             IReadOnlyList<string> highlightedNewCardIds,
             Action onConfirmBattle,
-            Canvas callerCanvas = null)
+            Canvas callerCanvas = null,
+            LevelData level = null)
         {
             if (database == null)
             {
@@ -109,9 +118,79 @@ namespace NTGH.UI
                     onChanged: null,
                     isPreBattle: true,
                     highlightedNewCardIds: highlightedNewCardIds,
-                    onClosed: onConfirmBattle),
+                    onClosed: onConfirmBattle,
+                    level: ResolveLevel(level)),
                 hasShield: true,
                 hideTopScreen: false);
+        }
+
+        /// <summary>
+        /// Squad tutorial (after the squad feature unlocks): highlights the given cards and asks the player
+        /// to put them into the squad. onClosed fires when the popup closes.
+        /// </summary>
+        public static void OpenForTutorial(
+            TeammateCardDatabaseSO database,
+            IReadOnlyList<string> tutorialCardIds,
+            Action onClosed,
+            Action onChanged = null,
+            Canvas callerCanvas = null)
+        {
+            if (database == null)
+            {
+                Debug.LogWarning("[TeammateSquadPopupController] Cannot open tutorial popup: database is null.");
+                onClosed?.Invoke();
+                return;
+            }
+
+            NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
+
+            Core.Add<TeammateSquadPopupController>(
+                ScreenResourceName,
+                showAnimation: "ScaleShow",
+                hideAnimation: "ScaleHide",
+                useExistingScreen: false,
+                onScreenLoad: popup => popup.Setup(
+                    database,
+                    onChanged: onChanged,
+                    isPreBattle: false,
+                    highlightedNewCardIds: tutorialCardIds,
+                    onClosed: onClosed,
+                    tutorialCardIds: tutorialCardIds,
+                    level: ResolveLevel(null)),
+                hasShield: true,
+                hideTopScreen: false);
+        }
+
+        /// <summary>Defaults to the level the player will play next.</summary>
+        private static LevelData ResolveLevel(LevelData level)
+        {
+            if (level != null) return level;
+            return SOManager.instance != null ? SOManager.instance.CurrentLevelData : null;
+        }
+
+        /// <summary>
+        /// Lock state of a card for the upcoming level (on the enemy side / absent per story).
+        /// Ignored when the level forces a fixed support list, since the squad is not used then.
+        /// </summary>
+        private LevelData.TeammateLockReason GetLevelLock(TeammateCardSO card)
+        {
+            if (m_level == null || card == null || m_level.overridePlayerTeammates)
+            {
+                return LevelData.TeammateLockReason.None;
+            }
+            return m_level.GetPlayerTeammateLock(card);
+        }
+
+        private static string GetLockLabel(LevelData.TeammateLockReason reason)
+        {
+            return reason == LevelData.TeammateLockReason.EnemySide ? "PHE ĐỊCH" : "VẮNG MẶT";
+        }
+
+        private static string GetLockNotice(TeammateCardSO card, LevelData.TeammateLockReason reason)
+        {
+            return reason == LevelData.TeammateLockReason.EnemySide
+                ? $"{card.DisplayName} đang ở phe địch trong màn này, không thể ra trận cùng bạn."
+                : $"{card.DisplayName} vắng mặt trong màn này, không thể ra trận cùng bạn.";
         }
 
         private void Awake()
@@ -152,6 +231,21 @@ namespace NTGH.UI
         private void OnDisable()
         {
             User.OnGoldChanged -= HandleGoldChanged;
+            KillTutorialTweens();
+        }
+
+        private void OnDestroy()
+        {
+            KillTutorialTweens();
+        }
+
+        private void KillTutorialTweens()
+        {
+            for (int i = 0; i < m_tutorialTweens.Count; i++)
+            {
+                m_tutorialTweens[i]?.Kill();
+            }
+            m_tutorialTweens.Clear();
         }
 
         public void OnKeyBack()
@@ -180,9 +274,23 @@ namespace NTGH.UI
             Action onChanged = null,
             bool isPreBattle = false,
             IReadOnlyList<string> highlightedNewCardIds = null,
-            Action onClosed = null)
+            Action onClosed = null,
+            IReadOnlyList<string> tutorialCardIds = null,
+            LevelData level = null)
         {
             m_database = database;
+            m_level = level;
+            m_tutorialCardIds.Clear();
+            if (tutorialCardIds != null)
+            {
+                for (int i = 0; i < tutorialCardIds.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(tutorialCardIds[i]))
+                    {
+                        m_tutorialCardIds.Add(tutorialCardIds[i]);
+                    }
+                }
+            }
             m_onChanged = onChanged;
             m_onClosed = onClosed;
             m_isPreBattle = isPreBattle;
@@ -218,10 +326,12 @@ namespace NTGH.UI
             }
 
             ApplyPreBattleLayout();
-            SetNotice(m_isPreBattle
-                ? "Đồng đội mới đã gia nhập! Chạm XUẤT TRẬN để xếp vào đội hình."
-                : string.Empty);
+            string lockedNotice = BuildEquippedLockedNotice();
+            SetNotice(!string.IsNullOrEmpty(lockedNotice)
+                ? lockedNotice
+                : (m_isPreBattle ? "Đồng đội mới đã gia nhập! Chạm XUẤT TRẬN để xếp vào đội hình." : string.Empty));
             RefreshAll();
+            UpdateTutorialNotice();
 
             if (m_scrollRect != null)
             {
@@ -298,7 +408,28 @@ namespace NTGH.UI
                 var card = m_database.GetCardById(cardId);
                 var theme = card != null ? m_database.GetTheme(card.CardType) : null;
                 view.Bind(card, theme, $"Ô {i + 1}");
+                view.SetDimmed(GetLevelLock(card) != LevelData.TeammateLockReason.None);
             }
+        }
+
+        /// <summary>Warns when equipped cards will sit out the upcoming level.</summary>
+        private string BuildEquippedLockedNotice()
+        {
+            if (User.data == null || m_database == null) return string.Empty;
+
+            var names = new List<string>();
+            for (int i = 0; i < UserData.MaxTeammateSlots; i++)
+            {
+                var card = m_database.GetCardById(User.data.GetEquippedTeammateAt(i));
+                if (GetLevelLock(card) != LevelData.TeammateLockReason.None)
+                {
+                    names.Add(card.DisplayName);
+                }
+            }
+
+            return names.Count > 0
+                ? $"{string.Join(", ", names)} không thể ra trận ở màn này (phe địch / vắng mặt). Ô đó sẽ để trống."
+                : string.Empty;
         }
 
         private void RefreshFilterVisuals()
@@ -322,6 +453,7 @@ namespace NTGH.UI
 
         private void RefreshGrid()
         {
+            KillTutorialTweens();
             for (int i = 0; i < m_spawnedItems.Count; i++)
             {
                 if (m_spawnedItems[i] != null) Destroy(m_spawnedItems[i]);
@@ -341,6 +473,8 @@ namespace NTGH.UI
 
                 bool unlocked = User.data != null && User.data.IsTeammateUnlocked(card.Id);
                 if (card.StoryOnly && !unlocked) continue;
+                // Card shop (buying new teammates) opens later than the squad itself.
+                if (!unlocked && (IsTutorial || !TeammateFeatureGate.IsShopUnlocked)) continue;
 
                 if (m_filterMode == FilterMode.Attack && card.CardType != TeammateCardType.Attack) continue;
                 if (m_filterMode == FilterMode.Support && card.CardType != TeammateCardType.Support) continue;
@@ -372,9 +506,13 @@ namespace NTGH.UI
         private void BindShopItem(GameObject itemGo, TeammateCardSO card)
         {
             var cardView = itemGo.GetComponentInChildren<TeammateCardView>(true);
+            var levelLock = GetLevelLock(card);
+            bool levelLocked = levelLock != LevelData.TeammateLockReason.None;
+
             if (cardView != null)
             {
                 cardView.Bind(card, m_database.GetTheme(card.CardType));
+                cardView.SetDimmed(levelLocked);
             }
 
             var badgeNew = itemGo.transform.Find("BadgeNew");
@@ -406,6 +544,10 @@ namespace NTGH.UI
                 {
                     actionLabel.text = "THÁO RA";
                 }
+                else if (levelLocked)
+                {
+                    actionLabel.text = GetLockLabel(levelLock);
+                }
                 else
                 {
                     actionLabel.text = "XUẤT TRẬN";
@@ -422,6 +564,10 @@ namespace NTGH.UI
                 {
                     actionBg.color = new Color(0.62f, 0.18f, 0.22f, 1f);
                 }
+                else if (levelLocked)
+                {
+                    actionBg.color = new Color(0.30f, 0.32f, 0.36f, 1f);
+                }
                 else
                 {
                     actionBg.color = new Color(0.12f, 0.62f, 0.58f, 1f);
@@ -432,7 +578,35 @@ namespace NTGH.UI
             {
                 actionBtn.onClick.RemoveAllListeners();
                 actionBtn.onClick.AddListener(() => OnClickCardAction(card));
+
+                if (IsTutorial && unlocked && !equipped && !levelLocked && m_tutorialCardIds.Contains(card.Id))
+                {
+                    var btnTransform = actionBtn.transform;
+                    btnTransform.localScale = Vector3.one;
+                    m_tutorialTweens.Add(btnTransform.DOScale(1.12f, 0.45f)
+                        .SetEase(Ease.InOutSine)
+                        .SetLoops(-1, LoopType.Yoyo)
+                        .SetUpdate(true));
+                }
             }
+        }
+
+        private void UpdateTutorialNotice()
+        {
+            if (!IsTutorial || User.data == null) return;
+
+            var pendingNames = new List<string>();
+            for (int i = 0; i < m_tutorialCardIds.Count; i++)
+            {
+                string id = m_tutorialCardIds[i];
+                if (User.data.IsTeammateEquipped(id)) continue;
+                var card = m_database != null ? m_database.GetCardById(id) : null;
+                pendingNames.Add(card != null ? card.DisplayName : id);
+            }
+
+            SetNotice(pendingNames.Count > 0
+                ? $"Chạm XUẤT TRẬN để đưa {string.Join(" và ", pendingNames)} vào đội hình. Đồng đội sẽ cùng bạn chiến đấu!"
+                : "Tuyệt vời! Đội hình đã sẵn sàng. Thẻ Tấn công tăng sát thương, thẻ Hỗ trợ giảm sát thương nhận vào. Đóng để quay lại.");
         }
 
         private void OnClickSquadSlot(int slotIndex)
@@ -443,6 +617,7 @@ namespace NTGH.UI
                 User.Save();
                 SetNotice($"Đã tháo đồng đội khỏi ô {slotIndex + 1}.");
                 RefreshAll();
+                UpdateTutorialNotice();
                 m_onChanged?.Invoke();
             }
         }
@@ -475,16 +650,25 @@ namespace NTGH.UI
                 return;
             }
 
+            var levelLock = GetLevelLock(card);
             if (User.data.IsTeammateEquipped(card.Id))
             {
                 User.data.UnequipTeammate(card.Id);
                 User.Save();
                 SetNotice($"Đã tháo {card.DisplayName} khỏi đội hình.");
             }
+            else if (levelLock != LevelData.TeammateLockReason.None && m_isPreBattle)
+            {
+                // Right before the battle: never let the same character join both sides.
+                SetNotice(GetLockNotice(card, levelLock));
+                return;
+            }
             else if (User.data.TryEquipTeammate(card.Id))
             {
                 User.Save();
-                SetNotice($"Đã đưa {card.DisplayName} vào đội hình!");
+                SetNotice(levelLock != LevelData.TeammateLockReason.None
+                    ? $"Đã đưa {card.DisplayName} vào đội hình. Lưu ý: {GetLockNotice(card, levelLock)}"
+                    : $"Đã đưa {card.DisplayName} vào đội hình!");
             }
             else
             {
@@ -492,6 +676,7 @@ namespace NTGH.UI
             }
 
             RefreshAll();
+            UpdateTutorialNotice();
             m_onChanged?.Invoke();
         }
 

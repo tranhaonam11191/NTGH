@@ -41,6 +41,56 @@ public class LevelData : ScriptableObject
     public VideoClip videoClip;
     public TextAsset textJson;
 
+    [Header("Player Support Override (Optional)")]
+    [Tooltip("Bật để bỏ qua đội hình người chơi và dùng danh sách thẻ cố định bên dưới (để trống = không có support).")]
+    public bool overridePlayerTeammates;
+    public List<NTGH.Teammates.TeammateCardSO> fixedPlayerTeammates = new List<NTGH.Teammates.TeammateCardSO>();
+
+    [Tooltip("Thẻ người chơi không được mang vào màn này dù đã sở hữu (nhân vật vắng mặt theo cốt truyện). " +
+             "Thẻ đang ở phe địch (thẻ hỗ trợ của địch hoặc linkedCard của boss) đã tự động bị khóa, không cần thêm vào đây.")]
+    public List<NTGH.Teammates.TeammateCardSO> lockedPlayerTeammates = new List<NTGH.Teammates.TeammateCardSO>();
+
+    public enum TeammateLockReason { None, EnemySide, Absent }
+
+    /// <summary>
+    /// Why the player cannot bring this card into the level: the character is on the enemy side
+    /// (enemy support card or the enemy boss itself), or absent per story. Cards are matched by Id,
+    /// falling back to asset reference when Id is empty.
+    /// </summary>
+    public TeammateLockReason GetPlayerTeammateLock(NTGH.Teammates.TeammateCardSO card)
+    {
+        if (card == null) return TeammateLockReason.None;
+
+        if (enemy != null)
+        {
+            if (SameCard(enemy.linkedCard, card)) return TeammateLockReason.EnemySide;
+            if (ContainsCard(enemy.equippedTeammates, card)) return TeammateLockReason.EnemySide;
+        }
+
+        if (ContainsCard(lockedPlayerTeammates, card)) return TeammateLockReason.Absent;
+        return TeammateLockReason.None;
+    }
+
+    public bool IsPlayerTeammateLocked(NTGH.Teammates.TeammateCardSO card) =>
+        GetPlayerTeammateLock(card) != TeammateLockReason.None;
+
+    static bool ContainsCard(List<NTGH.Teammates.TeammateCardSO> list, NTGH.Teammates.TeammateCardSO card)
+    {
+        if (list == null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (SameCard(list[i], card)) return true;
+        }
+        return false;
+    }
+
+    static bool SameCard(NTGH.Teammates.TeammateCardSO a, NTGH.Teammates.TeammateCardSO b)
+    {
+        if (a == null || b == null) return false;
+        if (a == b) return true;
+        return !string.IsNullOrEmpty(a.Id) && a.Id == b.Id;
+    }
+
     public bool HasStoryVideo => videoClip != null;
     public string GetStoryVideoKey() => videoClip != null ? $"{name}_{videoClip.name}" : string.Empty;
 
@@ -67,6 +117,7 @@ public class LevelData : ScriptableObject
 #if UNITY_EDITOR
     private void OnValidate()
     {
+        ValidateTeammateSides();
         if (conversations == null) return;
 
         for (int i = 0; i < conversations.Count; i++)
@@ -86,6 +137,25 @@ public class LevelData : ScriptableObject
                         this);
                 }
             }
+        }
+    }
+
+    private void ValidateTeammateSides()
+    {
+        if (!overridePlayerTeammates || fixedPlayerTeammates == null) return;
+
+        for (int i = 0; i < fixedPlayerTeammates.Count; i++)
+        {
+            var card = fixedPlayerTeammates[i];
+            var reason = GetPlayerTeammateLock(card);
+            if (reason == TeammateLockReason.None) continue;
+
+            string detail = reason == TeammateLockReason.EnemySide
+                ? "cũng đang ở phe địch (thẻ hỗ trợ của địch hoặc linkedCard của boss)"
+                : "nằm trong lockedPlayerTeammates";
+            Debug.LogWarning(
+                $"[LevelData] '{name}' fixedPlayerTeammates[{i}] = '{card.DisplayName}' {detail}. Thẻ này sẽ bị bỏ khỏi phe người chơi khi vào trận.",
+                this);
         }
     }
 #endif

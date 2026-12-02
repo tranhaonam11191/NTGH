@@ -7,6 +7,10 @@ public class CharacterData : ScriptableObject
 {
     public Character Character;
 
+    [Tooltip("Thẻ đồng đội đại diện cho chính nhân vật này (để trống nếu không có). " +
+             "Khi nhân vật này là kẻ địch của màn, người chơi không được mang thẻ này vào trận.")]
+    public TeammateCardSO linkedCard;
+
     [Header("Battle Support Loadout (Enemy / Preset)")]
     public string equippedWeaponId;
     public Sprite weaponIcon;

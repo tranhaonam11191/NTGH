@@ -65,6 +65,7 @@ flowchart LR
 | H | `videoClipName` | String | Tên file `VideoClip` intro/story nếu có |
 | I | `textJsonName` | String | Tên file `TextAsset` cue phụ đề video nếu có |
 | J | `notes` | String | Ghi chú mục tiêu/bối cảnh (chỉ tham khảo) |
+| K | `lockedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ người chơi **không được mang vào màn này** vì nhân vật vắng mặt theo cốt truyện (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `LevelData.lockedPlayerTeammates` (ghi đè mỗi lần import). Thẻ đang ở phe địch tự động bị khóa, không cần ghi ở đây |
 
 ### 3.3. Tab `Characters` — Danh sách nhân vật & thẻ đồng đội
 | Cột | Tên cột | Kiểu / Dropdown | Mô tả |
@@ -79,6 +80,7 @@ flowchart LR
 | K | `rewardCardId` | String | Mã `TeammateCardSO` tương ứng (vd: `Card_ThaiTu`, `Card_DieuDuong`, `Card_QuaDen`) |
 | L | `note` | String | Ghi chú phân loại |
 | M | `equippedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn)* Thẻ đồng đội trang bị cho nhân vật (tối đa 4, nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `CharacterData.equippedTeammates` |
+| N | `linkedCardId` | String | *(Tùy chọn, tìm theo tên cột)* Thẻ đại diện cho **chính nhân vật này**. Để trống thì dùng `rewardCardId`. Importer ghi vào `CharacterData.linkedCard` (kể cả nhân vật đã có sẵn; để trống không xóa liên kết cũ). Khi nhân vật này là `enemyId` của một màn, người chơi không được mang thẻ này vào trận — một nhân vật không thể ở cả hai phe trong cùng một màn |
 
 ### 3.4. Tab `Dialogues` — Kịch bản thoại chi tiết
 | Cột | Tên cột | Kiểu / Dropdown | Mô tả |

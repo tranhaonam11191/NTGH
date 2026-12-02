@@ -101,3 +101,5 @@ MonoBehaviour:
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  overridePlayerTeammates: 1
+  fixedPlayerTeammates: []

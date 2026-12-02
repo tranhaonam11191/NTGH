@@ -219,7 +219,13 @@ public partial class UserData
             changed = true;
         }
 
-        if (database != null)
+        if (EnsureTeammateOnboardingDefaults())
+        {
+            changed = true;
+        }
+
+        // Default cards are only handed out once the story onboarding has granted the intro cards.
+        if (database != null && teammate_intro_cards_claimed)
         {
             bool hadAnyUnlocked = unlocked_teammate_ids.Count > 0;
             var defaults = database.GetDefaultUnlockedCards();
