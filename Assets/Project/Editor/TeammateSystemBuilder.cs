@@ -199,52 +199,52 @@ namespace NTGH.Editor
                     "Card_TranHaoNam", "tm_tran_hao_nam", "Trần Hạo Nam",
                     TeammateCardType.Attack,
                     "Assets/Project/Textures/Characters/TranHaoNam.png",
-                    effectValue: 18, priceGold: 0, unlockedByDefault: true,
+                    effectValue: 2, priceGold: 0, unlockedByDefault: true,
                     description: "Đại ca Đồng La Loan. Tăng mạnh sát thương mỗi đòn tấn công.",
                     title: "Đại Ca Đồng La Loan",
                     faction: "Hồng Hưng",
                     detail: "Trần Hạo Nam — biểu tượng nghĩa khí của khu Đồng La Loan. Nổi tiếng với phong thái trầm tĩnh, trọng tình huynh đệ nhưng ra tay cực kỳ quyết đoán khi đối mặt kẻ thù.",
-                    skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +18 sát thương trực tiếp, giúp áp đảo đối thủ nhanh chóng."),
+                    skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +2 Công, giúp áp đảo đối thủ nhanh chóng."),
                 CreateOrUpdateCard(
                     "Card_ADung", "tm_a_dung", "A Dũng",
                     TeammateCardType.Support,
                     "Assets/Project/Textures/Characters/a_dung_l01_giao_bao.png",
-                    effectValue: 8, priceGold: 0, unlockedByDefault: true,
+                    effectValue: 3, priceGold: 0, unlockedByDefault: true,
                     description: "Huynh đệ trung thành, che chắn giảm sát thương địch gây ra.",
                     title: "Huynh Đệ Giao Báo",
                     faction: "Đồng La Loan",
                     detail: "Người anh em luôn sát cánh từ những ngày đầu bôn ba. Tuy không phô trương thanh thế nhưng luôn sẵn sàng lao ra đỡ đòn và bảo vệ đồng đội trong thời khắc nguy cấp.",
-                    skillDetail: "Khi xuất trận, A Dũng chủ động che chắn và giảm 8 sát thương từ mỗi đòn đánh của đối thủ."),
+                    skillDetail: "Khi xuất trận, A Dũng chủ động che chắn và giảm 3 sát thương từ mỗi đòn đánh của đối thủ."),
                 CreateOrUpdateCard(
                     "Card_DieuDuong", "tm_dieu_duong", "Diệu Dương",
                     TeammateCardType.Support,
                     "Assets/Project/Textures/Characters/DieuDuong.png",
-                    effectValue: 12, priceGold: 350, unlockedByDefault: false,
+                    effectValue: 5, priceGold: 350, unlockedByDefault: false,
                     description: "Mưu sĩ lạnh lùng, giảm mạnh sát thương từ đòn đánh đối thủ.",
                     title: "Mưu Sĩ Lạnh Lùng",
                     faction: "Đông Anh",
                     detail: "Kẻ nắm giữ nhiều mưu lược thâm sâu của Đông Anh. Diệu Dương giỏi đọc vị thế trận, hóa giải thế công của địch và duy trì lợi thế bền bỉ cho cả đội hình.",
-                    skillDetail: "Khi xuất trận, Diệu Dương hóa giải thế công và giảm 12 sát thương từ mỗi đòn tấn công của kẻ địch."),
+                    skillDetail: "Khi xuất trận, Diệu Dương hóa giải thế công và giảm 5 sát thương từ mỗi đòn tấn công của kẻ địch."),
                 CreateOrUpdateCard(
                     "Card_ThaiTu", "tm_thai_tu", "Thái Tử",
                     TeammateCardType.Attack,
                     "Assets/Project/Textures/Characters/ThaiTu.png",
-                    effectValue: 25, priceGold: 400, unlockedByDefault: false,
+                    effectValue: 3, priceGold: 400, unlockedByDefault: false,
                     description: "Chiến thần Hồng Hưng. Cộng thêm sát thương bùng nổ khi ra đòn.",
                     title: "Chiến Thần Hồng Hưng",
                     faction: "Hồng Hưng",
                     detail: "Cao thủ võ học khét tiếng bậc nhất Hồng Hưng. Thái Tử sở hữu lối đánh cương mãnh, tốc độ áp sát chớp nhoáng khiến mọi đối thủ đều phải dè chừng.",
-                    skillDetail: "Khi xuất trận, mỗi đòn tấn công được Thái Tử tiếp lực cộng thêm +25 sát thương bùng nổ."),
+                    skillDetail: "Khi xuất trận, mỗi đòn tấn công được Thái Tử tiếp lực cộng thêm +3 Công bùng nổ."),
                 CreateOrUpdateCard(
                     "Card_QuaDen", "tm_qua_den", "Quạ Đen",
                     TeammateCardType.Attack,
                     "Assets/Project/Textures/Characters/QuaDen.png",
-                    effectValue: 35, priceGold: 800, unlockedByDefault: false,
+                    effectValue: 3, priceGold: 800, unlockedByDefault: false,
                     description: "Mãnh tướng Đông Anh. Sát thương tấn công cực đại.",
                     title: "Mãnh Tướng Đông Anh",
                     faction: "Đông Anh",
                     detail: "Nhân vật hung hãn khét tiếng giang hồ với lối đánh không khoan nhượng. Một khi Quạ Đen nhập cuộc, áp lực sát thương đè nặng lên đối thủ ở mọi lượt giao tranh.",
-                    skillDetail: "Khi xuất trận, Quạ Đen tung đòn kết liễu tàn bạo, cộng thêm +35 sát thương cho mỗi lượt tấn công.")
+                    skillDetail: "Khi xuất trận, Quạ Đen tung đòn kết liễu tàn bạo, cộng thêm +3 Công cho mỗi lượt tấn công.")
             };
 
             var database = GetOrCreateAsset<TeammateCardDatabaseSO>(DatabasePath);
@@ -600,7 +600,7 @@ namespace NTGH.Editor
                 effRect.pivot = new Vector2(0.5f, 0f);
                 effRect.anchoredPosition = new Vector2(0f, 4f);
                 effRect.sizeDelta = new Vector2(0f, 48f);
-                var effTmp = MakeTMP(effRect, "Tấn công +18 sát thương", 15f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(0.92f, 0.96f, 1f, 0.96f));
+                var effTmp = MakeTMP(effRect, "Tấn công +2 Công", 15f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(0.92f, 0.96f, 1f, 0.96f));
                 effTmp.textWrappingMode = TextWrappingModes.Normal;
 
                 cardSlots[i] = slot;

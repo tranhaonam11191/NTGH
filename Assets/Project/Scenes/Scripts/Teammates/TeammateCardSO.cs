@@ -47,15 +47,15 @@ namespace NTGH.Teammates
         public string GetStatShortText()
         {
             return m_cardType == TeammateCardType.Attack
-                ? $"+{EffectValue} ST"
-                : $"-{EffectValue} ST";
+                ? $"+{EffectValue} Công"
+                : $"+{EffectValue} Thủ";
         }
 
         public string GetEffectSummary()
         {
             return m_cardType == TeammateCardType.Attack
-                ? $"Tấn công +{EffectValue} sát thương"
-                : $"Giảm {EffectValue} sát thương địch";
+                ? $"Tăng +{EffectValue} Công"
+                : $"Giảm {EffectValue} sát thương mỗi đòn địch";
         }
 
         public string GetCardTypeDisplayName()
@@ -84,7 +84,7 @@ namespace NTGH.Teammates
             }
 
             return m_cardType == TeammateCardType.Attack
-                ? $"Khi ra trận ở hàng công, mỗi đòn tấn công của bạn được cộng thêm +{EffectValue} sát thương trực tiếp lên đối thủ."
+                ? $"Khi ra trận, bạn được cộng thêm +{EffectValue} Công. Mỗi lần ăn 3 ô gây sát thương bằng Công (ăn 4 ô ×1.5, ăn 5 ô ×2)."
                 : $"Khi ra trận ở hàng thủ, tự động che chắn và giảm {EffectValue} sát thương từ mỗi đòn tấn công của kẻ địch.";
         }
 

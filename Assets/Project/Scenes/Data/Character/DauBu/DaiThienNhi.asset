@@ -15,10 +15,11 @@ MonoBehaviour:
   Character:
     Name: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB"
     avatar: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
-    attack: 11
+    attack: 9
     health: 110
-    defence: 5
+    defence: 2
     isPlayer: 1
+  linkedCard: {fileID: 0}
   equippedWeaponId: 
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0

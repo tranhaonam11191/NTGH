@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5994f5c32990a84fb86ef4817e165e0, type: 3}
+  m_Name: ADung_L5_Boss
+  m_EditorClassIdentifier: 
+  Character:
+    Name: "A D\u0169ng"
+    avatar: {fileID: 21300000, guid: 346ead0fe9a464a4983c52de28b80153, type: 3}
+    attack: 17
+    health: 310
+    defence: 0
+    isPlayer: 0
+  linkedCard: {fileID: 11400000, guid: b84a4850b4def904bb39045a0a0aaa4a, type: 2}
+  equippedWeaponId: Katana
+  weaponIcon: {fileID: 0}
+  weaponBonusAttack: 0
+  equippedOutfitId: outfit_lv2_hongcon
+  outfitIcon: {fileID: 0}
+  outfitBonusHealth: 0
+  equippedTeammates:
+  - {fileID: 11400000, guid: fd0d2d1bf3ec67945987c28326001aa8, type: 2}
+  - {fileID: 11400000, guid: a1f05e1c0ac844ddb1752580cb422aca, type: 2}

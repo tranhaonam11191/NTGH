@@ -11,79 +11,116 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
   m_Name: Level08
-  m_EditorClassIdentifier:
-  displayName: "Trở lại Hắc Hổ"
+  m_EditorClassIdentifier: 
+  displayName: "Tr\u1EDF l\u1EA1i H\u1EAFc H\u1ED5"
   defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
-  enemy: {fileID: 11400000, guid: a63f1f66235d4a688592dbee9411af23, type: 2}
+  enemy: {fileID: 11400000, guid: 144c0390a732a7d4dbf7b3ff33a3df0c, type: 2}
   finalStandEnemyHealth: 0
+  enemyAttackInterval: 12
+  enemyAttackOnStart: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Đại Phi: Ảnh dùng để uy hiếp Phương Đình. Mày giấu ở đâu?"
+    - content: "\u0110\u1EA1i Phi: \u1EA2nh d\xF9ng \u0111\u1EC3 uy hi\u1EBFp Ph\u01B0\u01A1ng \u0110\xECnh. M\xE0y gi\u1EA5u \u1EDF \u0111\xE2u?"
       imgCharacter: {fileID: 21300000, guid: c0e097b6ef183804c930f3e968e9edf1, type: 3}
       isPlayer: 1
-    - content: "Hoa Liễu: Hắc Hổ Quyền Quán… Tôi dẫn các anh tới!"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Hoa Li\u1EC5u: H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n\u2026 T\xF4i d\u1EABn c\xE1c anh t\u1EDBi!"
       imgCharacter: {fileID: 21300000, guid: a12cc5830b6f29d49bf2d18d311313cf, type: 3}
       isPlayer: 0
-    - content: "Đại Thiên Nhị: Quạ Đen đến người của Gà Rừng cũng dám đụng. Hắn hết đường lui rồi."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: Qu\u1EA1 \u0110en \u0111\u1EBFn ng\u01B0\u1EDDi c\u1EE7a G\xE0 R\u1EEBng c\u0169ng d\xE1m \u0111\u1EE5ng. H\u1EAFn h\u1EBFt \u0111\u01B0\u1EDDng lui r\u1ED3i."
       imgCharacter: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: Hết đường lui thì hắn càng kéo người khác xuống cùng."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: H\u1EBFt \u0111\u01B0\u1EDDng lui th\xEC h\u1EAFn c\xE0ng k\xE9o ng\u01B0\u1EDDi kh\xE1c xu\u1ED1ng c\xF9ng."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
-    - content: "Đại Phi: Vậy lấy lại ảnh trước khi hắn kịp làm gì nữa."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Phi: V\u1EADy l\u1EA5y l\u1EA1i \u1EA3nh tr\u01B0\u1EDBc khi h\u1EAFn k\u1ECBp l\xE0m g\xEC n\u1EEFa."
       imgCharacter: {fileID: 21300000, guid: c0e097b6ef183804c930f3e968e9edf1, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 2
     healthThreshold: 0.7
     delaySeconds: 0
     lines:
-    - content: "Hoa Liễu: Tôi không biết có mai phục! Tôi không biết!"
+    - content: "Hoa Li\u1EC5u: T\xF4i kh\xF4ng bi\u1EBFt c\xF3 mai ph\u1EE5c! T\xF4i kh\xF4ng bi\u1EBFt!"
       imgCharacter: {fileID: 21300000, guid: a12cc5830b6f29d49bf2d18d311313cf, type: 3}
       isPlayer: 0
-    - content: "Đại Thiên Nhị: Hơn hai chục đứa. Đầu Bự, giữ bên trái!"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: H\u01A1n hai ch\u1EE5c \u0111\u1EE9a. \u0110\u1EA7u B\u1EF1, gi\u1EEF b\xEAn tr\xE1i!"
       imgCharacter: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: Rõ. Đừng để chúng mang đồ chạy mất."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: R\xF5. \u0110\u1EEBng \u0111\u1EC3 ch\xFAng mang \u0111\u1ED3 ch\u1EA1y m\u1EA5t."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Đại Thiên Nhị: Mày nhìn gì thế?"
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: M\xE0y nh\xECn g\xEC th\u1EBF?"
       imgCharacter: {fileID: 21300000, guid: 6c17ddd5e31f8e9498b2715bb5798de7, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: A Dũng từng nghĩ ở đây sẽ có tương lai."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: A D\u0169ng t\u1EEBng ngh\u0129 \u1EDF \u0111\xE2y s\u1EBD c\xF3 t\u01B0\u01A1ng lai."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
-    - content: "Đại Phi: Đi thôi. Lấy được đồ rồi."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Phi: \u0110i th\xF4i. L\u1EA5y \u0111\u01B0\u1EE3c \u0111\u1ED3 r\u1ED3i."
       imgCharacter: {fileID: 21300000, guid: c0e097b6ef183804c930f3e968e9edf1, type: 3}
       isPlayer: 1
-    - content: "Đàn em Hồng Hưng, qua điện thoại: Anh Phi! Quạ Đen bắt chị Hoa Oa rồi!"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\xE0n em H\u1ED3ng H\u01B0ng, qua \u0111i\u1EC7n tho\u1EA1i: Anh Phi! Qu\u1EA1 \u0110en b\u1EAFt ch\u1ECB Hoa Oa r\u1ED3i!"
       imgCharacter: {fileID: 0}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 1
     healthThreshold: 0.7
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: Anh Phi, em còn giữ được cửa!"
+    - content: "\u0110\u1EA7u B\u1EF1: Anh Phi, em c\xF2n gi\u1EEF \u0111\u01B0\u1EE3c c\u1EEDa!"
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 1
     healthThreshold: 0.3
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: Ảnh còn trong quán. Em đi sau cùng."
+    - content: "\u0110\u1EA7u B\u1EF1: \u1EA2nh c\xF2n trong qu\xE1n. Em \u0111i sau c\xF9ng."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 2
     healthThreshold: 0.3
     delaySeconds: 0
     lines:
-    - content: "A Lạc: Cái tủ kính… Đứa nào lấy chìa khóa rồi?"
+    - content: "A L\u1EA1c: C\xE1i t\u1EE7 k\xEDnh\u2026 \u0110\u1EE9a n\xE0o l\u1EA5y ch\xECa kh\xF3a r\u1ED3i?"
       imgCharacter: {fileID: 21300000, guid: 08aef3051f5cb4149bf543f5eac6e62e, type: 3}
       isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

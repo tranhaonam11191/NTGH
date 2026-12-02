@@ -16,8 +16,11 @@ namespace NTGH.UI
         [SerializeField] private int m_priceGold;
         [SerializeField] private int m_adsRequired = 1;
         [SerializeField] private string m_payload;
+        [Tooltip("Chỉ số chiến đấu: vũ khí = +Công, outfit = +HP. 0 = suy ra từ id/subtitle (cũ).")]
+        [SerializeField, Min(0)] private int m_statValue;
 
         public string Id => m_id;
+        public int StatValue => m_statValue;
         public string DisplayName => m_displayName;
         public string Subtitle => m_subtitle;
         public string GroupLabel => m_groupLabel;

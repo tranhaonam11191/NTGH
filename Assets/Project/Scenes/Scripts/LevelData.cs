@@ -34,6 +34,15 @@ public class LevelData : ScriptableObject
     public CharacterData enemy;
     [Range(0f, 1f), Tooltip("At this fraction of enemy HP, survive the next enemy hit to win. Zero disables this objective.")]
     public float finalStandEnemyHealth;
+
+    [Header("Enemy Attack Pacing")]
+    [Min(0f), Tooltip("Số giây giữa 2 đòn đánh của địch. 0 = mặc định (~16.7s).")]
+    public float enemyAttackInterval;
+    [Tooltip("Địch ra đòn ngay khi trận bắt đầu (thanh tấn công bắt đầu rỗng).")]
+    public bool enemyAttackOnStart;
+
+    public float EnemyAttackInterval => enemyAttackInterval > 0f ? enemyAttackInterval : BattleBalance.DefaultEnemyAttackInterval;
+
     public List<LevelConversation> conversations = new List<LevelConversation>();
     public CreateItemReward itemReward;
 

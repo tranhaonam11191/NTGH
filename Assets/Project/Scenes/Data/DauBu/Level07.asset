@@ -11,102 +11,149 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
   m_Name: Level07
-  m_EditorClassIdentifier:
-  displayName: "Giỏ hoa từ Đài Loan"
+  m_EditorClassIdentifier: 
+  displayName: "Gi\u1ECF hoa t\u1EEB \u0110\xE0i Loan"
   defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
   enemy: {fileID: 11400000, guid: c4798a07b0d74bc096aa167b4b7fe3bc, type: 2}
   finalStandEnemyHealth: 0
+  enemyAttackInterval: 13
+  enemyAttackOnStart: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Đại Thiên Nhị: Xong chỗ này là khai trương được. Mày xem còn thiếu gì không?"
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: Xong ch\u1ED7 n\xE0y l\xE0 khai tr\u01B0\u01A1ng \u0111\u01B0\u1EE3c. M\xE0y xem c\xF2n thi\u1EBFu g\xEC kh\xF4ng?"
       imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
       isPlayer: 1
-    - content: "Đầu Bự: Cửa sau chưa chắc. Để em sửa nốt."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: C\u1EEDa sau ch\u01B0a ch\u1EAFc. \u0110\u1EC3 em s\u1EEDa n\u1ED1t."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
-    - content: "Đàn em Hồng Hưng: Anh Nhị! Bọn Cửu Ca chặn người giao hàng bên kia đường!"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\xE0n em H\u1ED3ng H\u01B0ng: Anh Nh\u1ECB! B\u1ECDn C\u1EEDu Ca ch\u1EB7n ng\u01B0\u1EDDi giao h\xE0ng b\xEAn kia \u0111\u01B0\u1EDDng!"
       imgCharacter: {fileID: 0}
       isPlayer: 1
-    - content: "Đại Thiên Nhị: Đi. Ra hỏi xem chúng muốn gì."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA1i Thi\xEAn Nh\u1ECB: \u0110i. Ra h\u1ECFi xem ch\xFAng mu\u1ED1n g\xEC."
       imgCharacter: {fileID: 21300000, guid: 02b5a0e692c8f784d9778bd94a4525b4, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 2
     healthThreshold: 0.7
     delaySeconds: 0
     lines:
-    - content: "Cửu Ca: Có giỏi thì qua bên kia đường mà hỏi!"
+    - content: "C\u1EEDu Ca: C\xF3 gi\u1ECFi th\xEC qua b\xEAn kia \u0111\u01B0\u1EDDng m\xE0 h\u1ECFi!"
       imgCharacter: {fileID: 21300000, guid: 2f80d18c5cacd6b4681dd2b30679748e, type: 3}
       isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 2
     healthThreshold: 0.3
     delaySeconds: 0
     lines:
-    - content: "Cửu Ca: Quán đối diện có người chống lưng rồi. Hồng Hưng đừng hòng đụng vào!"
+    - content: "C\u1EEDu Ca: Qu\xE1n \u0111\u1ED1i di\u1EC7n c\xF3 ng\u01B0\u1EDDi ch\u1ED1ng l\u01B0ng r\u1ED3i. H\u1ED3ng H\u01B0ng \u0111\u1EEBng h\xF2ng \u0111\u1EE5ng v\xE0o!"
       imgCharacter: {fileID: 21300000, guid: 2f80d18c5cacd6b4681dd2b30679748e, type: 3}
       isPlayer: 0
-    - content: "Đầu Bự: Vậy bảo người đó ra nói chuyện!"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: V\u1EADy b\u1EA3o ng\u01B0\u1EDDi \u0111\xF3 ra n\xF3i chuy\u1EC7n!"
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Sáng hôm sau, bàn ghế trong quán nằm ngổn ngang."
+    - content: "S\xE1ng h\xF4m sau, b\xE0n gh\u1EBF trong qu\xE1n n\u1EB1m ng\u1ED5n ngang."
       imgCharacter: {fileID: 0}
       isPlayer: 0
-    - content: "Đầu Bự: Đêm qua còn nguyên…"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: \u0110\xEAm qua c\xF2n nguy\xEAn\u2026"
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
-    - content: "Người giao hoa: Hoa chúc mừng khai trương. Người gửi là Gà Rừng, Đài Loan."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Ng\u01B0\u1EDDi giao hoa: Hoa ch\xFAc m\u1EEBng khai tr\u01B0\u01A1ng. Ng\u01B0\u1EDDi g\u1EEDi l\xE0 G\xE0 R\u1EEBng, \u0110\xE0i Loan."
       imgCharacter: {fileID: 0}
       isPlayer: 0
-    - content: "Hạo Nam: Gà Rừng?"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\u1EA1o Nam: G\xE0 R\u1EEBng?"
       imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
       isPlayer: 1
-    - content: "Gà Rừng: Lâu rồi không gặp, anh Nam."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "G\xE0 R\u1EEBng: L\xE2u r\u1ED3i kh\xF4ng g\u1EB7p, anh Nam."
       imgCharacter: {fileID: 21300000, guid: 3ccb08a3093d37e4b99d5c5be33043fa, type: 3}
       isPlayer: 0
-    - content: "Hạo Nam: Quán bên kia… là của mày?"
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\u1EA1o Nam: Qu\xE1n b\xEAn kia\u2026 l\xE0 c\u1EE7a m\xE0y?"
       imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Gà Rừng: Tôi thuê Đông Anh bảo kê. Chuyện làm ăn thôi."
+    - content: "G\xE0 R\u1EEBng: T\xF4i thu\xEA \u0110\xF4ng Anh b\u1EA3o k\xEA. Chuy\u1EC7n l\xE0m \u0103n th\xF4i."
       imgCharacter: {fileID: 21300000, guid: 3ccb08a3093d37e4b99d5c5be33043fa, type: 3}
       isPlayer: 0
-    - content: "Đầu Bự: Bọn chúng vừa phá quán của anh em anh đấy."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: B\u1ECDn ch\xFAng v\u1EEBa ph\xE1 qu\xE1n c\u1EE7a anh em anh \u0111\u1EA5y."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
-    - content: "Thiên Thu: Nói chuyện cẩn thận. Đây là ông chủ của ta."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Thi\xEAn Thu: N\xF3i chuy\u1EC7n c\u1EA9n th\u1EADn. \u0110\xE2y l\xE0 \xF4ng ch\u1EE7 c\u1EE7a ta."
       imgCharacter: {fileID: 21300000, guid: 8517eb9381a852446bc0d5337744310e, type: 3}
       isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 5
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Sau cuộc gặp, Thiên Thu đưa riêng cho Gà Rừng một chiếc cặp."
+    - content: "Sau cu\u1ED9c g\u1EB7p, Thi\xEAn Thu \u0111\u01B0a ri\xEAng cho G\xE0 R\u1EEBng m\u1ED9t chi\u1EBFc c\u1EB7p."
       imgCharacter: {fileID: 0}
       isPlayer: 0
-    - content: "Thiên Thu: Tiền thắng cược giải quyền. Phần của anh."
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Thi\xEAn Thu: Ti\u1EC1n th\u1EAFng c\u01B0\u1EE3c gi\u1EA3i quy\u1EC1n. Ph\u1EA7n c\u1EE7a anh."
       imgCharacter: {fileID: 21300000, guid: 8517eb9381a852446bc0d5337744310e, type: 3}
       isPlayer: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 1
     healthThreshold: 0.7
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: Anh Nhị, né mấy thùng hàng ra!"
+    - content: "\u0110\u1EA7u B\u1EF1: Anh Nh\u1ECB, n\xE9 m\u1EA5y th\xF9ng h\xE0ng ra!"
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   - trigger: 1
     healthThreshold: 0.3
     delaySeconds: 0
     lines:
-    - content: "Đầu Bự: Cái cửa sau em còn sửa dở. Em chưa nằm đây đâu."
+    - content: "\u0110\u1EA7u B\u1EF1: C\xE1i c\u1EEDa sau em c\xF2n s\u1EEDa d\u1EDF. Em ch\u01B0a n\u1EB1m \u0111\xE2y \u0111\xE2u."
       imgCharacter: {fileID: 21300000, guid: 460287ae9726a4d41affaa8cb9e454ba, type: 3}
       isPlayer: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
   itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

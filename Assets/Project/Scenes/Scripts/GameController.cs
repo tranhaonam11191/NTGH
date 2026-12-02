@@ -400,6 +400,7 @@ public class GameController : MonoBehaviour
     float m_PlayerHp, m_EnemyHp;
     int m_PlayerMaxHp, m_EnemyMaxHp;
     BattleLoadout m_PlayerLoadout, m_EnemyLoadout;
+    int m_PlayerPower, m_PlayerDefense, m_EnemyPower, m_EnemyDefense;
     float m_EnemyAttackProgress = 1f;
     bool m_FinalStand;
     bool m_HasClicked;
@@ -541,6 +542,11 @@ public class GameController : MonoBehaviour
         m_EnemyMaxHp = Mathf.Max(1, Data.enemy.Character.health + m_EnemyLoadout.OutfitBonusHealth);
         m_PlayerHp = m_PlayerMaxHp;
         m_EnemyHp = m_EnemyMaxHp;
+        m_PlayerPower = m_PlayerLoadout.GetPower(Data.defaultPlayer.Character);
+        m_PlayerDefense = m_PlayerLoadout.GetDefense(Data.defaultPlayer.Character);
+        m_EnemyPower = m_EnemyLoadout.GetPower(Data.enemy.Character);
+        m_EnemyDefense = m_EnemyLoadout.GetDefense(Data.enemy.Character);
+        m_EnemyAttackProgress = Data.enemyAttackOnStart ? 0f : 1f;
         canClick = true;
         moving = false;
 
@@ -881,13 +887,11 @@ public class GameController : MonoBehaviour
     {
         if (m_EnemyAttackProgress > 0f)
         {
-            m_EnemyAttackProgress = Mathf.Max(0f, m_EnemyAttackProgress - Time.deltaTime * 0.06f);
+            m_EnemyAttackProgress = Mathf.Max(0f, m_EnemyAttackProgress - Time.deltaTime / Data.EnemyAttackInterval);
         }
         else
         {
-            int baseDamage = Data.enemy.Character.attack + (m_EnemyLoadout != null ? Mathf.Max(0, m_EnemyLoadout.WeaponBonusAttack) : 0);
-            int remainingReduction = m_PlayerLoadout != null ? m_PlayerLoadout.GetTotalDamageReduction() : 0;
-            int mainDamage = ConsumeDamageReduction(baseDamage, ref remainingReduction);
+            int mainDamage = BattleBalance.ApplyDefense(m_EnemyPower, m_PlayerDefense);
             m_EnemyAttackProgress = 1f;
 
             float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
@@ -898,7 +902,7 @@ public class GameController : MonoBehaviour
                     mainDamage, ConversationTrigger.PlayerHealth);
             });
 
-            LaunchAttackCardSwords(Enemy, Player, ref remainingReduction, targetIsPlayer: true);
+            PulseAttackCards(Enemy);
         }
 
         Enemy?.UpdateAttackTimer(m_EnemyAttackProgress);
@@ -1202,42 +1206,27 @@ public class GameController : MonoBehaviour
     public void AttackWithMatch(int clearedItems, Vector3 boardPosition)
     {
         if (Data == null || endGame || clearedItems < Constants.MinimumMatches) return;
-
-        int remainingReduction = m_EnemyLoadout != null ? m_EnemyLoadout.GetTotalDamageReduction() : 0;
-        int mainDamage = ConsumeDamageReduction(clearedItems, ref remainingReduction);
-
-        LaunchAttackEffect(boardPosition, Enemy, mainDamage, () =>
-        {
-            Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, mainDamage, ConversationTrigger.EnemyHealth);
-        });
-
-        LaunchAttackCardSwords(Player, Enemy, ref remainingReduction, targetIsPlayer: false);
+        PlayerHitEnemy(clearedItems, boardPosition);
     }
 
     public void AttackFromBooster(int clearedItems, Vector3 boardPosition)
     {
         if (Data == null || endGame || clearedItems <= 0) return;
-
-        int remainingReduction = m_EnemyLoadout != null ? m_EnemyLoadout.GetTotalDamageReduction() : 0;
-        int mainDamage = ConsumeDamageReduction(clearedItems, ref remainingReduction);
-
-        LaunchAttackEffect(boardPosition, Enemy, mainDamage, () =>
-        {
-            Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, mainDamage, ConversationTrigger.EnemyHealth);
-        });
-
-        LaunchAttackCardSwords(Player, Enemy, ref remainingReduction, targetIsPlayer: false);
+        PlayerHitEnemy(clearedItems, boardPosition);
     }
 
-    private static int ConsumeDamageReduction(int rawDamage, ref int remainingReduction)
+    /// <summary>Damage = Công × match multiplier, reduced by the enemy's Thủ (see BattleBalance).</summary>
+    private void PlayerHitEnemy(int clearedItems, Vector3 boardPosition)
     {
-        int clampedRaw = Mathf.Max(1, rawDamage);
-        if (remainingReduction <= 0) return clampedRaw;
+        int raw = BattleBalance.MatchDamage(m_PlayerPower, clearedItems);
+        int damage = BattleBalance.ApplyDefense(raw, m_EnemyDefense);
 
-        int maxAbsorbable = Mathf.Max(0, clampedRaw - 1);
-        int absorbed = Mathf.Min(maxAbsorbable, remainingReduction);
-        remainingReduction -= absorbed;
-        return clampedRaw - absorbed;
+        LaunchAttackEffect(boardPosition, Enemy, damage, () =>
+        {
+            Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+        });
+
+        PulseAttackCards(Player);
     }
 
     private bool HasSupportCard(CharacterOnGame target)
@@ -1249,42 +1238,18 @@ public class GameController : MonoBehaviour
         return loadout != null && loadout.GetTotalDamageReduction() > 0;
     }
 
-    private void LaunchAttackCardSwords(CharacterOnGame attacker, CharacterOnGame target, ref int remainingReduction, bool targetIsPlayer)
+    /// <summary>Attack cards are folded into Công; they only pulse to show they contributed.</summary>
+    private static void PulseAttackCards(CharacterOnGame attacker)
     {
-        if (attacker == null || attacker.m_teammateSlots == null || target == null) return;
-
-        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
-        int launchedCount = 0;
+        if (attacker == null || attacker.m_teammateSlots == null) return;
 
         for (int i = 0; i < attacker.m_teammateSlots.Length; i++)
         {
             var slot = attacker.m_teammateSlots[i];
-            if (slot == null || slot.CurrentCard == null || slot.CurrentCard.CardType != TeammateCardType.Attack)
+            if (slot != null && slot.CurrentCard != null && slot.CurrentCard.CardType == TeammateCardType.Attack)
             {
-                continue;
+                slot.PlayAttackPulse();
             }
-
-            int cardDamage = ConsumeDamageReduction(Mathf.Max(1, slot.CurrentCard.EffectValue), ref remainingReduction);
-            RectTransform cardRect = slot.transform as RectTransform;
-            Vector3 cardWorld = cardRect != null
-                ? GetRectWorldPosition(cardRect, effectZ)
-                : GetAvatarWorldPosition(attacker, effectZ);
-
-            float delay = 0.08f * (launchedCount + 1);
-            launchedCount++;
-
-            slot.PlayAttackPulse();
-            LaunchAttackEffect(cardWorld, target, cardDamage, () =>
-            {
-                if (targetIsPlayer)
-                {
-                    Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, cardDamage, ConversationTrigger.PlayerHealth);
-                }
-                else
-                {
-                    Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, cardDamage, ConversationTrigger.EnemyHealth);
-                }
-            }, delay);
         }
     }
 

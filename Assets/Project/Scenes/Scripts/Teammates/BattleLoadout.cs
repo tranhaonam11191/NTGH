@@ -22,18 +22,33 @@ namespace NTGH.Teammates
 
         public TeammateCardSO[] Teammates { get; } = new TeammateCardSO[TeammateCardDatabaseSO.MaxSquadSlots];
 
+        /// <summary>Weapon + attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count).</summary>
         public int GetTotalAttackBonus()
         {
             int bonus = Mathf.Max(0, WeaponBonusAttack);
-            for (int i = 0; i < Teammates.Length; i++)
+            int attackCards = 0;
+            for (int i = 0; i < Teammates.Length && attackCards < BattleBalance.MaxAttackCards; i++)
             {
                 var card = Teammates[i];
                 if (card != null && card.CardType == TeammateCardType.Attack)
                 {
-                    bonus += card.EffectValue;
+                    bonus += Mathf.Max(0, card.EffectValue);
+                    attackCards++;
                 }
             }
             return bonus;
+        }
+
+        /// <summary>Công: character attack + weapon + attack cards.</summary>
+        public int GetPower(Character character)
+        {
+            return Mathf.Max(0, character != null ? character.attack : 0) + GetTotalAttackBonus();
+        }
+
+        /// <summary>Thủ: character defence + support cards.</summary>
+        public int GetDefense(Character character)
+        {
+            return Mathf.Max(0, character != null ? character.defence : 0) + GetTotalDamageReduction();
         }
 
         public int GetTotalDamageReduction()
@@ -70,7 +85,7 @@ namespace NTGH.Teammates
                 loadout.WeaponId = weaponEntry.Id;
                 loadout.WeaponName = weaponEntry.DisplayName;
                 loadout.WeaponIcon = weaponEntry.PreviewSprite;
-                loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(weaponEntry.Id, weaponEntry.PriceGold);
+                loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(weaponEntry);
             }
             else if (fallbackWeapon != null && fallbackWeapon.ItemReward != null)
             {
@@ -93,7 +108,7 @@ namespace NTGH.Teammates
                 loadout.OutfitId = outfitEntry.Id;
                 loadout.OutfitName = outfitEntry.DisplayName;
                 loadout.OutfitIcon = outfitEntry.PreviewSprite;
-                loadout.OutfitBonusHealth = ResolveOutfitBonusHealth(outfitEntry.Id, outfitEntry.Subtitle);
+                loadout.OutfitBonusHealth = ResolveOutfitBonusHealth(outfitEntry);
             }
 
             // 3. Teammates (4 slots)
@@ -128,7 +143,7 @@ namespace NTGH.Teammates
                     loadout.WeaponIcon = entry.PreviewSprite;
                     loadout.WeaponBonusAttack = characterData.weaponBonusAttack > 0
                         ? characterData.weaponBonusAttack
-                        : ResolveWeaponBonusAttack(entry.Id, entry.PriceGold);
+                        : ResolveWeaponBonusAttack(entry);
                 }
             }
             if (loadout.WeaponIcon == null && characterData.weaponIcon != null)
@@ -146,9 +161,8 @@ namespace NTGH.Teammates
                     loadout.OutfitId = entry.Id;
                     loadout.OutfitName = entry.DisplayName;
                     loadout.OutfitIcon = entry.PreviewSprite;
-                    loadout.OutfitBonusHealth = characterData.outfitBonusHealth > 0
-                        ? characterData.outfitBonusHealth
-                        : ResolveOutfitBonusHealth(entry.Id, entry.Subtitle);
+                    // Enemy HP is authored in CharacterData.health; the outfit is cosmetic unless a bonus is set explicitly.
+                    loadout.OutfitBonusHealth = Mathf.Max(0, characterData.outfitBonusHealth);
                 }
             }
             if (loadout.OutfitIcon == null && characterData.outfitIcon != null)
@@ -181,13 +195,25 @@ namespace NTGH.Teammates
             return null;
         }
 
+        private static int ResolveWeaponBonusAttack(SelectableItemEntry entry)
+        {
+            if (entry == null) return 0;
+            return entry.StatValue > 0 ? entry.StatValue : ResolveWeaponBonusAttack(entry.Id, entry.PriceGold);
+        }
+
         private static int ResolveWeaponBonusAttack(string weaponId, int priceGold)
         {
             if (string.IsNullOrEmpty(weaponId)) return 0;
             string lower = weaponId.ToLowerInvariant();
-            if (lower.Contains("katana")) return 15;
-            if (lower.Contains("maloan")) return 30;
-            return Mathf.Max(10, priceGold / 20);
+            if (lower.Contains("katana")) return 3;
+            if (lower.Contains("maloan")) return 5;
+            return Mathf.Max(1, priceGold / 120);
+        }
+
+        private static int ResolveOutfitBonusHealth(SelectableItemEntry entry)
+        {
+            if (entry == null) return 0;
+            return entry.StatValue > 0 ? entry.StatValue : ResolveOutfitBonusHealth(entry.Id, entry.Subtitle);
         }
 
         private static int ResolveOutfitBonusHealth(string outfitId, string subtitle)
@@ -217,11 +243,11 @@ namespace NTGH.Teammates
             }
 
             if (string.IsNullOrEmpty(outfitId)) return 0;
-            if (outfitId.Contains("lv5")) return 1200;
-            if (outfitId.Contains("lv4")) return 600;
-            if (outfitId.Contains("lv3")) return 320;
-            if (outfitId.Contains("lv2")) return 150;
-            if (outfitId.Contains("lv1")) return 50;
+            if (outfitId.Contains("lv5")) return 250;
+            if (outfitId.Contains("lv4")) return 150;
+            if (outfitId.Contains("lv3")) return 90;
+            if (outfitId.Contains("lv2")) return 50;
+            if (outfitId.Contains("lv1")) return 20;
             return 0;
         }
     }

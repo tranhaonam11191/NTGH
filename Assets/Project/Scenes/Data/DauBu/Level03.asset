@@ -16,6 +16,8 @@ MonoBehaviour:
   defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
   enemy: {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
   finalStandEnemyHealth: 0
+  enemyAttackInterval: 15
+  enemyAttackOnStart: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
@@ -97,3 +99,4 @@ MonoBehaviour:
   overridePlayerTeammates: 1
   fixedPlayerTeammates:
   - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}
+  lockedPlayerTeammates: []

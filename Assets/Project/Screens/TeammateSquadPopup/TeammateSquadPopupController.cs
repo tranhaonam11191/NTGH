@@ -642,7 +642,10 @@ namespace NTGH.UI
                 }
 
                 User.data.UnlockTeammate(card.Id);
-                User.data.TryEquipTeammate(card.Id);
+                if (!IsAttackCardLimitReached(card))
+                {
+                    User.data.TryEquipTeammate(card.Id);
+                }
                 User.Save();
                 SetNotice($"Đã chiêu mộ {card.DisplayName}!");
                 RefreshAll();
@@ -663,6 +666,11 @@ namespace NTGH.UI
                 SetNotice(GetLockNotice(card, levelLock));
                 return;
             }
+            else if (IsAttackCardLimitReached(card))
+            {
+                SetNotice($"Tối đa {BattleBalance.MaxAttackCards} thẻ CÔNG trong đội hình! Tháo bớt 1 thẻ CÔNG để thay.");
+                return;
+            }
             else if (User.data.TryEquipTeammate(card.Id))
             {
                 User.Save();
@@ -678,6 +686,20 @@ namespace NTGH.UI
             RefreshAll();
             UpdateTutorialNotice();
             m_onChanged?.Invoke();
+        }
+
+        /// <summary>True when equipping this attack card would exceed BattleBalance.MaxAttackCards.</summary>
+        private bool IsAttackCardLimitReached(TeammateCardSO card)
+        {
+            if (card == null || card.CardType != TeammateCardType.Attack || User.data == null || m_database == null) return false;
+
+            int attackCount = 0;
+            for (int i = 0; i < UserData.MaxTeammateSlots; i++)
+            {
+                var equipped = m_database.GetCardById(User.data.GetEquippedTeammateAt(i));
+                if (equipped != null && equipped.CardType == TeammateCardType.Attack) attackCount++;
+            }
+            return attackCount >= BattleBalance.MaxAttackCards;
         }
 
         private void SetNotice(string message)

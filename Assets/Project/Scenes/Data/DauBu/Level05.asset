@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: "Th\u1EADp Nh\u1ECB \u0110\xEA H\u1ED3ng H\u01B0ng"
   defaultPlayer: {fileID: 11400000, guid: 4724a2937e7ec6d4aae946f30fe8d7b6, type: 2}
-  enemy: {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
+  enemy: {fileID: 11400000, guid: ba89255f4b2839947acc6a3fe1f70b74, type: 2}
   finalStandEnemyHealth: 0
+  enemyAttackInterval: 14
+  enemyAttackOnStart: 1
   conversations:
   - trigger: 0
     healthThreshold: 0
@@ -153,3 +155,6 @@ MonoBehaviour:
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

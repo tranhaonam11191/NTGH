@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: "C\xF4ng \u0111\u1EA1o c\u1EE7a Qu\u1EA1 \u0110en"
   defaultPlayer: {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
-  enemy: {fileID: 11400000, guid: ed1f5c959ddd40046ab7254e3506ce34, type: 2}
+  enemy: {fileID: 11400000, guid: 2d831b11b2b566b43ae966fa548f4aa7, type: 2}
   finalStandEnemyHealth: 0
+  enemyAttackInterval: 16.7
+  enemyAttackOnStart: 0
   conversations:
   - trigger: 0
     healthThreshold: 0
@@ -103,3 +105,4 @@ MonoBehaviour:
   textJson: {fileID: 0}
   overridePlayerTeammates: 1
   fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

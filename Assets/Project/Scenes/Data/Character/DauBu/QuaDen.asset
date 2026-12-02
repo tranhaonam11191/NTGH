@@ -15,10 +15,11 @@ MonoBehaviour:
   Character:
     Name: "Qu\u1EA1 \u0110en"
     avatar: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
-    attack: 13
-    health: 150
-    defence: 7
+    attack: 25
+    health: 155
+    defence: 0
     isPlayer: 0
+  linkedCard: {fileID: 11400000, guid: 9c3cbda344f26b148b16c2793c85d350, type: 2}
   equippedWeaponId: Katana
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0
