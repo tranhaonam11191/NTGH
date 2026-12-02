@@ -742,16 +742,28 @@ public class GameController : MonoBehaviour
             int winReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
                 NTGH.Economy.CurrencyConfig.RuleIds.BattleWinBase,
                 m_winRewardGold);
-            bool shouldShowInterstitial = m_BattleLevelNumber >= 4;
+            // Interstitials are paced: one every 2-3 eligible wins (see UserData_Ads).
+            User.EnsureLoaded();
+            bool shouldShowInterstitial = User.data != null && User.data.RegisterWinForInterstitial(m_BattleLevelNumber);
+            User.Save();
             // Every win continues to the next level (pending story video first, Coming Soon after the last level).
             Action onContinueAfterWin = () => SOManager.instance?.ContinueAfterWin(battleCanvas);
             GameWinPopupController.Open(
                 winReward,
                 onNext: () =>
                 {
-                    if (shouldShowInterstitial)
+                    var ads = AdsController.EnsureInstance();
+                    if (shouldShowInterstitial && ads.IsInterstitialReady())
                     {
-                        AdsController.EnsureInstance().ShowInterstitial(onContinueAfterWin);
+                        User.EnsureLoaded();
+                        User.data?.MarkInterstitialShown();
+                        User.Save();
+                        ads.ShowInterstitial(onContinueAfterWin);
+                    }
+                    else if (shouldShowInterstitial)
+                    {
+                        // Not loaded yet: this triggers a reload and continues at once; the ad stays due for the next win.
+                        ads.ShowInterstitial(onContinueAfterWin);
                     }
                     else
                     {
