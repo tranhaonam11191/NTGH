@@ -383,6 +383,8 @@ public class GameController : MonoBehaviour
     [Header("Battle Result Popups")]
     [SerializeField] HeartDisplayView m_heartDisplay;
     [SerializeField] CurrencyDisplayView m_currencyDisplay;
+    [SerializeField] GameObject m_settingsButton;
+    const string SettingsButtonName = "BtnSettings";
     [SerializeField] int m_winRewardGold = 350;
     [SerializeField] int m_loseGoldPenalty = 200;
     [SerializeField] int m_reviveGoldCost = 200;
@@ -486,7 +488,7 @@ public class GameController : MonoBehaviour
 
     public void OnClickSettings()
     {
-        if (Data == null || endGame || m_ShowingStory || m_SettingsPopupOpenCount > 0)
+        if (m_BattleLevelNumber <= 1 || Data == null || endGame || m_ShowingStory || m_SettingsPopupOpenCount > 0)
             return;
 
         if (SOManager.instance != null)
@@ -497,6 +499,55 @@ public class GameController : MonoBehaviour
             onExitGame: HandleExitGameFromSettings,
             onClosed: PopSettingsPopupBlock,
             callerCanvas: GetBattleCanvas());
+    }
+
+    GameObject ResolveSettingsButton()
+    {
+        if (m_settingsButton != null)
+            return m_settingsButton;
+
+        Canvas battleCanvas = GetBattleCanvas();
+        if (battleCanvas != null)
+            m_settingsButton = FindChildRecursive(battleCanvas.transform, SettingsButtonName);
+
+        if (m_settingsButton == null)
+            m_settingsButton = FindChildRecursive(transform, SettingsButtonName);
+
+        if (m_settingsButton == null && gameObject.scene.IsValid())
+        {
+            GameObject[] roots = gameObject.scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length && m_settingsButton == null; i++)
+            {
+                if (roots[i].name == SettingsButtonName)
+                    m_settingsButton = roots[i];
+                else
+                    m_settingsButton = FindChildRecursive(roots[i].transform, SettingsButtonName);
+            }
+        }
+
+        return m_settingsButton;
+    }
+
+    static GameObject FindChildRecursive(Transform parent, string childName)
+    {
+        if (parent == null) return null;
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            Transform child = parent.GetChild(i);
+            if (child.name == childName) return child.gameObject;
+            GameObject found = FindChildRecursive(child, childName);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    void RefreshSettingsButtonVisibility()
+    {
+        GameObject settingsBtn = ResolveSettingsButton();
+        if (settingsBtn != null)
+        {
+            settingsBtn.SetActive(m_BattleLevelNumber > 1);
+        }
     }
 
     private void HandleExitGameFromSettings()
@@ -533,6 +584,7 @@ public class GameController : MonoBehaviour
         }
         Data = level;
         m_BattleLevelNumber = SOManager.instance != null ? SOManager.instance.CurrentLevelNumber : 1;
+        RefreshSettingsButtonVisibility();
         AdsController.EnsureInstance().ShowBanner();
         User.BeginBattleHeartReservationAndSave();
         m_PlayerLoadout = playerLoadout ?? (SOManager.instance != null ? SOManager.instance.BuildPlayerBattleLoadout() : new BattleLoadout());
@@ -665,17 +717,21 @@ public class GameController : MonoBehaviour
                 NTGH.Economy.CurrencyConfig.RuleIds.BattleWinBase,
                 m_winRewardGold);
             bool shouldShowInterstitial = m_BattleLevelNumber >= 4;
+            bool continueDirectlyToNextLevel = m_BattleLevelNumber == 1;
+            Action onContinueAfterWin = continueDirectlyToNextLevel
+                ? (Action)(() => SOManager.instance?.PlayCurrentLevel())
+                : SOManager.LoadHome;
             GameWinPopupController.Open(
                 winReward,
                 onNext: () =>
                 {
                     if (shouldShowInterstitial)
                     {
-                        AdsController.EnsureInstance().ShowInterstitial(() => SOManager.instance?.PlayCurrentLevel());
+                        AdsController.EnsureInstance().ShowInterstitial(onContinueAfterWin);
                     }
                     else
                     {
-                        SOManager.instance?.PlayCurrentLevel();
+                        onContinueAfterWin.Invoke();
                     }
                 },
                 callerCanvas: battleCanvas);
@@ -749,11 +805,13 @@ public class GameController : MonoBehaviour
         }
 
         Canvas battleCanvas = GetBattleCanvas();
+        bool allowHome = m_BattleLevelNumber > 1 && (User.data == null || User.data.HasCompletedLevel1());
         GameLosePopupController.Open(
             deducted,
             onRetry: () => SOManager.instance?.PlayCurrentLevel(battleCanvas),
             onHome: SOManager.LoadHome,
-            callerCanvas: battleCanvas);
+            callerCanvas: battleCanvas,
+            allowHome: allowHome);
     }
 
     void OnDestroy()

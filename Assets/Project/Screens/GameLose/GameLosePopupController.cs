@@ -29,6 +29,7 @@ namespace NTGH.UI
 
         private Action m_onRetry;
         private Action m_onHome;
+        private bool m_allowHome = true;
         private bool m_isResolved;
         private bool m_elevatedGameHeart;
 
@@ -36,7 +37,8 @@ namespace NTGH.UI
             int goldLost,
             Action onRetry,
             Action onHome,
-            Canvas callerCanvas = null)
+            Canvas callerCanvas = null,
+            bool allowHome = true)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
 
@@ -45,7 +47,7 @@ namespace NTGH.UI
                 showAnimation: "ScaleShow",
                 hideAnimation: "ScaleHide",
                 useExistingScreen: true,
-                onScreenLoad: popup => popup.Setup(goldLost, onRetry, onHome),
+                onScreenLoad: popup => popup.Setup(goldLost, onRetry, onHome, allowHome),
                 hasShield: true,
                 shieldAlpha: 0.78f,
                 hideTopScreen: false);
@@ -71,11 +73,15 @@ namespace NTGH.UI
                 m_retryButton.onClick.RemoveListener(OnClickRetry);
         }
 
-        public void Setup(int goldLost, Action onRetry, Action onHome)
+        public void Setup(int goldLost, Action onRetry, Action onHome, bool allowHome = true)
         {
             m_onRetry = onRetry;
             m_onHome = onHome;
+            m_allowHome = allowHome;
             m_isResolved = false;
+
+            if (m_closeButton != null)
+                m_closeButton.gameObject.SetActive(m_allowHome);
 
             ElevateGameHeartDisplay();
 
@@ -95,12 +101,13 @@ namespace NTGH.UI
 
         public void OnKeyBack()
         {
+            if (!m_allowHome) return;
             OnClickHome();
         }
 
         public void OnClickHome()
         {
-            if (m_isResolved) return;
+            if (!m_allowHome || m_isResolved) return;
             m_isResolved = true;
 
             PlayClickSfx();

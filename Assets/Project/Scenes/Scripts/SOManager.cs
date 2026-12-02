@@ -174,14 +174,44 @@ public class SOManager : MonoBehaviour
         LoadBattle(level);
     }
 
-    void LoadBattle(LevelData level)
+    void LoadBattle(LevelData level, bool openingPlayed = true)
     {
         var playerLoadout = BuildPlayerBattleLoadout(level);
         Core.Load<GameController>(GameController.SCENE_NAME, onSceneLoaded: game =>
         {
             m_Loading = false;
-            game.Setup(level, openingPlayed: true, playerLoadout: playerLoadout);
+            game.Setup(level, openingPlayed: openingPlayed, playerLoadout: playerLoadout);
         });
+    }
+
+    /// <summary>
+    /// FTUE entry: before Level 1 has been cleared, bypass Home and enter Level 1 battle directly,
+    /// allowing Level 1's opening Start conversation to play over the battle screen if unwatched.
+    /// </summary>
+    public void EnterLevel1FTUE()
+    {
+        if (m_Loading) return;
+
+        User.EnsureLoaded();
+        if (m_Levels != null && m_Levels.Count > 0)
+        {
+            m_LevelIndex = 0;
+            if (User.data != null)
+            {
+                User.data.level = 0;
+            }
+        }
+
+        var level = CurrentLevelData;
+        if (level == null || !level.HasCombatants)
+        {
+            Debug.LogError("Assign a level with two characters and positive HP in ArcsData.", this);
+            return;
+        }
+
+        m_Loading = true;
+        Core.Init();
+        LoadBattle(level, openingPlayed: false);
     }
 
     /// <summary>
@@ -294,6 +324,10 @@ public class SOManager : MonoBehaviour
         if (completed == null || completed != CurrentLevelData) return;
         User.EnsureLoaded();
         int completedLevelNumber = m_LevelIndex + 1;
+        if (completedLevelNumber >= 1)
+        {
+            User.data.ftue_level1_completed = true;
+        }
         m_LevelIndex = (m_LevelIndex + 1) % m_Levels.Count;
         User.data.level = m_LevelIndex;
         User.data.OnTeammateLevelCompleted(completedLevelNumber);
@@ -308,7 +342,19 @@ public class SOManager : MonoBehaviour
             return;
         }
 
+        if (instance != null && instance.ShouldForceLevel1FTUE())
+        {
+            instance.EnterLevel1FTUE();
+            return;
+        }
+
         Core.Load<HomeController>("Home");
+    }
+
+    private bool ShouldForceLevel1FTUE()
+    {
+        User.EnsureLoaded();
+        return User.data != null && !User.data.HasCompletedLevel1();
     }
 
     private bool TryPlayPendingStoryVideoBeforeHome()

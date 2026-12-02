@@ -61,6 +61,12 @@ public partial class UserData
     #region Progression
     public int exp = 0;
     public int level = 0;
+    public bool ftue_level1_completed = false;
+
+    public bool HasCompletedLevel1()
+    {
+        return ftue_level1_completed || level >= 1;
+    }
 
     public void AddExp(int amount)
     {

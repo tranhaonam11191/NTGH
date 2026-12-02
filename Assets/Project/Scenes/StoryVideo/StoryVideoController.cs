@@ -454,12 +454,12 @@ public class StoryVideoController : MonoBehaviour
         {
             m_videoFadeTween = m_rawImage.DOFade(0f, 0.15f).SetUpdate(true).OnComplete(() =>
             {
-                SS.UI.Core.Load<HomeController>("Home");
+                SOManager.LoadHome();
             });
         }
         else
         {
-            SS.UI.Core.Load<HomeController>("Home");
+            SOManager.LoadHome();
         }
     }
 
