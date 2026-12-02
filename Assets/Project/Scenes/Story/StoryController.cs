@@ -252,7 +252,8 @@ public class StoryController : MonoBehaviour, IKeyBack
             result.Add(card);
         }
 
-        return result;
+        // Companion cards ("mở thẻ cùng", e.g. Hạt Tiêu with Trần Hạo Nam) are revealed in the same reward flow.
+        return TeammateCompanionUnlock.ExpandWithCompanions(result, User.data);
     }
 
     void ShowRewardsBatched(List<TeammateCardSO> cards, int startIndex, Action onAllDone)

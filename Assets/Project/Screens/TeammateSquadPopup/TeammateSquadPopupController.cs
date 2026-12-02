@@ -652,7 +652,12 @@ namespace NTGH.UI
                     return;
                 }
 
-                User.data.UnlockTeammate(card.Id);
+                var companionIds = TeammateCompanionUnlock.UnlockWithCompanions(User.data, card, markAsNew: false);
+                for (int i = 0; i < companionIds.Count; i++)
+                {
+                    // The bought card is equipped below; companions only get the NEW badge.
+                    if (companionIds[i] != card.Id) User.data.MarkTeammateAsNew(companionIds[i]);
+                }
                 if (!IsAttackCardLimitReached(card))
                 {
                     User.data.TryEquipTeammate(card.Id);

@@ -246,6 +246,12 @@ public partial class UserData
             }
         }
 
+        // Saves that already own a card get its companions too (e.g. Trần Hạo Nam → Hạt Tiêu).
+        if (TeammateCompanionUnlock.SyncOwnedCompanions(this, database))
+        {
+            changed = true;
+        }
+
         return changed;
     }
     #endregion

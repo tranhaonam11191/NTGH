@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NTGH.Teammates
@@ -34,6 +35,8 @@ namespace NTGH.Teammates
         [SerializeField] private bool m_unlockedByDefault;
         [Tooltip("Thẻ độc quyền cốt truyện: ẩn khỏi shop khi chưa mở khóa, chỉ nhận qua kịch bản thoại.")]
         [SerializeField] private bool m_storyOnly;
+        [Tooltip("Thẻ được mở khóa cùng lúc với thẻ này (cốt truyện, shop, và bù cho save cũ đã có thẻ này).")]
+        [SerializeField] private List<TeammateCardSO> m_unlockWithCards = new List<TeammateCardSO>();
 
         public string Id => m_id;
         public string DisplayName => m_displayName;
@@ -51,6 +54,9 @@ namespace NTGH.Teammates
         public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
         public bool UnlockedByDefault => m_unlockedByDefault;
         public bool StoryOnly => m_storyOnly;
+        /// <summary>Companion cards unlocked together with this card. See <see cref="TeammateCompanionUnlock"/>.</summary>
+        public IReadOnlyList<TeammateCardSO> UnlockWithCards => m_unlockWithCards;
+
         string HealRangeText => EffectValueMax > EffectValue ? $"{EffectValue}-{EffectValueMax}" : EffectValue.ToString();
 
         public string GetStatShortText()
