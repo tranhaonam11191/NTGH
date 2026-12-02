@@ -477,7 +477,7 @@ namespace NTGH.UI
                 if (!unlocked && (IsTutorial || !TeammateFeatureGate.IsShopUnlocked)) continue;
 
                 if (m_filterMode == FilterMode.Attack && card.CardType != TeammateCardType.Attack) continue;
-                if (m_filterMode == FilterMode.Support && card.CardType != TeammateCardType.Support) continue;
+                if (m_filterMode == FilterMode.Support && !card.CardType.IsSupport()) continue;
 
                 if (m_sessionNewCardIds.Contains(card.Id))
                 {

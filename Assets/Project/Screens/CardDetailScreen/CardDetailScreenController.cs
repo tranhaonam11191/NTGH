@@ -181,7 +181,9 @@ namespace NTGH.UI
                 m_txtEffectSummary.text = $"{card.GetEffectSummary()}  ({card.GetStatShortText()})";
                 m_txtEffectSummary.color = isAttack
                     ? new Color(1f, 0.56f, 0.46f, 1f)
-                    : new Color(0.46f, 0.88f, 1f, 1f);
+                    : card.CardType.IsHeal()
+                        ? new Color(0.5f, 1f, 0.56f, 1f)
+                        : new Color(0.46f, 0.88f, 1f, 1f);
             }
 
             if (m_txtSkillDetail != null)

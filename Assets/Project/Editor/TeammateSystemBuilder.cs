@@ -183,7 +183,7 @@ namespace NTGH.Editor
 
             var supportTheme = GetOrCreateAsset<TeammateCardThemeSO>(ThemesFolder + "/CardTheme_Support.asset");
             supportTheme.Configure(
-                TeammateCardType.Support,
+                TeammateCardType.Defender,
                 "THỦ",
                 supportFrame,
                 null,
@@ -207,7 +207,7 @@ namespace NTGH.Editor
                     skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +2 Công, giúp áp đảo đối thủ nhanh chóng."),
                 CreateOrUpdateCard(
                     "Card_ADung", "tm_a_dung", "A Dũng",
-                    TeammateCardType.Support,
+                    TeammateCardType.Defender,
                     "Assets/Project/Textures/Characters/a_dung_l01_giao_bao.png",
                     effectValue: 3, priceGold: 0, unlockedByDefault: true,
                     description: "Huynh đệ trung thành, che chắn giảm sát thương địch gây ra.",
@@ -217,7 +217,7 @@ namespace NTGH.Editor
                     skillDetail: "Khi xuất trận, A Dũng chủ động che chắn và giảm 3 sát thương từ mỗi đòn đánh của đối thủ."),
                 CreateOrUpdateCard(
                     "Card_DieuDuong", "tm_dieu_duong", "Diệu Dương",
-                    TeammateCardType.Support,
+                    TeammateCardType.Defender,
                     "Assets/Project/Textures/Characters/DieuDuong.png",
                     effectValue: 5, priceGold: 350, unlockedByDefault: false,
                     description: "Mưu sĩ lạnh lùng, giảm mạnh sát thương từ đòn đánh đối thủ.",

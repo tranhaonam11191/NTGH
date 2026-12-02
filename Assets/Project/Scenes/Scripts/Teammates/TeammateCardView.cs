@@ -347,6 +347,16 @@ namespace NTGH.Teammates
                 duration: 0.42f);
         }
 
+        public void PlayHealPulse()
+        {
+            PlayCardHighlight(
+                flashBorder: new Color(0.7f, 1f, 0.7f, 1f),
+                flashBg: Color.Lerp(m_baseBgColor, new Color(0.35f, 0.95f, 0.45f, 1f), 0.6f),
+                flashPortrait: Color.Lerp(m_basePortraitColor, new Color(0.88f, 1f, 0.88f, 1f), 0.4f),
+                scaleMultiplier: 1.08f,
+                duration: 0.36f);
+        }
+
         public void PlayAttackPulse()
         {
             PlayCardHighlight(

@@ -155,9 +155,22 @@ public class CharacterOnGame
         for (int i = 0; i < m_teammateSlots.Length; i++)
         {
             var slot = m_teammateSlots[i];
-            if (slot != null && slot.CurrentCard != null && slot.CurrentCard.CardType == TeammateCardType.Support)
+            if (slot != null && slot.CurrentCard != null && slot.CurrentCard.CardType == TeammateCardType.Defender)
             {
                 slot.PlaySupportGlow();
+            }
+        }
+    }
+
+    public void PlayHealCardsPulse(TeammateCardType healType)
+    {
+        if (m_teammateSlots == null) return;
+        for (int i = 0; i < m_teammateSlots.Length; i++)
+        {
+            var slot = m_teammateSlots[i];
+            if (slot != null && slot.CurrentCard != null && slot.CurrentCard.CardType == healType)
+            {
+                slot.PlayHealPulse();
             }
         }
     }
@@ -400,6 +413,9 @@ public class GameController : MonoBehaviour
     readonly List<string> m_PendingConversationKeys = new List<string>();
     bool m_ShowingStory;
     float m_PlayerHp, m_EnemyHp;
+    // HealOverTime cards: seconds left until each card's next heal (index = loadout slot).
+    readonly float[] m_PlayerHealTimers = new float[TeammateCardDatabaseSO.MaxSquadSlots];
+    readonly float[] m_EnemyHealTimers = new float[TeammateCardDatabaseSO.MaxSquadSlots];
     int m_PlayerMaxHp, m_EnemyMaxHp;
     BattleLoadout m_PlayerLoadout, m_EnemyLoadout;
     int m_PlayerPower, m_PlayerDefense, m_EnemyPower, m_EnemyDefense;
@@ -607,6 +623,8 @@ public class GameController : MonoBehaviour
         m_EnemyPower = m_EnemyLoadout.GetPower(Data.enemy.Character);
         m_EnemyDefense = m_EnemyLoadout.GetDefense(Data.enemy.Character);
         m_EnemyAttackProgress = Data.enemyAttackOnStart ? 0f : 1f;
+        ResetHealTimers(m_PlayerLoadout, m_PlayerHealTimers);
+        ResetHealTimers(m_EnemyLoadout, m_EnemyHealTimers);
         canClick = true;
         moving = false;
 
@@ -945,7 +963,11 @@ public class GameController : MonoBehaviour
         if (m_HasClicked)
             QueueConversations(ConversationTrigger.TimeAfterFirstClick, current: m_SecondsSinceFirstClick);
 
-        if (!BlocksBoard) EnemyAttack();
+        if (!BlocksBoard)
+        {
+            EnemyAttack();
+            TickHealOverTime();
+        }
     }
 
     [SerializeField] WeaponScripts enemyWeapon;
@@ -970,6 +992,7 @@ public class GameController : MonoBehaviour
             });
 
             PulseAttackCards(Enemy);
+            HealOnMatch(m_EnemyLoadout, Enemy, ref m_EnemyHp, m_EnemyMaxHp);
         }
 
         Enemy?.UpdateAttackTimer(m_EnemyAttackProgress);
@@ -1276,7 +1299,112 @@ public class GameController : MonoBehaviour
     {
         if (Data == null || endGame || clearedItems < Constants.MinimumMatches) return;
         PlayerHitEnemy(clearedItems, boardPosition);
+        HealOnMatch(m_PlayerLoadout, Player, ref m_PlayerHp, m_PlayerMaxHp);
     }
+
+    #region Heal cards
+    /// <summary>
+    /// HealOnMatch cards: each one rolls a random heal in [EffectValue, EffectValueMax].
+    /// Player: per match. Enemy (never matches): per enemy attack.
+    /// </summary>
+    private void HealOnMatch(BattleLoadout loadout, CharacterOnGame target, ref float hp, int maxHp)
+    {
+        if (loadout == null) return;
+
+        int total = 0;
+        var cards = loadout.Teammates;
+        for (int i = 0; i < cards.Length; i++)
+        {
+            var card = cards[i];
+            if (card == null || card.CardType != TeammateCardType.HealOnMatch) continue;
+            total += UnityEngine.Random.Range(card.EffectValue, card.EffectValueMax + 1);
+        }
+
+        if (total <= 0) return;
+        Heal(target, ref hp, maxHp, total);
+        target?.PlayHealCardsPulse(TeammateCardType.HealOnMatch);
+    }
+
+    private static void ResetHealTimers(BattleLoadout loadout, float[] timers)
+    {
+        for (int i = 0; i < timers.Length; i++)
+        {
+            var card = loadout != null && i < loadout.Teammates.Length ? loadout.Teammates[i] : null;
+            timers[i] = card != null && card.CardType == TeammateCardType.HealOverTime ? card.HealIntervalSeconds : 0f;
+        }
+    }
+
+    /// <summary>HealOverTime cards heal every HealIntervalSeconds of unpaused battle time (both sides).</summary>
+    private void TickHealOverTime()
+    {
+        TickHealOverTime(m_PlayerLoadout, m_PlayerHealTimers, Player, ref m_PlayerHp, m_PlayerMaxHp);
+        TickHealOverTime(m_EnemyLoadout, m_EnemyHealTimers, Enemy, ref m_EnemyHp, m_EnemyMaxHp);
+    }
+
+    private void TickHealOverTime(BattleLoadout loadout, float[] timers, CharacterOnGame target, ref float hp, int maxHp)
+    {
+        if (loadout == null || endGame) return;
+
+        int total = 0;
+        for (int i = 0; i < timers.Length && i < loadout.Teammates.Length; i++)
+        {
+            var card = loadout.Teammates[i];
+            if (card == null || card.CardType != TeammateCardType.HealOverTime) continue;
+
+            timers[i] -= Time.deltaTime;
+            if (timers[i] > 0f) continue;
+
+            timers[i] += card.HealIntervalSeconds;
+            total += card.EffectValue;
+        }
+
+        if (total <= 0) return;
+        Heal(target, ref hp, maxHp, total);
+        target?.PlayHealCardsPulse(TeammateCardType.HealOverTime);
+    }
+
+    private void Heal(CharacterOnGame target, ref float hp, int maxHp, int amount)
+    {
+        if (endGame || target == null || amount <= 0 || hp <= 0f || hp >= maxHp) return;
+
+        hp = Mathf.Min(maxHp, hp + amount);
+        if (target.m_Health != null)
+        {
+            target.m_Health.DOKill();
+            target.m_Health.DOFillAmount(hp / maxHp, 0.35f);
+        }
+        target.UpdateHealthText(hp, maxHp);
+        ShowHealText(target, amount);
+    }
+
+    private void ShowHealText(CharacterOnGame target, int amount)
+    {
+        Image avatar = target != null ? target.m_imgAvatar : null;
+        Canvas canvas = avatar != null && avatar.canvas != null ? avatar.canvas.rootCanvas : null;
+        if (canvas == null) return;
+
+        var layer = (RectTransform)canvas.transform;
+        Vector3 avatarCenterWorld = avatar.rectTransform.TransformPoint(avatar.rectTransform.rect.center);
+        Vector2 local = layer.InverseTransformPoint(avatarCenterWorld);
+
+        var label = new GameObject("HealAmount", typeof(RectTransform), typeof(TextMeshProUGUI))
+            .GetComponent<TextMeshProUGUI>();
+        label.rectTransform.SetParent(layer, false);
+        label.rectTransform.localPosition = local + new Vector2(-28f, 12f);
+        label.rectTransform.sizeDelta = new Vector2(84f, 42f);
+        if (target.m_txtHealth != null) label.font = target.m_txtHealth.font;
+        label.text = "+" + amount;
+        label.fontSize = 30f;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = new Color32(110, 255, 130, 255);
+        label.raycastTarget = false;
+        DOTween.Sequence().SetLink(label.gameObject)
+            .Append(label.rectTransform.DOLocalMoveY(label.rectTransform.localPosition.y + 24f, 0.5f))
+            .Insert(0.25f, label.DOFade(0f, 0.25f))
+            .OnComplete(() => Destroy(label.gameObject));
+    }
+    #endregion
 
     public void AttackFromBooster(int clearedItems, Vector3 boardPosition)
     {
@@ -1301,7 +1429,7 @@ public class GameController : MonoBehaviour
     private bool HasSupportCard(CharacterOnGame target)
     {
         if (target == null) return false;
-        if (target.HasEquippedCardType(TeammateCardType.Support)) return true;
+        if (target.HasEquippedCardType(TeammateCardType.Defender)) return true;
 
         BattleLoadout loadout = target == Player ? m_PlayerLoadout : m_EnemyLoadout;
         return loadout != null && loadout.GetTotalDamageReduction() > 0;

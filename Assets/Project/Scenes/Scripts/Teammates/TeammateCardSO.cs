@@ -21,8 +21,13 @@ namespace NTGH.Teammates
         [SerializeField] private Sprite m_avatar;
 
         [Header("Combat Effect")]
-        [Tooltip("Attack: +X bonus damage when attacking. Support: -Y incoming enemy damage.")]
+        [Tooltip("Attack: +X Công. Defender: giảm X sát thương mỗi đòn địch. " +
+                 "HealOnMatch: hồi tối thiểu X máu mỗi lần ăn ô. HealOverTime: hồi X máu mỗi chu kỳ.")]
         [SerializeField, Min(0)] private int m_effectValue = 10;
+        [Tooltip("HealOnMatch: hồi tối đa (ngẫu nhiên trong [effectValue, giá trị này]) mỗi lần ăn ô.")]
+        [SerializeField, Min(0)] private int m_effectValueMax;
+        [Tooltip("HealOverTime: số giây giữa hai lần hồi máu.")]
+        [SerializeField, Min(0.5f)] private float m_healIntervalSeconds = 5f;
 
         [Header("Shop / Unlock")]
         [SerializeField, Min(0)] private int m_priceGold = 300;
@@ -40,29 +45,45 @@ namespace NTGH.Teammates
         public string SkillDetail => m_skillDetail;
         public Sprite Avatar => m_avatar;
         public int EffectValue => Mathf.Max(0, m_effectValue);
+        /// <summary>Upper bound of the HealOnMatch roll (never below <see cref="EffectValue"/>).</summary>
+        public int EffectValueMax => Mathf.Max(EffectValue, m_effectValueMax);
+        public float HealIntervalSeconds => Mathf.Max(0.5f, m_healIntervalSeconds);
         public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
         public bool UnlockedByDefault => m_unlockedByDefault;
         public bool StoryOnly => m_storyOnly;
+        string HealRangeText => EffectValueMax > EffectValue ? $"{EffectValue}-{EffectValueMax}" : EffectValue.ToString();
 
         public string GetStatShortText()
         {
-            return m_cardType == TeammateCardType.Attack
-                ? $"+{EffectValue} Công"
-                : $"+{EffectValue} Thủ";
+            switch (m_cardType)
+            {
+                case TeammateCardType.Attack: return $"+{EffectValue} Công";
+                case TeammateCardType.HealOnMatch: return $"+{HealRangeText} Máu/lượt";
+                case TeammateCardType.HealOverTime: return $"+{EffectValue} Máu/{HealIntervalSeconds:0.#}s";
+                default: return $"+{EffectValue} Thủ";
+            }
         }
 
         public string GetEffectSummary()
         {
-            return m_cardType == TeammateCardType.Attack
-                ? $"Tăng +{EffectValue} Công"
-                : $"Giảm {EffectValue} sát thương mỗi đòn địch";
+            switch (m_cardType)
+            {
+                case TeammateCardType.Attack: return $"Tăng +{EffectValue} Công";
+                case TeammateCardType.HealOnMatch: return $"Hồi {HealRangeText} máu mỗi lần ăn ô";
+                case TeammateCardType.HealOverTime: return $"Hồi {EffectValue} máu mỗi {HealIntervalSeconds:0.#} giây";
+                default: return $"Giảm {EffectValue} sát thương mỗi đòn địch";
+            }
         }
 
         public string GetCardTypeDisplayName()
         {
-            return m_cardType == TeammateCardType.Attack
-                ? "TẤN CÔNG"
-                : "HỖ TRỢ / PHÒNG THỦ";
+            switch (m_cardType)
+            {
+                case TeammateCardType.Attack: return "TẤN CÔNG";
+                case TeammateCardType.HealOnMatch:
+                case TeammateCardType.HealOverTime: return "HỒI MÁU";
+                default: return "PHÒNG THỦ";
+            }
         }
 
         public string GetDetailText()
@@ -83,9 +104,17 @@ namespace NTGH.Teammates
                 return m_skillDetail;
             }
 
-            return m_cardType == TeammateCardType.Attack
-                ? $"Khi ra trận, bạn được cộng thêm +{EffectValue} Công. Mỗi lần ăn 3 ô gây sát thương bằng Công (ăn 4 ô ×1.5, ăn 5 ô ×2)."
-                : $"Khi ra trận ở hàng thủ, tự động che chắn và giảm {EffectValue} sát thương từ mỗi đòn tấn công của kẻ địch.";
+            switch (m_cardType)
+            {
+                case TeammateCardType.Attack:
+                    return $"Khi ra trận, bạn được cộng thêm +{EffectValue} Công. Mỗi lần ăn 3 ô gây sát thương bằng Công (ăn 4 ô ×1.5, ăn 5 ô ×2).";
+                case TeammateCardType.HealOnMatch:
+                    return $"Khi ra trận, mỗi lần bạn ăn ô sẽ được hồi ngẫu nhiên {HealRangeText} máu.";
+                case TeammateCardType.HealOverTime:
+                    return $"Khi ra trận, cứ mỗi {HealIntervalSeconds:0.#} giây bạn được hồi {EffectValue} máu.";
+                default:
+                    return $"Khi ra trận ở hàng thủ, tự động che chắn và giảm {EffectValue} sát thương từ mỗi đòn tấn công của kẻ địch.";
+            }
         }
 
         public string GetUnlockSourceText()

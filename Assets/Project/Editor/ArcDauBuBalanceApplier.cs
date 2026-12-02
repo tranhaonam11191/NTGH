@@ -22,7 +22,7 @@ namespace NTGH.EditorTools
         // card asset -> new effect value
         static readonly Dictionary<string, int> CardValues = new Dictionary<string, int>
         {
-            { "Card_ADung", 3 }, { "Card_HanHan", 3 }, { "Card_TieuDienHo", 4 }, { "Card_DieuDuong", 5 },
+            { "Card_ADung", 3 }, { "Card_HanHan", 1 }, { "Card_TieuDienHo", 4 }, { "Card_DieuDuong", 5 },
             { "Card_TranHaoNam", 2 }, { "Card_DaiThienNhi", 2 }, { "Card_ThaiTu", 3 }, { "Card_QuaDen", 3 },
         };
 
@@ -93,7 +93,8 @@ namespace NTGH.EditorTools
                 var so = new SerializedObject(card);
                 so.FindProperty("m_effectValue").intValue = kv.Value;
                 var skill = so.FindProperty("m_skillDetail");
-                if (skill != null && !string.IsNullOrEmpty(skill.stringValue))
+                // Heal cards keep their hand-written skill text (range / interval are not in this table).
+                if (skill != null && !string.IsNullOrEmpty(skill.stringValue) && !card.CardType.IsHeal())
                 {
                     string text = skill.stringValue;
                     text = card.CardType == TeammateCardType.Attack
