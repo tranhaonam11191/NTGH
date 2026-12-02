@@ -96,7 +96,6 @@ MonoBehaviour:
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
-  overridePlayerTeammates: 1
-  fixedPlayerTeammates:
-  - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
   lockedPlayerTeammates: []

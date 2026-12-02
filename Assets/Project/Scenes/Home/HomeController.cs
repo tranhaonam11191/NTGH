@@ -326,6 +326,11 @@ public class HomeController : MonoBehaviour
             while (!claimed) yield return null;
 
             User.data.teammate_intro_cards_claimed = true;
+            // Intro cards join the squad at once so they fight in the very next level.
+            for (int i = 0; i < cards.Count; i++)
+            {
+                User.data.TryEquipTeammate(cards[i].Id);
+            }
             User.data.EnsureTeammateDefaults(db);
             User.Save();
         }

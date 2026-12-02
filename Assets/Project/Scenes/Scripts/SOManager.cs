@@ -392,6 +392,14 @@ public class SOManager : MonoBehaviour
             return;
         }
 
+        // Squad onboarding (after Level 2): Home hands out the intro card and runs the squad tutorial first.
+        User.EnsureLoaded();
+        if (User.data != null && User.data.HasPendingTeammateOnboarding())
+        {
+            LoadHome();
+            return;
+        }
+
         User.RefreshHeartsAndSave();
         if (CurrentLevelRequiresHeart && User.data != null && !User.data.HasHeart())
         {

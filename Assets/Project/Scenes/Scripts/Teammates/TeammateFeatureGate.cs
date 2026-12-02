@@ -3,16 +3,18 @@ namespace NTGH.Teammates
     /// <summary>
     /// Story-first onboarding gate for the teammate system.
     /// - Squad (ĐỘI HÌNH) is hidden until the player beats level <see cref="SquadUnlockAfterLevelNumber"/>.
-    ///   At that moment the intro cards are granted on Home, followed by the squad tutorial.
+    ///   Winning that level always returns to Home (SOManager.ContinueAfterWin), where the intro cards are granted
+    ///   and auto-equipped, followed by the squad tutorial.
     /// - Buying / unlocking new cards in the squad popup stays hidden until <see cref="ShopUnlockAfterLevelNumber"/>.
     /// Levels before the squad unlock use the fixed support list authored on LevelData.
     /// </summary>
     public static class TeammateFeatureGate
     {
-        public const int SquadUnlockAfterLevelNumber = 3;
+        public const int SquadUnlockAfterLevelNumber = 2;
         public const int ShopUnlockAfterLevelNumber = 5;
 
-        public static readonly string[] IntroCardIds = { "tm_han_han", "tm_tran_hao_nam" };
+        /// <summary>Granted on Home right after the squad unlocks. Trần Hào Nam now comes from the Level 3 victory story.</summary>
+        public static readonly string[] IntroCardIds = { "tm_han_han" };
 
         public static bool IsSquadUnlocked
         {
