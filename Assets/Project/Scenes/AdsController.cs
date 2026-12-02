@@ -222,6 +222,17 @@ public class AdsController : MonoBehaviour
 
     #region BANNER
 
+    public static bool IsBannerUnlocked()
+    {
+        if (SOManager.instance != null)
+        {
+            return SOManager.instance.CurrentLevelNumber > 3;
+        }
+
+        User.EnsureLoaded();
+        return User.data != null && (User.data.level + 1) > 3;
+    }
+
     public void RequestBanner()
     {
         ShowBanner();
@@ -229,6 +240,12 @@ public class AdsController : MonoBehaviour
 
     public void ShowBanner()
     {
+        if (!IsBannerUnlocked())
+        {
+            HideBanner();
+            return;
+        }
+
         m_bannerShouldBeVisible = true;
         if (!m_initialized)
         {
