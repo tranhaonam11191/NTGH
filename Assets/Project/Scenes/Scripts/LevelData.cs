@@ -59,16 +59,18 @@ public class LevelData : ScriptableObject
              "Thẻ đang ở phe địch (thẻ hỗ trợ của địch hoặc linkedCard của boss) đã tự động bị khóa, không cần thêm vào đây.")]
     public List<NTGH.Teammates.TeammateCardSO> lockedPlayerTeammates = new List<NTGH.Teammates.TeammateCardSO>();
 
-    public enum TeammateLockReason { None, EnemySide, Absent }
+    public enum TeammateLockReason { None, EnemySide, Absent, PlayerCharacter }
 
     /// <summary>
-    /// Why the player cannot bring this card into the level: the character is on the enemy side
-    /// (enemy support card or the enemy boss itself), or absent per story. Cards are matched by Id,
+    /// Why the player cannot bring this card into the level: the character is the one the player controls
+    /// (defaultPlayer.linkedCard), is on the enemy side (enemy support card or the enemy boss itself), or absent per story. Cards are matched by Id,
     /// falling back to asset reference when Id is empty.
     /// </summary>
     public TeammateLockReason GetPlayerTeammateLock(NTGH.Teammates.TeammateCardSO card)
     {
         if (card == null) return TeammateLockReason.None;
+
+        if (defaultPlayer != null && SameCard(defaultPlayer.linkedCard, card)) return TeammateLockReason.PlayerCharacter;
 
         if (enemy != null)
         {
@@ -161,7 +163,9 @@ public class LevelData : ScriptableObject
 
             string detail = reason == TeammateLockReason.EnemySide
                 ? "cũng đang ở phe địch (thẻ hỗ trợ của địch hoặc linkedCard của boss)"
-                : "nằm trong lockedPlayerTeammates";
+                : reason == TeammateLockReason.PlayerCharacter
+                    ? "chính là nhân vật người chơi điều khiển (linkedCard của defaultPlayer)"
+                    : "nằm trong lockedPlayerTeammates";
             Debug.LogWarning(
                 $"[LevelData] '{name}' fixedPlayerTeammates[{i}] = '{card.DisplayName}' {detail}. Thẻ này sẽ bị bỏ khỏi phe người chơi khi vào trận.",
                 this);

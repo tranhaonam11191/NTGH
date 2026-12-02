@@ -19,7 +19,7 @@ MonoBehaviour:
     health: 110
     defence: 2
     isPlayer: 1
-  linkedCard: {fileID: 0}
+  linkedCard: {fileID: 11400000, guid: ce4b75d821ce44fdbc4e9042d8845490, type: 2}
   equippedWeaponId: 
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0

@@ -184,6 +184,8 @@ public class SOManager : MonoBehaviour
 
     void OnStoryIntroCompleted(LevelData level, IReadOnlyList<string> newlyUnlockedIds, Canvas callerCanvas)
     {
+        // Cards that cannot join this level (e.g. the character the player controls) are not offered pre-battle.
+        newlyUnlockedIds = FilterUsableInLevel(level, newlyUnlockedIds);
         if (newlyUnlockedIds != null && newlyUnlockedIds.Count > 0 && m_teammateDatabase != null
             && TeammateFeatureGate.IsSquadUnlocked && (level == null || !level.overridePlayerTeammates))
         {
@@ -197,6 +199,20 @@ public class SOManager : MonoBehaviour
         }
 
         LoadBattle(level);
+    }
+
+    IReadOnlyList<string> FilterUsableInLevel(LevelData level, IReadOnlyList<string> cardIds)
+    {
+        if (cardIds == null || level == null || m_teammateDatabase == null) return cardIds;
+
+        var result = new List<string>(cardIds.Count);
+        for (int i = 0; i < cardIds.Count; i++)
+        {
+            var card = m_teammateDatabase.GetCardById(cardIds[i]);
+            if (card != null && level.IsPlayerTeammateLocked(card)) continue;
+            result.Add(cardIds[i]);
+        }
+        return result;
     }
 
     void LoadBattle(LevelData level, bool openingPlayed = true)
@@ -290,8 +306,9 @@ public class SOManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Story levels can force a fixed support list (Lv1-2: none, Lv3: Hân Hân).
+    /// Story levels can force a fixed support list (Lv1-2: none).
     /// Before the squad feature unlocks the player never brings their own teammates.
+    /// Each card fights at most once per battle, and never as a support of the character the player controls.
     /// </summary>
     static void ApplyLevelTeammateRules(LevelData level, BattleLoadout loadout)
     {
@@ -311,11 +328,12 @@ public class SOManager : MonoBehaviour
             }
         }
 
+        loadout.RemoveDuplicateTeammates();
         RemoveLockedTeammates(level, loadout);
     }
 
     /// <summary>
-    /// A character can never fight on both sides of one level: cards that are on the enemy side
+    /// A character can never fight twice in one level: cards that are the player's own character, on the enemy side
     /// (or absent per story) are dropped from this battle only. The saved squad is left untouched,
     /// so the card returns automatically in later levels.
     /// </summary>

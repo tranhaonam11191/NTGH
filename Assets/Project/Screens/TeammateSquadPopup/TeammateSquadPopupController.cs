@@ -183,14 +183,25 @@ namespace NTGH.UI
 
         private static string GetLockLabel(LevelData.TeammateLockReason reason)
         {
-            return reason == LevelData.TeammateLockReason.EnemySide ? "PHE ĐỊCH" : "VẮNG MẶT";
+            switch (reason)
+            {
+                case LevelData.TeammateLockReason.EnemySide: return "PHE ĐỊCH";
+                case LevelData.TeammateLockReason.PlayerCharacter: return "ĐANG CHƠI";
+                default: return "VẮNG MẶT";
+            }
         }
 
         private static string GetLockNotice(TeammateCardSO card, LevelData.TeammateLockReason reason)
         {
-            return reason == LevelData.TeammateLockReason.EnemySide
-                ? $"{card.DisplayName} đang ở phe địch trong màn này, không thể ra trận cùng bạn."
-                : $"{card.DisplayName} vắng mặt trong màn này, không thể ra trận cùng bạn.";
+            switch (reason)
+            {
+                case LevelData.TeammateLockReason.EnemySide:
+                    return $"{card.DisplayName} đang ở phe địch trong màn này, không thể ra trận cùng bạn.";
+                case LevelData.TeammateLockReason.PlayerCharacter:
+                    return $"Bạn đang điều khiển {card.DisplayName} trong màn này, không thể mang thẻ này làm hỗ trợ.";
+                default:
+                    return $"{card.DisplayName} vắng mặt trong màn này, không thể ra trận cùng bạn.";
+            }
         }
 
         private void Awake()

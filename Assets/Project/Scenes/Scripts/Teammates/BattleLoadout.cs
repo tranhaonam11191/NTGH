@@ -65,6 +65,37 @@ namespace NTGH.Teammates
             return reduction;
         }
 
+        /// <summary>
+        /// A card can only fight once per battle: later copies of the same card (same asset or id) are cleared.
+        /// Returns true when something was removed.
+        /// </summary>
+        public bool RemoveDuplicateTeammates()
+        {
+            bool removed = false;
+            for (int i = 0; i < Teammates.Length; i++)
+            {
+                var card = Teammates[i];
+                if (card == null) continue;
+                for (int j = 0; j < i; j++)
+                {
+                    if (IsSameCard(Teammates[j], card))
+                    {
+                        Teammates[i] = null;
+                        removed = true;
+                        break;
+                    }
+                }
+            }
+            return removed;
+        }
+
+        static bool IsSameCard(TeammateCardSO a, TeammateCardSO b)
+        {
+            if (a == null || b == null) return false;
+            if (a == b) return true;
+            return !string.IsNullOrEmpty(a.Id) && a.Id == b.Id;
+        }
+
         public static BattleLoadout FromUserData(
             UserData userData,
             ItemCatalogSO weaponCatalog,
@@ -121,6 +152,7 @@ namespace NTGH.Teammates
                 }
             }
 
+            loadout.RemoveDuplicateTeammates();
             return loadout;
         }
 
@@ -181,6 +213,7 @@ namespace NTGH.Teammates
                 }
             }
 
+            loadout.RemoveDuplicateTeammates();
             return loadout;
         }
 
