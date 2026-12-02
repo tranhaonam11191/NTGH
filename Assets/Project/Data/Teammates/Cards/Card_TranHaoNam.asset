@@ -22,6 +22,10 @@ MonoBehaviour:
   m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, m\u1ED7i l\u01B0\u1EE3t t\u1EA5n c\xF4ng c\u1EE7a b\u1EA1n \u0111\u01B0\u1EE3c c\u1ED9ng th\xEAm +2 C\xF4ng tr\u1EF1c ti\u1EBFp, gi\xFAp \xE1p \u0111\u1EA3o \u0111\u1ED1i th\u1EE7 nhanh ch\xF3ng."
   m_avatar: {fileID: 21300000, guid: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d, type: 3}
   m_effectValue: 2
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
   m_priceGold: 0
   m_unlockedByDefault: 0
   m_storyOnly: 1
+  m_unlockWithCards:
+  - {fileID: 11400000, guid: f51e9ec24373b8f4995679cc39a72d36, type: 2}

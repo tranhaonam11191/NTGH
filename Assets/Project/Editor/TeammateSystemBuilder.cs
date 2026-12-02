@@ -193,18 +193,35 @@ namespace NTGH.Editor
                 new Color(0.20f, 0.80f, 0.96f, 1f));
             EditorUtility.SetDirty(supportTheme);
 
+            var cardTranHaoNam = CreateOrUpdateCard(
+                "Card_TranHaoNam", "tm_tran_hao_nam", "Trần Hạo Nam",
+                TeammateCardType.Attack,
+                "Assets/Project/Textures/Characters/TranHaoNam.png",
+                effectValue: 2, priceGold: 0, unlockedByDefault: true,
+                description: "Đại ca Đồng La Loan. Tăng mạnh sát thương mỗi đòn tấn công.",
+                title: "Đại Ca Đồng La Loan",
+                faction: "Hồng Hưng",
+                detail: "Trần Hạo Nam — biểu tượng nghĩa khí của khu Đồng La Loan. Nổi tiếng với phong thái trầm tĩnh, trọng tình huynh đệ nhưng ra tay cực kỳ quyết đoán khi đối mặt kẻ thù.",
+                skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +2 Công, giúp áp đảo đối thủ nhanh chóng.");
+
+            var cardHatTieu = CreateOrUpdateCard(
+                "Card_HatTieu", "tm_hat_tieu", "Hạt Tiêu",
+                TeammateCardType.HealOnMatch,
+                "Assets/Project/Textures/LevelTextures/hat_tieu.png",
+                effectValue: 1, priceGold: 0, unlockedByDefault: false,
+                description: "Bạn gái Trần Hạo Nam — lanh lợi, trọng nghĩa, luôn tiếp sức kịp lúc cho anh em.",
+                title: "Bóng Hồng Đồng La Loan",
+                faction: "Hồng Hưng",
+                detail: "Tô A Tế — người thương luôn sát cánh bên Trần Hạo Nam giữa sóng gió Đồng La Loan. Nhanh trí và trọng tình nghĩa, cô từng cùng Hạo Nam âm thầm che chở Đầu Bự và kịp thời ra mặt cứu Hân Hân thoát vây. Không ồn ào phô trương, Hạt Tiêu là hậu phương vững chãi khiến anh em yên tâm dốc sức.",
+                skillDetail: "Khi xuất trận, mỗi lần bạn ăn ô Hạt Tiêu tiếp sức và hồi ngẫu nhiên 1-3 máu cho bạn.",
+                effectValueMax: 3,
+                storyOnly: true);
+
+            EnsureCompanionUnlock(cardTranHaoNam, cardHatTieu);
+
             var cards = new List<TeammateCardSO>
             {
-                CreateOrUpdateCard(
-                    "Card_TranHaoNam", "tm_tran_hao_nam", "Trần Hạo Nam",
-                    TeammateCardType.Attack,
-                    "Assets/Project/Textures/Characters/TranHaoNam.png",
-                    effectValue: 2, priceGold: 0, unlockedByDefault: true,
-                    description: "Đại ca Đồng La Loan. Tăng mạnh sát thương mỗi đòn tấn công.",
-                    title: "Đại Ca Đồng La Loan",
-                    faction: "Hồng Hưng",
-                    detail: "Trần Hạo Nam — biểu tượng nghĩa khí của khu Đồng La Loan. Nổi tiếng với phong thái trầm tĩnh, trọng tình huynh đệ nhưng ra tay cực kỳ quyết đoán khi đối mặt kẻ thù.",
-                    skillDetail: "Khi xuất trận, mỗi lượt tấn công của bạn được cộng thêm +2 Công, giúp áp đảo đối thủ nhanh chóng."),
+                cardTranHaoNam,
                 CreateOrUpdateCard(
                     "Card_ADung", "tm_a_dung", "A Dũng",
                     TeammateCardType.Defender,
@@ -244,10 +261,22 @@ namespace NTGH.Editor
                     title: "Mãnh Tướng Đông Anh",
                     faction: "Đông Anh",
                     detail: "Nhân vật hung hãn khét tiếng giang hồ với lối đánh không khoan nhượng. Một khi Quạ Đen nhập cuộc, áp lực sát thương đè nặng lên đối thủ ở mọi lượt giao tranh.",
-                    skillDetail: "Khi xuất trận, Quạ Đen tung đòn kết liễu tàn bạo, cộng thêm +3 Công cho mỗi lượt tấn công.")
+                    skillDetail: "Khi xuất trận, Quạ Đen tung đòn kết liễu tàn bạo, cộng thêm +3 Công cho mỗi lượt tấn công."),
+                cardHatTieu
             };
 
             var database = GetOrCreateAsset<TeammateCardDatabaseSO>(DatabasePath);
+            if (database.Cards != null)
+            {
+                for (int i = 0; i < database.Cards.Count; i++)
+                {
+                    var existing = database.Cards[i];
+                    if (existing != null && !cards.Contains(existing))
+                    {
+                        cards.Add(existing);
+                    }
+                }
+            }
             database.Configure(attackTheme, supportTheme, cards);
             EditorUtility.SetDirty(database);
             return database;
@@ -266,13 +295,55 @@ namespace NTGH.Editor
             string title = null,
             string faction = null,
             string detail = null,
-            string skillDetail = null)
+            string skillDetail = null,
+            int effectValueMax = 0,
+            bool? storyOnly = null)
         {
+            EnsureSpriteImport(avatarPath);
             var card = GetOrCreateAsset<TeammateCardSO>($"{CardsFolder}/{assetName}.asset");
             var avatar = AssetDatabase.LoadAssetAtPath<Sprite>(avatarPath);
             card.Configure(id, displayName, cardType, avatar, effectValue, priceGold, unlockedByDefault, description, title, faction, detail, skillDetail);
+
+            if (effectValueMax > 0 || storyOnly.HasValue)
+            {
+                var so = new SerializedObject(card);
+                if (effectValueMax > 0)
+                {
+                    var maxProp = so.FindProperty("m_effectValueMax");
+                    if (maxProp != null) maxProp.intValue = effectValueMax;
+                }
+                if (storyOnly.HasValue)
+                {
+                    var storyProp = so.FindProperty("m_storyOnly");
+                    if (storyProp != null) storyProp.boolValue = storyOnly.Value;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+
             EditorUtility.SetDirty(card);
             return card;
+        }
+
+        private static void EnsureCompanionUnlock(TeammateCardSO primaryCard, TeammateCardSO companionCard)
+        {
+            if (primaryCard == null || companionCard == null) return;
+            var so = new SerializedObject(primaryCard);
+            var listProp = so.FindProperty("m_unlockWithCards");
+            if (listProp == null || !listProp.isArray) return;
+
+            for (int i = 0; i < listProp.arraySize; i++)
+            {
+                if (listProp.GetArrayElementAtIndex(i).objectReferenceValue == companionCard)
+                {
+                    return;
+                }
+            }
+
+            int idx = listProp.arraySize;
+            listProp.InsertArrayElementAtIndex(idx);
+            listProp.GetArrayElementAtIndex(idx).objectReferenceValue = companionCard;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(primaryCard);
         }
 
         private static void PopulateSampleEnemyData(TeammateCardDatabaseSO database)
