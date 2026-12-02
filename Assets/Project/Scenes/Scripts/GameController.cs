@@ -445,6 +445,44 @@ public class GameController : MonoBehaviour
         m_DebugPopupOpenCount = Mathf.Max(0, m_DebugPopupOpenCount - 1);
     }
 
+    public bool CanDebugForceResult => Data != null && !endGame;
+
+    /// <summary>
+    /// Debug only: ends the battle immediately as a win or a loss, following the same
+    /// path as a killing blow so rewards, level advance and result popups behave normally.
+    /// </summary>
+    public bool DebugForceResult(bool win)
+    {
+        if (!CanDebugForceResult)
+            return false;
+
+        CharacterOnGame target = win ? Enemy : Player;
+        int maxHp = win ? m_EnemyMaxHp : m_PlayerMaxHp;
+        if (win) m_EnemyHp = 0f;
+        else m_PlayerHp = 0f;
+
+        if (target != null)
+        {
+            if (target.m_Health != null)
+            {
+                target.m_Health.DOKill();
+                target.m_Health.fillAmount = 0f;
+            }
+            target.UpdateHealthText(0f, maxHp);
+        }
+
+        endGame = true;
+        m_Result = win ? resultType.win : resultType.lose;
+        if (win)
+        {
+            User.ClearPendingBattleHeartAndSave();
+            SOManager.instance?.AdvanceAfterWin(Data);
+            QueueConversations(ConversationTrigger.Victory);
+        }
+        QueueConversations(ConversationTrigger.End);
+        return true;
+    }
+
     public void OnClickSettings()
     {
         if (Data == null || endGame || m_ShowingStory || m_SettingsPopupOpenCount > 0)

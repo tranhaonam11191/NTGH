@@ -49,9 +49,4 @@ public class DebugButton : MonoBehaviour
             callerCanvas: callerCanvas);
 #endif
     }
-
-    public void SetEditorReferences(GameObject debugButtonObject)
-    {
-        m_DebugButton = debugButtonObject;
-    }
 }

@@ -7,7 +7,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Debug screen controller (modeled after CoffeeMania's DebugController, adapted for NTGH SS.UI).
-/// Provides quick actions for +Gold, +Heart (max 5), and jumping to a level resolved from ArcsData.
+/// Provides quick actions for +Gold, +Heart (max 5), jumping to a level resolved from ArcsData,
+/// and forcing the current battle to Win / Lose.
 /// </summary>
 [DisallowMultipleComponent]
 public class DebugController : MonoBehaviour, IKeyBack
@@ -31,6 +32,10 @@ public class DebugController : MonoBehaviour, IKeyBack
     [SerializeField] private TextMeshProUGUI m_CurrentLevelText;
     [SerializeField] private TMP_InputField m_LevelInputField;
     [SerializeField] private Button m_GoToLevelButton;
+
+    [Header("Battle (Win / Lose)")]
+    [SerializeField] private Button m_WinButton;
+    [SerializeField] private Button m_LoseButton;
 
     [Header("Feedback")]
     [SerializeField] private TextMeshProUGUI m_StatusText;
@@ -73,6 +78,12 @@ public class DebugController : MonoBehaviour, IKeyBack
 
         if (m_LevelInputField != null)
             m_LevelInputField.onValueChanged.AddListener(OnInputLevel);
+
+        if (m_WinButton != null)
+            m_WinButton.onClick.AddListener(OnWinButtonTap);
+
+        if (m_LoseButton != null)
+            m_LoseButton.onClick.AddListener(OnLoseButtonTap);
     }
 
     private void OnEnable()
@@ -113,6 +124,12 @@ public class DebugController : MonoBehaviour, IKeyBack
         if (m_LevelInputField != null)
             m_LevelInputField.onValueChanged.RemoveListener(OnInputLevel);
 
+        if (m_WinButton != null)
+            m_WinButton.onClick.RemoveListener(OnWinButtonTap);
+
+        if (m_LoseButton != null)
+            m_LoseButton.onClick.RemoveListener(OnLoseButtonTap);
+
         NotifyClosedOnce();
     }
 
@@ -148,6 +165,18 @@ public class DebugController : MonoBehaviour, IKeyBack
         }
 
         RefreshLevelInfo();
+        RefreshBattleButtons();
+    }
+
+    private void RefreshBattleButtons()
+    {
+        bool canForce = GameController.instance != null && GameController.instance.CanDebugForceResult;
+
+        if (m_WinButton != null)
+            m_WinButton.interactable = canForce;
+
+        if (m_LoseButton != null)
+            m_LoseButton.interactable = canForce;
     }
 
     private void RefreshLevelInfo()
@@ -271,6 +300,38 @@ public class DebugController : MonoBehaviour, IKeyBack
         SOManager.instance.ForceLoadLevel(flatIndex);
     }
 
+    public void OnWinButtonTap()
+    {
+        ForceBattleResult(win: true);
+    }
+
+    public void OnLoseButtonTap()
+    {
+        ForceBattleResult(win: false);
+    }
+
+    private void ForceBattleResult(bool win)
+    {
+        if (m_isClosing)
+            return;
+
+        PlayClickSfx();
+
+        GameController gc = GameController.instance;
+        if (gc == null || !gc.CanDebugForceResult)
+        {
+            SetStatus("Chỉ dùng được khi đang trong trận!", isError: true);
+            RefreshBattleButtons();
+            return;
+        }
+
+        // Close first so the debug block is released before the result popup opens.
+        m_isClosing = true;
+        IsDebugOpened = false;
+        Core.Close(this, NotifyClosedOnce);
+        gc.DebugForceResult(win);
+    }
+
     public void OnKeyBack()
     {
         OnClickClose();
@@ -313,29 +374,5 @@ public class DebugController : MonoBehaviour, IKeyBack
     {
         if (SOManager.instance != null)
             SOManager.instance.PlayAudio("Click2");
-    }
-
-    public void SetEditorReferences(
-        TextMeshProUGUI titleText,
-        Button closeButton,
-        TextMeshProUGUI goldText,
-        Button addGoldButton,
-        TextMeshProUGUI heartText,
-        Button addHeartButton,
-        TextMeshProUGUI currentLevelText,
-        TMP_InputField levelInputField,
-        Button goToLevelButton,
-        TextMeshProUGUI statusText)
-    {
-        m_TitleText = titleText;
-        m_CloseButton = closeButton;
-        m_GoldText = goldText;
-        m_AddGoldButton = addGoldButton;
-        m_HeartText = heartText;
-        m_AddHeartButton = addHeartButton;
-        m_CurrentLevelText = currentLevelText;
-        m_LevelInputField = levelInputField;
-        m_GoToLevelButton = goToLevelButton;
-        m_StatusText = statusText;
     }
 }
