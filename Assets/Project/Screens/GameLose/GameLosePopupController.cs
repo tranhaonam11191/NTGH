@@ -130,7 +130,8 @@ namespace NTGH.UI
 
             PlayClickSfx();
             User.RefreshHeartsAndSave();
-            if (User.data != null && !User.data.HasHeart())
+            bool requiresHeart = SOManager.instance == null || SOManager.instance.CurrentLevelRequiresHeart;
+            if (requiresHeart && User.data != null && !User.data.HasHeart())
             {
                 BuyHeartPopupController.Open(callerCanvas: GetComponentInParent<Canvas>());
                 return;

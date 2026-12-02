@@ -16,10 +16,20 @@ public class SOManager : MonoBehaviour
     bool m_Loading;
 
     public ArcsData ArcsData => m_ArcsData;
-    public LevelData CurrentLevelData => m_Levels == null || m_Levels.Count == 0 ? null : m_Levels[m_LevelIndex];
+    public LevelData CurrentLevelData => m_Levels == null || m_LevelIndex < 0 || m_LevelIndex >= m_Levels.Count ? null : m_Levels[m_LevelIndex];
     public int CurrentLevelIndex => m_LevelIndex;
     public int CurrentLevelNumber => m_LevelIndex + 1;
     public int TotalLevels => m_Levels != null ? m_Levels.Count : 0;
+
+    /// <summary>True once every authored level has been beaten (the save stays at TotalLevels, no wrap-around).</summary>
+    public bool IsCampaignCompleted => m_Levels != null && m_Levels.Count > 0 && m_LevelIndex >= m_Levels.Count;
+
+    /// <summary>Level 1 never reserves or consumes hearts.</summary>
+    public static bool IsHeartFreeLevel(int levelNumber) => levelNumber == 1;
+    public bool CurrentLevelRequiresHeart => !IsHeartFreeLevel(CurrentLevelNumber);
+
+    // Set when a story video is played between two battles; the video then continues to the battle instead of Home.
+    bool m_ContinueToBattleAfterVideo;
 
     [SerializeField] CreateItemReward[] itemRewards;
 
@@ -50,10 +60,20 @@ public class SOManager : MonoBehaviour
         {
             User.Save();
         }
+        if (User.data != null && User.data.EnsureCampaignDefaults())
+        {
+            User.Save();
+        }
         MigrateLegacyWeapons();
         m_Levels = m_ArcsData != null ? m_ArcsData.GetOrderedLevels() : new List<LevelData>();
-        if (m_Levels.Count > 0)
-            m_LevelIndex = Mathf.Max(0, User.data.level) % m_Levels.Count;
+        SyncLevelIndexFromSave();
+    }
+
+    /// <summary>Index range is [0, TotalLevels]; TotalLevels means the campaign is completed.</summary>
+    void SyncLevelIndexFromSave()
+    {
+        if (m_Levels == null || m_Levels.Count == 0 || User.data == null) return;
+        m_LevelIndex = Mathf.Clamp(User.data.level, 0, m_Levels.Count);
     }
 
     void MigrateLegacyWeapons()
@@ -74,11 +94,16 @@ public class SOManager : MonoBehaviour
 
     public void PlayCurrentLevel(Canvas callerCanvas = null)
     {
-        var level = CurrentLevelData;
         if (m_Loading) return;
+        if (IsCampaignCompleted)
+        {
+            ShowComingSoon(callerCanvas);
+            return;
+        }
 
+        var level = CurrentLevelData;
         User.RefreshHeartsAndSave();
-        if (User.data != null && !User.data.HasHeart())
+        if (CurrentLevelRequiresHeart && User.data != null && !User.data.HasHeart())
         {
             BuyHeartPopupController.Open(callerCanvas: callerCanvas);
             return;
@@ -193,14 +218,8 @@ public class SOManager : MonoBehaviour
         if (m_Loading) return;
 
         User.EnsureLoaded();
-        if (m_Levels != null && m_Levels.Count > 0)
-        {
-            m_LevelIndex = 0;
-            if (User.data != null)
-            {
-                User.data.level = 0;
-            }
-        }
+        // FTUE only runs while Level 1 is not cleared, so the save already points at index 0.
+        m_LevelIndex = 0;
 
         var level = CurrentLevelData;
         if (level == null || !level.HasCombatants)
@@ -324,15 +343,145 @@ public class SOManager : MonoBehaviour
         if (completed == null || completed != CurrentLevelData) return;
         User.EnsureLoaded();
         int completedLevelNumber = m_LevelIndex + 1;
-        if (completedLevelNumber >= 1)
+        if (completedLevelNumber == 1)
         {
             User.data.ftue_level1_completed = true;
         }
-        m_LevelIndex = (m_LevelIndex + 1) % m_Levels.Count;
+        // No wrap-around: after the last level the index stays at TotalLevels (campaign completed).
+        m_LevelIndex = Mathf.Min(m_LevelIndex + 1, m_Levels.Count);
         User.data.level = m_LevelIndex;
         User.data.OnTeammateLevelCompleted(completedLevelNumber);
+        if (User.data.HasReplayCaughtUp())
+        {
+            // The replay reached the main run's progress: it becomes the main run.
+            User.DiscardMainRunSnapshot();
+        }
         User.Save();
     }
+
+    /// <summary>
+    /// "Next" on the win popup: play the next level's pending story video first (then the battle),
+    /// show Coming Soon after the last level, otherwise go straight to the next battle.
+    /// </summary>
+    public void ContinueAfterWin(Canvas callerCanvas = null)
+    {
+        if (m_Loading) return;
+        Core.Init();
+
+        if (IsCampaignCompleted)
+        {
+            ShowComingSoon(callerCanvas);
+            return;
+        }
+
+        User.RefreshHeartsAndSave();
+        if (CurrentLevelRequiresHeart && User.data != null && !User.data.HasHeart())
+        {
+            // Home owns the buy-heart flow and keeps a Play button; the battle scene has no UI left after the win popup.
+            LoadHome();
+            return;
+        }
+
+        if (TryPlayPendingStoryVideo(continueToBattle: true))
+        {
+            return;
+        }
+
+        PlayCurrentLevel(callerCanvas);
+    }
+
+    /// <summary>Called by StoryVideoController when the video ends.</summary>
+    public static void OnStoryVideoFinished()
+    {
+        if (instance != null && instance.m_ContinueToBattleAfterVideo)
+        {
+            instance.m_ContinueToBattleAfterVideo = false;
+            Core.Init();
+            User.RefreshHeartsAndSave();
+            bool canPlay = !instance.CurrentLevelRequiresHeart || User.data == null || User.data.HasHeart();
+            if (canPlay && !instance.IsCampaignCompleted)
+            {
+                instance.PlayCurrentLevel();
+                return;
+            }
+        }
+
+        LoadHome();
+    }
+
+    #region Campaign completion / replay
+
+    public void ShowComingSoon(Canvas callerCanvas = null)
+    {
+        Core.Init();
+        bool inHome = HomeController.instance != null && HomeController.instance.isActiveAndEnabled;
+        NeonDialogPopupController.ShowConfirm(
+            "Sắp ra mắt",
+            "Bạn đã hoàn thành toàn bộ cốt truyện hiện có!\n" +
+            "Chương mới đang được phát triển, hãy đón chờ bản cập nhật tiếp theo.\n\n" +
+            "Bạn có muốn chơi lại từ đầu? Tiến độ hiện tại được giữ lại, khi có chương mới bạn có thể quay về chơi tiếp.",
+            onYes: StartReplayFromBeginning,
+            onNo: inHome ? (System.Action)null : LoadHome,
+            yesLabel: "Chơi lại",
+            noLabel: inHome ? "Đóng" : "Về nhà",
+            callerCanvas: callerCanvas);
+    }
+
+    void StartReplayFromBeginning()
+    {
+        User.StartReplayFromBeginning();
+        SyncLevelIndexFromSave();
+        LoadHome();
+    }
+
+    /// <summary>
+    /// While replaying: if an update added levels past the main run, offer to continue the latest story
+    /// from the main-run snapshot. Returns true when the prompt was shown.
+    /// </summary>
+    public bool TryPromptContinueLatestStory(Canvas callerCanvas = null)
+    {
+        User.EnsureLoaded();
+        var data = User.data;
+        if (data == null || !data.replay_active || !User.HasMainRunSnapshot) return false;
+
+        int total = TotalLevels;
+        if (total <= data.replay_main_level || data.replay_prompt_dismissed_total == total) return false;
+
+        Core.Init();
+        NeonDialogPopupController.ShowConfirm(
+            "Cốt truyện mới",
+            $"Đã có chương mới! Bạn có muốn tiếp tục cốt truyện từ lần chơi trước (Màn {data.replay_main_level + 1})?\n\n" +
+            "<color=#FF5A5A>Lưu ý: toàn bộ dữ liệu của lần chơi lại (tiến độ, vàng, vật phẩm, đồng đội... nhận được từ khi chơi lại) " +
+            "sẽ bị mất và không thể khôi phục.</color>",
+            onYes: ContinueLatestStory,
+            onNo: () =>
+            {
+                User.EnsureLoaded();
+                if (User.data != null)
+                {
+                    User.data.replay_prompt_dismissed_total = total;
+                    User.Save();
+                }
+            },
+            yesLabel: "Chơi tiếp",
+            noLabel: "Để sau",
+            callerCanvas: callerCanvas);
+        return true;
+    }
+
+    void ContinueLatestStory()
+    {
+        if (!User.RestoreMainRun())
+        {
+            Debug.LogWarning("[SOManager] Main-run snapshot missing; staying on the replay.", this);
+            return;
+        }
+
+        SyncLevelIndexFromSave();
+        LoadHome();
+    }
+
+    #endregion
 
     public static void LoadHome()
     {
@@ -360,11 +509,12 @@ public class SOManager : MonoBehaviour
     private bool TryPlayPendingStoryVideoBeforeHome()
     {
         User.EnsureLoaded();
-        if (m_Levels != null && m_Levels.Count > 0 && User.data != null)
-        {
-            m_LevelIndex = Mathf.Max(0, User.data.level) % m_Levels.Count;
-        }
+        SyncLevelIndexFromSave();
+        return TryPlayPendingStoryVideo(continueToBattle: false);
+    }
 
+    private bool TryPlayPendingStoryVideo(bool continueToBattle)
+    {
         var level = CurrentLevelData;
         if (level == null || !level.HasStoryVideo || User.data == null)
         {
@@ -377,6 +527,7 @@ public class SOManager : MonoBehaviour
             return false;
         }
 
+        m_ContinueToBattleAfterVideo = continueToBattle;
         Core.Load<StoryVideoController>(StoryVideoController.SCENE_NAME, onSceneLoaded: controller =>
         {
             if (controller != null)

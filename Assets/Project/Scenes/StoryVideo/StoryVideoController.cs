@@ -454,12 +454,12 @@ public class StoryVideoController : MonoBehaviour
         {
             m_videoFadeTween = m_rawImage.DOFade(0f, 0.15f).SetUpdate(true).OnComplete(() =>
             {
-                SOManager.LoadHome();
+                SOManager.OnStoryVideoFinished();
             });
         }
         else
         {
-            SOManager.LoadHome();
+            SOManager.OnStoryVideoFinished();
         }
     }
 

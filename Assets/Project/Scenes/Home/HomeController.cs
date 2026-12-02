@@ -51,6 +51,11 @@ public class HomeController : MonoBehaviour
         {
             StartCoroutine(RunTeammateOnboarding());
         }
+        else if (SOManager.instance != null)
+        {
+            // Replaying from the beginning while an update added new story: offer to continue the main run.
+            SOManager.instance.TryPromptContinueLatestStory(GetComponentInChildren<Canvas>());
+        }
 
         AdsController.EnsureInstance().ShowBanner();
     }
@@ -82,8 +87,15 @@ public class HomeController : MonoBehaviour
     }
     public void onCLickPlay()
     {
+        if (SOManager.instance != null && SOManager.instance.IsCampaignCompleted)
+        {
+            SOManager.instance.ShowComingSoon(GetComponentInChildren<Canvas>());
+            return;
+        }
+
         User.RefreshHeartsAndSave();
-        if (User.data != null && !User.data.HasHeart())
+        bool requiresHeart = SOManager.instance == null || SOManager.instance.CurrentLevelRequiresHeart;
+        if (requiresHeart && User.data != null && !User.data.HasHeart())
         {
             BuyHeartPopupController.Open(
                 onHeartsUpdated: SetData,

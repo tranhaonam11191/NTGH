@@ -488,7 +488,7 @@ public class GameController : MonoBehaviour
 
     public void OnClickSettings()
     {
-        if (m_BattleLevelNumber <= 1 || Data == null || endGame || m_ShowingStory || m_SettingsPopupOpenCount > 0)
+        if (m_IsFtueBattle || Data == null || endGame || m_ShowingStory || m_SettingsPopupOpenCount > 0)
             return;
 
         if (SOManager.instance != null)
@@ -546,7 +546,7 @@ public class GameController : MonoBehaviour
         GameObject settingsBtn = ResolveSettingsButton();
         if (settingsBtn != null)
         {
-            settingsBtn.SetActive(m_BattleLevelNumber > 1);
+            settingsBtn.SetActive(!m_IsFtueBattle);
         }
     }
 
@@ -560,7 +560,10 @@ public class GameController : MonoBehaviour
         canClick = false;
         moving = false;
 
-        User.CommitPendingBattleHeartAndSave(1);
+        if (m_IsHeartFreeBattle)
+            User.ClearPendingBattleHeartAndSave();
+        else
+            User.CommitPendingBattleHeartAndSave(1);
 
         GetGameHeartDisplay()?.RefreshFromUserData();
         SOManager.LoadHome();
@@ -584,9 +587,14 @@ public class GameController : MonoBehaviour
         }
         Data = level;
         m_BattleLevelNumber = SOManager.instance != null ? SOManager.instance.CurrentLevelNumber : 1;
+        User.EnsureLoaded();
+        // Captured at start: winning Level 1 sets the FTUE flag mid-battle.
+        m_IsFtueBattle = User.data != null && !User.data.HasCompletedLevel1();
+        m_IsHeartFreeBattle = SOManager.IsHeartFreeLevel(m_BattleLevelNumber);
         RefreshSettingsButtonVisibility();
         AdsController.EnsureInstance().ShowBanner();
-        User.BeginBattleHeartReservationAndSave();
+        if (!m_IsHeartFreeBattle)
+            User.BeginBattleHeartReservationAndSave();
         m_PlayerLoadout = playerLoadout ?? (SOManager.instance != null ? SOManager.instance.BuildPlayerBattleLoadout() : new BattleLoadout());
         m_EnemyLoadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(Data.enemy) : new BattleLoadout();
 
@@ -717,10 +725,8 @@ public class GameController : MonoBehaviour
                 NTGH.Economy.CurrencyConfig.RuleIds.BattleWinBase,
                 m_winRewardGold);
             bool shouldShowInterstitial = m_BattleLevelNumber >= 4;
-            bool continueDirectlyToNextLevel = m_BattleLevelNumber == 1;
-            Action onContinueAfterWin = continueDirectlyToNextLevel
-                ? (Action)(() => SOManager.instance?.PlayCurrentLevel())
-                : SOManager.LoadHome;
+            // Every win continues to the next level (pending story video first, Coming Soon after the last level).
+            Action onContinueAfterWin = () => SOManager.instance?.ContinueAfterWin(battleCanvas);
             GameWinPopupController.Open(
                 winReward,
                 onNext: () =>
@@ -800,12 +806,15 @@ public class GameController : MonoBehaviour
                 }
             }
 
-            User.data.CommitPendingBattleHeartAndConsume(1);
+            if (m_IsHeartFreeBattle)
+                User.data.ClearPendingBattleHeart();
+            else
+                User.data.CommitPendingBattleHeartAndConsume(1);
             User.Save();
         }
 
         Canvas battleCanvas = GetBattleCanvas();
-        bool allowHome = m_BattleLevelNumber > 1 && (User.data == null || User.data.HasCompletedLevel1());
+        bool allowHome = !m_IsFtueBattle;
         GameLosePopupController.Open(
             deducted,
             onRetry: () => SOManager.instance?.PlayCurrentLevel(battleCanvas),
@@ -1259,6 +1268,8 @@ public class GameController : MonoBehaviour
 
     bool endGame;
     int m_BattleLevelNumber = 1;
+    bool m_IsFtueBattle;
+    bool m_IsHeartFreeBattle;
 
     #region PlayerAction
     public void AttackWithMatch(int clearedItems, Vector3 boardPosition)
