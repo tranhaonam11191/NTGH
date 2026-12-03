@@ -15,15 +15,15 @@ namespace NTGH.Editor
     public static class BattleResultPopupsBuilder
     {
         private const string FontPath = "Assets/Project/Font/NotoSans/NotoSans-Bold SDF.asset";
-        private const string PanelFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_panel_fill.png";
-        private const string BorderOuterPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_outer.png";
-        private const string BorderInnerPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_inner.png";
-        private const string CircleFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_circle_fill.png";
-        private const string CircleBorderPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_circle_border.png";
-        private const string CloseIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_close.png";
-        private const string AdIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_ad.png";
-        private const string DollarIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_dollar.png";
-        private const string GoldCoinPath = "Assets/Project/Textures/icon_gold_coin.png";
+        private const string PanelFillPath = "Assets/Project/Textures/UI/Common/ui_neon_panel_fill.png";
+        private const string BorderOuterPath = "Assets/Project/Textures/UI/Common/ui_neon_border_outer.png";
+        private const string BorderInnerPath = "Assets/Project/Textures/UI/Common/ui_neon_border_inner.png";
+        private const string CircleFillPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_fill.png";
+        private const string CircleBorderPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_border.png";
+        private const string CloseIconPath = "Assets/Project/Textures/UI/Common/icon_neon_close.png";
+        private const string AdIconPath = "Assets/Project/Textures/UI/Common/icon_neon_ad.png";
+        private const string DollarIconPath = "Assets/Project/Textures/UI/Common/icon_neon_dollar.png";
+        private const string GoldCoinPath = "Assets/Project/Textures/UI/Common/icon_gold_coin.png";
         private const string CurrencyPrefabPath = "Assets/Project/Prefabs/UI/CurrencyDisplay.prefab";
 
         private const string LoseWarningFolder = "Assets/Project/Screens/LoseWarning";

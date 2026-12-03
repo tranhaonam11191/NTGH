@@ -11,9 +11,9 @@ namespace NTGH.Editor
         private const string GameScenePath = "Assets/Project/Scenes/Game.unity";
         private const string FontPath = "Assets/Project/Font/NotoSans/NotoSans-Bold SDF.asset";
 
-        private const string PanelFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_panel_fill.png";
-        private const string BorderOuterPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_outer.png";
-        private const string BorderInnerPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_inner.png";
+        private const string PanelFillPath = "Assets/Project/Textures/UI/Common/ui_neon_panel_fill.png";
+        private const string BorderOuterPath = "Assets/Project/Textures/UI/Common/ui_neon_border_outer.png";
+        private const string BorderInnerPath = "Assets/Project/Textures/UI/Common/ui_neon_border_inner.png";
 
         // Canvas reference resolution is 720 x 1600 (scale 0.01 => 7.2 x 16.0 world units).
         private const float AdBannerHeightPx = 120f;
@@ -118,7 +118,7 @@ namespace NTGH.Editor
             var knifeChild = weaponRoot.Find("Knife (1)");
             if (knifeChild != null)
             {
-                AssignSprite(knifeChild, "Assets/Project/Scenes/Sprites/Katana.png");
+                AssignSprite(knifeChild, "Assets/Project/Textures/UI/Weapons/Katana.png");
                 knifeChild.gameObject.SetActive(false);
             }
         }
@@ -242,10 +242,10 @@ namespace NTGH.Editor
             string[] btnNames = { "BtnSkill1_Molotov", "BtnSkill2_Knuckles", "BtnSkill3_Syringe", "BtnSkill4_Grenade" };
             string[] btnSprites =
             {
-                "Assets/Project/Textures/skill_molotov.png",
-                "Assets/Project/Textures/skill_knuckles.png",
-                "Assets/Project/Textures/skill_syringe.png",
-                "Assets/Project/Textures/skill_grenade.png"
+                "Assets/Project/Textures/UI/Battle/skill_molotov.png",
+                "Assets/Project/Textures/UI/Battle/skill_knuckles.png",
+                "Assets/Project/Textures/UI/Battle/skill_syringe.png",
+                "Assets/Project/Textures/UI/Battle/skill_grenade.png"
             };
             string[] badgeCounts = { "x2", "x3", "x4", "x2" };
 
@@ -259,7 +259,7 @@ namespace NTGH.Editor
                     slot.pivot = new Vector2(0.5f, 0.5f);
                     slot.anchoredPosition = new Vector2(boosterXs[i], 0f);
                     slot.sizeDelta = new Vector2(106f, 106f);
-                    AssignSprite(slot, "Assets/Project/Textures/booster_slot.png");
+                    AssignSprite(slot, "Assets/Project/Textures/UI/Battle/booster_slot.png");
                 }
 
                 var btn = footer.Find(btnNames[i]) as RectTransform;
@@ -280,7 +280,7 @@ namespace NTGH.Editor
                         badge.pivot = new Vector2(0.5f, 0.5f);
                         badge.anchoredPosition = new Vector2(-6f, -6f);
                         badge.sizeDelta = new Vector2(36f, 36f);
-                        AssignSprite(badge, "Assets/Project/Textures/badge_count_bg.png");
+                        AssignSprite(badge, "Assets/Project/Textures/UI/Common/badge_count_bg.png");
                         var countTmp = badge.GetComponentInChildren<TextMeshProUGUI>();
                         if (countTmp != null)
                         {

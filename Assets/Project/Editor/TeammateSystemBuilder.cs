@@ -14,13 +14,13 @@ namespace NTGH.Editor
     public static class TeammateSystemBuilder
     {
         private const string FontPath = "Assets/Project/Font/NotoSans/NotoSans-Bold SDF.asset";
-        private const string PanelFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_panel_fill.png";
-        private const string BorderOuterPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_outer.png";
-        private const string BorderInnerPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_inner.png";
-        private const string CloseIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_close.png";
+        private const string PanelFillPath = "Assets/Project/Textures/UI/Common/ui_neon_panel_fill.png";
+        private const string BorderOuterPath = "Assets/Project/Textures/UI/Common/ui_neon_border_outer.png";
+        private const string BorderInnerPath = "Assets/Project/Textures/UI/Common/ui_neon_border_inner.png";
+        private const string CloseIconPath = "Assets/Project/Textures/UI/Common/icon_neon_close.png";
 
-        private const string AttackFramePath = "Assets/Project/Sprites/UI/TeammateCards/card_frame_attack.png";
-        private const string SupportFramePath = "Assets/Project/Sprites/UI/TeammateCards/card_frame_support.png";
+        private const string AttackFramePath = "Assets/Project/Textures/UI/TeammateCards/card_frame_attack.png";
+        private const string SupportFramePath = "Assets/Project/Textures/UI/TeammateCards/card_frame_support.png";
 
         private const string DataRoot = "Assets/Project/Data/Teammates";
         private const string ThemesFolder = DataRoot + "/CardThemes";

@@ -17,13 +17,13 @@ namespace NTGH.Editor
     public static class SettingsPopupBuilder
     {
         private const string FontPath = "Assets/Project/Font/NotoSans/NotoSans-Bold SDF.asset";
-        private const string PanelFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_panel_fill.png";
-        private const string BorderOuterPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_outer.png";
-        private const string BorderInnerPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_border_inner.png";
-        private const string CircleFillPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_circle_fill.png";
-        private const string CircleBorderPath = "Assets/Project/Sprites/UI/Neon90s/ui_neon_circle_border.png";
-        private const string CloseIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_close.png";
-        private const string SettingsIconPath = "Assets/Project/Sprites/UI/Neon90s/icon_neon_settings.png";
+        private const string PanelFillPath = "Assets/Project/Textures/UI/Common/ui_neon_panel_fill.png";
+        private const string BorderOuterPath = "Assets/Project/Textures/UI/Common/ui_neon_border_outer.png";
+        private const string BorderInnerPath = "Assets/Project/Textures/UI/Common/ui_neon_border_inner.png";
+        private const string CircleFillPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_fill.png";
+        private const string CircleBorderPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_border.png";
+        private const string CloseIconPath = "Assets/Project/Textures/UI/Common/icon_neon_close.png";
+        private const string SettingsIconPath = "Assets/Project/Textures/UI/Common/icon_neon_settings.png";
         private const string NeonIconButtonPrefabPath = "Assets/Project/Prefabs/UI/Buttons/NeonButton_Icon.prefab";
 
         private const string SettingsFolder = "Assets/Project/Screens/SettingsPopup";
