@@ -19,12 +19,16 @@ namespace NTGH.Editor
         private const float AdBannerHeightPx = 120f;
         private const float FooterHeightPx = 140f;
 
-        // 7x7 grid with ItemSize = (0.9, 0.9) => 6.3 x 6.3 world units => 630 x 630 px inside 664 x 664 BoardFrame.
-        private const float BoardFrameSizePx = 664f;
-        private const float BoardCenterYPx = 54f;
+        // 7x5 grid with ItemSize = (1, 1) => 7 x 5 world units => 700 x 500 px inside a 714 x 514 BoardFrame.
+        // CharacterPanels are 348 px tall (EnemyPanel y = -102, PlayerPanel y = 260), leaving 14 px around the board.
+        private const int BoardColumns = 7;
+        private const int BoardRows = 5;
+        private const float BoardCellPx = 100f;
+        private const float BoardFramePaddingPx = 14f;
+        private const float BoardCenterYPx = 79f;
         private const float BoardWorldCenterY = BoardCenterYPx / 100f;
 
-        [MenuItem("NTGH/UI/Apply Game Layout Battle HUD (7x7)")]
+        [MenuItem("NTGH/UI/Apply Game Layout Battle HUD (7x5)")]
         public static void ApplyBattleHudLayout()
         {
             var activeScene = EditorSceneManager.GetActiveScene();
@@ -72,7 +76,7 @@ namespace NTGH.Editor
 
             EditorSceneManager.MarkSceneDirty(activeScene);
             EditorSceneManager.SaveScene(activeScene);
-            Debug.Log("[GameUILayoutBuilder] Applied Battle HUD 7x7 Layout and saved Game.unity.");
+            Debug.Log("[GameUILayoutBuilder] Applied Battle HUD 7x5 Layout and saved Game.unity.");
         }
 
         [MenuItem("NTGH/UI/Apply Game Layout Concept 3 Final")]
@@ -106,8 +110,8 @@ namespace NTGH.Editor
 
         private static void ConfigureWeaponObjects(RectTransform canvasRect)
         {
-            ConfigureSingleWeapon(canvasRect.Find("Knife_Enemy") as RectTransform, new Vector2(-246f, 556f));
-            ConfigureSingleWeapon(canvasRect.Find("Knife_Player") as RectTransform, new Vector2(-246f, -387f));
+            ConfigureSingleWeapon(canvasRect.Find("Knife_Enemy") as RectTransform, new Vector2(-248f, 543f));
+            ConfigureSingleWeapon(canvasRect.Find("Knife_Player") as RectTransform, new Vector2(-248f, -314f));
         }
 
         private static void ConfigureSingleWeapon(RectTransform weaponRoot, Vector2 anchoredPos)
@@ -151,7 +155,8 @@ namespace NTGH.Editor
             boardFrame.anchorMax = new Vector2(0.5f, 0.5f);
             boardFrame.pivot = new Vector2(0.5f, 0.5f);
             boardFrame.anchoredPosition = new Vector2(0f, BoardCenterYPx);
-            boardFrame.sizeDelta = new Vector2(BoardFrameSizePx, BoardFrameSizePx);
+            var gridSize = new Vector2(BoardColumns * BoardCellPx, BoardRows * BoardCellPx);
+            boardFrame.sizeDelta = gridSize + Vector2.one * BoardFramePaddingPx;
 
             var outline = boardFrame.GetComponent<Outline>();
             if (outline != null) Object.DestroyImmediate(outline);
@@ -170,22 +175,22 @@ namespace NTGH.Editor
             AssignSlicedSprite(GetOrAddComponent<Image>(borderInner), BorderInnerPath, new Color(0.68f, 0.76f, 0.86f, 0.35f));
             borderInner.GetComponent<Image>().raycastTarget = false;
 
-            // 7x7 Checkerboard Grid inside BoardFrame (630 x 630 px => 90x90 cells)
+            // 7x5 Checkerboard Grid inside BoardFrame (700 x 500 px => 100x100 cells)
             var gridRect = GetOrCreateChild(boardFrame, "BoardGrid");
             gridRect.anchorMin = new Vector2(0.5f, 0.5f);
             gridRect.anchorMax = new Vector2(0.5f, 0.5f);
             gridRect.pivot = new Vector2(0.5f, 0.5f);
             gridRect.anchoredPosition = Vector2.zero;
-            gridRect.sizeDelta = new Vector2(630f, 630f);
+            gridRect.sizeDelta = gridSize;
 
             var grid = GetOrAddComponent<GridLayoutGroup>(gridRect);
-            grid.cellSize = new Vector2(90f, 90f);
+            grid.cellSize = new Vector2(BoardCellPx, BoardCellPx);
             grid.spacing = Vector2.zero;
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            grid.constraintCount = 7;
+            grid.constraintCount = BoardColumns;
             grid.childAlignment = TextAnchor.MiddleCenter;
 
-            // Clear and rebuild 49 cells cleanly
+            // Clear and rebuild the cells cleanly
             for (int i = gridRect.childCount - 1; i >= 0; i--)
             {
                 Object.DestroyImmediate(gridRect.GetChild(i).gameObject);
@@ -195,9 +200,9 @@ namespace NTGH.Editor
             Color cellB = new Color(0.05f, 0.07f, 0.11f, 0.72f);
             Color cellLine = new Color(0.24f, 0.30f, 0.38f, 0.32f);
 
-            for (int row = 0; row < 7; row++)
+            for (int row = 0; row < BoardRows; row++)
             {
-                for (int col = 0; col < 7; col++)
+                for (int col = 0; col < BoardColumns; col++)
                 {
                     var cell = CreateUIObject($"Cell_{row}_{col}", gridRect);
                     var cellImg = cell.gameObject.AddComponent<Image>();

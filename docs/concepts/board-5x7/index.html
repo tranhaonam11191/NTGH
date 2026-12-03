@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NTGH — Concept Màn Game 7×5 + Phóng To Thẻ Nhân Vật & Support</title>
+<style>
+  :root {
+    --stage-w: 360px;
+    --stage-h: 800px;
+    --neon-cyan: #38E8FF;
+    --neon-red: #FF4D5A;
+    --neon-gold: #FFD15C;
+    --neon-green: #3CE68B;
+    --text-main: #F3F7FF;
+    --text-muted: #8E9EC2;
+    --border-soft: rgba(120, 165, 255, 0.24);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(56, 232, 255, 0.12), transparent 40%),
+      radial-gradient(circle at 82% 85%, rgba(255, 77, 90, 0.12), transparent 42%),
+      #05070F;
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 28px;
+  }
+
+  .top-header {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 18px;
+    background: rgba(14, 19, 36, 0.9);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    color: #fff;
+  }
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: #080C18;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+  .btn.active {
+    background: linear-gradient(135deg, #2563EB, #0EA5E9);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(56, 232, 255, 0.35);
+  }
+  .btn.toggle {
+    border: 1px solid var(--border-soft);
+    background: #0B1020;
+  }
+  .btn.toggle.active {
+    border-color: var(--neon-cyan);
+    background: rgba(56, 232, 255, 0.16);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(56, 232, 255, 0.25);
+  }
+
+  .workspace {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phone-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(16, 23, 43, 0.92);
+    border: 1px solid var(--border-soft);
+    color: var(--neon-cyan);
+  }
+  .phone-label.old {
+    color: #F87171;
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .phone-shell {
+    position: relative;
+    padding: 9px;
+    border-radius: 34px;
+    background: linear-gradient(155deg, #223055 0%, #0B1020 45%, #182340 100%);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(130, 175, 255, 0.25),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 14px;
+    border-radius: 999px;
+    background: #050811;
+    z-index: 40;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  /* Exact 0.5x of 720x1600 -> 360x800 */
+  .stage {
+    position: relative;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    border-radius: 25px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(37, 99, 235, 0.20), transparent 55%),
+      radial-gradient(circle at 18% 76%, rgba(235, 66, 61, 0.16), transparent 45%),
+      linear-gradient(180deg, #090E1E 0%, #0E162B 48%, #080C18 100%);
+  }
+
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 232, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 232, 255, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  /* ==================== TOP BAR (Real Game.unity: CurrencyDisplay, HeartDisplay, BtnSettings) ==================== */
+  .hud-topbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px 0;
+    z-index: 10;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(11, 16, 32, 0.9);
+    border: 1px solid rgba(120, 165, 255, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .pill img { width: 16px; height: 16px; object-fit: contain; }
+  .pill .ico-heart { color: var(--neon-red); font-size: 13px; }
+
+  .top-right { display: flex; align-items: center; gap: 6px; }
+  .btn-gear {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(16, 24, 48, 0.92);
+    border: 1px solid rgba(56, 232, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--neon-cyan);
+  }
+
+  /* ==================== REAL CHARACTER PANEL (CharacterPanel.prefab) ==================== */
+  .char-panel {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 12px;
+    display: flex;
+    align-items: stretch;
+    z-index: 8;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .char-panel.enemy {
+    background: linear-gradient(135deg, rgba(66, 16, 25, 0.94), rgba(20, 12, 26, 0.96));
+    border: 1.5px solid rgba(255, 77, 90, 0.65);
+    box-shadow: 0 6px 20px rgba(255, 77, 90, 0.18), inset 0 0 12px rgba(255, 77, 90, 0.08);
+  }
+  .char-panel.player {
+    background: linear-gradient(135deg, rgba(12, 34, 62, 0.95), rgba(12, 20, 40, 0.97));
+    border: 1.5px solid rgba(56, 232, 255, 0.58);
+    box-shadow: 0 6px 20px rgba(56, 232, 255, 0.15), inset 0 0 12px rgba(56, 232, 255, 0.08);
+  }
+
+  /* Left column: AvatarFrame + Weapon/Outfit badges + AttackTimerBar */
+  .avatar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .avatar-frame {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #F5C451;
+    box-shadow:
+      0 0 12px rgba(245, 196, 81, 0.32),
+      inset 0 0 10px rgba(0, 0, 0, 0.65);
+    background: linear-gradient(180deg, #1E293B, #0B1120);
+  }
+  .enemy .avatar-frame {
+    border-color: #FF6B74;
+    box-shadow: 0 0 14px rgba(255, 77, 90, 0.38);
+  }
+  .avatar-frame img.portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Equipment slots overlaid bottom-left of AvatarFrame (matching real prefab!) */
+  .equip-badges {
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    display: flex;
+    gap: 3px;
+    z-index: 4;
+  }
+  .equip-slot {
+    border-radius: 5px;
+    background: rgba(8, 12, 24, 0.9);
+    border: 1.5px solid #F5C451;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+
+  /* AttackTimerBar directly below AvatarFrame */
+  .attack-timer-wrap {
+    margin-top: 4px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.68);
+    border: 1px solid rgba(255, 165, 0, 0.45);
+    overflow: hidden;
+  }
+  .attack-timer-fill {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, #F59E0B, #EF4444);
+  }
+
+  /* RightColumn: StatsTop + ManaRow + TeammatesRow */
+  .right-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stats-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .txt-name {
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+  }
+  .level-badge {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(245, 196, 81, 0.16);
+    border: 1px solid rgba(245, 196, 81, 0.6);
+    color: #FDE68A;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .bar-track {
+    position: relative;
+    flex: 1;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .bar-fill-hp {
+    height: 100%;
+    background: linear-gradient(90deg, #16A34A, #4ADE80);
+  }
+  .enemy .bar-fill-hp {
+    background: linear-gradient(90deg, #DC2626, #FB7185);
+  }
+  .bar-fill-mp {
+    height: 100%;
+    background: linear-gradient(90deg, #0284C7, #38BDF8);
+  }
+  .bar-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+  }
+
+  .mana-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .mp-label {
+    font-weight: 800;
+    color: #7DD3FC;
+    letter-spacing: 0.4px;
+  }
+
+  /* 4 Support / Teammate Cards */
+  .teammates-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+  }
+
+  .support-card {
+    position: relative;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0D1528;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  }
+  .support-card.atk {
+    border: 1.5px solid #EB423D;
+    box-shadow: 0 0 8px rgba(235, 66, 61, 0.3);
+  }
+  .support-card.sup {
+    border: 1.5px solid #33B8F5;
+    box-shadow: 0 0 8px rgba(51, 184, 245, 0.3);
+  }
+  .support-card img.card-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .support-card .card-type-dot {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.78);
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .support-card .card-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2px 2px 2px;
+    background: linear-gradient(180deg, transparent, rgba(5, 8, 18, 0.94) 40%);
+    text-align: center;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px #000;
+  }
+
+  /* ==================== BOARD FRAME & GRID ==================== */
+  .board-frame {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(14, 22, 44, 0.95), rgba(8, 13, 28, 0.97));
+    border: 2px solid rgba(56, 232, 255, 0.48);
+    box-shadow:
+      0 0 22px rgba(56, 232, 255, 0.16),
+      inset 0 0 18px rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6;
+  }
+
+  .board-grid {
+    display: grid;
+    position: relative;
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cell::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(120, 165, 255, 0.08);
+    pointer-events: none;
+  }
+  .cell.alt::before { background: rgba(255, 255, 255, 0.055); }
+
+  .tile {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    overflow: hidden;
+  }
+  .tile img {
+    width: 92%;
+    height: 92%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55));
+    pointer-events: none;
+  }
+  .cell:hover .tile { transform: scale(1.06); }
+  .cell.selected .tile {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px #fff, 0 0 14px var(--neon-cyan);
+    z-index: 5;
+  }
+
+  /* ==================== FOOTER BOOSTERS & AD BANNER ==================== */
+  .footer-boosters {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 8;
+  }
+
+  .booster-btn {
+    position: relative;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #1E294B, #0E152B);
+    border: 1.5px solid rgba(56, 232, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+  .booster-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .booster-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #EF4444;
+    border: 1px solid #fff;
+    font-size: 9px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+
+  .ad-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 8, 16, 0.94);
+    border-top: 1px solid rgba(120, 165, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    color: rgba(142, 158, 194, 0.65);
+    z-index: 9;
+  }
+
+  /* ==================== RULER OVERLAY ==================== */
+  .ruler-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+  }
+  .show-ruler .ruler-overlay { display: block; }
+  .ruler-tag {
+    position: absolute;
+    right: 5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid var(--neon-gold);
+    color: var(--neon-gold);
+    font-size: 8.5px;
+    font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace;
+    white-space: nowrap;
+  }
+  .ruler-board-dim {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace;
+    white-space: nowrap;
+  }
+
+  /* ==================== SIDE SPEC PANEL ==================== */
+  .spec-panel {
+    width: 350px;
+    background: rgba(14, 19, 36, 0.92);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .spec-panel h2 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--neon-cyan);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpi {
+    background: #0A0F20;
+    border: 1px solid rgba(120, 165, 255, 0.18);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .kpi .k-label { font-size: 10.5px; color: var(--text-muted); }
+  .kpi .k-val { font-size: 15.5px; font-weight: 800; margin-top: 2px; color: #fff; }
+  .kpi .k-sub { font-size: 10px; margin-top: 1px; color: var(--neon-green); }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .spec-table th, .spec-table td {
+    padding: 5.5px 4px;
+    border-bottom: 1px solid rgba(120, 165, 255, 0.14);
+    text-align: left;
+  }
+  .spec-table th { color: var(--text-muted); font-weight: 600; }
+  .spec-table td {
+    text-align: right;
+    font-family: ui-monospace, Consolas, monospace;
+    color: #E2E8F0;
+  }
+
+  .note-box {
+    background: rgba(56, 232, 255, 0.08);
+    border-left: 3px solid var(--neon-cyan);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #D6E4FF;
+  }
+
+  .compare-hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div class="brand">
+    <h1>NTGH — Concept Màn Game 7×5 + Phóng To Thẻ Nhân Vật & Thẻ Support</h1>
+    <p>Tận dụng +150 px chiều dọc từ lưới 7×5 để phóng to gấp 2× thẻ nhân vật chính & 4 thẻ đồng đội hỗ trợ (dùng ảnh thật từ dự án)</p>
+  </div>
+  <div class="controls-bar">
+    <div class="seg-group" id="presetGroup">
+      <button class="btn" data-preset="old7x7">Hiện tại 7×7 (Panel 190px)</button>
+      <button class="btn" data-preset="bal7x5">7×5 Cân Bằng (Panel 324px)</button>
+      <button class="btn active" data-preset="hero7x5">7×5 Full Max (Panel 348px) ★</button>
+    </div>
+    <button class="btn toggle active" id="btnCompare">So sánh Trước / Sau</button>
+    <button class="btn toggle active" id="btnRuler">Thước đo px</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <!-- Left phone: Current 7x7 -->
+  <div class="phone-col" id="compareCol">
+    <div class="phone-label old">TRƯỚC — 7×7 (Avatar 112×138 • Support 84×108)</div>
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="stage show-ruler" id="stageOld"></div>
+    </div>
+  </div>
+
+  <!-- Primary phone: Selected preset -->
+  <div class="phone-col">
+    <div class="phone-label" id="mainPhoneLabel">SAU — 7×5 THẺ LỚN TỐI ĐA (Avatar 174×236 • Support 116×174)</div>
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="stage show-ruler" id="stageMain"></div>
+    </div>
+  </div>
+
+  <!-- Right Spec Panel -->
+  <div class="spec-panel">
+    <h2 id="specTitle">Phương án 7×5 Thẻ Lớn Tối Đa (Khuyến nghị)</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-label">Thẻ Nhân Vật (Avatar)</div>
+        <div class="k-val" id="kpiAvatar">174 × 236 px</div>
+        <div class="k-sub" id="kpiAvatarDelta">Gấp 2.66× diện tích cũ</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">4 Thẻ Support (Mỗi thẻ)</div>
+        <div class="k-val" id="kpiSupport">116 × 174 px</div>
+        <div class="k-sub" id="kpiSupportDelta">Gấp 2.22× diện tích cũ</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Kích thước 1 Item</div>
+        <div class="k-val" id="kpiItemSize">100 × 100 px</div>
+        <div class="k-sub" id="kpiItemDelta">+23.5% diện tích (7×5)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Chiều cao CharacterPanel</div>
+        <div class="k-val" id="kpiPanelH">296 px</div>
+        <div class="k-sub" id="kpiPanelSub">+106 px mỗi bên (Enemy & Player)</div>
+      </div>
+    </div>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th>Thành phần (Reference 720×1600)</th><th>Kích thước / Vị trí</th></tr>
+      </thead>
+      <tbody id="specTableBody"></tbody>
+    </table>
+
+    <div class="note-box" id="specNote"></div>
+  </div>
+</div>
+
+<script>
+const ASSET_BASE = '../../../Assets/Project/Textures/';
+
+const PIECES = [
+  { key: 'HongCon', src: ASSET_BASE + 'UI/Match3Pieces/HongCon.png' },
+  { key: 'LongDau', src: ASSET_BASE + 'UI/Match3Pieces/LongDau.png' },
+  { key: 'QuatGiay', src: ASSET_BASE + 'UI/Match3Pieces/QuatGiay.png' },
+  { key: 'GiayCo', src: ASSET_BASE + 'UI/Match3Pieces/GiayCo.png' },
+  { key: 'TuCuu', src: ASSET_BASE + 'UI/Match3Pieces/TuCuu.png' }
+];
+
+const BOOSTERS = [
+  { src: ASSET_BASE + 'UI/Boosters/booster_hammer.png', count: 3 },
+  { src: ASSET_BASE + 'UI/Boosters/booster_free_swap.png', count: 2 },
+  { src: ASSET_BASE + 'UI/Boosters/booster_line_blast.png', count: 1 },
+  { src: ASSET_BASE + 'UI/Boosters/booster_shuffle.png', count: 4 }
+];
+
+const ENEMY_DATA = {
+  name: 'Quạ Đen',
+  level: 'Lv.15',
+  hpText: '3.420 / 4.500',
+  hpPct: 76,
+  mpText: '60 / 100',
+  mpPct: 60,
+  avatar: ASSET_BASE + 'Characters/QuaDen.png',
+  teammates: [
+    { name: 'Kim Mao', type: 'atk', img: ASSET_BASE + 'Characters/KimMaoHo.png' },
+    { name: 'Lãnh Diện', type: 'atk', img: ASSET_BASE + 'Characters/LanhDienHo.png' },
+    { name: 'Điệu Dương', type: 'sup', img: ASSET_BASE + 'Characters/DieuDuong.png' },
+    { name: 'Đầu Bự', type: 'sup', img: ASSET_BASE + 'Characters/dau_bu_l01_giao_bao.png' }
+  ]
+};
+
+const PLAYER_DATA = {
+  name: 'Trần Hạo Nam',
+  level: 'Lv.14',
+  hpText: '2.640 / 3.000',
+  hpPct: 88,
+  mpText: '85 / 100',
+  mpPct: 85,
+  avatar: ASSET_BASE + 'Characters/TranHaoNam.png',
+  teammates: [
+    { name: 'Thái Tử', type: 'atk', img: ASSET_BASE + 'Characters/ThaiTu.png' },
+    { name: 'Lập Hoa', type: 'atk', img: ASSET_BASE + 'Characters/LapHoa.png' },
+    { name: 'A Dũng', type: 'sup', img: ASSET_BASE + 'Characters/a_dung_l01_giao_bao.png' },
+    { name: 'Cửu Ca', type: 'sup', img: ASSET_BASE + 'Characters/CuuCa_TPose.png' }
+  ]
+};
+
+const PRESETS = {
+  old7x7: {
+    id: 'old7x7',
+    label: 'HIỆN TẠI — 7×7 (Avatar 112×138 • Support 84×108)',
+    title: 'Hiện trạng Game.unity — Lưới 7×7',
+    cols: 7,
+    rows: 7,
+    itemPx: 90,
+    framePad: 34, // 630+34 = 664
+    boardCenterYFromCenter: 54, // y = 854
+    panelW: 688,
+    panelH: 190,
+    enemyTop: 168,
+    playerBottom: 266,
+    avatarW: 112,
+    avatarH: 138,
+    avatarPadLeft: 43,
+    equipSz: 30,
+    timerH: 8,
+    hpH: 26,
+    mpH: 20,
+    supportW: 84,
+    supportH: 108,
+    supportGap: 14,
+    showCardNames: false,
+    footerBottom: 120,
+    footerH: 140,
+    boosterSz: 106,
+    adH: 120,
+    avatarDelta: 'Chuẩn gốc (1.00×)',
+    supportDelta: 'Chuẩn gốc (1.00×)',
+    itemDelta: 'Chuẩn gốc (90×90 px)',
+    panelSub: 'Dư 43px trống bên trái Avatar',
+    note: '<b>Hiện trạng thực tế:</b> Trong <code>CharacterPanel.prefab</code> cao 190 px, thẻ Avatar chỉ <b>112×138 px</b> (bị thụt vào 43 px thừa bên trái), 4 thẻ Support chỉ <b>84×108 px</b> và 2 ô trang bị chỉ <b>30×30 px</b> nên khó nhìn rõ chân dung & hệ nhân vật trên điện thoại.'
+  },
+  bal7x5: {
+    id: 'bal7x5',
+    label: 'MỚI — 7×5 CÂN BẰNG (Avatar 176×266 • Support 112×204)',
+    title: 'Phương án A: 7×5 Cân Bằng (Panel 324 px)',
+    cols: 7,
+    rows: 5,
+    itemPx: 96,
+    framePad: 24, // 672+24 = 696, 480+24 = 504
+    boardCenterYFromCenter: 80, // y=880 -> top=1132 (468 from top), bottom=628 (972 from top)
+    panelW: 696,
+    panelH: 324,
+    enemyTop: 112, // 112..436 -> gap to board (468) = 32px
+    playerBottom: 272, // 272..596 -> gap to board (628) = 32px
+    avatarW: 176,
+    avatarH: 266,
+    avatarPadLeft: 14,
+    equipSz: 48,
+    timerH: 12,
+    hpH: 32,
+    mpH: 24,
+    supportW: 112,
+    supportH: 204,
+    supportGap: 10,
+    showCardNames: true,
+    footerBottom: 120,
+    footerH: 140,
+    boosterSz: 106,
+    adH: 120,
+    avatarDelta: 'Gấp 3.03× diện tích cũ',
+    supportDelta: 'Gấp 2.52× diện tích cũ',
+    itemDelta: '+13.8% diện tích (96×96 px)',
+    panelSub: '+134 px mỗi bên • Gap 32 px đều 2 phía',
+    note: '<b>Tận dụng toàn bộ chiều dọc nhưng vẫn giữ khoảng thở 32 px:</b> Bàn cờ <code>7×5</code> (96 px/ô) nằm chính giữa với khoảng hở đối xứng <b>32 px</b> trên & dưới. Thẻ Nhân vật tăng lên <b>176×266 px</b> (gấp 3×) và 4 thẻ Support lên <b>112×204 px</b> (gấp 2.5×).'
+  },
+  hero7x5: {
+    id: 'hero7x5',
+    label: 'MỚI — 7×5 FULL MAX (Avatar 186×292 • Support 114×226) ★',
+    title: 'Phương án B: 7×5 Full Max (Panel 348 px — Khuyến nghị)',
+    cols: 7,
+    rows: 5,
+    itemPx: 100,
+    framePad: 14, // 700+14 = 714, 500+14 = 514
+    boardCenterYFromCenter: 79, // y=879 -> top=1136 (464 from top), bottom=622 (978 from top)
+    panelW: 704,
+    panelH: 348,
+    enemyTop: 102, // 102..450 -> gap to board (464) = 14px!
+    playerBottom: 260, // 260..608 -> gap to board (622) = 14px!
+    avatarW: 186,
+    avatarH: 292,
+    avatarPadLeft: 12,
+    equipSz: 54,
+    timerH: 14,
+    hpH: 34,
+    mpH: 26,
+    supportW: 114,
+    supportH: 226,
+    supportGap: 8,
+    showCardNames: true,
+    footerBottom: 120,
+    footerH: 132,
+    boosterSz: 104,
+    adH: 120,
+    avatarDelta: 'Gấp 3.51× diện tích cũ!',
+    supportDelta: 'Gấp 2.84× diện tích cũ!',
+    itemDelta: '+23.5% diện tích (100×100 px)',
+    panelSub: '+158 px mỗi bên • Khít 100% (gap 14 px)',
+    note: '<b>Tận dụng tối đa 100% diện tích 720×1600 (không thừa khoảng trống):</b> Cả <code>EnemyPanel</code> và <code>PlayerPanel</code> đều đạt <b>348 px</b>, chỉ chừa đúng <b>14 px</b> cách đều trên/dưới bàn cờ. Thẻ Nhân vật đạt <b>186×292 px</b> (gấp 3.5×), 4 thẻ Support đạt <b>114×226 px</b> (gấp 2.8×), ô Vũ khí/Trang phục <b>54×54 px</b>.'
+  }
+};
+
+function generateBoard(rows, cols) {
+  let seed = 3033 + rows * 41 + cols * 23;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let idx, tries = 0;
+      do {
+        idx = Math.floor(rand() * PIECES.length);
+        tries++;
+      } while (
+        tries < 20 &&
+        ((c >= 2 && grid[r][c - 1] === idx && grid[r][c - 2] === idx) ||
+         (r >= 2 && grid[r - 1][c] === idx && grid[r - 2][c] === idx))
+      );
+      grid[r][c] = idx;
+    }
+  }
+  return grid;
+}
+
+function buildCharPanelHtml(data, role, preset, S) {
+  const isEnemy = role === 'enemy';
+  const posStyle = isEnemy
+    ? `top:${preset.enemyTop * S}px;`
+    : `bottom:${preset.playerBottom * S}px;`;
+
+  const padL = Math.round(preset.avatarPadLeft * S);
+  const padR = 7;
+  const padV = Math.round((preset.panelH >= 260 ? 12 : 10) * S);
+  const gapMid = Math.round((preset.panelH >= 260 ? 14 : 18) * S);
+
+  const avW = Math.round(preset.avatarW * S);
+  const avH = Math.round(preset.avatarH * S);
+  const eqSz = Math.round(preset.equipSz * S);
+  const timerH = Math.max(4, Math.round(preset.timerH * S));
+  const hpH = Math.round(preset.hpH * S);
+  const mpH = Math.round(preset.mpH * S);
+  const supH = Math.round(preset.supportH * S);
+  const supGap = Math.round(preset.supportGap * S);
+
+  const nameFont = preset.panelH >= 260 ? 11.5 : 10;
+  const lvlFont = preset.panelH >= 260 ? 9 : 8;
+  const barFont = preset.panelH >= 260 ? 9 : 8;
+  const capFont = preset.panelH >= 290 ? 8.5 : 7.5;
+
+  const cardsHtml = data.teammates.map(tm => `
+    <div class="support-card ${tm.type}" style="height:${supH}px;">
+      <img class="card-art" src="${tm.img}" alt="${tm.name}" />
+      <div class="card-type-dot">${tm.type === 'atk' ? '⚔' : '🛡'}</div>
+      ${preset.showCardNames ? `<div class="card-caption" style="font-size:${capFont}px;">${tm.name}</div>` : ''}
+    </div>
+  `).join('');
+
+  return `
+    <div class="char-panel ${role}" style="
+      ${posStyle}
+      width:${preset.panelW * S}px;
+      height:${preset.panelH * S}px;
+      padding:${padV}px ${padR}px ${padV}px ${padL}px;
+      gap:${gapMid}px;
+    ">
+      <div class="avatar-col">
+        <div class="avatar-frame" style="width:${avW}px; height:${avH}px;">
+          <img class="portrait" src="${data.avatar}" alt="${data.name}" />
+          <div class="equip-badges">
+            <div class="equip-slot" style="width:${eqSz}px; height:${eqSz}px; font-size:${Math.round(eqSz*0.58)}px;">🔪</div>
+            <div class="equip-slot" style="width:${eqSz}px; height:${eqSz}px; font-size:${Math.round(eqSz*0.58)}px;">🥋</div>
+          </div>
+        </div>
+        ${isEnemy ? `
+          <div class="attack-timer-wrap" style="width:${avW}px; height:${timerH}px;">
+            <div class="attack-timer-fill"></div>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="right-col">
+        <div class="stats-top">
+          <div class="txt-name" style="font-size:${nameFont}px;">${data.name}</div>
+          <div class="level-badge" style="font-size:${lvlFont}px;">${data.level}</div>
+          <div class="bar-track" style="height:${hpH}px;">
+            <div class="bar-fill-hp" style="width:${data.hpPct}%;"></div>
+            <div class="bar-text" style="font-size:${barFont}px;">${data.hpText}</div>
+          </div>
+        </div>
+
+        <div class="mana-row">
+          <div class="mp-label" style="font-size:${lvlFont}px;">MP</div>
+          <div class="bar-track" style="height:${mpH}px;">
+            <div class="bar-fill-mp" style="width:${data.mpPct}%;"></div>
+            <div class="bar-text" style="font-size:${barFont - 0.5}px;">${data.mpText}</div>
+          </div>
+        </div>
+
+        <div class="teammates-row" style="gap:${supGap}px;">
+          ${cardsHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStage(containerEl, preset) {
+  const S = 0.5;
+  const gridW = preset.cols * preset.itemPx;
+  const gridH = preset.rows * preset.itemPx;
+  const frameW = gridW + preset.framePad;
+  const frameH = gridH + preset.framePad;
+
+  const boardCenterUnityY = 800 + preset.boardCenterYFromCenter;
+  const boardTopUnity = boardCenterUnityY + frameH / 2;
+  const boardTopCss = (1600 - boardTopUnity) * S;
+
+  const footerBottomCss = preset.footerBottom * S;
+  const footerHCss = preset.footerH * S;
+  const boosterCss = Math.round(preset.boosterSz * S);
+  const adHCss = preset.adH * S;
+
+  const boardData = generateBoard(preset.rows, preset.cols);
+  let selectedCell = null;
+
+  const boostersHtml = BOOSTERS.map(b => `
+    <div class="booster-btn" style="width:${boosterCss}px; height:${boosterCss}px;">
+      <img src="${b.src}" alt="booster" />
+      <span class="booster-badge">${b.count}</span>
+    </div>
+  `).join('');
+
+  containerEl.innerHTML = `
+    <div class="hud-topbar">
+      <div class="pill"><img src="${ASSET_BASE}UI/Common/icon_gold_coin.png" alt="gold" /> 12.450</div>
+      <div class="top-right">
+        <div class="pill"><span class="ico-heart">♥</span> 5 / 5</div>
+        <div class="btn-gear">⚙</div>
+      </div>
+    </div>
+
+    ${buildCharPanelHtml(ENEMY_DATA, 'enemy', preset, S)}
+
+    <div class="board-frame" style="top:${boardTopCss}px; width:${frameW * S}px; height:${frameH * S}px;">
+      <div class="board-grid" style="
+        width:${gridW * S}px;
+        height:${gridH * S}px;
+        grid-template-columns: repeat(${preset.cols}, 1fr);
+        grid-template-rows: repeat(${preset.rows}, 1fr);
+      "></div>
+    </div>
+
+    ${buildCharPanelHtml(PLAYER_DATA, 'player', preset, S)}
+
+    <div class="footer-boosters" style="bottom:${footerBottomCss}px; height:${footerHCss}px;">
+      ${boostersHtml}
+    </div>
+
+    <div class="ad-banner" style="height:${adHCss}px;">AD BANNER ZONE (${preset.adH}px)</div>
+
+    <div class="ruler-overlay">
+      <div class="ruler-tag" style="top:${preset.enemyTop * S - 8}px;">Enemy: ${preset.panelH}px • Avt ${preset.avatarW}×${preset.avatarH} • Sup ${preset.supportW}×${preset.supportH}</div>
+      <div class="ruler-board-dim" style="top:${boardTopCss - 9}px;">
+        ${preset.cols}×${preset.rows} • Tile ${preset.itemPx}px • Frame ${frameW}×${frameH}px
+      </div>
+      <div class="ruler-tag" style="bottom:${preset.playerBottom * S - 8}px;">Player: ${preset.panelH}px • Avt ${preset.avatarW}×${preset.avatarH} • Sup ${preset.supportW}×${preset.supportH}</div>
+    </div>
+  `;
+
+  const gridEl = containerEl.querySelector('.board-grid');
+
+  function paintCells() {
+    gridEl.innerHTML = '';
+    for (let r = 0; r < preset.rows; r++) {
+      for (let c = 0; c < preset.cols; c++) {
+        const piece = PIECES[boardData[r][c]];
+        const cell = document.createElement('div');
+        cell.className = 'cell' + ((r + c) % 2 === 1 ? ' alt' : '');
+        cell.style.padding = preset.itemPx >= 100 ? '1px' : '2px';
+        if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+          cell.classList.add('selected');
+        }
+        cell.innerHTML = `<div class="tile"><img src="${piece.src}" alt="${piece.key}" /></div>`;
+        cell.addEventListener('click', () => {
+          if (!selectedCell) {
+            selectedCell = { r, c };
+            paintCells();
+          } else if (selectedCell.r === r && selectedCell.c === c) {
+            selectedCell = null;
+            paintCells();
+          } else {
+            const dist = Math.abs(selectedCell.r - r) + Math.abs(selectedCell.c - c);
+            if (dist === 1) {
+              const tmp = boardData[r][c];
+              boardData[r][c] = boardData[selectedCell.r][selectedCell.c];
+              boardData[selectedCell.r][selectedCell.c] = tmp;
+              selectedCell = null;
+              paintCells();
+            } else {
+              selectedCell = { r, c };
+              paintCells();
+            }
+          }
+        });
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  paintCells();
+}
+
+let currentPresetKey = 'hero7x5';
+let showCompare = true;
+let showRuler = true;
+
+function updateUI() {
+  const preset = PRESETS[currentPresetKey];
+  const stageMain = document.getElementById('stageMain');
+  const stageOld = document.getElementById('stageOld');
+  const compareCol = document.getElementById('compareCol');
+
+  document.getElementById('mainPhoneLabel').textContent = preset.label;
+  document.getElementById('mainPhoneLabel').className = 'phone-label' + (preset.id === 'old7x7' ? ' old' : '');
+
+  renderStage(stageMain, preset);
+
+  if (showCompare && currentPresetKey !== 'old7x7') {
+    compareCol.classList.remove('compare-hidden');
+    renderStage(stageOld, PRESETS.old7x7);
+  } else {
+    compareCol.classList.add('compare-hidden');
+  }
+
+  [stageMain, stageOld].forEach(st => st.classList.toggle('show-ruler', showRuler));
+
+  const gridW = preset.cols * preset.itemPx;
+  const gridH = preset.rows * preset.itemPx;
+  const frameW = gridW + preset.framePad;
+  const frameH = gridH + preset.framePad;
+
+  const gapEnemyBoard = (1600 - preset.enemyTop - preset.panelH) - (800 + preset.boardCenterYFromCenter + frameH / 2);
+  const gapBoardPlayer = (800 + preset.boardCenterYFromCenter - frameH / 2) - (preset.playerBottom + preset.panelH);
+
+  document.getElementById('specTitle').textContent = preset.title;
+  document.getElementById('kpiAvatar').textContent = `${preset.avatarW} × ${preset.avatarH} px`;
+  document.getElementById('kpiAvatarDelta').textContent = preset.avatarDelta;
+  document.getElementById('kpiSupport').textContent = `${preset.supportW} × ${preset.supportH} px`;
+  document.getElementById('kpiSupportDelta').textContent = preset.supportDelta;
+  document.getElementById('kpiItemSize').textContent = `${preset.itemPx} × ${preset.itemPx} px`;
+  document.getElementById('kpiItemDelta').textContent = preset.itemDelta;
+  document.getElementById('kpiPanelH').textContent = `${preset.panelH} px`;
+  document.getElementById('kpiPanelSub').textContent = preset.panelSub;
+  document.getElementById('specNote').innerHTML = preset.note;
+
+  document.getElementById('specTableBody').innerHTML = `
+    <tr><th>EnemyPanel / PlayerPanel</th><td>${preset.panelW} × ${preset.panelH} px</td></tr>
+    <tr><th>Thẻ Nhân Vật (AvatarFrame)</th><td>${preset.avatarW} × ${preset.avatarH} px</td></tr>
+    <tr><th>Ô Vũ khí / Trang phục</th><td>${preset.equipSz} × ${preset.equipSz} px</td></tr>
+    <tr><th>4 Thẻ Support (Teammate_1..4)</th><td>${preset.supportW} × ${preset.supportH} px</td></tr>
+    <tr><th>HealthBar / ManaBar</th><td>h = ${preset.hpH} px / ${preset.mpH} px</td></tr>
+    <tr><th>BoardFrame / BoardGrid</th><td>${frameW}×${frameH} / ${gridW}×${gridH}</td></tr>
+    <tr><th>m_boardCenterY / ItemSize</th><td>${(preset.boardCenterYFromCenter/100).toFixed(2)} / ${(preset.itemPx/100).toFixed(2)}</td></tr>
+    <tr><th>Khoảng hở Enemy↔Board↔Player</th><td>${gapEnemyBoard} px / ${gapBoardPlayer} px</td></tr>
+  `;
+}
+
+document.querySelectorAll('#presetGroup .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#presetGroup .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPresetKey = btn.dataset.preset;
+    updateUI();
+  });
+});
+
+document.getElementById('btnCompare').addEventListener('click', e => {
+  showCompare = !showCompare;
+  e.target.classList.toggle('active', showCompare);
+  updateUI();
+});
+
+document.getElementById('btnRuler').addEventListener('click', e => {
+  showRuler = !showRuler;
+  e.target.classList.toggle('active', showRuler);
+  updateUI();
+});
+
+updateUI();
+</script>
+</body>
+</html>

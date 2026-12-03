@@ -7,8 +7,9 @@ using UnityEngine;
 
 public static class Constants
     {
-        public static Vector2 ItemSize = new Vector2(.9f, .9f);
-        public static readonly int Rows = 7;
+        // 7x5 board, 100 px cells (1 world unit) - see docs/concepts/board-5x7.
+        public static Vector2 ItemSize = new Vector2(1f, 1f);
+        public static readonly int Rows = 5;
         public static readonly int Columns = 7;
         public static readonly float AnimationDuration =  0.2f;
 
