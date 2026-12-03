@@ -497,6 +497,8 @@ namespace NTGH.Editor
             img.sprite = LoadSprite(spritePath);
             img.type = Image.Type.Sliced;
             img.color = color;
+            // Inner neon lines overflow the layout; keep the object but hide it.
+            img.enabled = spritePath != BorderInnerPath;
         }
 
         private static Sprite LoadSprite(string path)

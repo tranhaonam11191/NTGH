@@ -1049,6 +1049,8 @@ namespace NTGH.Editor
                 img.pixelsPerUnitMultiplier = ppu;
             }
             img.color = color;
+            // Inner neon lines overflow the layout; keep the object but hide it.
+            img.enabled = spritePath != BorderInnerPath;
         }
 
         private static TextMeshProUGUI MakeTMP(RectTransform rt, string text, float size, FontStyles style, TextAlignmentOptions align, Color color)

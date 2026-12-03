@@ -429,6 +429,8 @@ namespace NTGH.Editor
                 img.pixelsPerUnitMultiplier = pixelsPerUnitMultiplier;
             }
             img.color = tint;
+            // Inner neon lines overflow the layout; keep the object but hide it.
+            img.enabled = assetPath != BorderInnerPath;
         }
     }
 }
