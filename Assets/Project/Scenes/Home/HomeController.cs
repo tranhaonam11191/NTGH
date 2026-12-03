@@ -524,6 +524,17 @@ public class HomeController : MonoBehaviour
             callerCanvas: GetComponentInChildren<Canvas>());
     }
 
+    /// <summary>BỘ SƯU TẬP: thẻ các nhân vật đã xuất hiện (nút BtnCollection trên Home).</summary>
+    public void OnClickCollection()
+    {
+        if (SOManager.instance != null)
+            SOManager.instance.PlayAudio("Click2");
+
+        CollectionScreenController.Open(
+            ResolveTeammateDatabase(),
+            GetComponentInChildren<Canvas>());
+    }
+
     [SerializeField] SoundSettings _soundSettings;
 
     public void OnClickSettings()
