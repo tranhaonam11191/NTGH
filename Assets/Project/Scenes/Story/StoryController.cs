@@ -165,6 +165,11 @@ public class StoryController : MonoBehaviour, IKeyBack
         // The hidden row participates in the normal canvas layout pass.
         yield return null;
 
+        // Each row nests ContentSizeFitters (text -> row layout group -> panel), so its final
+        // height settles a frame late. Measuring before that made a row that just overflowed
+        // the viewport (e.g. Dũng's 2nd line in Lv1) skip the scroll entirely.
+        RebuildConversationLayout(conversation);
+
         if (_scrollView.content.rect.height > _scrollView.viewport.rect.height)
         {
             _scrollView.StopMovement();
@@ -187,7 +192,29 @@ public class StoryController : MonoBehaviour, IKeyBack
             yield return null;
         }
         conversation.Visibility.alpha = 1f;
+
+        // Late size changes (character portrait AspectRatioFitter) can still grow the row: stay pinned to the bottom.
+        RebuildConversationLayout(conversation);
+        if (_scrollView.content.rect.height > _scrollView.viewport.rect.height)
+        {
+            _scrollView.verticalNormalizedPosition = 0f;
+        }
         _currentConversation = conversation;
+    }
+
+    void RebuildConversationLayout(Conversation conversation)
+    {
+        var row = conversation.transform as RectTransform;
+        if (row != null)
+        {
+            // Twice: the nested fitters need a second pass to report the settled child height.
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        }
+
+        var content = _scrollView.content;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
     }
     void Update()
     {

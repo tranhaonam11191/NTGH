@@ -35,7 +35,7 @@ public class Conversation : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI m_textContent;
 
-    [SerializeField, Min(1f)] float m_charactersPerSecond = 30f;
+    [SerializeField, Min(1f)] float m_charactersPerSecond = 60f;
 
     float m_visibleCharacterCount;
 
