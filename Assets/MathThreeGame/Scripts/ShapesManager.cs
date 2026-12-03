@@ -23,6 +23,9 @@ public class ShapesManager : MonoBehaviour
 
     private GameState state = GameState.None;
     private GameObject hitGo = null;
+    // Tap-to-swap: tile selected by a tap, and whether the current press began on it.
+    private GameObject m_tapSelectedGo;
+    private bool m_pressStartedOnSelected;
     private Vector2[] SpawnPositions;
     public GameObject[] CandyPrefabs;
     public GameObject[] ExplosionPrefabs;
@@ -120,6 +123,7 @@ public class ShapesManager : MonoBehaviour
             hitGo = null;
             state = GameState.None;
         }
+        ClearTapSelection();
 
         if (m_activeBooster != null)
         {
@@ -179,6 +183,8 @@ public class ShapesManager : MonoBehaviour
             m_boosterConsumeCallback = null;
             OnBoosterModeChanged?.Invoke(null);
         }
+
+        ClearTapSelection();
 
         // Lock board synchronously before starting coroutine to prevent same-frame double-triggers.
         m_isBoosterExecuting = true;
@@ -376,6 +382,7 @@ public class ShapesManager : MonoBehaviour
             {
                 CancelBoosterMode();
             }
+            ClearTapSelection();
             return;
         }
 
@@ -401,19 +408,38 @@ public class ShapesManager : MonoBehaviour
             {
                 if (IsPointerOverUI()) return;
 
-                //get the hit position
-                var hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
-                if (hit.collider != null && hit.collider.GetComponent<Shape>() != null) //we have a hit!!!
+                if (!TryGetClickedValidTile(out GameObject clickedGo))
                 {
-                    hitGo = hit.collider.gameObject;
-                    state = GameState.SelectionStarted;
+                    // Tapped outside the board: drop the tap selection.
+                    ClearTapSelection();
+                    return;
                 }
+
+                // Second tap on a neighbour of the selected tile: swap them.
+                if (m_tapSelectedGo != null && m_tapSelectedGo != clickedGo &&
+                    Utilities.AreVerticalOrHorizontalNeighbors(m_tapSelectedGo.GetComponent<Shape>(),
+                        clickedGo.GetComponent<Shape>()))
+                {
+                    hitGo = m_tapSelectedGo;
+                    BeginSwap(clickedGo);
+                    return;
+                }
+
+                // Otherwise light up the pressed tile; it may still become a swipe.
+                m_pressStartedOnSelected = clickedGo == m_tapSelectedGo;
+                SelectTapTile(clickedGo);
+                hitGo = clickedGo;
+                state = GameState.SelectionStarted;
             }
         }
         else if (state == GameState.SelectionStarted)
         {
             if (Input.GetMouseButtonUp(0))
             {
+                // Released without swiping: tapping the selected tile again deselects it,
+                // any other tap keeps the tile selected for a tap swap.
+                if (m_pressStartedOnSelected)
+                    ClearTapSelection();
                 hitGo = null;
                 state = GameState.None;
                 return;
@@ -424,6 +450,7 @@ public class ShapesManager : MonoBehaviour
             {
                 if (hitGo == null)
                 {
+                    ClearTapSelection();
                     state = GameState.None;
                     return;
                 }
@@ -432,25 +459,60 @@ public class ShapesManager : MonoBehaviour
                 //we have a hit
                 if (hit.collider != null && hitGo != hit.collider.gameObject && hit.collider.GetComponent<Shape>() != null)
                 {
-                    //user did a hit, no need to show him hints 
-                    StopCheckForPotentialMatches();
-
                     //if the two shapes are diagonally aligned (different row and column), just return
                     if (!Utilities.AreVerticalOrHorizontalNeighbors(hitGo.GetComponent<Shape>(),
                         hit.collider.gameObject.GetComponent<Shape>()))
                     {
+                        StopCheckForPotentialMatches();
+                        ClearTapSelection();
                         hitGo = null;
                         state = GameState.None;
                     }
                     else
                     {
-                        state = GameState.Animating;
-                        FixSortingLayer(hitGo, hit.collider.gameObject);
-                        StartCoroutine(FindMatchesAndCollapse(hit));
+                        BeginSwap(hit.collider.gameObject);
                     }
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Starts the normal (match-required) swap between hitGo and the given neighbour.
+    /// Both tiles stay lit while they slide.
+    /// </summary>
+    private void BeginSwap(GameObject secondGo)
+    {
+        //user did a swap, no need to show him hints
+        StopCheckForPotentialMatches();
+        TileSelectionHighlight.Show(hitGo);
+        TileSelectionHighlight.Show(secondGo);
+        state = GameState.Animating;
+        FixSortingLayer(hitGo, secondGo);
+        StartCoroutine(FindMatchesAndCollapse(secondGo));
+    }
+
+    private void SelectTapTile(GameObject tileGo)
+    {
+        if (m_tapSelectedGo == tileGo) return;
+
+        ClearTapSelection();
+        m_tapSelectedGo = tileGo;
+        TileSelectionHighlight.Show(tileGo);
+    }
+
+    private void ClearTapSelection()
+    {
+        if (m_tapSelectedGo != null)
+            TileSelectionHighlight.Hide(m_tapSelectedGo);
+        m_tapSelectedGo = null;
+    }
+
+    private void ClearSwapHighlights(GameObject firstGo, GameObject secondGo)
+    {
+        TileSelectionHighlight.Hide(firstGo);
+        TileSelectionHighlight.Hide(secondGo);
+        ClearTapSelection();
     }
 
     /// <summary>
@@ -469,12 +531,10 @@ public class ShapesManager : MonoBehaviour
         }
     }
 
-    private IEnumerator FindMatchesAndCollapse(RaycastHit2D hit2)
+    private IEnumerator FindMatchesAndCollapse(GameObject hitGo2)
     {
         try
         {
-            //get the second item that was part of the swipe
-            var hitGo2 = hit2.collider != null ? hit2.collider.gameObject : null;
             if (hitGo == null || hitGo2 == null)
             {
                 yield break;
@@ -490,6 +550,9 @@ public class ShapesManager : MonoBehaviour
             hitGo.transform.positionTo(Constants.AnimationDuration, pos2);
             hitGo2.transform.positionTo(Constants.AnimationDuration, pos1);
             yield return new WaitForSeconds(Constants.AnimationDuration);
+
+            // Swap slide is done: turn the selection light off before resolving.
+            ClearSwapHighlights(hitGo, hitGo2);
 
             //get the matches via the helper methods
             var hitGomatchesInfo = shapes.GetMatches(hitGo);
@@ -531,6 +594,7 @@ public class ShapesManager : MonoBehaviour
         }
         finally
         {
+            ClearSwapHighlights(hitGo, hitGo2);
             hitGo = null;
             state = GameState.None;
             StartCheckForPotentialMatches();
