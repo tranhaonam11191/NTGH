@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using NTGH.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,7 @@ using UnityEngine.UI;
 /// during Home House Upgrade Mode.
 /// - Displays an upward upgrade arrow with a gentle bob animation when upgradeable.
 /// - Remains clickable at max level so clicking opens the "Coming Soon" notice popup.
+/// - Shows the gold price of the next level in a tag under the arrow (built at runtime if not wired).
 /// </summary>
 [DisallowMultipleComponent]
 public class HousePartUpgradeButton : MonoBehaviour
@@ -21,6 +23,8 @@ public class HousePartUpgradeButton : MonoBehaviour
     [SerializeField] private NeonButtonStyle m_neonStyle;
     [SerializeField] private CanvasGroup m_canvasGroup;
     [SerializeField] private Image m_arrowIcon;
+    [SerializeField] private GameObject m_priceTag;
+    [SerializeField] private TextMeshProUGUI m_priceLabel;
 
     [Header("Idle Bob Animation")]
     [SerializeField] private float m_bobDistance = 5f;
@@ -51,6 +55,9 @@ public class HousePartUpgradeButton : MonoBehaviour
     private static readonly Color ColMaxOuter = new Color(0.24f, 0.90f, 0.56f, 0.92f);
     private static readonly Color ColMaxInner = new Color(1.00f, 0.82f, 0.35f, 0.85f);
     private static readonly Color ColMaxArrow = new Color(0.52f, 1.00f, 0.76f, 0.95f);
+
+    private static readonly Color ColPriceAfford = new Color(1.00f, 0.86f, 0.36f, 1f);
+    private static readonly Color ColPriceLocked = new Color(1.00f, 0.52f, 0.58f, 1f);
 
     public HomeHouseTheme.Part Part => m_part;
 
@@ -112,6 +119,7 @@ public class HousePartUpgradeButton : MonoBehaviour
             }
 
             StopArrowBob();
+            SetPrice(null, ColPriceAfford);
         }
         else
         {
@@ -119,6 +127,9 @@ public class HousePartUpgradeButton : MonoBehaviour
             HomeHouseTheme.HouseItemSpec spec = HomeHouseTheme.GetItemSpec(m_part, nextLevel);
             bool alreadyUnlocked = houseTheme.IsPartLevelUnlocked(m_part, nextLevel);
             bool canAfford = alreadyUnlocked || playerGold >= spec.PriceGold;
+
+            // An already-bought level is applied for free, so it has no price to show.
+            SetPrice(alreadyUnlocked ? null : $"{spec.PriceGold:N0}$", canAfford ? ColPriceAfford : ColPriceLocked);
 
             if (m_neonStyle != null)
             {
@@ -246,6 +257,70 @@ public class HousePartUpgradeButton : MonoBehaviour
 
         if (m_arrowIcon != null && m_hasCapturedArrowPos)
             m_arrowIcon.rectTransform.anchoredPosition = m_arrowBasePos;
+    }
+
+    private void SetPrice(string text, Color color)
+    {
+        bool show = !string.IsNullOrEmpty(text);
+        if (show)
+            EnsurePriceTag();
+
+        if (m_priceTag != null)
+            m_priceTag.SetActive(show);
+
+        if (show && m_priceLabel != null)
+        {
+            m_priceLabel.text = text;
+            m_priceLabel.color = color;
+        }
+    }
+
+    private void EnsurePriceTag()
+    {
+        if (m_priceTag != null && m_priceLabel != null)
+            return;
+
+        var tagGo = new GameObject("PriceTag", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var tagRt = (RectTransform)tagGo.transform;
+        tagRt.SetParent(transform, false);
+        tagRt.anchorMin = new Vector2(0.5f, 0f);
+        tagRt.anchorMax = new Vector2(0.5f, 0f);
+        tagRt.pivot = new Vector2(0.5f, 1f);
+        tagRt.anchoredPosition = new Vector2(0f, -6f);
+        tagRt.sizeDelta = new Vector2(150f, 46f);
+
+        var bg = tagGo.GetComponent<Image>();
+        Image frameSource = m_neonStyle != null ? m_neonStyle.FillImage : null;
+        if (frameSource != null && frameSource.sprite != null)
+        {
+            bg.sprite = frameSource.sprite;
+            bg.type = Image.Type.Sliced;
+        }
+        bg.color = new Color(0.04f, 0.06f, 0.09f, 0.92f);
+        bg.raycastTarget = false;
+
+        var labelGo = new GameObject("Price", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        var labelRt = (RectTransform)labelGo.transform;
+        labelRt.SetParent(tagRt, false);
+        labelRt.anchorMin = Vector2.zero;
+        labelRt.anchorMax = Vector2.one;
+        labelRt.offsetMin = new Vector2(8f, 2f);
+        labelRt.offsetMax = new Vector2(-8f, -2f);
+
+        var label = labelGo.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI fontSource = GetComponentInParent<Canvas>()?.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (fontSource != null && fontSource.font != null)
+            label.font = fontSource.font;
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontStyle = FontStyles.Bold;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 16f;
+        label.fontSizeMax = 30f;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.raycastTarget = false;
+
+        m_priceTag = tagGo;
+        m_priceLabel = label;
     }
 
     private void HandleClicked()
