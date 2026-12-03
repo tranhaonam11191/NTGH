@@ -28,6 +28,17 @@ public class HomeController : MonoBehaviour
     [SerializeField] private GameObject m_teammateButton;
     private const string TeammateButtonName = "BtnTeammates";
 
+    [Header("Home Feature Onboarding (FTUE)")]
+    [Tooltip("Nút NHÀ CỬA. Để trống sẽ tự tìm GameObject tên BtnHouse.")]
+    [SerializeField] private GameObject m_houseButton;
+    [Tooltip("Nút TRANG PHỤC. Để trống sẽ tự tìm GameObject tên BtnOutfit.")]
+    [SerializeField] private GameObject m_outfitButton;
+    [Tooltip("Nút VŨ KHÍ. Để trống sẽ tự tìm GameObject tên BtnWeapon.")]
+    [SerializeField] private GameObject m_weaponButton;
+    private const string HouseButtonName = "BtnHouse";
+    private const string OutfitButtonName = "BtnOutfit";
+    private const string WeaponButtonName = "BtnWeapon";
+
     public HomeHouseTheme HouseTheme => m_houseTheme;
     public OutfitProgression Outfits => m_outfitView != null ? m_outfitView.Progression : null;
 
@@ -45,11 +56,13 @@ public class HomeController : MonoBehaviour
         User.ResolveAbandonedBattleHeartAndSave();
         SetData();
         RefreshTeammateFeatureVisibility();
+        RefreshHomeFeatureVisibility();
 
         User.EnsureLoaded();
-        if (User.data != null && User.data.HasPendingTeammateOnboarding())
+        if (User.data != null &&
+            (User.data.HasPendingTeammateOnboarding() || User.data.HasPendingHomeFeatureOnboarding()))
         {
-            StartCoroutine(RunTeammateOnboarding());
+            StartCoroutine(RunHomeOnboarding());
         }
         else if (SOManager.instance != null)
         {
@@ -120,6 +133,8 @@ public class HomeController : MonoBehaviour
 
     public void OnClickWeapon()
     {
+        if (!HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.Weapon)) return;
+
         if (m_weaponCatalog != null)
         {
             ItemSelectPopupController.Open(
@@ -142,6 +157,8 @@ public class HomeController : MonoBehaviour
 
     public void OnClickOutfit()
     {
+        if (!HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.Outfit)) return;
+
         if (m_outfitCatalog == null)
         {
             Debug.LogWarning("[HomeController] Outfit catalog is not assigned.");
@@ -159,6 +176,8 @@ public class HomeController : MonoBehaviour
 
     public void OnClickHouse()
     {
+        if (!HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.House)) return;
+
         if (m_houseUpgradeMode != null)
         {
             m_houseUpgradeMode.EnterHouseMode();
@@ -291,12 +310,126 @@ public class HomeController : MonoBehaviour
         }
     }
 
-    private IEnumerator RunTeammateOnboarding()
+    /// <summary>Hides NHÀ CỬA / TRANG PHỤC / VŨ KHÍ until their FTUE unlock level is beaten.</summary>
+    private void RefreshHomeFeatureVisibility()
     {
-        // Let Home finish its first layout pass so the tutorial can measure the button.
+        for (int i = 0; i < HomeFeatureGate.All.Length; i++)
+        {
+            var feature = HomeFeatureGate.All[i];
+            var button = ResolveHomeFeatureButton(feature);
+            if (button != null)
+            {
+                button.SetActive(HomeFeatureGate.IsUnlocked(feature));
+            }
+        }
+    }
+
+    private GameObject ResolveHomeFeatureButton(HomeFeatureGate.Feature feature)
+    {
+        switch (feature)
+        {
+            case HomeFeatureGate.Feature.House:
+                if (m_houseButton == null) m_houseButton = FindChildRecursive(transform, HouseButtonName);
+                return m_houseButton;
+            case HomeFeatureGate.Feature.Outfit:
+                if (m_outfitButton == null) m_outfitButton = FindChildRecursive(transform, OutfitButtonName);
+                return m_outfitButton;
+            default:
+                if (m_weaponButton == null) m_weaponButton = FindChildRecursive(transform, WeaponButtonName);
+                return m_weaponButton;
+        }
+    }
+
+    /// <summary>
+    /// FTUE on Home (docs/FTUE/FTUE.md): squad onboarding first, then each newly unlocked Home button in order.
+    /// Each step waits for the screen it opened to close before the next one starts.
+    /// </summary>
+    private IEnumerator RunHomeOnboarding()
+    {
+        // Let Home finish its first layout pass so the tutorials can measure their buttons.
         yield return null;
         yield return null;
 
+        if (User.data == null) yield break;
+
+        if (User.data.HasPendingTeammateOnboarding())
+        {
+            yield return RunTeammateOnboarding();
+        }
+
+        for (int i = 0; i < HomeFeatureGate.All.Length; i++)
+        {
+            var feature = HomeFeatureGate.All[i];
+            if (User.data != null && User.data.IsHomeFeatureTutorialPending(feature))
+            {
+                yield return RunHomeFeatureTutorial(feature);
+            }
+        }
+    }
+
+    private IEnumerator RunHomeFeatureTutorial(HomeFeatureGate.Feature feature)
+    {
+        var button = ResolveHomeFeatureButton(feature);
+        if (button != null) button.SetActive(true);
+
+        bool clicked = false;
+        HomeSquadTutorialOverlay.Show(
+            button != null ? button.transform as RectTransform : null,
+            GetHomeFeatureTutorialMessage(feature),
+            () =>
+            {
+                clicked = true;
+                User.EnsureLoaded();
+                if (User.data != null)
+                {
+                    User.data.MarkHomeFeatureTutorialDone(feature);
+                    User.Save();
+                }
+                OpenHomeFeature(feature);
+            });
+
+        while (!clicked) yield return null;
+        yield return WaitForHomeIdle();
+    }
+
+    private static string GetHomeFeatureTutorialMessage(HomeFeatureGate.Feature feature)
+    {
+        switch (feature)
+        {
+            case HomeFeatureGate.Feature.House:
+                return "Đã mở khóa Nhà cửa!\nChạm <color=#FFD147>NHÀ CỬA</color> để dùng vàng sửa sang căn nhà.";
+            case HomeFeatureGate.Feature.Outfit:
+                return "Đã mở khóa Trang phục!\nChạm <color=#FFD147>TRANG PHỤC</color> để thay đồ và tăng máu khi chiến đấu.";
+            default:
+                return "Đã mở khóa Vũ khí!\nChạm <color=#FFD147>VŨ KHÍ</color> để trang bị vũ khí mạnh hơn.";
+        }
+    }
+
+    private void OpenHomeFeature(HomeFeatureGate.Feature feature)
+    {
+        switch (feature)
+        {
+            case HomeFeatureGate.Feature.House: OnClickHouse(); break;
+            case HomeFeatureGate.Feature.Outfit: OnClickOutfit(); break;
+            default: OnClickWeapon(); break;
+        }
+    }
+
+    /// <summary>Waits until no SS.UI popup is open and house mode has been left (and its slide-back finished).</summary>
+    private IEnumerator WaitForHomeIdle()
+    {
+        // Give a just-opened popup a frame to register with the screen manager.
+        yield return null;
+        while (!SS.UI.Core.IsNoMoreScreen() || (m_houseUpgradeMode != null && m_houseUpgradeMode.IsHouseMode))
+        {
+            yield return null;
+        }
+        // The Home HUD slides back after popups / house mode; the next overlay measures button positions.
+        yield return new WaitForSecondsRealtime(0.5f);
+    }
+
+    private IEnumerator RunTeammateOnboarding()
+    {
         var db = ResolveTeammateDatabase();
         if (db == null || User.data == null) yield break;
 
@@ -337,11 +470,14 @@ public class HomeController : MonoBehaviour
 
         if (!User.data.teammate_squad_tutorial_done)
         {
-            ShowSquadTutorial(db, callerCanvas);
+            bool clicked = false;
+            ShowSquadTutorial(db, callerCanvas, () => clicked = true);
+            while (!clicked) yield return null;
+            yield return WaitForHomeIdle();
         }
     }
 
-    private void ShowSquadTutorial(TeammateCardDatabaseSO db, Canvas callerCanvas)
+    private void ShowSquadTutorial(TeammateCardDatabaseSO db, Canvas callerCanvas, System.Action onTargetClicked)
     {
         var button = ResolveTeammateButton();
         if (button != null) button.SetActive(true);
@@ -349,21 +485,25 @@ public class HomeController : MonoBehaviour
         HomeSquadTutorialOverlay.Show(
             button != null ? button.transform as RectTransform : null,
             "Bạn vừa có đồng đội mới!\nChạm <color=#FFD147>ĐỘI HÌNH</color> để xếp đội trước khi vào trận.",
-            () => TeammateSquadPopupController.OpenForTutorial(
-                db,
-                TeammateFeatureGate.IntroCardIds,
-                onClosed: () =>
-                {
-                    User.EnsureLoaded();
-                    if (User.data != null)
+            () =>
+            {
+                onTargetClicked?.Invoke();
+                TeammateSquadPopupController.OpenForTutorial(
+                    db,
+                    TeammateFeatureGate.IntroCardIds,
+                    onClosed: () =>
                     {
-                        User.data.teammate_squad_tutorial_done = true;
-                        User.Save();
-                    }
-                    SetData();
-                },
-                onChanged: SetData,
-                callerCanvas: callerCanvas));
+                        User.EnsureLoaded();
+                        if (User.data != null)
+                        {
+                            User.data.teammate_squad_tutorial_done = true;
+                            User.Save();
+                        }
+                        SetData();
+                    },
+                    onChanged: SetData,
+                    callerCanvas: callerCanvas);
+            });
     }
 
     public void OnClickTeammates()

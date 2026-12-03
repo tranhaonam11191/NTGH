@@ -369,6 +369,7 @@ public class SOManager : MonoBehaviour
         m_LevelIndex = Mathf.Min(m_LevelIndex + 1, m_Levels.Count);
         User.data.level = m_LevelIndex;
         User.data.OnTeammateLevelCompleted(completedLevelNumber);
+        User.data.OnHomeFeatureLevelCompleted(completedLevelNumber);
         if (User.data.HasReplayCaughtUp())
         {
             // The replay reached the main run's progress: it becomes the main run.
@@ -392,9 +393,10 @@ public class SOManager : MonoBehaviour
             return;
         }
 
-        // Squad onboarding (after Level 2): Home hands out the intro card and runs the squad tutorial first.
+        // FTUE on Home (docs/FTUE/FTUE.md): squad after Level 2, house / outfit / weapon after Level 3 / 4 / 5.
         User.EnsureLoaded();
-        if (User.data != null && User.data.HasPendingTeammateOnboarding())
+        if (User.data != null &&
+            (User.data.HasPendingTeammateOnboarding() || User.data.HasPendingHomeFeatureOnboarding()))
         {
             LoadHome();
             return;

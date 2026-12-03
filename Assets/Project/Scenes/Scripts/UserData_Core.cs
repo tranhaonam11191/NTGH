@@ -320,6 +320,12 @@ public static partial class User
             changed = true;
         }
 
+        // After the legacy block: the migration reads the (possibly legacy) level.
+        if (data.EnsureHomeFeatureGateDefaults())
+        {
+            changed = true;
+        }
+
         if (changed)
         {
             Save();
