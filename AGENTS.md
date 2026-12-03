@@ -27,6 +27,10 @@ Các commit gần đây dùng câu mệnh lệnh ngắn, chẳng hạn `Hide gol
 ## Bảo toàn tài nguyên và chỉ dẫn cho agent
 Khi tạo hoặc chỉnh sửa scene, screen hay popup, đọc và áp dụng skill [ntgh-ss-ui](C:/Users/letua/.codex/skills/ntgh-ss-ui/SKILL.md) để sử dụng framework `Assets/Thirdparties/SS` đúng cách.
 
+Khi cần tra cứu nội dung truyện gốc, cốt truyện các arc, nhân vật hoặc hình ảnh tham khảo của *Người Trong Giang Hồ*, luôn tìm trong kho tài liệu **`D:\NTGH`** (gồm các thư mục ảnh từng chap `D:\NTGH\Chap-*` và các file tổng hợp cốt truyện như `D:\NTGH\Vol05_QuaDen_TieuDienHo_Chap149_219.txt`).
+
+Khi cần tạo mới hoặc chỉnh sửa ảnh, tạo hình nhân vật, thiết kế hình ảnh (avatar thẻ, chân dung thoại, icon, concept UI), dùng **Antigravity CLI** (`agy`, ví dụ `agy -p "<task>" --add-dir D:\NTGH`). Viết task vào `docs/ANTIGRAVITY_<TEN>_TASK.md`, trong đó luôn dẫn tới kho truyện `D:\NTGH` (ảnh `Chap-*`, `Image/`, chân dung đã duyệt trong `Art_Vol05_DauBu*/Portraits`) và các file tóm tắt cốt truyện (`D:\NTGH\Vol05_QuaDen_TieuDienHo_Chap149_219.txt`, ...) để tạo hình bám sát truyện. Ghi đè ảnh thì giữ nguyên `.meta` và sao lưu ảnh cũ.
+
 Giữ tệp `.meta` đồng bộ với tài nguyên tương ứng. Không đưa bộ nhớ đệm sinh tự động, log hoặc thiết lập cục bộ vào thay đổi. Không đưa mật khẩu ký bản phát hành hoặc thông tin xác thực vào kho mã nguồn.
 
 <!-- codebase-memory-mcp:start -->
