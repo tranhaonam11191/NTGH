@@ -47,6 +47,16 @@ public class AdsController : MonoBehaviour
 
     private Action m_interstitialClosedCallback;
 
+    // Load state and retry backoff: a failed load (no network, no fill) used to leave the ad
+    // unloaded for the whole session, so every "watch ad" button fell back to a simulated reward.
+    private const float MaxRetryDelaySeconds = 60f;
+    private bool m_rewardLoading;
+    private int m_rewardRetryAttempt;
+    private Coroutine m_rewardRetryRoutine;
+    private bool m_interstitialLoading;
+    private int m_interstitialRetryAttempt;
+    private Coroutine m_interstitialRetryRoutine;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoInitialize()
     {
@@ -336,6 +346,8 @@ public class AdsController : MonoBehaviour
     public void CreateAndLoadRewardedAd()
     {
         DestroyRewardedAd();
+        StopRetry(ref m_rewardRetryRoutine);
+        m_rewardLoading = true;
 
         rewardedAd = new RewardedAd(adReward);
         rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
@@ -364,12 +376,25 @@ public class AdsController : MonoBehaviour
 
     public void HandleRewardedAdLoaded(object sender, EventArgs args)
     {
-        Debug.Log("[AdsController] Rewarded ad loaded");
+        EnqueueMainThread(() =>
+        {
+            m_rewardLoading = false;
+            m_rewardRetryAttempt = 0;
+            Debug.Log("[AdsController] Rewarded ad loaded");
+        });
     }
 
     public void HandleRewardedAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
     {
-        Debug.LogWarning("[AdsController] Rewarded ad failed to load: " + args.LoadAdError?.GetMessage());
+        string message = args?.LoadAdError?.GetMessage();
+        EnqueueMainThread(() =>
+        {
+            m_rewardLoading = false;
+            float delay = NextRetryDelay(ref m_rewardRetryAttempt);
+            Debug.LogWarning($"[AdsController] Rewarded ad failed to load: {message}. Retrying in {delay:0}s.");
+            StopRetry(ref m_rewardRetryRoutine);
+            m_rewardRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadRewardedAd));
+        });
     }
 
     public void HandleRewardedAdOpening(object sender, EventArgs args)
@@ -433,11 +458,12 @@ public class AdsController : MonoBehaviour
             m_rewardEarned = false;
             m_rewardCallback = onRewarded;
             m_rewardClosedOrFailedCallback = onClosedOrFailed;
-            rewardedAd.Show();
+            ShowAdOnTop(rewardedAd.Show);
             return true;
         }
 
-        if (m_initialized && rewardedAd == null)
+        // Not ready: start a fresh load now instead of waiting for the backoff timer.
+        if (m_initialized && !m_rewardLoading)
         {
             CreateAndLoadRewardedAd();
         }
@@ -453,6 +479,8 @@ public class AdsController : MonoBehaviour
     public void CreateAndLoadInterstitial()
     {
         DestroyInterstitial();
+        StopRetry(ref m_interstitialRetryRoutine);
+        m_interstitialLoading = true;
 
         interstitialAd = new InterstitialAd(adInterstitial);
         interstitialAd.OnAdLoaded += HandleInterstitialLoaded;
@@ -485,11 +513,11 @@ public class AdsController : MonoBehaviour
         if (IsInterstitialReady())
         {
             m_interstitialClosedCallback = onComplete;
-            interstitialAd.Show();
+            ShowAdOnTop(interstitialAd.Show);
             return;
         }
 
-        if (m_initialized)
+        if (m_initialized && !m_interstitialLoading)
         {
             CreateAndLoadInterstitial();
         }
@@ -499,12 +527,25 @@ public class AdsController : MonoBehaviour
 
     private void HandleInterstitialLoaded(object sender, EventArgs args)
     {
-        Debug.Log("[AdsController] Interstitial ad loaded");
+        EnqueueMainThread(() =>
+        {
+            m_interstitialLoading = false;
+            m_interstitialRetryAttempt = 0;
+            Debug.Log("[AdsController] Interstitial ad loaded");
+        });
     }
 
     private void HandleInterstitialFailedToLoad(object sender, AdFailedToLoadEventArgs args)
     {
-        Debug.LogWarning("[AdsController] Interstitial ad failed to load: " + args.LoadAdError?.GetMessage());
+        string message = args?.LoadAdError?.GetMessage();
+        EnqueueMainThread(() =>
+        {
+            m_interstitialLoading = false;
+            float delay = NextRetryDelay(ref m_interstitialRetryAttempt);
+            Debug.LogWarning($"[AdsController] Interstitial ad failed to load: {message}. Retrying in {delay:0}s.");
+            StopRetry(ref m_interstitialRetryRoutine);
+            m_interstitialRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadInterstitial));
+        });
     }
 
     private void HandleInterstitialOpening(object sender, EventArgs args)
@@ -534,6 +575,49 @@ public class AdsController : MonoBehaviour
             CreateAndLoadInterstitial();
             cb?.Invoke();
         });
+    }
+
+    #endregion
+
+    #region HELPERS
+
+    private static float NextRetryDelay(ref int attempt)
+    {
+        attempt++;
+        // 2s, 4s, 8s, ... capped at MaxRetryDelaySeconds.
+        return Mathf.Min(MaxRetryDelaySeconds, Mathf.Pow(2f, Mathf.Min(attempt, 6)));
+    }
+
+    private void StopRetry(ref Coroutine routine)
+    {
+        if (routine == null) return;
+        StopCoroutine(routine);
+        routine = null;
+    }
+
+    private static System.Collections.IEnumerator RetryAfter(float delay, Action action)
+    {
+        // Realtime: gameplay may pause Time.timeScale while a popup is open.
+        yield return new WaitForSecondsRealtime(delay);
+        action?.Invoke();
+    }
+
+    private void ShowAdOnTop(Action show)
+    {
+#if UNITY_EDITOR
+        // The Editor shows GoogleMobileAds' dummy ad prefab as a Canvas with sortingOrder 0,
+        // so the game's popups (sortingOrder 10+) cover it and the ad looks like it never played.
+        var before = new HashSet<Canvas>(FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None));
+        show();
+        foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            if (canvas == null || before.Contains(canvas) || !canvas.isRootCanvas) continue;
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = short.MaxValue;
+        }
+#else
+        show();
+#endif
     }
 
     #endregion
