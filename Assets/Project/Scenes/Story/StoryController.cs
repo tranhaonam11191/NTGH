@@ -267,32 +267,20 @@ public class StoryController : MonoBehaviour, IKeyBack
 
         m_WaitingForReward = true;
 
-        int batchCount = Mathf.Min(TeammateCardRewardController.MaxCardsPerReveal, cards.Count - startIndex);
-        var batch = new List<TeammateCardSO>(batchCount);
-        for (int i = 0; i < batchCount; i++)
-        {
-            batch.Add(cards[startIndex + i]);
-        }
+        var pending = startIndex == 0 ? cards : cards.GetRange(startIndex, cards.Count - startIndex);
 
-        // Cards are granted & saved immediately when TeammateCardRewardScreen is shown.
-        UnlockRewardBatch(batch);
+        // Every card is granted & saved up front; the reward screen reveals them
+        // at most MaxCardsPerReveal at a time and queues the rest for its next screens.
+        UnlockRewardBatch(pending);
 
         var database = SOManager.instance != null ? SOManager.instance.TeammateDatabase : null;
         TeammateCardRewardController.Open(
             database,
-            batch,
+            pending,
             onClaimed: () =>
             {
-                int nextIndex = startIndex + batchCount;
-                if (nextIndex < cards.Count)
-                {
-                    ShowRewardsBatched(cards, nextIndex, onAllDone);
-                }
-                else
-                {
-                    m_WaitingForReward = false;
-                    onAllDone?.Invoke();
-                }
+                m_WaitingForReward = false;
+                onAllDone?.Invoke();
             },
             callerCanvas: GetComponentInParent<Canvas>());
     }

@@ -38,6 +38,10 @@ namespace NTGH.Teammates
 
         public TeammateCardSO CurrentCard { get; private set; }
         public TeammateCardThemeSO CurrentTheme { get; private set; }
+        /// <summary>The NEW badge while it is shown on this card, otherwise null.</summary>
+        public RectTransform NewBadgeRect =>
+            m_showingNewBadge && m_badgeNew != null ? m_badgeNew.transform as RectTransform : null;
+
         public bool OpenDetailOnClick
         {
             get => m_openDetailOnClick;

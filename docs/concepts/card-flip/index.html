@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CHIÊU MỘ ĐỒNG ĐỘI MỚI! — Card Flip Reveal Concept</title>
+<style>
+  :root {
+    --stage-w: 405px;
+    --stage-h: 720px;
+    --atk-border: #EB423D;
+    --atk-bg: #520F14;
+    --atk-glow: #FF5C54;
+    --sup-border: #33B8F5;
+    --sup-bg: #0D2947;
+    --sup-glow: #6CE0FF;
+    --neon-cyan: #38E8FF;
+    --neon-violet: #8B5CF6;
+    --neon-gold: #FFD15C;
+    --ui-panel: #0E1324;
+    --ui-border: rgba(110, 145, 255, 0.22);
+    --text-main: #F3F7FF;
+    --text-muted: #8E9EC2;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(51, 184, 245, 0.12), transparent 42%),
+      radial-gradient(circle at 80% 78%, rgba(235, 66, 61, 0.11), transparent 44%),
+      #05070F;
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .workspace {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 20px;
+    max-width: 960px;
+    width: 100%;
+  }
+
+  @media (max-width: 820px) {
+    .workspace {
+      flex-direction: column;
+      gap: 18px;
+      padding: 14px;
+    }
+  }
+
+  /* ==================== PHONE FRAME & STAGE (405x720) ==================== */
+  .phone-shell {
+    position: relative;
+    padding: 10px;
+    border-radius: 36px;
+    background: linear-gradient(155deg, #1F2947 0%, #0B1020 45%, #161F38 100%);
+    box-shadow:
+      0 26px 70px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(130, 175, 255, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+    transform-origin: center center;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 18px;
+    border-radius: 999px;
+    background: #060912;
+    z-index: 40;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  .stage {
+    position: relative;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    border-radius: 26px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 44%, #131E3A 0%, #090D1C 58%, #04060D 100%);
+    cursor: pointer;
+    isolation: isolate;
+  }
+
+  /* Subtle cyber grid + ambient tint */
+  .stage-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 232, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 232, 255, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0.85) 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0.85) 10%, transparent 78%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .stage-backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 46%, rgba(11, 18, 36, 0.15) 0%, rgba(2, 4, 10, 0.84) 100%);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .stage-ambient-glow {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 340px;
+    height: 340px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 232, 255, 0.24) 0%, transparent 70%);
+    filter: blur(22px);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: background 0.35s ease;
+  }
+
+  .stage-camera-shake {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    will-change: transform;
+  }
+
+  canvas.fx-layer {
+    position: absolute;
+    inset: 0;
+    width: 405px;
+    height: 720px;
+    pointer-events: none;
+  }
+
+  #fx-back { z-index: 4; }
+  #fx-front { z-index: 22; }
+
+  /* ==================== HEADER ==================== */
+  .header {
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 12;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .header-kicker {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(56, 232, 255, 0.1);
+    border: 1px solid rgba(56, 232, 255, 0.28);
+    margin-bottom: 10px;
+  }
+
+  .header-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    line-height: 1.18;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #FFFFFF 0%, #D9F2FF 62%, #8ADFFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(56, 232, 255, 0.42));
+  }
+
+  .header-divider {
+    width: 170px;
+    height: 2px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), #FFFFFF, var(--neon-cyan), transparent);
+    box-shadow: 0 0 12px rgba(56, 232, 255, 0.75);
+    transform-origin: center;
+    transform: scaleX(0);
+  }
+
+  /* ==================== CARD ROW & 3D STRUCTURE ==================== */
+  .cards-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 192px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+    padding: 0 14px;
+  }
+
+  .cards-area.count-1 {
+    --card-w: 180px;
+    --card-h: 240px;
+    --name-size: 16px;
+    --sub-size: 10px;
+    --stat-size: 12px;
+    --badge-size: 9.5px;
+    --new-size: 10px;
+    gap: 0;
+  }
+
+  .cards-area.count-2 {
+    --card-w: 156px;
+    --card-h: 208px;
+    --name-size: 14px;
+    --sub-size: 9px;
+    --stat-size: 11px;
+    --badge-size: 8.5px;
+    --new-size: 9px;
+    gap: 16px;
+  }
+
+  .cards-area.count-3 {
+    --card-w: 118px;
+    --card-h: 158px;
+    --name-size: 11.5px;
+    --sub-size: 7.5px;
+    --stat-size: 9.5px;
+    --badge-size: 7.2px;
+    --new-size: 7.8px;
+    gap: 10px;
+  }
+
+  .card-slot {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    perspective: 860px;
+    perspective-origin: 50% 50%;
+    flex-shrink: 0;
+  }
+
+  .card-mover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+
+  .card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* ==================== CARD BACK (NEON EMBLEM / DARK) ==================== */
+  .card-back {
+    background:
+      radial-gradient(circle at 50% 44%, #1B284D 0%, #0D1429 58%, #070B16 100%);
+    border: 2px solid rgba(77, 225, 255, 0.72);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.65),
+      0 0 14px rgba(56, 232, 255, 0.34),
+      inset 0 0 22px rgba(139, 92, 246, 0.25);
+  }
+
+  .card-back-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(56, 232, 255, 0.08) 0 1px, transparent 1px 12px),
+      repeating-linear-gradient(-45deg, rgba(139, 92, 246, 0.08) 0 1px, transparent 1px 12px);
+  }
+
+  .card-back-frame {
+    position: absolute;
+    inset: 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(114, 226, 255, 0.36);
+    pointer-events: none;
+  }
+
+  .card-back-charge-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 50%, rgba(160, 248, 255, 0.85) 0%, rgba(56, 232, 255, 0.45) 36%, rgba(139, 92, 246, 0.22) 72%, transparent 100%);
+    opacity: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .card-back-emblem {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-back-emblem svg {
+    width: 68%;
+    height: 68%;
+    filter: drop-shadow(0 0 10px rgba(56, 232, 255, 0.72));
+    transition: filter 0.1s linear;
+  }
+
+  .card-back-tap-cue {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #B4F4FF;
+    text-shadow: 0 0 8px rgba(56, 232, 255, 0.8);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== CARD FRONT (ATTACK / SUPPORT) ==================== */
+  .card-front {
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-front.type-attack {
+    background: linear-gradient(180deg, #6E161D 0%, var(--atk-bg) 56%, #290609 100%);
+    border: 2.5px solid var(--atk-border);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.68),
+      0 0 18px rgba(235, 66, 61, 0.52),
+      inset 0 0 22px rgba(235, 66, 61, 0.26);
+  }
+
+  .card-front.type-support {
+    background: linear-gradient(180deg, #133E6B 0%, var(--sup-bg) 56%, #051324 100%);
+    border: 2.5px solid var(--sup-border);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.68),
+      0 0 18px rgba(51, 184, 245, 0.52),
+      inset 0 0 22px rgba(51, 184, 245, 0.26);
+  }
+
+  .card-front-bg-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .type-attack .card-front-bg-fx {
+    background:
+      radial-gradient(circle at 50% 34%, rgba(255, 110, 92, 0.36), transparent 64%),
+      repeating-linear-gradient(-35deg, rgba(255, 120, 100, 0.06) 0 2px, transparent 2px 10px);
+  }
+
+  .type-support .card-front-bg-fx {
+    background:
+      radial-gradient(circle at 50% 34%, rgba(86, 214, 255, 0.36), transparent 64%),
+      repeating-linear-gradient(35deg, rgba(90, 215, 255, 0.06) 0 2px, transparent 2px 10px);
+  }
+
+  .card-portrait {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 28%;
+    pointer-events: none;
+  }
+
+  .card-portrait svg {
+    width: 92%;
+    height: 76%;
+    overflow: visible;
+  }
+
+  .card-top-bar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 7px 7px 0;
+    gap: 4px;
+  }
+
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2.5px 6px;
+    border-radius: 6px;
+    font-size: var(--badge-size);
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+    line-height: 1;
+  }
+
+  .type-attack .type-badge {
+    background: rgba(82, 15, 20, 0.86);
+    border: 1px solid rgba(255, 118, 110, 0.78);
+    color: #FFD5D3;
+    box-shadow: 0 0 8px rgba(235, 66, 61, 0.45);
+  }
+
+  .type-support .type-badge {
+    background: rgba(13, 41, 71, 0.86);
+    border: 1px solid rgba(105, 214, 255, 0.82);
+    color: #D2F4FF;
+    box-shadow: 0 0 8px rgba(51, 184, 245, 0.45);
+  }
+
+  .type-badge svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+
+  .new-badge {
+    padding: 2.5px 6px;
+    border-radius: 6px;
+    font-size: var(--new-size);
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #1D1200;
+    background: linear-gradient(135deg, #FFF3B0 0%, #FFD15C 52%, #FF9F1C 100%);
+    box-shadow: 0 0 12px rgba(255, 209, 92, 0.85), 0 2px 5px rgba(0, 0, 0, 0.45);
+    line-height: 1;
+    transform: scale(0);
+    opacity: 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  .card-info-plate {
+    position: relative;
+    z-index: 4;
+    padding: 8px 7px 9px;
+    background: linear-gradient(180deg, rgba(6, 9, 18, 0) 0%, rgba(6, 9, 18, 0.84) 28%, rgba(5, 7, 15, 0.96) 100%);
+    text-align: center;
+  }
+
+  .card-name {
+    font-size: var(--name-size);
+    font-weight: 900;
+    letter-spacing: 0.55px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-subtitle {
+    font-size: var(--sub-size);
+    font-weight: 600;
+    color: rgba(220, 234, 255, 0.72);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-stat {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: var(--stat-size);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+  }
+
+  .type-attack .card-stat {
+    background: rgba(235, 66, 61, 0.24);
+    border: 1px solid rgba(255, 118, 110, 0.52);
+    color: #FFB6B2;
+  }
+
+  .type-support .card-stat {
+    background: rgba(51, 184, 245, 0.22);
+    border: 1px solid rgba(102, 214, 255, 0.54);
+    color: #AEEBFF;
+  }
+
+  /* Specular edge flash & diagonal light sweep (shine) */
+  .card-flash {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+    mix-blend-mode: screen;
+  }
+
+  .card-shine {
+    position: absolute;
+    top: -35%;
+    bottom: -35%;
+    width: 68%;
+    left: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.08) 32%,
+      rgba(255, 255, 255, 0.78) 50%,
+      rgba(255, 255, 255, 0.12) 68%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-180%) skewX(-18deg);
+    opacity: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 7;
+    will-change: transform, opacity;
+  }
+
+  /* ==================== CLAIM BUTTON & FOOTER HINT ==================== */
+  .claim-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 84px;
+    display: flex;
+    justify-content: center;
+    z-index: 16;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .claim-btn {
+    position: relative;
+    min-width: 214px;
+    padding: 14px 28px;
+    border: 1.5px solid rgba(132, 242, 255, 0.85);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1697E8 0%, #2BD4FF 52%, #117AD6 100%);
+    color: #031321;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 10px 28px rgba(43, 212, 255, 0.42),
+      0 0 22px rgba(56, 232, 255, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+
+  .claim-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .claim-btn:active {
+    transform: scale(0.96);
+  }
+
+  .stage-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: rgba(182, 206, 245, 0.72);
+    z-index: 15;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .stage-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 146px;
+    transform: translate(-50%, 10px);
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(10, 22, 42, 0.92);
+    border: 1px solid rgba(56, 232, 255, 0.55);
+    color: #D9F7FF;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .stage-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .slowmo-pill {
+    position: absolute;
+    top: 42px;
+    right: 16px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 209, 92, 0.16);
+    border: 1px solid rgba(255, 209, 92, 0.7);
+    color: #FFE499;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .slowmo-pill.active {
+    opacity: 1;
+  }
+
+  /* ==================== CONTROL PANEL (SIDE HUD) ==================== */
+  .controls {
+    width: 340px;
+    max-width: 100%;
+    background: rgba(12, 17, 34, 0.88);
+    border: 1px solid var(--ui-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+  }
+
+  .controls-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    margin-bottom: 6px;
+  }
+
+  .controls h1 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .controls p.desc {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .ctrl-group {
+    margin-bottom: 14px;
+  }
+
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #9CB1DA;
+    margin-bottom: 7px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(130, 165, 255, 0.24);
+    background: rgba(22, 31, 58, 0.72);
+    color: #DCE8FF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    text-align: center;
+  }
+
+  .btn:hover {
+    background: rgba(34, 48, 86, 0.9);
+    border-color: rgba(110, 210, 255, 0.5);
+  }
+
+  .btn.active {
+    background: linear-gradient(135deg, rgba(51, 184, 245, 0.28), rgba(139, 92, 246, 0.28));
+    border-color: var(--neon-cyan);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(56, 232, 255, 0.25);
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #1E7DE0, #2CC8F8);
+    border-color: rgba(154, 240, 255, 0.75);
+    color: #031424;
+    font-weight: 800;
+  }
+
+  .btn.primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(18, 25, 48, 0.72);
+    border: 1px solid rgba(130, 165, 255, 0.16);
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .toggle-row:hover {
+    border-color: rgba(110, 210, 255, 0.36);
+  }
+
+  .toggle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .toggle-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #EEF5FF;
+  }
+
+  .toggle-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .switch {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #232F52;
+    border: 1px solid rgba(150, 180, 255, 0.25);
+    transition: background 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #B8C9EC;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .toggle-row.on .switch {
+    background: rgba(56, 232, 255, 0.34);
+    border-color: var(--neon-cyan);
+  }
+
+  .toggle-row.on .switch::after {
+    transform: translateX(18px);
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(56, 232, 255, 0.8);
+  }
+
+  /* Timeline Monitor */
+  .timeline-box {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(8, 12, 24, 0.85);
+    border: 1px solid rgba(130, 165, 255, 0.16);
+  }
+
+  .timeline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+  }
+
+  .beat-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 232, 255, 0.16);
+    border: 1px solid rgba(56, 232, 255, 0.38);
+    color: #A9F3FF;
+    font-weight: 700;
+    font-size: 10.5px;
+  }
+
+  .time-readout {
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    color: #DCE8FF;
+    font-size: 11.5px;
+  }
+
+  .progress-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8B5CF6, #38E8FF, #FFD15C);
+    box-shadow: 0 0 10px rgba(56, 232, 255, 0.65);
+  }
+
+  .beat-legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .beat-tag {
+    font-size: 9.5px;
+    color: #7D91BC;
+    padding: 3px 5px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .beat-tag.lit {
+    color: #FFFFFF;
+    background: rgba(56, 232, 255, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(56, 232, 255, 0.45);
+  }
+</style>
+</head>
+<body>
+<div class="workspace">
+  <!-- ==================== MOBILE PORTRAIT STAGE (405x720) ==================== -->
+  <div class="phone-shell" id="phoneShell">
+    <div class="phone-notch"></div>
+    <div class="stage" id="stage" aria-label="Màn hình chiêu mộ đồng đội mới">
+      <div class="stage-grid"></div>
+      <div class="stage-backdrop" id="stageBackdrop"></div>
+      <div class="stage-ambient-glow" id="stageAmbientGlow"></div>
+
+      <canvas class="fx-layer" id="fx-back" width="405" height="720"></canvas>
+
+      <div class="stage-camera-shake" id="cameraShake">
+        <div class="header" id="header">
+          <div class="header-kicker">THẺ ĐỒNG ĐỘI</div>
+          <h2 class="header-title">CHIÊU MỘ ĐỒNG ĐỘI MỚI!</h2>
+          <div class="header-divider" id="headerDivider"></div>
+        </div>
+
+        <div class="cards-area count-3" id="cardsArea"></div>
+
+        <div class="claim-wrap" id="claimWrap">
+          <button class="claim-btn" id="claimBtn" type="button">NHẬN ĐỒNG ĐỘI</button>
+        </div>
+      </div>
+
+      <canvas class="fx-layer" id="fx-front" width="405" height="720"></canvas>
+
+      <div class="slowmo-pill" id="slowmoPill">0.25× SLOW-MO</div>
+      <div class="stage-toast" id="stageToast">Đã thêm vào đội hình!</div>
+      <div class="stage-hint" id="stageHint">Chạm bất kỳ để bỏ qua</div>
+    </div>
+  </div>
+
+  <!-- ==================== DEMO CONTROLS ==================== -->
+  <aside class="controls">
+    <div class="controls-badge">UX / MOTION PROTOTYPE</div>
+    <h1>Card Flip Reveal Concept</h1>
+    <p class="desc">
+      Bản demo hoạt ảnh lật thẻ 3D cho màn thưởng đồng đội mới (Unity uGUI + DOTween).
+      Tổng thời lượng 3 thẻ: <strong>~1.92s</strong> (&lt; 2.2s).
+    </p>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span>Số lượng thẻ</span>
+        <span id="durationTarget">Mục tiêu: 1.92s</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-count="1" type="button">1 Thẻ</button>
+        <button class="btn" data-count="2" type="button">2 Thẻ</button>
+        <button class="btn active" data-count="3" type="button">3 Thẻ</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label"><span>Tùy chọn trình diễn</span></div>
+
+      <div class="toggle-row" id="toggleManual" role="switch" aria-checked="false" tabindex="0">
+        <div class="toggle-info">
+          <span class="toggle-title">Chạm để lật tay (Manual)</span>
+          <span class="toggle-sub">Tắt = tự động lật nối tiếp (Auto Stagger)</span>
+        </div>
+        <div class="switch"></div>
+      </div>
+
+      <div class="toggle-row" id="toggleSlowMo" role="switch" aria-checked="false" tabindex="0">
+        <div class="toggle-info">
+          <span class="toggle-title">Slow-Motion (0.25×)</span>
+          <span class="toggle-sub">Kiểm tra rõ từng beat, 90° swap &amp; VFX</span>
+        </div>
+        <div class="switch"></div>
+      </div>
+
+      <div class="toggle-row on" id="toggleSfx" role="switch" aria-checked="true" tabindex="0">
+        <div class="toggle-info">
+          <span class="toggle-title">Âm thanh mô phỏng (Web Audio)</span>
+          <span class="toggle-sub">Whoosh • Charge • Flip Snap • Chime</span>
+        </div>
+        <div class="switch"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="btnReplay" type="button">↻ Phát lại</button>
+      <button class="btn" id="btnSkip" type="button">⏭ Bỏ qua</button>
+    </div>
+
+    <div class="timeline-box">
+      <div class="timeline-top">
+        <span class="beat-pill" id="beatLabel">Beat 0: Khởi tạo</span>
+        <span class="time-readout" id="timeReadout">0.00s / 1.92s</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="beat-legend" id="beatLegend">
+        <div class="beat-tag" data-beat="1">1. Bay vào</div>
+        <div class="beat-tag" data-beat="2">2. Tích lực</div>
+        <div class="beat-tag" data-beat="3">3. Lật 3D</div>
+        <div class="beat-tag" data-beat="4">4. Shine+NEW</div>
+        <div class="beat-tag" data-beat="5">5. Idle Glow</div>
+        <div class="beat-tag" data-beat="6">6. Nút Nhận</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== SAMPLE VIETNAMESE TEAMMATE DATA ==================== */
+  const CARD_CATALOG = [
+    {
+      id: 'minh-khoi',
+      name: 'MINH KHÔI',
+      subtitle: 'Hỏa Kiếm Tiên Phong',
+      type: 'attack',
+      typeLabel: 'TẤN CÔNG',
+      stat: 'ATK +185',
+      border: '#EB423D',
+      bg: '#520F14',
+      glow: '#FF5E57',
+      ambient: 'rgba(235, 66, 61, 0.28)',
+      sparks: ['#EB423D', '#FF785A', '#FFD166', '#FFFFFF'],
+      portrait: 'blade'
+    },
+    {
+      id: 'linh-dan',
+      name: 'LINH ĐAN',
+      subtitle: 'Hộ Vệ Quang Năng',
+      type: 'support',
+      typeLabel: 'HỖ TRỢ',
+      stat: 'HỒI +30%',
+      border: '#33B8F5',
+      bg: '#0D2947',
+      glow: '#6EE2FF',
+      ambient: 'rgba(51, 184, 245, 0.28)',
+      sparks: ['#33B8F5', '#7CE8FF', '#C2F6FF', '#FFFFFF'],
+      portrait: 'orb'
+    },
+    {
+      id: 'hoa-van',
+      name: 'HỎA VÂN',
+      subtitle: 'Ảnh Kích Song Đao',
+      type: 'attack',
+      typeLabel: 'TẤN CÔNG',
+      stat: 'ATK +210',
+      border: '#EB423D',
+      bg: '#520F14',
+      glow: '#FF5E57',
+      ambient: 'rgba(235, 66, 61, 0.28)',
+      sparks: ['#EB423D', '#FF6B4A', '#FFC857', '#FFFFFF'],
+      portrait: 'striker'
+    }
+  ];
+
+  /* ==================== TIMING CONSTANTS (MATCHES concept.md) ==================== */
+  const TIMING = {
+    backdropDur: 0.18,
+    titleDelay: 0.04,
+    titleDur: 0.20,
+    flyInStart: 0.08,
+    flyInDur: 0.24,
+    flyInStagger: 0.06,
+    flipWaveStart: 0.34,
+    flipStagger2: 0.28,
+    flipStagger3: 0.26,
+    chargeDurAuto: 0.26,
+    chargeDurManual: 0.20,
+    flipHalf1Dur: 0.14,  // 0 -> 90 deg (InCubic)
+    flipHalf2Dur: 0.24,  // 90 -> 180 deg + overshoot/settle (OutBack 1.55)
+    shineOffset: 0.10,   // after 90-deg midpoint
+    shineDur: 0.36,
+    newBadgeOffset: 0.14, // after 90-deg midpoint
+    newBadgeDur: 0.22,
+    claimOffsetAfterLastFlipStart: 0.76,
+    claimDur: 0.30,
+    skipDebounce: 0.15
+  };
+
+  /* ==================== EASING FUNCTIONS (DOTween EQUIVALENTS) ==================== */
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+  const easeInCubic = (t) => t * t * t;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeOutBack = (t, s = 1.70158) => {
+    const c3 = s + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+  };
+
+  /* ==================== INLINE SVG ASSETS (PORTRAITS & EMBLEM) ==================== */
+  function createCardBackEmblemSVG(uid) {
+    return `
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="emb_${uid}" x1="18" y1="12" x2="102" y2="108" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8DF4FF"/>
+            <stop offset="50%" stop-color="#38E8FF"/>
+            <stop offset="100%" stop-color="#9A7BFF"/>
+          </linearGradient>
+        </defs>
+        <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" stroke="url(#emb_${uid})" stroke-width="2.2" fill="rgba(56,232,255,0.06)"/>
+        <polygon points="60,18 96,39 96,81 60,102 24,81 24,39" stroke="rgba(165,244,255,0.45)" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+        <path d="M60 22 L72 48 L98 60 L72 72 L60 98 L48 72 L22 60 L48 48 Z" fill="url(#emb_${uid})" fill-opacity="0.22" stroke="url(#emb_${uid})" stroke-width="2"/>
+        <circle cx="60" cy="60" r="11" fill="#0A1328" stroke="#A6F6FF" stroke-width="2.2"/>
+        <circle cx="60" cy="60" r="4.5" fill="#E8FDFF"/>
+      </svg>
+    `;
+  }
+
+  function createTypeIconSVG(type) {
+    if (type === 'attack') {
+      return `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.8 1.4l-5.3 5.3-1.4-1.4-1.2 1.2 1.7 1.7-4.8 4.8 1.2 1.2 4.8-4.8 1.7 1.7 1.2-1.2-1.4-1.4 5.3-5.3V1.4h-1.8z"/></svg>`;
+    }
+    return `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2L2.4 3.4v4.4c0 3.4 2.4 5.9 5.6 7 3.2-1.1 5.6-3.6 5.6-7V3.4L8 1.2zm0 2.6l.9 2.3 2.3.9-2.3.9L8 10.2l-.9-2.3-2.3-.9 2.3-.9L8 3.8z"/></svg>`;
+  }
+
+  function createPortraitSVG(variant, uid) {
+    if (variant === 'blade') {
+      return `
+        <svg viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sil_${uid}" x1="70" y1="16" x2="70" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF7F74"/>
+              <stop offset="32%" stop-color="#4A1118"/>
+              <stop offset="100%" stop-color="#140407"/>
+            </linearGradient>
+            <linearGradient id="blade_${uid}" x1="18" y1="20" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF2C2"/>
+              <stop offset="45%" stop-color="#FF5B52"/>
+              <stop offset="100%" stop-color="rgba(235,66,61,0)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="64" r="46" fill="rgba(255,95,85,0.16)"/>
+          <path d="M18 28 L108 118 L100 124 L14 38 Z" fill="url(#blade_${uid})" opacity="0.85"/>
+          <path d="M70 26 C81 26 88 34 88 46 C88 55 82 62 76 64 L96 76 C106 83 112 96 115 118 L120 156 L20 156 L26 116 C30 95 38 82 48 75 L64 64 C58 62 52 55 52 46 C52 34 59 26 70 26 Z" fill="url(#sil_${uid})" stroke="#FF7870" stroke-opacity="0.6" stroke-width="1.6"/>
+          <path d="M57 44 L83 44 L80 49 L60 49 Z" fill="#FFF0C4"/>
+          <path d="M40 94 L68 78 L99 98" stroke="#FF7A70" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+        </svg>
+      `;
+    }
+    if (variant === 'orb') {
+      return `
+        <svg viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sil_${uid}" x1="70" y1="18" x2="70" y2="156" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#84E6FF"/>
+              <stop offset="34%" stop-color="#133D66"/>
+              <stop offset="100%" stop-color="#051324"/>
+            </linearGradient>
+            <radialGradient id="orb_${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="45%" stop-color="#62DCFF"/>
+              <stop offset="100%" stop-color="rgba(51,184,245,0)"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="70" cy="60" rx="52" ry="22" stroke="#62DCFF" stroke-opacity="0.45" stroke-width="1.8" transform="rotate(-14 70 60)"/>
+          <circle cx="104" cy="48" r="15" fill="url(#orb_${uid})"/>
+          <path d="M70 28 C80 28 87 36 86 47 C86 55 81 61 75 64 L93 74 C103 82 108 98 112 122 L116 156 L24 156 L28 122 C32 98 37 82 47 74 L65 64 C59 61 54 55 54 47 C53 36 60 28 70 28 Z" fill="url(#sil_${uid})" stroke="#74E0FF" stroke-opacity="0.62" stroke-width="1.6"/>
+          <path d="M58 45 Q70 50 82 45" stroke="#DFF9FF" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="70,74 78,88 70,102 62,88" fill="#7CE8FF" fill-opacity="0.55" stroke="#E0FAFF" stroke-width="1.2"/>
+        </svg>
+      `;
+    }
+    return `
+      <svg viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sil_${uid}" x1="70" y1="18" x2="70" y2="156" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF9678"/>
+            <stop offset="32%" stop-color="#581218"/>
+            <stop offset="100%" stop-color="#170407"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 86 Q68 54 124 40 Q94 74 44 106 Z" fill="rgba(255,102,72,0.34)"/>
+        <path d="M70 24 L84 36 L86 52 L77 63 L98 76 C109 84 114 99 116 124 L118 156 L22 156 L25 122 C28 98 35 83 46 75 L63 63 L54 52 L56 36 Z" fill="url(#sil_${uid})" stroke="#FF8266" stroke-opacity="0.65" stroke-width="1.6"/>
+        <path d="M59 44 L67 47 L60 49 Z M81 44 L73 47 L80 49 Z" fill="#FFE699"/>
+        <path d="M28 118 L56 84 M112 118 L84 84" stroke="#FFAA66" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  /* ==================== SYNTHESIZED WEB AUDIO SFX ==================== */
+  class SynthSFX {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+    }
+
+    ensure() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+
+    playDeal(idx) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const base = 210 + idx * 35;
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 2.1, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.07, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    playCharge(idx) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const startFreq = 260 + idx * 30;
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(startFreq * 2.35, now + 0.22);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    playFlipBurst(type, idx) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const pitchMul = 1 + idx * 0.08;
+
+      // Crisp punch transient
+      const punch = ctx.createOscillator();
+      const punchGain = ctx.createGain();
+      punch.type = type === 'attack' ? 'sawtooth' : 'triangle';
+      punch.frequency.setValueAtTime((type === 'attack' ? 190 : 280) * pitchMul, now);
+      punch.frequency.exponentialRampToValueAtTime(58, now + 0.14);
+      punchGain.gain.setValueAtTime(0.11, now);
+      punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      punch.connect(punchGain).connect(ctx.destination);
+      punch.start(now);
+      punch.stop(now + 0.16);
+
+      // Harmonic crystalline chime chord
+      const freqs = type === 'attack' ? [523.25, 659.25, 1046.5] : [587.33, 880, 1174.66];
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f * pitchMul, now + i * 0.015);
+        g.gain.setValueAtTime(0.001, now + i * 0.015);
+        g.gain.linearRampToValueAtTime(0.055 / (i + 1), now + i * 0.015 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.36 + i * 0.05);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now + i * 0.015);
+        osc.stop(now + 0.44);
+      });
+    }
+
+    playClaimReady() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [659.25, 987.77].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + i * 0.05);
+        g.gain.setValueAtTime(0.001, now + i * 0.05);
+        g.gain.linearRampToValueAtTime(0.045, now + i * 0.05 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now + i * 0.05);
+        osc.stop(now + 0.32);
+      });
+    }
+  }
+
+  /* ==================== CANVAS VFX ENGINE (PARTICLES, RAYS, SHOCKWAVES) ==================== */
+  class VFXEngine {
+    constructor(backCanvas, frontCanvas) {
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.w = 405;
+      this.h = 720;
+      this.backCtx = this.setupCanvas(backCanvas);
+      this.frontCtx = this.setupCanvas(frontCanvas);
+      this.particles = [];
+      this.rays = [];
+      this.rings = [];
+      this.ambient = [];
+      this.initAmbient();
+    }
+
+    setupCanvas(canvas) {
+      canvas.width = this.w * this.dpr;
+      canvas.height = this.h * this.dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      return ctx;
+    }
+
+    initAmbient() {
+      this.ambient = [];
+      for (let i = 0; i < 20; i++) {
+        this.ambient.push({
+          x: Math.random() * this.w,
+          y: Math.random() * this.h,
+          r: 0.8 + Math.random() * 1.7,
+          vy: -(8 + Math.random() * 16),
+          vx: (Math.random() - 0.5) * 6,
+          alpha: 0.14 + Math.random() * 0.28,
+          color: Math.random() > 0.5 ? '#38E8FF' : '#9E7BFF'
+        });
+      }
+    }
+
+    clearDynamic() {
+      this.particles.length = 0;
+      this.rays.length = 0;
+      this.rings.length = 0;
+    }
+
+    spawnChargeMote(cx, cy, color) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 62 + Math.random() * 34;
+      this.particles.push({
+        layer: 'back',
+        x: cx + Math.cos(ang) * dist,
+        y: cy + Math.sin(ang) * dist,
+        vx: -Math.cos(ang) * (150 + Math.random() * 70),
+        vy: -Math.sin(ang) * (150 + Math.random() * 70),
+        drag: 0.96,
+        gravity: 0,
+        size: 1.8 + Math.random() * 2.2,
+        life: 0,
+        maxLife: 0.22 + Math.random() * 0.12,
+        color,
+        streak: false
+      });
+    }
+
+    spawnFlipBurst(cx, cy, cardData, scaleFactor = 1) {
+      const primary = cardData.border;
+      const glow = cardData.glow;
+
+      // 1. Expanding shockwave rings (behind card)
+      this.rings.push({
+        x: cx,
+        y: cy,
+        r: 18 * scaleFactor,
+        maxR: 122 * scaleFactor,
+        life: 0,
+        maxLife: 0.38,
+        color: glow,
+        lineWidth: 4.5
+      });
+      this.rings.push({
+        x: cx,
+        y: cy,
+        r: 10 * scaleFactor,
+        maxR: 84 * scaleFactor,
+        life: 0,
+        maxLife: 0.26,
+        color: '#FFFFFF',
+        lineWidth: 2.5
+      });
+
+      // 2. Radial light rays (behind card)
+      const rayCount = 12;
+      for (let i = 0; i < rayCount; i++) {
+        const baseAngle = (i / rayCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+        this.rays.push({
+          x: cx,
+          y: cy,
+          angle: baseAngle,
+          spin: (Math.random() - 0.5) * 0.45,
+          length: (82 + Math.random() * 68) * scaleFactor,
+          width: (5 + Math.random() * 9) * scaleFactor,
+          life: 0,
+          maxLife: 0.42 + Math.random() * 0.18,
+          color: i % 3 === 0 ? '#FFFFFF' : primary
+        });
+      }
+
+      // 3. Streaking burst sparks (front layer)
+      const sparkCount = 34;
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const speed = (120 + Math.random() * 290) * scaleFactor;
+        const color = cardData.sparks[i % cardData.sparks.length];
+        this.particles.push({
+          layer: 'front',
+          x: cx + (Math.random() - 0.5) * 18,
+          y: cy + (Math.random() - 0.5) * 24,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed - 28,
+          drag: 0.91,
+          gravity: 165,
+          size: (2.0 + Math.random() * 3.0) * Math.max(0.85, scaleFactor),
+          life: 0,
+          maxLife: 0.36 + Math.random() * 0.34,
+          color,
+          streak: i % 4 !== 0
+        });
+      }
+    }
+
+    updateAndRender(dt) {
+      const bctx = this.backCtx;
+      const fctx = this.frontCtx;
+      bctx.clearRect(0, 0, this.w, this.h);
+      fctx.clearRect(0, 0, this.w, this.h);
+
+      // Ambient drifting neon motes (back)
+      for (const a of this.ambient) {
+        a.x += a.vx * dt;
+        a.y += a.vy * dt;
+        if (a.y < -10) { a.y = this.h + 10; a.x = Math.random() * this.w; }
+        if (a.x < -10) a.x = this.w + 10;
+        if (a.x > this.w + 10) a.x = -10;
+        bctx.save();
+        bctx.globalAlpha = a.alpha;
+        bctx.fillStyle = a.color;
+        bctx.beginPath();
+        bctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        bctx.fill();
+        bctx.restore();
+      }
+
+      // Radial rays (back, additive)
+      bctx.save();
+      bctx.globalCompositeOperation = 'lighter';
+      for (let i = this.rays.length - 1; i >= 0; i--) {
+        const r = this.rays[i];
+        r.life += dt;
+        if (r.life >= r.maxLife) {
+          this.rays.splice(i, 1);
+          continue;
+        }
+        const p = r.life / r.maxLife;
+        const grow = easeOutCubic(Math.min(1, p * 2.6));
+        const alpha = (1 - easeOutQuad(p)) * 0.58;
+        r.angle += r.spin * dt;
+        const len = r.length * (0.4 + 0.6 * grow);
+
+        bctx.save();
+        bctx.translate(r.x, r.y);
+        bctx.rotate(r.angle);
+        const grad = bctx.createLinearGradient(0, 0, len, 0);
+        grad.addColorStop(0, r.color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        bctx.globalAlpha = alpha;
+        bctx.fillStyle = grad;
+        bctx.beginPath();
+        bctx.moveTo(0, -r.width * 0.18);
+        bctx.lineTo(len, -r.width * 0.55);
+        bctx.lineTo(len, r.width * 0.55);
+        bctx.lineTo(0, r.width * 0.18);
+        bctx.closePath();
+        bctx.fill();
+        bctx.restore();
+      }
+
+      // Shockwave rings (back, additive)
+      for (let i = this.rings.length - 1; i >= 0; i--) {
+        const rg = this.rings[i];
+        rg.life += dt;
+        if (rg.life >= rg.maxLife) {
+          this.rings.splice(i, 1);
+          continue;
+        }
+        const p = rg.life / rg.maxLife;
+        const rad = lerp(rg.r, rg.maxR, easeOutCubic(p));
+        const alpha = (1 - p) * 0.85;
+        bctx.save();
+        bctx.globalAlpha = alpha;
+        bctx.strokeStyle = rg.color;
+        bctx.lineWidth = rg.lineWidth * (1 - p * 0.72);
+        bctx.beginPath();
+        bctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
+        bctx.stroke();
+        bctx.restore();
+      }
+      bctx.restore();
+
+      // Particles (back & front, additive)
+      const dragPow = Math.pow(0.92, dt * 60);
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const pt = this.particles[i];
+        pt.life += dt;
+        if (pt.life >= pt.maxLife) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+        pt.vx *= dragPow;
+        pt.vy = pt.vy * dragPow + pt.gravity * dt;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+
+        const p = pt.life / pt.maxLife;
+        const alpha = p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85;
+        const ctx = pt.layer === 'front' ? fctx : bctx;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = clamp01(alpha);
+
+        if (pt.streak) {
+          const speed = Math.hypot(pt.vx, pt.vy);
+          const tailLen = Math.min(24, speed * 0.055 + 3);
+          const ang = Math.atan2(pt.vy, pt.vx);
+          ctx.strokeStyle = pt.color;
+          ctx.lineWidth = pt.size * (1 - p * 0.5);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x - Math.cos(ang) * tailLen, pt.y - Math.sin(ang) * tailLen);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size * (1 - p * 0.45), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  /* ==================== MAIN PROTOTYPE CONTROLLER ==================== */
+  const stageEl = document.getElementById('stage');
+  const phoneShellEl = document.getElementById('phoneShell');
+  const stageBackdropEl = document.getElementById('stageBackdrop');
+  const stageAmbientEl = document.getElementById('stageAmbientGlow');
+  const cameraShakeEl = document.getElementById('cameraShake');
+  const headerEl = document.getElementById('header');
+  const headerDividerEl = document.getElementById('headerDivider');
+  const cardsAreaEl = document.getElementById('cardsArea');
+  const claimWrapEl = document.getElementById('claimWrap');
+  const claimBtnEl = document.getElementById('claimBtn');
+  const stageHintEl = document.getElementById('stageHint');
+  const stageToastEl = document.getElementById('stageToast');
+  const slowmoPillEl = document.getElementById('slowmoPill');
+
+  const beatLabelEl = document.getElementById('beatLabel');
+  const timeReadoutEl = document.getElementById('timeReadout');
+  const progressFillEl = document.getElementById('progressFill');
+  const durationTargetEl = document.getElementById('durationTarget');
+  const beatTags = Array.from(document.querySelectorAll('.beat-tag'));
+
+  const sfx = new SynthSFX();
+  const vfx = new VFXEngine(
+    document.getElementById('fx-back'),
+    document.getElementById('fx-front')
+  );
+
+  const state = {
+    cardCount: 3,
+    manualMode: false,
+    slowMo: false,
+    simTime: 0,
+    lastFrameMs: performance.now(),
+    cards: [],
+    claimStart: null,
+    claimShown: false,
+    skipped: false,
+    cameraShakeMag: 0,
+    toastTimer: 0,
+    totalAutoDuration: 1.92
+  };
+
+  function computeAutoTotalDuration(count) {
+    const stagger = count === 2 ? TIMING.flipStagger2 : TIMING.flipStagger3;
+    const lastFlipStart = TIMING.flipWaveStart + (count - 1) * stagger;
+    return lastFlipStart + TIMING.claimOffsetAfterLastFlipStart + TIMING.claimDur;
+  }
+
+  function getCardCenterInStage(cardState) {
+    const stageRect = stageEl.getBoundingClientRect();
+    const slotRect = cardState.slotEl.getBoundingClientRect();
+    const scaleX = 405 / stageRect.width;
+    const scaleY = 720 / stageRect.height;
+    return {
+      x: (slotRect.left + slotRect.width * 0.5 - stageRect.left) * scaleX,
+      y: (slotRect.top + slotRect.height * 0.5 - stageRect.top) * scaleY
+    };
+  }
+
+  function buildCards() {
+    cardsAreaEl.innerHTML = '';
+    cardsAreaEl.className = `cards-area count-${state.cardCount}`;
+    state.cards = [];
+
+    const selected = CARD_CATALOG.slice(0, state.cardCount);
+    const stagger = state.cardCount === 2 ? TIMING.flipStagger2 : TIMING.flipStagger3;
+    const midIdx = (state.cardCount - 1) / 2;
+
+    selected.forEach((data, idx) => {
+      const slot = document.createElement('div');
+      slot.className = 'card-slot';
+
+      const uid = `${data.id}_${idx}_${Date.now()}`;
+      slot.innerHTML = `
+        <div class="card-mover">
+          <div class="card-flipper">
+            <div class="card-face card-back">
+              <div class="card-back-pattern"></div>
+              <div class="card-back-frame"></div>
+              <div class="card-back-charge-glow"></div>
+              <div class="card-back-emblem">${createCardBackEmblemSVG(uid)}</div>
+              <div class="card-back-tap-cue">CHẠM ĐỂ LẬT</div>
+            </div>
+            <div class="card-face card-front type-${data.type}">
+              <div class="card-front-bg-fx"></div>
+              <div class="card-portrait">${createPortraitSVG(data.portrait, uid)}</div>
+              <div class="card-top-bar">
+                <span class="type-badge">${createTypeIconSVG(data.type)}<span>${data.typeLabel}</span></span>
+                <span class="new-badge">NEW</span>
+              </div>
+              <div class="card-info-plate">
+                <div class="card-name">${data.name}</div>
+                <div class="card-subtitle">${data.subtitle}</div>
+                <div class="card-stat">${data.stat}</div>
+              </div>
+              <div class="card-shine"></div>
+              <div class="card-flash"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cardState = {
+        index: idx,
+        data,
+        slotEl: slot,
+        moverEl: slot.querySelector('.card-mover'),
+        flipperEl: slot.querySelector('.card-flipper'),
+        backEl: slot.querySelector('.card-back'),
+        backGlowEl: slot.querySelector('.card-back-charge-glow'),
+        tapCueEl: slot.querySelector('.card-back-tap-cue'),
+        frontEl: slot.querySelector('.card-front'),
+        newBadgeEl: slot.querySelector('.new-badge'),
+        shineEl: slot.querySelector('.card-shine'),
+        flashEl: slot.querySelector('.card-flash'),
+        flyStart: TIMING.flyInStart + idx * TIMING.flyInStagger,
+        fanTilt: (idx - midIdx) * 7,
+        flipStart: state.manualMode ? null : TIMING.flipWaveStart + idx * stagger,
+        chargeDur: state.manualMode ? TIMING.chargeDurManual : TIMING.chargeDurAuto,
+        dealPlayed: false,
+        chargePlayed: false,
+        burstTriggered: false,
+        moteAccum: 0,
+        idlePhase: idx * 1.15
+      };
+
+      slot.addEventListener('click', (e) => {
+        if (!state.manualMode) return;
+        e.stopPropagation();
+        if (cardState.flipStart === null && state.simTime >= cardState.flyStart + 0.12) {
+          cardState.flipStart = state.simTime;
+          cardState.chargeDur = TIMING.chargeDurManual;
+          updateHintText();
+        }
+      });
+
+      cardsAreaEl.appendChild(slot);
+      state.cards.push(cardState);
+    });
+  }
+
+  function startSequence() {
+    state.simTime = 0;
+    state.skipped = false;
+    state.claimShown = false;
+    state.cameraShakeMag = 0;
+    state.totalAutoDuration = computeAutoTotalDuration(state.cardCount);
+    state.claimStart = state.manualMode
+      ? null
+      : state.totalAutoDuration - TIMING.claimDur;
+
+    durationTargetEl.textContent = state.manualMode
+      ? 'Chế độ: Chạm lật tay'
+      : `Mục tiêu: ${state.totalAutoDuration.toFixed(2)}s`;
+
+    vfx.clearDynamic();
+    buildCards();
+
+    // Reset DOM elements
+    stageBackdropEl.style.opacity = '0';
+    stageAmbientEl.style.opacity = '0';
+    stageAmbientEl.style.background = 'radial-gradient(circle, rgba(56, 232, 255, 0.24) 0%, transparent 70%)';
+    headerEl.style.opacity = '0';
+    headerEl.style.transform = 'translate3d(0, -18px, 0) scale(0.92)';
+    headerDividerEl.style.transform = 'scaleX(0)';
+    claimWrapEl.style.opacity = '0';
+    claimWrapEl.style.pointerEvents = 'none';
+    claimWrapEl.style.transform = 'translate3d(0, 24px, 0) scale(0.92)';
+    stageToastEl.classList.remove('show');
+    updateHintText();
+  }
+
+  function updateHintText() {
+    if (state.claimShown) {
+      stageHintEl.style.opacity = '0';
+      return;
+    }
+    stageHintEl.style.opacity = '1';
+    if (state.manualMode) {
+      const remaining = state.cards.filter((c) => c.flipStart === null).length;
+      stageHintEl.textContent = remaining > 0
+        ? `Chạm vào thẻ để lật (${remaining} thẻ còn lại) • Chạm nền để mở hết`
+        : 'Đang hoàn tất...';
+    } else {
+      stageHintEl.textContent = 'Chạm bất kỳ để bỏ qua';
+    }
+  }
+
+  function skipToEnd() {
+    if (state.claimShown) return;
+
+    // Snap any unflipped cards straight to revealed + trigger clean mini-burst
+    const targetTime = state.manualMode
+      ? Math.max(state.simTime, 2.2)
+      : state.totalAutoDuration + 0.02;
+
+    state.cards.forEach((c) => {
+      if (c.flipStart === null) {
+        c.flipStart = targetTime - 1.1;
+      } else if (state.simTime < c.flipStart + c.chargeDur + TIMING.flipHalf1Dur) {
+        c.flipStart = targetTime - 1.1;
+      }
+      if (!c.burstTriggered) {
+        c.burstTriggered = true;
+        const pos = getCardCenterInStage(c);
+        const sf = state.cardCount === 1 ? 1.25 : state.cardCount === 2 ? 1.05 : 0.85;
+        vfx.spawnFlipBurst(pos.x, pos.y, c.data, sf * 0.85);
+      }
+      c.dealPlayed = true;
+      c.chargePlayed = true;
+    });
+
+    if (state.cards.length > 0) {
+      const last = state.cards[state.cards.length - 1];
+      sfx.playFlipBurst(last.data.type, 1);
+      stageAmbientEl.style.background = `radial-gradient(circle, ${last.data.ambient} 0%, transparent 70%)`;
+    }
+
+    state.skipped = true;
+    state.simTime = targetTime;
+    state.claimStart = targetTime - TIMING.claimDur;
+    state.claimShown = true;
+    claimWrapEl.style.pointerEvents = 'auto';
+    updateHintText();
+  }
+
+  function updateCard(c, t, dt) {
+    const {
+      moverEl, flipperEl, backEl, backGlowEl, tapCueEl,
+      frontEl, newBadgeEl, shineEl, flashEl, slotEl
+    } = c;
+
+    // Before card flies in
+    if (t < c.flyStart) {
+      moverEl.style.opacity = '0';
+      moverEl.style.transform = 'translate3d(0, 140px, 0) scale(0.62)';
+      slotEl.style.zIndex = '1';
+      return 'pending';
+    }
+
+    if (!c.dealPlayed) {
+      c.dealPlayed = true;
+      sfx.playDeal(c.index);
+    }
+
+    // Beat 1: Fly-in face-down
+    const flyEnd = c.flyStart + TIMING.flyInDur;
+    if (t < flyEnd && (c.flipStart === null || t < c.flipStart)) {
+      const u = clamp01((t - c.flyStart) / TIMING.flyInDur);
+      const e = easeOutCubic(u);
+      const y = lerp(140, 0, e);
+      const sc = lerp(0.62, 1.0, easeOutBack(u, 1.1));
+      const rz = lerp(c.fanTilt, 0, e);
+      moverEl.style.opacity = String(clamp01(u * 2.4));
+      moverEl.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${sc.toFixed(4)}) rotateZ(${rz.toFixed(2)}deg)`;
+      flipperEl.style.transform = 'rotateY(0deg)';
+      backEl.style.visibility = 'visible';
+      frontEl.style.visibility = 'hidden';
+      backGlowEl.style.opacity = '0';
+      tapCueEl.style.opacity = '0';
+      slotEl.style.zIndex = String(2 + c.index);
+      return 'flyin';
+    }
+
+    // Waiting face-down (Manual mode or brief beat before wave hits card)
+    if (c.flipStart === null || t < c.flipStart) {
+      const waitT = t - flyEnd;
+      const hoverY = Math.sin(waitT * 3.2 + c.idlePhase) * 3.5;
+      const pulse = 0.5 + 0.5 * Math.sin(waitT * 4.5 + c.idlePhase);
+      moverEl.style.opacity = '1';
+      moverEl.style.transform = `translate3d(0, ${hoverY.toFixed(2)}px, 0) scale(1)`;
+      flipperEl.style.transform = 'rotateY(0deg)';
+      backEl.style.visibility = 'visible';
+      frontEl.style.visibility = 'hidden';
+      backGlowEl.style.opacity = state.manualMode ? (0.12 + pulse * 0.2).toFixed(3) : '0';
+      tapCueEl.style.opacity = state.manualMode ? (0.55 + pulse * 0.45).toFixed(3) : '0';
+      slotEl.style.zIndex = String(2 + c.index);
+      return 'waiting';
+    }
+
+    tapCueEl.style.opacity = '0';
+    const localT = t - c.flipStart;
+    const tHalf1Start = c.chargeDur;
+    const tMidpoint = c.chargeDur + TIMING.flipHalf1Dur;
+    const tSettleEnd = tMidpoint + TIMING.flipHalf2Dur;
+
+    // Beat 2: Anticipation (hover lift, accelerating shake, charge-up glow)
+    if (localT < tHalf1Start) {
+      if (!c.chargePlayed) {
+        c.chargePlayed = true;
+        sfx.playCharge(c.index);
+      }
+      const u = clamp01(localT / c.chargeDur);
+      const liftY = lerp(0, -10, easeOutQuad(u));
+      const sc = lerp(1.0, 1.065, easeOutQuad(u));
+      const shakeIntensity = u * u;
+      const shakeRot = Math.sin(localT * 52) * 3.8 * shakeIntensity;
+      const shakeX = Math.cos(localT * 64) * 2.2 * shakeIntensity;
+
+      moverEl.style.opacity = '1';
+      moverEl.style.transform = `translate3d(${shakeX.toFixed(2)}px, ${liftY.toFixed(2)}px, 0) scale(${sc.toFixed(4)}) rotateZ(${shakeRot.toFixed(2)}deg)`;
+      flipperEl.style.transform = 'rotateY(0deg)';
+      backEl.style.visibility = 'visible';
+      frontEl.style.visibility = 'hidden';
+      backGlowEl.style.opacity = (0.15 + u * 0.85).toFixed(3);
+      backEl.style.boxShadow = `0 12px 28px rgba(0,0,0,0.7), 0 0 ${(16 + u * 26).toFixed(1)}px rgba(96,240,255,${(0.4 + u * 0.55).toFixed(2)})`;
+      slotEl.style.zIndex = '15';
+
+      // Spawn inward charge motes
+      c.moteAccum += dt;
+      if (c.moteAccum > 0.032) {
+        c.moteAccum = 0;
+        const pos = getCardCenterInStage(c);
+        vfx.spawnChargeMote(pos.x, pos.y, '#6AEFFF');
+      }
+      return 'charge';
+    }
+
+    // Beat 3a: 3D Flip Half 1 (0 -> 90 deg, accelerate InCubic)
+    if (localT < tMidpoint) {
+      const u = clamp01((localT - tHalf1Start) / TIMING.flipHalf1Dur);
+      const angle = lerp(0, 90, easeInCubic(u));
+      const liftY = lerp(-10, -18, easeOutQuad(u));
+      const sc = lerp(1.065, 1.13, easeOutQuad(u));
+
+      moverEl.style.opacity = '1';
+      moverEl.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      flipperEl.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
+      backEl.style.visibility = 'visible';
+      frontEl.style.visibility = 'hidden';
+      backGlowEl.style.opacity = '1';
+      slotEl.style.zIndex = '18';
+      return 'flip';
+    }
+
+    // Exact 90-degree midpoint trigger: face swap + burst VFX + camera micro-punch
+    if (!c.burstTriggered) {
+      c.burstTriggered = true;
+      const pos = getCardCenterInStage(c);
+      const sf = state.cardCount === 1 ? 1.25 : state.cardCount === 2 ? 1.05 : 0.88;
+      vfx.spawnFlipBurst(pos.x, pos.y, c.data, sf);
+      sfx.playFlipBurst(c.data.type, c.index);
+      state.cameraShakeMag = Math.max(state.cameraShakeMag, 3.2);
+      stageAmbientEl.style.background = `radial-gradient(circle, ${c.data.ambient} 0%, transparent 70%)`;
+      stageAmbientEl.style.opacity = '0.9';
+    }
+
+    backEl.style.visibility = 'hidden';
+    frontEl.style.visibility = 'visible';
+
+    // Beat 3b: 3D Flip Half 2 (90 -> 180 deg with OutBack overshoot & settle)
+    let phaseState = 'idle';
+    if (localT < tSettleEnd) {
+      const u = clamp01((localT - tMidpoint) / TIMING.flipHalf2Dur);
+      const angle = 90 + 90 * easeOutBack(u, 1.55); // Overshoots to ~191 deg then settles to 180 deg
+      const displayRotY = angle - 180;             // -90 -> 0 -> +11 -> 0
+      const liftY = lerp(-18, 0, easeOutCubic(u));
+      const sc = lerp(1.13, 1.0, easeOutBack(u, 1.25));
+
+      moverEl.style.opacity = '1';
+      moverEl.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      flipperEl.style.transform = `rotateY(${displayRotY.toFixed(2)}deg)`;
+
+      // Brief specular impact flash right after 90-deg swap
+      const flashAlpha = clamp01(1 - u * 2.8) * 0.72;
+      flashEl.style.opacity = flashAlpha.toFixed(3);
+      slotEl.style.zIndex = '18';
+      phaseState = 'flip';
+    } else {
+      // Beat 5: Final Idle (gentle float + subtle 3D breathing + neon edge glow)
+      const idleT = localT - tSettleEnd;
+      const blend = clamp01(idleT / 0.25);
+      const floatY = Math.sin(idleT * 2.4 + c.idlePhase) * 4.5 * blend;
+      const tiltY = Math.sin(idleT * 1.55 + c.idlePhase) * 3.8 * blend;
+      const glowPulse = 0.5 + 0.5 * Math.sin(idleT * 3.0 + c.idlePhase);
+
+      moverEl.style.opacity = '1';
+      moverEl.style.transform = `translate3d(0, ${floatY.toFixed(2)}px, 0) scale(1)`;
+      flipperEl.style.transform = `rotateY(${tiltY.toFixed(2)}deg)`;
+      flashEl.style.opacity = '0';
+
+      const glowPx = (14 + glowPulse * 14).toFixed(1);
+      const glowAlpha = (0.42 + glowPulse * 0.34).toFixed(2);
+      const rgb = c.data.type === 'attack' ? '235, 66, 61' : '51, 184, 245';
+      frontEl.style.boxShadow = `0 12px 26px rgba(0,0,0,0.68), 0 0 ${glowPx}px rgba(${rgb}, ${glowAlpha}), inset 0 0 22px rgba(${rgb}, 0.28)`;
+      slotEl.style.zIndex = String(5 + c.index);
+    }
+
+    // Beat 4a: Diagonal Light Sweep (Shine) across face
+    const shineStart = tMidpoint + TIMING.shineOffset;
+    const shineLocal = localT - shineStart;
+    if (shineLocal >= 0 && shineLocal <= TIMING.shineDur) {
+      const su = easeOutQuad(clamp01(shineLocal / TIMING.shineDur));
+      const tx = lerp(-165, 225, su);
+      const op = Math.sin(su * Math.PI);
+      shineEl.style.opacity = (op * 0.92).toFixed(3);
+      shineEl.style.transform = `translateX(${tx.toFixed(1)}%) skewX(-18deg)`;
+      if (phaseState === 'idle') phaseState = 'shine';
+    } else {
+      shineEl.style.opacity = '0';
+    }
+
+    // Beat 4b: "NEW" badge spring pop
+    const newStart = tMidpoint + TIMING.newBadgeOffset;
+    const newLocal = localT - newStart;
+    if (newLocal >= 0) {
+      const nu = clamp01(newLocal / TIMING.newBadgeDur);
+      const nScale = easeOutBack(nu, 2.2);
+      newBadgeEl.style.opacity = String(clamp01(nu * 3));
+      newBadgeEl.style.transform = `scale(${nScale.toFixed(3)})`;
+    } else {
+      newBadgeEl.style.opacity = '0';
+      newBadgeEl.style.transform = 'scale(0)';
+    }
+
+    return phaseState;
+  }
+
+  function updateHUD(activePhase) {
+    const t = state.simTime;
+    const denom = state.totalAutoDuration;
+    const pct = state.manualMode
+      ? (state.cards.filter((c) => c.burstTriggered).length / state.cards.length) * 100
+      : clamp01(t / denom) * 100;
+
+    progressFillEl.style.width = `${pct.toFixed(1)}%`;
+    timeReadoutEl.textContent = state.manualMode
+      ? `${t.toFixed(2)}s (Manual)`
+      : `${Math.min(t, denom).toFixed(2)}s / ${denom.toFixed(2)}s`;
+
+    const labels = {
+      0: 'Beat 0: Nền & Tiêu đề',
+      1: 'Beat 1: Bay vào úp mặt',
+      2: 'Beat 2: Tích lực & Rung',
+      3: 'Beat 3: Lật 3D 90° + Burst',
+      4: 'Beat 4: Shine + Badge NEW',
+      5: 'Beat 5: Idle Float + Glow',
+      6: 'Beat 6: Nút Nhận hiện ra'
+    };
+
+    beatLabelEl.textContent = labels[activePhase] || labels[0];
+    beatTags.forEach((tag) => {
+      const b = Number(tag.dataset.beat);
+      tag.classList.toggle('lit', b === activePhase || (activePhase === 6 && b >= 5));
+    });
+  }
+
+  function tick(nowMs) {
+    const rawDt = Math.min((nowMs - state.lastFrameMs) / 1000, 0.05);
+    state.lastFrameMs = nowMs;
+    const dt = rawDt * (state.slowMo ? 0.25 : 1.0);
+    state.simTime += dt;
+    const t = state.simTime;
+
+    // Beat 0: Backdrop & Title
+    const bgU = clamp01(t / TIMING.backdropDur);
+    stageBackdropEl.style.opacity = easeOutQuad(bgU).toFixed(3);
+    if (!state.cards.some((c) => c.burstTriggered)) {
+      stageAmbientEl.style.opacity = (easeOutQuad(bgU) * 0.45).toFixed(3);
+    }
+
+    const titleU = clamp01((t - TIMING.titleDelay) / TIMING.titleDur);
+    if (titleU > 0) {
+      const te = easeOutCubic(titleU);
+      headerEl.style.opacity = te.toFixed(3);
+      headerEl.style.transform = `translate3d(0, ${lerp(-18, 0, te).toFixed(2)}px, 0) scale(${lerp(0.92, 1.0, te).toFixed(4)})`;
+      headerDividerEl.style.transform = `scaleX(${easeOutCubic(clamp01((t - 0.10) / 0.22)).toFixed(4)})`;
+    }
+
+    // Update cards & track highest active beat
+    const cardPhases = state.cards.map((c) => updateCard(c, t, dt));
+
+    // Manual mode: schedule Claim button once all cards have been flipped
+    if (state.manualMode && state.claimStart === null) {
+      const allStarted = state.cards.every((c) => c.flipStart !== null);
+      if (allStarted) {
+        const lastStart = Math.max(...state.cards.map((c) => c.flipStart));
+        state.claimStart = lastStart + TIMING.chargeDurManual + TIMING.flipHalf1Dur + TIMING.flipHalf2Dur + 0.08;
+      }
+    }
+
+    // Beat 6: Claim button fade/pop in
+    let claimActive = false;
+    if (state.claimStart !== null && t >= state.claimStart) {
+      const cu = clamp01((t - state.claimStart) / TIMING.claimDur);
+      const ce = easeOutBack(cu, 1.25);
+      claimWrapEl.style.opacity = clamp01(cu * 1.5).toFixed(3);
+      claimWrapEl.style.transform = `translate3d(0, ${lerp(24, 0, easeOutCubic(cu)).toFixed(2)}px, 0) scale(${lerp(0.9, 1.0, ce).toFixed(4)})`;
+      if (cu >= 0.4 && !state.claimShown) {
+        state.claimShown = true;
+        claimWrapEl.style.pointerEvents = 'auto';
+        if (!state.skipped) sfx.playClaimReady();
+        updateHintText();
+      }
+      claimActive = true;
+    }
+
+    // Camera micro-shake decay
+    if (state.cameraShakeMag > 0.05) {
+      const sx = (Math.random() - 0.5) * 2 * state.cameraShakeMag;
+      const sy = (Math.random() - 0.5) * 2 * state.cameraShakeMag;
+      cameraShakeEl.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+      state.cameraShakeMag *= Math.pow(0.82, dt * 60);
+    } else {
+      state.cameraShakeMag = 0;
+      cameraShakeEl.style.transform = 'translate3d(0, 0, 0)';
+    }
+
+    // Canvas VFX update
+    vfx.updateAndRender(dt);
+
+    // Determine display beat for HUD
+    let activeBeat = 0;
+    if (claimActive) activeBeat = 6;
+    else if (cardPhases.includes('flip')) activeBeat = 3;
+    else if (cardPhases.includes('charge')) activeBeat = 2;
+    else if (cardPhases.includes('shine')) activeBeat = 4;
+    else if (cardPhases.includes('flyin')) activeBeat = 1;
+    else if (cardPhases.every((p) => p === 'idle')) activeBeat = 5;
+    else if (cardPhases.includes('waiting')) activeBeat = 1;
+    updateHUD(activeBeat);
+
+    requestAnimationFrame(tick);
+  }
+
+  /* ==================== INTERACTION & RESPONSIVE SCALING ==================== */
+  stageEl.addEventListener('click', () => {
+    if (state.simTime < TIMING.skipDebounce) return;
+    if (state.claimShown) return;
+
+    if (state.manualMode) {
+      // Backdrop tap in manual mode reveals all remaining unflipped cards with fast stagger
+      const unflipped = state.cards.filter((c) => c.flipStart === null);
+      if (unflipped.length > 0) {
+        unflipped.forEach((c, idx) => {
+          c.flipStart = state.simTime + idx * 0.14;
+          c.chargeDur = TIMING.chargeDurManual;
+        });
+        updateHintText();
+      } else {
+        skipToEnd();
+      }
+    } else {
+      skipToEnd();
+    }
+  });
+
+  claimBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx.playClaimReady();
+    stageToastEl.classList.add('show');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      stageToastEl.classList.remove('show');
+    }, 1600);
+  });
+
+  // Card count buttons
+  document.querySelectorAll('[data-count]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cardCount = Number(btn.dataset.count);
+      document.querySelectorAll('[data-count]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      startSequence();
+    });
+  });
+
+  function bindToggle(el, onToggle) {
+    const handler = () => {
+      const next = !el.classList.contains('on');
+      el.classList.toggle('on', next);
+      el.setAttribute('aria-checked', String(next));
+      onToggle(next);
+    };
+    el.addEventListener('click', handler);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  }
+
+  bindToggle(document.getElementById('toggleManual'), (on) => {
+    state.manualMode = on;
+    startSequence();
+  });
+
+  bindToggle(document.getElementById('toggleSlowMo'), (on) => {
+    state.slowMo = on;
+    slowmoPillEl.classList.toggle('active', on);
+  });
+
+  bindToggle(document.getElementById('toggleSfx'), (on) => {
+    sfx.enabled = on;
+  });
+
+  document.getElementById('btnReplay').addEventListener('click', startSequence);
+  document.getElementById('btnSkip').addEventListener('click', skipToEnd);
+
+  // Fit phone shell cleanly on shorter viewports
+  function fitPhone() {
+    const maxH = window.innerHeight - 40;
+    const scale = Math.min(1, maxH / 742);
+    phoneShellEl.style.transform = scale < 0.99 ? `scale(${scale.toFixed(3)})` : '';
+  }
+  window.addEventListener('resize', fitPhone);
+  fitPhone();
+
+  // Boot!
+  startSequence();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
