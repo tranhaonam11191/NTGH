@@ -29,9 +29,6 @@ namespace NTGH.UI
         [SerializeField] private TextMeshProUGUI m_reviveByGoldCostText;
         [SerializeField] private Button m_reviveByAdButton;
 
-        [Header("Ad Fallback (Editor / No Fill)")]
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
-
         private int m_goldPenalty;
         private int m_reviveGoldCost;
         private Action<bool> m_onRevive;
@@ -70,6 +67,25 @@ namespace NTGH.UI
 
             if (m_reviveByAdButton != null)
                 m_reviveByAdButton.onClick.AddListener(OnClickReviveByAd);
+        }
+
+        private void OnEnable()
+        {
+            AdsController.RewardedAvailabilityChanged += RefreshReviveByAdButton;
+        }
+
+        private void OnDisable()
+        {
+            AdsController.RewardedAvailabilityChanged -= RefreshReviveByAdButton;
+        }
+
+        private void RefreshReviveByAdButton()
+        {
+            if (m_reviveByAdButton == null) return;
+
+            // Always shown; disabled while no rewarded ad is loaded.
+            m_reviveByAdButton.gameObject.SetActive(true);
+            m_reviveByAdButton.interactable = !m_isResolved && AdsController.IsRewardedReady;
         }
 
         private void OnDestroy()
@@ -125,12 +141,7 @@ namespace NTGH.UI
             if (m_reviveByGoldCostText != null)
                 m_reviveByGoldCostText.text = m_reviveGoldCost.ToString("N0");
 
-            if (m_reviveByAdButton != null)
-            {
-                bool adAvailable = (AdsController.instance != null && AdsController.instance.checkReward())
-                    || m_simulateAdWhenUnavailable;
-                m_reviveByAdButton.gameObject.SetActive(adAvailable);
-            }
+            RefreshReviveByAdButton();
         }
 
         public void OnKeyBack()
@@ -183,17 +194,13 @@ namespace NTGH.UI
             if (m_isResolved) return;
 
             PlayClickSfx();
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(() => CompleteRevive(viaAd: true));
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[LoseWarningPopupController] Rewarded ad not loaded; granting simulated revive.");
-                CompleteRevive(viaAd: true);
-            }
+            RefreshReviveByAdButton();
         }
 
         private void CompleteRevive(bool viaAd)

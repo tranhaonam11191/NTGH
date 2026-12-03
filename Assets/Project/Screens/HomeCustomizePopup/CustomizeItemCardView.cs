@@ -24,6 +24,8 @@ namespace NTGH.UI
         public bool CanAffordGold;
         public int AdsWatched;
         public int AdsRequired;
+        /// <summary>LockedWatchAd only: a rewarded ad is loaded. The action button is disabled otherwise.</summary>
+        public bool AdAvailable;
     }
 
     [DisallowMultipleComponent]
@@ -254,7 +256,7 @@ namespace NTGH.UI
                         actionIconColor: ColCream,
                         actionText: model.ActionText,
                         actionTextColor: ColCream,
-                        interactable: true);
+                        interactable: model.AdAvailable);
                     break;
                 }
             }

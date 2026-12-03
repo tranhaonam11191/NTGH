@@ -46,9 +46,6 @@ namespace NTGH.UI
         [SerializeField] private CanvasGroup m_toastCanvasGroup;
         [SerializeField] private TextMeshProUGUI m_toastText;
 
-        [Header("Ad Fallback (Editor / No Fill)")]
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
-
         private readonly List<CustomizeItemCardView> m_spawnedCards = new List<CustomizeItemCardView>();
         private HomeController m_homeController;
         private HomeCustomizeTab m_currentTab = HomeCustomizeTab.Outfit;
@@ -89,11 +86,13 @@ namespace NTGH.UI
         {
             m_isClosing = false;
             User.OnGoldChanged += HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged += HandleRewardedAvailabilityChanged;
         }
 
         private void OnDisable()
         {
             User.OnGoldChanged -= HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged -= HandleRewardedAvailabilityChanged;
         }
 
         private void OnDestroy()
@@ -148,6 +147,14 @@ namespace NTGH.UI
                 RebuildGrid();
                 if (m_scrollRect != null)
                     m_scrollRect.verticalNormalizedPosition = 1f;
+            }
+        }
+
+        private void HandleRewardedAvailabilityChanged()
+        {
+            if (gameObject.activeInHierarchy)
+            {
+                RebuildGrid();
             }
         }
 
@@ -278,6 +285,7 @@ namespace NTGH.UI
                 else if (outfit.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
+                    vm.AdAvailable = AdsController.IsRewardedReady;
                     vm.ActionText = adsRequired > 1 ? $"QC {adsWatched}/{adsRequired}" : "XEM QC";
                 }
                 else
@@ -344,6 +352,7 @@ namespace NTGH.UI
                 else if (spec.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
+                    vm.AdAvailable = AdsController.IsRewardedReady;
                     vm.ActionText = spec.AdsRequired > 1 ? $"QC {adsWatched}/{spec.AdsRequired}" : "XEM QC";
                 }
                 else
@@ -471,19 +480,13 @@ namespace NTGH.UI
 
         private void WatchRewardedAd(System.Action onEarnedReward)
         {
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(() => onEarnedReward?.Invoke());
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[HomeCustomizePopup] Rewarded ad not loaded; granting simulated ad reward.");
-                onEarnedReward?.Invoke();
-                return;
-            }
-
+            RebuildGrid();
             ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
         }
 

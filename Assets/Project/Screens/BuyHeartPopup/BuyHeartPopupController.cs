@@ -44,7 +44,6 @@ namespace NTGH.UI
 
         [Header("Config")]
         [SerializeField] private int m_defaultFullRefillCoinCost = DefaultFullRefillCoinCost;
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
 
         private int m_fullRefillCoinCost;
         private Action m_onHeartsUpdated;
@@ -247,9 +246,8 @@ namespace NTGH.UI
 
             if (m_watchAdButton != null)
             {
-                bool adAvailable = (AdsController.instance != null && AdsController.instance.checkReward())
-                    || m_simulateAdWhenUnavailable;
-                m_watchAdButton.interactable = !isFull && adAvailable;
+                // Disabled while no rewarded ad is loaded; RefreshUI ticks every second, so it re-enables on load.
+                m_watchAdButton.interactable = !isFull && AdsController.IsRewardedReady;
             }
         }
 
@@ -314,19 +312,13 @@ namespace NTGH.UI
                 return;
             }
 
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(GrantAdHeartReward);
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[BuyHeartPopupController] Rewarded ad not loaded; granting simulated +1 heart.");
-                GrantAdHeartReward();
-                return;
-            }
-
+            RefreshUI();
             ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
         }
 

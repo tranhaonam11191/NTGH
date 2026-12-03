@@ -7,6 +7,14 @@ public class AdsController : MonoBehaviour
 {
     public static AdsController instance;
 
+    /// <summary>Raised on the main thread whenever a rewarded ad becomes ready or stops being ready.</summary>
+    public static event Action RewardedAvailabilityChanged;
+
+    /// <summary>True when a rewarded ad is loaded and can be shown right now.</summary>
+    public static bool IsRewardedReady => instance != null && instance.checkReward();
+
+    private bool m_lastRewardedReady;
+
     private const string TestBannerAndroid = "ca-app-pub-3940256099942544/6300978111";
     private const string TestBannerIOS = "ca-app-pub-3940256099942544/2934735716";
     private const string TestRewardAndroid = "ca-app-pub-3940256099942544/5224354917";
@@ -359,6 +367,15 @@ public class AdsController : MonoBehaviour
 
         AdRequest request = new AdRequest.Builder().Build();
         rewardedAd.LoadAd(request);
+        NotifyRewardedAvailability();
+    }
+
+    private void NotifyRewardedAvailability()
+    {
+        bool ready = checkReward();
+        if (ready == m_lastRewardedReady) return;
+        m_lastRewardedReady = ready;
+        RewardedAvailabilityChanged?.Invoke();
     }
 
     private void DestroyRewardedAd()
@@ -381,6 +398,7 @@ public class AdsController : MonoBehaviour
             m_rewardLoading = false;
             m_rewardRetryAttempt = 0;
             Debug.Log("[AdsController] Rewarded ad loaded");
+            NotifyRewardedAvailability();
         });
     }
 

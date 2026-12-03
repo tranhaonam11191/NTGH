@@ -25,9 +25,7 @@ namespace NTGH.UI
         [SerializeField] private TextMeshProUGUI m_watchAdLabel;
         [SerializeField] private Button m_cancelButton;
 
-        [Header("Ad Fallback (Editor / No Fill)")]
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
-
+        private bool m_rewardClaimed;
         private int m_requiredGold;
         private int m_adRewardGold = 500;
         private Action m_onRewardClaimed;
@@ -66,11 +64,14 @@ namespace NTGH.UI
         private void OnEnable()
         {
             User.OnGoldChanged += HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged += RefreshWatchAdButton;
+            RefreshWatchAdButton();
         }
 
         private void OnDisable()
         {
             User.OnGoldChanged -= HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged -= RefreshWatchAdButton;
             m_autoCloseTween?.Kill();
             m_autoCloseTween = null;
         }
@@ -99,8 +100,8 @@ namespace NTGH.UI
             m_autoCloseTween?.Kill();
             m_autoCloseTween = null;
 
-            if (m_watchAdButton != null)
-                m_watchAdButton.interactable = true;
+            m_rewardClaimed = false;
+            RefreshWatchAdButton();
 
             if (m_popupBase != null)
             {
@@ -142,6 +143,13 @@ namespace NTGH.UI
             }
         }
 
+        private void RefreshWatchAdButton()
+        {
+            // Disabled while no rewarded ad is loaded; re-enabled by AdsController.RewardedAvailabilityChanged.
+            if (m_watchAdButton != null)
+                m_watchAdButton.interactable = !m_rewardClaimed && AdsController.IsRewardedReady;
+        }
+
         private void OnClickWatchAd()
         {
             WatchRewardedAd(GrantAdReward);
@@ -165,8 +173,8 @@ namespace NTGH.UI
                 m_popupBase.ShowToast($"+{m_adRewardGold:N0} tiền!");
             }
 
-            if (m_watchAdButton != null)
-                m_watchAdButton.interactable = false;
+            m_rewardClaimed = true;
+            RefreshWatchAdButton();
 
             m_autoCloseTween?.Kill();
             m_autoCloseTween = DOVirtual.DelayedCall(0.55f, Close).SetUpdate(true);
@@ -190,19 +198,13 @@ namespace NTGH.UI
 
         private void WatchRewardedAd(Action onEarnedReward)
         {
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(() => onEarnedReward?.Invoke());
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[NotEnoughGoldPopupController] Rewarded ad not loaded; granting simulated ad reward.");
-                onEarnedReward?.Invoke();
-                return;
-            }
-
+            RefreshWatchAdButton();
             if (m_popupBase != null)
             {
                 m_popupBase.ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");

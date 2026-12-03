@@ -28,9 +28,6 @@ namespace NTGH.UI
         [SerializeField] private Button m_watchAdX2Button;
         [SerializeField] private Button m_nextButton;
 
-        [Header("Ad Fallback (Editor / No Fill)")]
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
-
         private int m_baseRewardGold;
         private bool m_hasDoubled;
         private bool m_isResolved;
@@ -63,6 +60,25 @@ namespace NTGH.UI
 
             if (m_nextButton != null)
                 m_nextButton.onClick.AddListener(OnClickNext);
+        }
+
+        private void OnEnable()
+        {
+            AdsController.RewardedAvailabilityChanged += RefreshWatchAdButton;
+        }
+
+        private void OnDisable()
+        {
+            AdsController.RewardedAvailabilityChanged -= RefreshWatchAdButton;
+        }
+
+        private void RefreshWatchAdButton()
+        {
+            if (m_watchAdX2Button == null) return;
+
+            m_watchAdX2Button.gameObject.SetActive(m_baseRewardGold > 0 && !m_hasDoubled);
+            // Visible but disabled while no rewarded ad is loaded.
+            m_watchAdX2Button.interactable = !m_isResolved && AdsController.IsRewardedReady;
         }
 
         private void OnDestroy()
@@ -104,12 +120,7 @@ namespace NTGH.UI
 
             UpdateRewardDisplay(m_baseRewardGold, animate: true);
 
-            if (m_watchAdX2Button != null)
-            {
-                bool canWatchAd = m_baseRewardGold > 0 &&
-                    ((AdsController.instance != null && AdsController.instance.checkReward()) || m_simulateAdWhenUnavailable);
-                m_watchAdX2Button.gameObject.SetActive(canWatchAd);
-            }
+            RefreshWatchAdButton();
         }
 
         public void OnKeyBack()
@@ -122,17 +133,13 @@ namespace NTGH.UI
             if (m_isResolved || m_hasDoubled || m_baseRewardGold <= 0) return;
 
             PlayClickSfx();
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(GrantDoubleReward);
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[GameWinPopupController] Rewarded ad not loaded; granting simulated x2 reward.");
-                GrantDoubleReward();
-            }
+            RefreshWatchAdButton();
         }
 
         private void GrantDoubleReward()

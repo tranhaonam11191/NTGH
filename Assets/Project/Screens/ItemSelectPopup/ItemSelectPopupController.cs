@@ -29,9 +29,6 @@ namespace NTGH.UI
         [SerializeField] private RectTransform m_gridContent;
         [SerializeField] private CustomizeItemCardView m_cardPrefab;
 
-        [Header("Ad Fallback (Editor / No Fill)")]
-        [SerializeField] private bool m_simulateAdWhenUnavailable = true;
-
         private readonly List<CustomizeItemCardView> m_spawnedCards = new List<CustomizeItemCardView>();
         private readonly List<Button> m_groupButtons = new List<Button>();
         private readonly List<string> m_groupLabels = new List<string>();
@@ -125,11 +122,13 @@ namespace NTGH.UI
         private void OnEnable()
         {
             User.OnGoldChanged += HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged += HandleRewardedAvailabilityChanged;
         }
 
         private void OnDisable()
         {
             User.OnGoldChanged -= HandleGoldChanged;
+            AdsController.RewardedAvailabilityChanged -= HandleRewardedAvailabilityChanged;
         }
 
         public void Setup(
@@ -192,6 +191,14 @@ namespace NTGH.UI
             if (m_scrollRect != null)
             {
                 m_scrollRect.verticalNormalizedPosition = 1f;
+            }
+        }
+
+        private void HandleRewardedAvailabilityChanged()
+        {
+            if (gameObject.activeInHierarchy && m_items != null)
+            {
+                RebuildGrid();
             }
         }
 
@@ -347,6 +354,7 @@ namespace NTGH.UI
                 else if (item.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
+                    vm.AdAvailable = AdsController.IsRewardedReady;
                     vm.ActionText = item.AdsRequired > 1 ? $"QC {adsWatched}/{item.AdsRequired}" : "XEM QC";
                 }
                 else
@@ -447,19 +455,13 @@ namespace NTGH.UI
 
         private void WatchRewardedAd(Action onEarnedReward)
         {
-            if (AdsController.instance != null && AdsController.instance.checkReward())
+            if (AdsController.IsRewardedReady)
             {
                 AdsController.instance.UserChoseToWatchAd(() => onEarnedReward?.Invoke());
                 return;
             }
 
-            if (m_simulateAdWhenUnavailable)
-            {
-                Debug.Log("[ItemSelectPopupController] Rewarded ad not loaded; granting simulated ad reward.");
-                onEarnedReward?.Invoke();
-                return;
-            }
-
+            RebuildGrid();
             ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
         }
 
