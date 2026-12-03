@@ -48,6 +48,8 @@ Thắng thì `AdvanceAfterWin` ghi `ftue_level1_completed = true`, `level = 1`.
 
 Nút được tìm theo tên nếu trường tương ứng trên `HomeController` (`m_teammateButton`, `m_houseButton`, `m_outfitButton`, `m_weaponButton`) để trống. Các hàm `OnClickHouse/Outfit/Weapon/Teammates` cũng tự chặn khi tính năng chưa mở.
 
+Khi NHÀ CỬA còn ẩn, nút PLAY (`BtnPlay`, trường `m_playButton`) được đưa ra **giữa đáy màn hình** (`anchoredPosition.x = 0`); khi NHÀ CỬA hiện (kể cả lúc tutorial NHÀ CỬA bật nút lên) PLAY trở về chỗ cũ bên cạnh. Xem `HomeController.RefreshPlayButtonLayout`.
+
 ### 4. Ép về Home sau màn mở khóa
 `SOManager.ContinueAfterWin` (nút Next của popup thắng) gọi `LoadHome()` thay vì vào màn kế khi còn FTUE dang dở:
 `HasPendingTeammateOnboarding() || HasPendingHomeFeatureOnboarding()`.

@@ -35,9 +35,14 @@ public class HomeController : MonoBehaviour
     [SerializeField] private GameObject m_outfitButton;
     [Tooltip("Nút VŨ KHÍ. Để trống sẽ tự tìm GameObject tên BtnWeapon.")]
     [SerializeField] private GameObject m_weaponButton;
+    [Tooltip("Nút PLAY. Để trống sẽ tự tìm GameObject tên BtnPlay. Được căn giữa khi NHÀ CỬA chưa mở.")]
+    [SerializeField] private RectTransform m_playButton;
     private const string HouseButtonName = "BtnHouse";
     private const string OutfitButtonName = "BtnOutfit";
     private const string WeaponButtonName = "BtnWeapon";
+    private const string PlayButtonName = "BtnPlay";
+    private Vector2 m_playButtonOrigin;
+    private bool m_hasPlayButtonOrigin;
 
     public HomeHouseTheme HouseTheme => m_houseTheme;
     public OutfitProgression Outfits => m_outfitView != null ? m_outfitView.Progression : null;
@@ -322,6 +327,29 @@ public class HomeController : MonoBehaviour
                 button.SetActive(HomeFeatureGate.IsUnlocked(feature));
             }
         }
+        RefreshPlayButtonLayout(HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.House));
+    }
+
+    /// <summary>PLAY sits beside NHÀ CỬA; while the house button is hidden (FTUE) it moves to the bottom center.</summary>
+    private void RefreshPlayButtonLayout(bool houseVisible)
+    {
+        if (m_playButton == null)
+        {
+            var go = FindChildRecursive(transform, PlayButtonName);
+            if (go != null) m_playButton = go.transform as RectTransform;
+        }
+        if (m_playButton == null) return;
+
+        if (!m_hasPlayButtonOrigin)
+        {
+            m_playButtonOrigin = m_playButton.anchoredPosition;
+            m_hasPlayButtonOrigin = true;
+        }
+
+        // BtnPlay is anchored at bottom-center, so x = 0 centers it.
+        m_playButton.anchoredPosition = houseVisible
+            ? m_playButtonOrigin
+            : new Vector2(0f, m_playButtonOrigin.y);
     }
 
     private GameObject ResolveHomeFeatureButton(HomeFeatureGate.Feature feature)
@@ -371,6 +399,7 @@ public class HomeController : MonoBehaviour
     {
         var button = ResolveHomeFeatureButton(feature);
         if (button != null) button.SetActive(true);
+        if (feature == HomeFeatureGate.Feature.House) RefreshPlayButtonLayout(true);
 
         bool clicked = false;
         HomeSquadTutorialOverlay.Show(
