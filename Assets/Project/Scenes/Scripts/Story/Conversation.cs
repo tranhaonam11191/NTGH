@@ -39,6 +39,8 @@ public class Conversation : MonoBehaviour
 
     float m_visibleCharacterCount;
 
+    LayoutElement m_imgCharacterLayout;
+
     ConversationData _conversationData;
     public CanvasGroup Visibility { get; private set; }
     public bool IsComplete { get; private set; } = true;
@@ -57,11 +59,7 @@ public class Conversation : MonoBehaviour
         {
             m_imgCharacter.color = Color.white;
             m_imgCharacter.sprite = _conversationData.imgCharacter;
-            m_imgCharacter.SetNativeSize();
-
-            var fitter = m_imgCharacter.GetComponent<AspectRatioFitter>();
-            if (fitter == null) fitter = m_imgCharacter.gameObject.AddComponent<AspectRatioFitter>();
-            fitter.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
+            FitCharacterImage();
         }
         else
         {
@@ -70,6 +68,28 @@ public class Conversation : MonoBehaviour
         }
 
         StartTyping(_conversationData.content);
+    }
+
+    // Scale the portrait to fit LayoutElement max width/height while keeping the sprite's aspect ratio.
+    void FitCharacterImage()
+    {
+        m_imgCharacter.preserveAspect = true;
+
+        if (m_imgCharacterLayout == null)
+        {
+            m_imgCharacterLayout = m_imgCharacter.GetComponent<LayoutElement>();
+            if (m_imgCharacterLayout == null) m_imgCharacterLayout = m_imgCharacter.gameObject.AddComponent<LayoutElement>();
+        }
+
+        Vector2 size = m_imgCharacter.sprite.rect.size / m_imgCharacter.pixelsPerUnit;
+        if (size.x <= 0f || size.y <= 0f) return;
+
+        float scale = 1f;
+        if (m_imgCharacterLayout.maxHeight > 0f) scale = Mathf.Min(scale, m_imgCharacterLayout.maxHeight / size.y);
+        if (m_imgCharacterLayout.maxWidth > 0f) scale = Mathf.Min(scale, m_imgCharacterLayout.maxWidth / size.x);
+
+        m_imgCharacterLayout.preferredWidth = size.x * scale;
+        m_imgCharacterLayout.preferredHeight = size.y * scale;
     }
 
     void StartTyping(string content)
