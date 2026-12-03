@@ -160,3 +160,12 @@ Only fall back to terminal search tools (`grep`, `Get-ChildItem`, `Select-String
 - Inspecting non-code or engine assets (`.unity`, `.prefab`, `.mat`, `.json`, `.txt`, `.meta`).
 - MCP tools return insufficient results or index coverage reports unindexed ranges.
 
+---
+
+## 6. Story & Manga Content Reference (`D:\NTGH`)
+
+- Whenever searching for original NTGH story content, arc timelines, character relationships, or manga dialogue/visual references, ALWAYS check **`D:\NTGH`**:
+  - **Manga chapters**: `D:\NTGH\Chap-*` (original chapter image folders).
+  - **Compiled story summaries**: e.g. `D:\NTGH\Vol05_QuaDen_TieuDienHo_Chap149_219.txt` (detailed chapter-by-chapter summaries, milestones, and character breakdowns).
+- Active game script drafts live in `KichBan.txt` and follow the `ntgh-story-pipeline` skill for Google Sheet -> JSON -> Unity ScriptableObject deployment.
+
