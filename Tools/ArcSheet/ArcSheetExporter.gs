@@ -457,7 +457,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
   // Header: A:levelId | B:groupId | C:trigger | D:healthThreshold | E:delaySeconds |
   //         F:lineOrder | G:isPlayer | H:imageId | I:imagePreview | J:speaker | K:content |
   //         L:rewardCard1 | M:rewardCard2 | N:rewardCard3 | O:stageDirection |
-  //         P:defaultPlayer | Q:enemy | R:videoClipName (optional, looked up by header name)
+  //         P:defaultPlayer | Q:enemy | R:videoClipName | S:enlargeImage (optional, looked up by header name)
   var dlgSheet = ss.getSheetByName('Dialogues');
   if (!dlgSheet) {
     throw new Error('Không tìm thấy sheet "Dialogues".');
@@ -468,6 +468,8 @@ function buildArcJsonFromSheet(embedDriveImages) {
   var colOffset = hasPreviewCol ? 1 : 0;
   // Optional column (by header name): videoClipName -> ConversationData.videoClip (inline cutscene)
   var videoColIdx = dlgRows.length > 0 ? findHeaderIndex(dlgRows[0], 'videoclipname') : -1;
+  // Optional column (by header name): enlargeImage -> ConversationData.enlargeImage (2x centered portrait)
+  var enlargeColIdx = dlgRows.length > 0 ? findHeaderIndex(dlgRows[0], 'enlargeimage') : -1;
 
   var groupIndexMap = {};
   var totalLines = 0;
@@ -491,6 +493,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
     var dlgDefaultPlayer = str(row[14 + colOffset]);
     var dlgEnemy = str(row[15 + colOffset]);
     var lineVideo = videoColIdx >= 0 ? str(row[videoColIdx]) : '';
+    var enlargeImage = enlargeColIdx >= 0 ? toBool(row[enlargeColIdx]) : false;
 
     if (!lvId && !content && !imgId && !lineVideo) continue;
 
@@ -556,6 +559,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
       speaker: speaker,
       content: content,
       videoClipName: lineVideo,
+      enlargeImage: enlargeImage,
       rewardCardIds: rewardCardIds
     });
     totalLines++;

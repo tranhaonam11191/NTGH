@@ -26,31 +26,37 @@ MonoBehaviour:
     - content: 
       imgCharacter: {fileID: 0}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 32900000, guid: aef1fe7392d8eb143bf8ae5cb32daa0a, type: 3}
     - content: "???: M\xE0y c\xF3 bi\u1EBFt m\xECnh \u0111\xE3 l\xE0m g\xEC kh\xF4ng?"
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "???: M\xE0y ph\xE1 b\u1EA1n c\u1EE7a A D\u0169ng, gi\u1EDD tao ch\u1EE7 tr\xEC c\xF4ng \u0111\u1EA1o cho n\xF3."
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "T\u01B0\u1EDDng Ch\u1EA3y: B\u1ECDn m\xE0y \u0111\xF4ng ng\u01B0\u1EDDi, n\xF3i sao ch\u1EB3ng \u0111\u01B0\u1EE3c."
       imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "???: H\xEA, \u0103n hi\u1EBFp b\u1ECDn m\xE0y l\xE0 d\u0129 nhi\xEAn, nh\u01B0ng tao l\xE0 ng\u01B0\u1EDDi c\xF3 phong \u0111\u1ED9."
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "???: A D\u0169ng s\u1EBD tay \u0111\xF4i v\u1EDBi m\xE0y."
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   - trigger: 2
@@ -60,6 +66,7 @@ MonoBehaviour:
     - content: "A D\u0169ng: \u0110\u1ED9ng \u0111\u1EBFn anh em tao, m\xE0y \u0111i ch\u1EBFt \u0111i!"
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   - trigger: 1
@@ -69,6 +76,7 @@ MonoBehaviour:
     - content: "A D\u0169ng: H\u1ED5 b\xE1o, tao \u0111\u1EADp ch\u1EBFt m\xE0y!"
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   - trigger: 5
@@ -78,26 +86,31 @@ MonoBehaviour:
     - content: "T\u01B0\u1EDDng Ch\u1EA3y: \u0110\u1EA1i ca, b\u1ECDn em c\xF3 m\u1EAFt kh\xF4ng tr\xF2ng, xin \u0111\u1EA1i ca r\u1ED9ng l\u01B0\u1EE3ng."
       imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "???: Xin tha \xE0? \u0110\u01B0\u1EE3c, \u0111\u1EC3 xem b\u1ECDn m\xE0y theo b\u0103ng n\xE0o."
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "T\u01B0\u1EDDng Ch\u1EA3y: Em thu\u1ED9c H\xF2a H\u01B0ng H\xF2a."
       imgCharacter: {fileID: 21300000, guid: bfcf5299a6184f61883e0139d67cf99f, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "???: \u0110\u1EC7ch, \u0111\u1ED3 t\xE9p riu."
       imgCharacter: {fileID: 21300000, guid: eb2ad155228c4837a65ae9355741c6fc, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "Qu\u1EA1 \u0110en: Sau n\xE0y \u0111i theo tao, l\xE0m \u0111\xE0n em c\u1EE7a Qu\u1EA1 \u0110en \u0110\xF4ng Anh."
       imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
       isPlayer: 1
+      enlargeImage: 1
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   itemReward: {fileID: 0}

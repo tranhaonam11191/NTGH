@@ -101,6 +101,7 @@ flowchart LR
 | P | `defaultPlayer` | Dropdown (`Characters!A2:A200`) | Khai báo/ghi đè Player cho level ngay tại tab Dialogues |
 | Q | `enemy` | Dropdown (`Characters!A2:A200`) | Khai báo/ghi đè Enemy cho level ngay tại tab Dialogues |
 | R | `videoClipName` | String | *(Tùy chọn)* Tên `VideoClip` cắt cảnh (vd `Cutscene_Lv2_Surround`) phát full-screen trong screen Story trước câu thoại của dòng. Dòng chỉ có video (không `content`/`imageId`) sẽ phát xong rồi tự chuyển dòng. Map vào `ConversationData.videoClip` |
+| S | `enlargeImage` | Dropdown (`TRUE` / `FALSE`) | *(Tùy chọn, tìm theo tên cột)* `TRUE` = ảnh của dòng thoại phóng to gấp đôi và căn giữa khung thoại (text bên dưới giữ nguyên). Để trống = `FALSE`. Map vào `ConversationData.enlargeImage` |
 
 ### 3.5. Tab `Catalog_Images` — Kho ID ảnh (đồng bộ Google Drive)
 - Cấu trúc: `imageId | preview | driveFileId | characterName | note` (không cần `assetPath`).

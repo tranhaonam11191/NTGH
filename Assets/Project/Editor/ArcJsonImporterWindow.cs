@@ -88,6 +88,7 @@ namespace NTGH.Editor
             public string speaker;
             public string content;
             public string videoClipName;
+            public bool enlargeImage;
             public List<string> rewardCardIds = new List<string>();
         }
 
@@ -700,6 +701,7 @@ namespace NTGH.Editor
                             content = lineJson.content ?? string.Empty,
                             imgCharacter = resolver.FindSprite(lineJson.imageId),
                             isPlayer = lineJson.isPlayer,
+                            enlargeImage = lineJson.enlargeImage,
                             rewardTeammateCards = new List<TeammateCardSO>(),
                             videoClip = resolver.FindVideoClip(lineJson.videoClipName)
                         };

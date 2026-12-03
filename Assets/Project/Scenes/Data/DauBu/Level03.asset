@@ -26,56 +26,67 @@ MonoBehaviour:
     - content: "A D\u0169ng: X\u1EED l\xFD xong r\u1ED3i, tao \u0111\xE3 n\xF3i m\xE0."
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: ..."
       imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A D\u0169ng: Th\xF4i qu\xEAn b\u1ECDn n\xF3 \u0111i, nh\xECn em g\xE1i k\xECa."
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A D\u0169ng: Nh\u1EADn ra anh kh\xF4ng? Anh l\xE0 ng\u01B0\u1EDDi \u1EDF H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n."
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE2n H\xE2n: H\u1EAFc H\u1ED5? C\xF2n \u0111\xE2y l\xE0 ai? B\u1EA1n anh \xE0?"
       imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
       isPlayer: 0
+      enlargeImage: 1
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A D\u0169ng: \u1EEA, n\xF3 l\xE0 \u0110\u1EA7u B\u1EF1, anh em t\u1ED1t c\u1EE7a anh."
       imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: Hai ng\u01B0\u1EDDi \u0111i ch\u01A1i \u0111i, tao c\xF3 c\xE1i h\u1EB9n."
       imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: 
       imgCharacter: {fileID: 0}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 32900000, guid: 62b1faceba1ef2f49bbac357d6250a26, type: 3}
     - content: "Tr\u1EA7n H\u1EA1o Nam: M\u1EA5y n\u0103m nay m\xE0y c\u1EF1c kh\u1ED5 r\u1ED3i. Sao l\u1EA1i tr\xE1nh m\u1EB7t tao, m\xE0y c\xF2n tr\xE1ch tao \xE0?"
       imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
       isPlayer: 0
+      enlargeImage: 1
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: Em qu\xEAn s\u1EA1ch r\u1ED3i."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "Tr\u1EA7n H\u1EA1o Nam: B\u1EA5t \u0111\u1EAFc d\u0129 tao ph\u1EA3i l\xE0m v\u1EADy, tao bi\u1EBFt tao n\u1EE3 m\xE0y..."
       imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   - trigger: 5
@@ -85,11 +96,13 @@ MonoBehaviour:
     - content: "\u0110\u1EA7u B\u1EF1: Sai. Em n\u1EE3 x\xE3 h\u1ED9i, nh\u01B0ng bao n\u0103m trong nh\xE0 \u0111\xE1, em tr\u1EA3 n\u1EE3 s\u1EA1ch r\u1ED3i. Gi\u1EEFa ch\xFAng ta kh\xF4ng ai n\u1EE3 ai."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: \u0110\xE0n em c\u1EE7a anh l\xE0 Qu\u1EF7 T\u1EED Thi\xEAm \u0111\xE3 ch\u1EBFt trong t\xF9, gi\u1EDD ch\u1EC9 c\xF2n \u0110\u1EA7u B\u1EF1."
       imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards:
       - {fileID: 11400000, guid: 2cc0f763af9ccf04b84202491aceea25, type: 2}
       videoClip: {fileID: 0}

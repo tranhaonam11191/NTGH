@@ -19,6 +19,9 @@ public class ConversationData
     public Sprite imgCharacter;
     public bool isPlayer;
 
+    [Tooltip("Phóng ảnh to gấp đôi bình thường và căn giữa khung thoại (text bên dưới giữ nguyên).")]
+    public bool enlargeImage;
+
     [Header("Free Card Reward (Optional)")]
     [Tooltip("Kéo 1-3 thẻ đồng đội tặng miễn phí khi thoại chạy đến dòng này.")]
     public List<TeammateCardSO> rewardTeammateCards = new List<TeammateCardSO>();

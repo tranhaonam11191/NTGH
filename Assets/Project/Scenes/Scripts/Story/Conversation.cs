@@ -41,6 +41,8 @@ public class Conversation : MonoBehaviour
 
     LayoutElement m_imgCharacterLayout;
 
+    Vector2 m_baseImageMaxSize;
+
     ConversationData _conversationData;
     public CanvasGroup Visibility { get; private set; }
     public bool IsComplete { get; private set; } = true;
@@ -59,7 +61,7 @@ public class Conversation : MonoBehaviour
         {
             m_imgCharacter.color = Color.white;
             m_imgCharacter.sprite = _conversationData.imgCharacter;
-            FitCharacterImage();
+            FitCharacterImage(_conversationData.enlargeImage);
         }
         else
         {
@@ -70,8 +72,11 @@ public class Conversation : MonoBehaviour
         StartTyping(_conversationData.content);
     }
 
+    const float EnlargedImageMultiplier = 2f;
+
     // Scale the portrait to fit LayoutElement max width/height while keeping the sprite's aspect ratio.
-    void FitCharacterImage()
+    // When enlarged, the max size is doubled and the image stretches across the row so preserveAspect draws it centered.
+    void FitCharacterImage(bool enlarge)
     {
         m_imgCharacter.preserveAspect = true;
 
@@ -79,17 +84,30 @@ public class Conversation : MonoBehaviour
         {
             m_imgCharacterLayout = m_imgCharacter.GetComponent<LayoutElement>();
             if (m_imgCharacterLayout == null) m_imgCharacterLayout = m_imgCharacter.gameObject.AddComponent<LayoutElement>();
+            m_baseImageMaxSize = new Vector2(m_imgCharacterLayout.maxWidth, m_imgCharacterLayout.maxHeight);
         }
 
         Vector2 size = m_imgCharacter.sprite.rect.size / m_imgCharacter.pixelsPerUnit;
         if (size.x <= 0f || size.y <= 0f) return;
 
-        float scale = 1f;
-        if (m_imgCharacterLayout.maxHeight > 0f) scale = Mathf.Min(scale, m_imgCharacterLayout.maxHeight / size.y);
-        if (m_imgCharacterLayout.maxWidth > 0f) scale = Mathf.Min(scale, m_imgCharacterLayout.maxWidth / size.x);
+        float multiplier = enlarge ? EnlargedImageMultiplier : 1f;
+        float maxWidth = m_baseImageMaxSize.x > 0f ? m_baseImageMaxSize.x * multiplier : m_baseImageMaxSize.x;
+        float maxHeight = m_baseImageMaxSize.y > 0f ? m_baseImageMaxSize.y * multiplier : m_baseImageMaxSize.y;
+        m_imgCharacterLayout.maxWidth = maxWidth;
+        m_imgCharacterLayout.maxHeight = maxHeight;
+
+        float scale = multiplier;
+        if (maxHeight > 0f) scale = Mathf.Min(scale, maxHeight / size.y);
+        if (maxWidth > 0f) scale = Mathf.Min(scale, maxWidth / size.x);
+
+        if (enlarge && m_imgCharacter.rectTransform.parent is RectTransform row && row.rect.width > 0f)
+        {
+            scale = Mathf.Min(scale, row.rect.width / size.x);
+        }
 
         m_imgCharacterLayout.preferredWidth = size.x * scale;
         m_imgCharacterLayout.preferredHeight = size.y * scale;
+        m_imgCharacterLayout.flexibleWidth = enlarge ? 1f : -1f;
     }
 
     void StartTyping(string content)
