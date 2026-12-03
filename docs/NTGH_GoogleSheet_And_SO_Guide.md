@@ -231,7 +231,9 @@ flowchart LR
    - Nhập nhân vật mới (nếu có) tại tab `Characters`, cấu hình màn tại `Levels`, và nhập thoại tại `Dialogues` (chọn `trigger`, `healthThreshold`/`delaySeconds`, `imageId`, `rewardCard1..3`, `defaultPlayer`, `enemy`).
 3. **Kiểm tra & xuất JSON**:
    - Chọn **NTGH Arc Tools → Validate Sheet** để soát lỗi.
-   - Chọn **NTGH Arc Tools → Export Arc JSON** để tải file `.json` (đã nhúng sẵn Base64 ảnh từ Drive).
+   - Chọn **NTGH Arc Tools → Export Arc JSON (nhanh, không kèm ảnh)** khi mọi ảnh đã có trong Unity (thường dùng nhất: không tải gì từ Drive).
+   - Chọn **NTGH Arc Tools → Export Arc JSON (kèm ảnh từ Drive)** khi vừa thêm ảnh mới: chỉ nhúng Base64 cho ảnh mà nhân vật/câu thoại của arc thực sự dùng.
+   - File lớn (> ~200 KB) chỉ hiển thị phần đầu trong hộp thoại; bấm **Tải file** để lấy JSON đầy đủ.
 4. **Import vào Unity**:
    - Mở **NTGH → Arc → Import Arc from JSON** → chọn file `.json` → bấm **Preview & Validate JSON** → bấm **Import & Build Arc SO**.
    - Tool tự động:

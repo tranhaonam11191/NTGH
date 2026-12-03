@@ -96,6 +96,9 @@ namespace NTGH.Editor
 
         private string m_JsonFilePath = DefaultJsonPath;
         private TextAsset m_JsonTextAsset;
+        // JSON pasted from the clipboard (Sheet export dialog -> Copy JSON). Takes priority over file/TextAsset.
+        private string m_PastedJson;
+        private bool m_SavePastedJsonToFile = true;
         private bool m_UpdateArcsData = true;
         private bool m_OverwriteExistingLevels = true;
         private bool m_ImportEmbeddedImages = true;
@@ -196,7 +199,7 @@ namespace NTGH.Editor
         {
             EditorGUILayout.LabelField("NTGH — Google Sheet JSON → Arc ScriptableObject", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "Import file JSON xuất từ Google Sheet (NTGH Arc Tools -> Export Arc JSON) để tự động import ảnh Sprite mới từ Drive, tạo/cập nhật các LevelData SO và ArcsData SO.",
+                "Import JSON xuất từ Google Sheet (NTGH Arc Tools -> Export Arc JSON): chọn file, hoặc bấm Copy JSON trên Sheet rồi \"Dán JSON từ clipboard\". Tự import ảnh Sprite mới từ Drive, tạo/cập nhật LevelData SO và ArcsData SO.",
                 MessageType.Info);
 
             EditorGUILayout.Space(6f);
@@ -216,6 +219,7 @@ namespace NTGH.Editor
                     {
                         m_JsonFilePath = MakeProjectRelativeIfPossible(selected);
                         m_JsonTextAsset = null;
+                        m_PastedJson = null;
                         LoadPreview();
                     }
                 }
@@ -227,8 +231,11 @@ namespace NTGH.Editor
             if (EditorGUI.EndChangeCheck() && m_JsonTextAsset != null)
             {
                 m_JsonFilePath = AssetDatabase.GetAssetPath(m_JsonTextAsset);
+                m_PastedJson = null;
                 LoadPreview();
             }
+
+            DrawClipboardSource();
 
             EditorGUILayout.Space(4f);
             m_ImportEmbeddedImages = EditorGUILayout.ToggleLeft(
@@ -274,6 +281,77 @@ namespace NTGH.Editor
 
             EditorGUILayout.Space(8f);
             DrawPreviewSection();
+        }
+
+        private void DrawClipboardSource()
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Dán JSON từ clipboard", GUILayout.Height(24f), GUILayout.Width(180f)))
+                {
+                    PasteJsonFromClipboard();
+                }
+
+                if (!string.IsNullOrEmpty(m_PastedJson))
+                {
+                    EditorGUILayout.LabelField(
+                        $"Đang dùng JSON đã dán ({m_PastedJson.Length / 1024f:0.#} KB)", EditorStyles.miniBoldLabel);
+                    if (GUILayout.Button("Bỏ", GUILayout.Width(40f)))
+                    {
+                        m_PastedJson = null;
+                        LoadPreview();
+                    }
+                }
+                else
+                {
+                    EditorGUILayout.LabelField("Sheet: Export -> Copy JSON, rồi bấm nút này (không cần lưu file).", EditorStyles.miniLabel);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(m_PastedJson))
+            {
+                EditorGUI.indentLevel++;
+                m_SavePastedJsonToFile = EditorGUILayout.ToggleLeft(
+                    $"Khi Import, lưu bản dán vào JSON File Path ({m_JsonFilePath})", m_SavePastedJsonToFile);
+                EditorGUI.indentLevel--;
+            }
+        }
+
+        private void PasteJsonFromClipboard()
+        {
+            string text = GUIUtility.systemCopyBuffer;
+            if (string.IsNullOrWhiteSpace(text) || !text.TrimStart().StartsWith("{", StringComparison.Ordinal))
+            {
+                EditorUtility.DisplayDialog(
+                    "Clipboard không có JSON",
+                    "Clipboard không chứa JSON hợp lệ. Trên Google Sheet chọn NTGH Arc Tools -> Export Arc JSON -> Copy JSON rồi thử lại.",
+                    "OK");
+                return;
+            }
+
+            m_PastedJson = text;
+            m_JsonTextAsset = null;
+            LoadPreview();
+        }
+
+        /// <summary>Keeps the repo copy of the export in sync (Verify Round-Trip reads it).</summary>
+        private void SavePastedJsonIfRequested()
+        {
+            if (string.IsNullOrEmpty(m_PastedJson) || !m_SavePastedJsonToFile || string.IsNullOrWhiteSpace(m_JsonFilePath))
+                return;
+
+            try
+            {
+                string fullPath = Path.IsPathRooted(m_JsonFilePath) ? m_JsonFilePath : Path.GetFullPath(m_JsonFilePath);
+                string dir = Path.GetDirectoryName(fullPath);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.WriteAllText(fullPath, m_PastedJson, new System.Text.UTF8Encoding(false));
+                Debug.Log($"[ArcJsonImporter] Đã lưu JSON đã dán vào {m_JsonFilePath}.");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[ArcJsonImporter] Không lưu được JSON đã dán vào {m_JsonFilePath}: {ex.Message}");
+            }
         }
 
         private void DrawPreviewSection()
@@ -325,6 +403,7 @@ namespace NTGH.Editor
 
         private string ReadJsonText()
         {
+            if (!string.IsNullOrEmpty(m_PastedJson)) return m_PastedJson;
             if (m_JsonTextAsset != null) return m_JsonTextAsset.text;
             if (string.IsNullOrWhiteSpace(m_JsonFilePath)) return null;
 
@@ -378,6 +457,8 @@ namespace NTGH.Editor
             {
                 return;
             }
+
+            SavePastedJsonIfRequested();
 
             int importedImages = 0;
             if (m_ImportEmbeddedImages && m_PreviewData.imageCatalog != null && m_PreviewData.imageCatalog.Count > 0)
@@ -931,7 +1012,7 @@ namespace NTGH.Editor
                 IndexAssets("t:CharacterData", m_CharactersById, new[] { "Assets/Project" });
                 IndexAssets("t:TeammateCardSO", m_CardsById, new[] { "Assets/Project" });
                 IndexAssets("t:CreateItemReward", m_RewardsById, new[] { "Assets/Project" });
-                IndexSprites(new[] { DefaultImageSearchFolder, "Assets/Project/Sprites", "Assets/Project/Scenes/Sprites" });
+                IndexSprites(new[] { DefaultImageSearchFolder, "Assets/Project/Textures/UI", "Assets/Project/Sprites", "Assets/Project/Scenes/Sprites" });
             }
 
             private static void IndexAssets<T>(string filter, Dictionary<string, T> map, string[] folders) where T : UnityEngine.Object

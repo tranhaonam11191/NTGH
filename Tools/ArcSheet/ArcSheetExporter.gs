@@ -31,7 +31,8 @@ function onOpen() {
     .addItem('Upload Image (NTGH_Images)', 'showUploadImageDialog')
     .addItem('Sync Folder NTGH_Images', 'syncDriveFolderToCatalog')
     .addSeparator()
-    .addItem('Export Arc JSON', 'showExportJsonDialog')
+    .addItem('Export Arc JSON (nhanh, không kèm ảnh)', 'showExportJsonFastDialog')
+    .addItem('Export Arc JSON (kèm ảnh từ Drive)', 'showExportJsonDialog')
     .addItem('Validate Sheet', 'validateSheetMenu')
     .addToUi();
 }
@@ -241,10 +242,28 @@ function validateSheetMenu() {
   ui.alert('Kết quả Validate', msg, ui.ButtonSet.OK);
 }
 
+// Fast path: no Drive downloads. Use when every image already exists in Unity
+// (the importer keeps existing sprites by default anyway).
+function showExportJsonFastDialog() {
+  showExportJsonDialogInternal(false);
+}
+
+// Embeds base64 only for images that the arc actually references.
 function showExportJsonDialog() {
-  var result = buildArcJsonFromSheet(true);
+  showExportJsonDialogInternal(true);
+}
+
+// Above this size the dialog shows only a preview: rendering MBs of text in a textarea is very slow.
+var EXPORT_PREVIEW_MAX_CHARS = 200000;
+
+function showExportJsonDialogInternal(embedDriveImages) {
+  var result = buildArcJsonFromSheet(embedDriveImages);
   var jsonText = JSON.stringify(result.data, null, 2);
   var fileName = 'Arc_' + (result.data.arcId || 'Export') + '.json';
+  var isLarge = jsonText.length > EXPORT_PREVIEW_MAX_CHARS;
+  // Pass the JSON as UTF-8 base64 so no HTML escaping of the full text is needed.
+  var jsonB64 = Utilities.base64Encode(jsonText, Utilities.Charset.UTF_8);
+  var sizeKb = Math.round(jsonText.length / 1024);
 
   var warningsHtml = '';
   if (result.errors.length > 0) {
@@ -272,12 +291,22 @@ function showExportJsonDialog() {
     '<div class="bar">' +
     '<button class="primary" onclick="downloadJson()">Tải file ' + escapeHtml(fileName) + '</button>' +
     '<button class="secondary" onclick="copyJson()">Copy JSON</button>' +
-    '<span class="meta" id="status">Levels: ' + result.data.levels.length + ' | Lines: ' + result.totalLines + ' | Drive Images: ' + result.embeddedImageCount + '</span>' +
+    '<span class="meta" id="status">Levels: ' + result.data.levels.length + ' | Lines: ' + result.totalLines +
+    ' | Ảnh nhúng: ' + result.embeddedImageCount + ' | ' + sizeKb + ' KB</span>' +
     '</div>' +
-    '<textarea id="jsonOut" readonly>' + escapeHtml(jsonText) + '</textarea>' +
+    (isLarge ? '<div style="font-size:12px;color:#555;margin-bottom:6px;">File lớn: chỉ hiển thị phần đầu, nhưng "Copy JSON" và "Tải file" vẫn lấy JSON đầy đủ.</div>' : '') +
+    '<textarea id="jsonOut" readonly></textarea>' +
     '<script>' +
-    'function copyJson(){var t=document.getElementById("jsonOut");t.select();document.execCommand("copy");document.getElementById("status").textContent="Đã copy JSON!";}' +
-    'function downloadJson(){var text=document.getElementById("jsonOut").value;var blob=new Blob([text],{type:"application/json;charset=utf-8"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=' + JSON.stringify(fileName) + ';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);document.getElementById("status").textContent="Đã tải file!";}' +
+    'var JSON_B64=' + JSON.stringify(jsonB64) + ';' +
+    'var IS_LARGE=' + (isLarge ? 'true' : 'false') + ';' +
+    'var PREVIEW_MAX=' + EXPORT_PREVIEW_MAX_CHARS + ';' +
+    'var jsonText=(function(){var bin=atob(JSON_B64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder("utf-8").decode(bytes);})();' +
+    'document.getElementById("jsonOut").value=IS_LARGE?jsonText.substring(0,PREVIEW_MAX)+"\\n...":jsonText;' +
+    // Always copies the FULL JSON (the textarea may only hold a preview). Then paste it in Unity's importer.
+    'function setStatus(m){document.getElementById("status").textContent=m;}' +
+    'function copyFallback(){var t=document.createElement("textarea");t.value=jsonText;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);setStatus(ok?"Đã copy JSON! Sang Unity bấm \\"Dán JSON từ clipboard\\".":"Không copy được, hãy dùng Tải file.");}' +
+    'function copyJson(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(jsonText).then(function(){setStatus("Đã copy JSON! Sang Unity bấm \\"Dán JSON từ clipboard\\".");},copyFallback);}else{copyFallback();}}' +
+    'function downloadJson(){var blob=new Blob([jsonText],{type:"application/json;charset=utf-8"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=' + JSON.stringify(fileName) + ';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);document.getElementById("status").textContent="Đã tải file!";}' +
     '</script></body></html>'
   ).setWidth(760).setHeight(540);
 
@@ -327,22 +356,9 @@ function buildArcJsonFromSheet(embedDriveImages) {
 
       if (driveFileId) {
         driveImageCount++;
-        if (embedDriveImages) {
-          try {
-            var file = DriveApp.getFileById(driveFileId);
-            var blob = file.getBlob();
-            var name = file.getName() || '';
-            var dot = name.lastIndexOf('.');
-            if (dot > 0) {
-              entry.fileExt = name.substring(dot + 1).toLowerCase();
-            }
-            entry.imageBase64 = Utilities.base64Encode(blob.getBytes());
-            embeddedImageCount++;
-          } catch (ex) {
-            warnings.push('Catalog_Images dòng ' + (r + 1) + ': Không đọc được file Drive "' + driveFileId + '" (' + ex.message + ').');
-          }
-        }
       }
+      // Drive downloads happen at the end, only for images the arc references.
+      entry._rowNum = r + 1;
 
       imageMap[imageId] = entry;
       imageCatalog.push(entry);
@@ -552,6 +568,13 @@ function buildArcJsonFromSheet(embedDriveImages) {
     }
   }
 
+  if (embedDriveImages) {
+    embeddedImageCount = embedReferencedImages(imageMap, characters, levels, warnings);
+  }
+  for (var ic = 0; ic < imageCatalog.length; ic++) {
+    delete imageCatalog[ic]._rowNum;
+  }
+
   var payload = {
     schemaVersion: toInt(arcInfo.schemaVersion, 1),
     arcId: arcInfo.arcId || 'NewArc',
@@ -572,6 +595,43 @@ function buildArcJsonFromSheet(embedDriveImages) {
     driveImageCount: driveImageCount,
     embeddedImageCount: embeddedImageCount
   };
+}
+
+// Downloads base64 only for catalog images used by a character portrait or a dialogue line.
+// Each image is fetched once even if many lines use it. Returns the number embedded.
+function embedReferencedImages(imageMap, characters, levels, warnings) {
+  var used = {};
+  for (var c = 0; c < characters.length; c++) {
+    if (characters[c].imageId) used[characters[c].imageId] = true;
+  }
+  for (var l = 0; l < levels.length; l++) {
+    var convs = levels[l].conversations || [];
+    for (var g = 0; g < convs.length; g++) {
+      var lines = convs[g].lines || [];
+      for (var n = 0; n < lines.length; n++) {
+        if (lines[n].imageId) used[lines[n].imageId] = true;
+      }
+    }
+  }
+
+  var count = 0;
+  for (var id in used) {
+    var entry = imageMap[id];
+    if (!entry || !entry.driveFileId || entry.imageBase64) continue;
+    try {
+      var file = DriveApp.getFileById(entry.driveFileId);
+      var name = file.getName() || '';
+      var dot = name.lastIndexOf('.');
+      if (dot > 0) {
+        entry.fileExt = name.substring(dot + 1).toLowerCase();
+      }
+      entry.imageBase64 = Utilities.base64Encode(file.getBlob().getBytes());
+      count++;
+    } catch (ex) {
+      warnings.push('Catalog_Images dòng ' + entry._rowNum + ': Không đọc được file Drive "' + entry.driveFileId + '" (' + ex.message + ').');
+    }
+  }
+  return count;
 }
 
 function findHeaderIndex(headerRow, nameLower) {
