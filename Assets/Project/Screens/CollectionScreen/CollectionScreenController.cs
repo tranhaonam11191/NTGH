@@ -14,6 +14,8 @@ namespace NTGH.UI
     /// Cards the player has met are shown in full; the rest are silhouettes.
     /// Tapping a met card opens a viewer with one large card (art + name) and an info button
     /// that opens <see cref="CardDetailScreenController"/>.
+    /// <see cref="OpenCardViewer"/> opens the same viewer alone (grid hidden), so other screens such as the
+    /// card reward screen can reuse it; closing the viewer then closes the screen.
     /// Prefab Assets/Project/Screens/CollectionScreen/CollectionScreen.prefab (dựng qua Unity MCP, không có builder): sửa layout trực tiếp trên prefab.
     /// </summary>
     [DisallowMultipleComponent]
@@ -49,7 +51,10 @@ namespace NTGH.UI
         private TeammateCardSO m_viewerCardData;
         private Action m_onClosed;
         private bool m_isClosing;
+        private bool m_viewerOnly;
         private Sequence m_viewerTween;
+
+        public CollectionCardTile TileTemplate => m_tileTemplate;
 
         public static void Open(TeammateCardDatabaseSO database, Canvas callerCanvas = null, Action onClosed = null)
         {
@@ -78,6 +83,45 @@ namespace NTGH.UI
                 hasShield: true,
                 shieldAlpha: 0.85f,
                 hideTopScreen: false);
+        }
+
+        /// <summary>Opens only the card viewer (big card + info button) for one card, as when a collection tile is tapped.</summary>
+        public static void OpenCardViewer(TeammateCardSO card, TeammateCardDatabaseSO database, Canvas callerCanvas = null, Action onClosed = null)
+        {
+            if (card == null || LoadPrefab() == null)
+            {
+                onClosed?.Invoke();
+                return;
+            }
+
+            NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
+
+            Core.Add<CollectionScreenController>(
+                ScreenResourceName,
+                showAnimation: "",
+                hideAnimation: "",
+                useExistingScreen: false,
+                onScreenLoad: screen => screen.SetupViewerOnly(card, database, onClosed),
+                hasShield: false,
+                hideTopScreen: false);
+        }
+
+        /// <summary>The grid tile template of the collection prefab, for screens that show cards the same way.</summary>
+        public static CollectionCardTile LoadTileTemplate()
+        {
+            var prefab = LoadPrefab();
+            return prefab != null ? prefab.TileTemplate : null;
+        }
+
+        private static CollectionScreenController LoadPrefab()
+        {
+            var reference = Resources.Load<ScreenReference>("Screens/" + ScreenResourceName);
+            if (reference == null || reference.ScreenPrefab == null)
+            {
+                Debug.LogWarning("[CollectionScreenController] Missing Resources/Screens/CollectionScreen.asset.");
+                return null;
+            }
+            return reference.ScreenPrefab.GetComponent<CollectionScreenController>();
         }
 
         private void Awake()
@@ -110,11 +154,40 @@ namespace NTGH.UI
             m_database = database;
             m_onClosed = onClosed;
             m_isClosing = false;
+            SetViewerOnly(false);
 
             if (m_txtTitle != null) m_txtTitle.text = "BỘ SƯU TẬP";
 
             HideViewerImmediate();
             RefreshGrid();
+        }
+
+        private void SetupViewerOnly(TeammateCardSO card, TeammateCardDatabaseSO database, Action onClosed)
+        {
+            m_database = database;
+            m_onClosed = onClosed;
+            m_isClosing = false;
+            SetViewerOnly(true);
+
+            HideViewerImmediate();
+            ShowViewer(card);
+        }
+
+        /// <summary>Viewer-only mode hides every sibling of the viewer (the grid panel).</summary>
+        private void SetViewerOnly(bool viewerOnly)
+        {
+            m_viewerOnly = viewerOnly;
+            if (m_viewerRoot == null) return;
+
+            Transform viewer = m_viewerRoot.transform;
+            Transform parent = viewer.parent;
+            if (parent == null) return;
+
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                Transform child = parent.GetChild(i);
+                if (child != viewer) child.gameObject.SetActive(!viewerOnly);
+            }
         }
 
         private void RefreshGrid()
@@ -222,7 +295,11 @@ namespace NTGH.UI
             {
                 m_viewerTween.Join(m_viewerCard.DOScale(0.8f, ViewerHideDuration).SetEase(Ease.InQuad));
             }
-            m_viewerTween.OnComplete(HideViewerImmediate);
+            m_viewerTween.OnComplete(() =>
+            {
+                HideViewerImmediate();
+                if (m_viewerOnly) CloseScreen();
+            });
         }
 
         private void HideViewerImmediate()
