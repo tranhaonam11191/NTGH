@@ -92,6 +92,8 @@ namespace NTGH.UI
             if (m_cardView != null)
             {
                 m_cardView.OpenDetailOnClick = false;
+                // Detail view shows the whole character art instead of a cropped fill.
+                m_cardView.SetPortraitFitWhole(true);
             }
 
             if (m_btnClose != null)

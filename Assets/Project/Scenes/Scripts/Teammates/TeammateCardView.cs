@@ -67,6 +67,7 @@ namespace NTGH.Teammates
         private Sequence m_highlightSeq;
         private bool m_pendingSeenCheck;
         private bool m_showingNewBadge;
+        private float m_portraitAreaBottomDefault = -1f;
 
         private void Awake()
         {
@@ -234,6 +235,35 @@ namespace NTGH.Teammates
 
             CacheBaseColors();
             EvaluateFirstSeenBadge(card);
+        }
+
+        /// <summary>
+        /// true: show the whole portrait inside the frame (FitInParent, no cropping) and keep it
+        /// above the nameplate so the plate does not cover the lower part of the character.
+        /// false: fill the frame and crop the overflow (EnvelopeParent).
+        /// </summary>
+        public void SetPortraitFitWhole(bool fitWhole)
+        {
+            if (m_portraitFitter != null)
+            {
+                m_portraitFitter.aspectMode = fitWhole
+                    ? AspectRatioFitter.AspectMode.FitInParent
+                    : AspectRatioFitter.AspectMode.EnvelopeParent;
+            }
+
+            var portraitArea = m_portraitImage != null ? m_portraitImage.rectTransform.parent as RectTransform : null;
+            if (portraitArea == null || portraitArea == transform || m_nameplate == null) return;
+
+            if (m_portraitAreaBottomDefault < 0f)
+            {
+                m_portraitAreaBottomDefault = portraitArea.anchorMin.y;
+            }
+
+            Vector2 anchorMin = portraitArea.anchorMin;
+            anchorMin.y = fitWhole
+                ? Mathf.Max(m_portraitAreaBottomDefault, m_nameplate.rectTransform.anchorMax.y)
+                : m_portraitAreaBottomDefault;
+            portraitArea.anchorMin = anchorMin;
         }
 
         /// <summary>Shows the RA TRẬN tag (card is in the squad). Call after Bind.</summary>
