@@ -43,6 +43,14 @@ public class Conversation : MonoBehaviour
 
     Vector2 m_baseImageMaxSize;
 
+    HorizontalAlignmentOptions m_baseTextAlignment;
+
+    VerticalLayoutGroup m_rowLayout;
+
+    TextAnchor m_baseChildAlignment;
+
+    Vector2 m_baseImagePivot;
+
     ConversationData _conversationData;
     public CanvasGroup Visibility { get; private set; }
     public bool IsComplete { get; private set; } = true;
@@ -51,17 +59,23 @@ public class Conversation : MonoBehaviour
     {
         Visibility = GetComponent<CanvasGroup>();
         if (Visibility == null) Visibility = gameObject.AddComponent<CanvasGroup>();
+        if (m_textContent != null) m_baseTextAlignment = m_textContent.horizontalAlignment;
+        if (m_imgCharacter != null) m_baseImagePivot = m_imgCharacter.rectTransform.pivot;
+        m_rowLayout = GetComponent<VerticalLayoutGroup>();
+        if (m_rowLayout != null) m_baseChildAlignment = m_rowLayout.childAlignment;
     }
 
     public void Setup(ConversationData data)
     {
         _conversationData = data;
 
+        bool enlarged = false;
         if(_conversationData.imgCharacter != null)
         {
             m_imgCharacter.color = Color.white;
             m_imgCharacter.sprite = _conversationData.imgCharacter;
-            FitCharacterImage(_conversationData.enlargeImage);
+            enlarged = _conversationData.enlargeImage;
+            FitCharacterImage(enlarged);
         }
         else
         {
@@ -69,7 +83,32 @@ public class Conversation : MonoBehaviour
             m_imgCharacter.sprite = null;
         }
 
+        ApplyCenteredLayout(enlarged);
+
         StartTyping(_conversationData.content);
+    }
+
+    // Enlarged portraits sit in the middle of the row with the text centered under them.
+    // The player/enemy variants pivot the image to one side, and preserveAspect draws the sprite at that pivot,
+    // so the pivot is moved to the middle too. Otherwise the variant's own alignment is restored.
+    void ApplyCenteredLayout(bool centered)
+    {
+        if (m_textContent != null)
+        {
+            m_textContent.horizontalAlignment = centered ? HorizontalAlignmentOptions.Center : m_baseTextAlignment;
+        }
+
+        if (m_imgCharacter != null)
+        {
+            Vector2 pivot = m_baseImagePivot;
+            if (centered) pivot.x = 0.5f;
+            m_imgCharacter.rectTransform.pivot = pivot;
+        }
+
+        if (m_rowLayout != null)
+        {
+            m_rowLayout.childAlignment = centered ? TextAnchor.UpperCenter : m_baseChildAlignment;
+        }
     }
 
     const float EnlargedImageMultiplier = 2f;
