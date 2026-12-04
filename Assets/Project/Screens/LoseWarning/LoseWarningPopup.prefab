@@ -2933,7 +2933,6 @@ MonoBehaviour:
   m_reviveByGoldButton: {fileID: 3895754255797622259}
   m_reviveByGoldCostText: {fileID: 586180663259806559}
   m_reviveByAdButton: {fileID: 6301544679788004470}
-  m_simulateAdWhenUnavailable: 1
 --- !u!1 &9197982000634382888
 GameObject:
   m_ObjectHideFlags: 0

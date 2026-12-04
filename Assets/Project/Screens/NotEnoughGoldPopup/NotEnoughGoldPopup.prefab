@@ -1784,7 +1784,6 @@ MonoBehaviour:
   m_watchAdButton: {fileID: 9086822767009863113}
   m_watchAdLabel: {fileID: 4214032162924927783}
   m_cancelButton: {fileID: 7133863317071829925}
-  m_simulateAdWhenUnavailable: 1
 --- !u!224 &6636664309252415883 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3152772726985846270, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}

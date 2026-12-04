@@ -3598,6 +3598,8 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 8031357102786844984}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
 --- !u!114 &3316953450753983727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4956,6 +4958,8 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 2929763338555856}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
 --- !u!114 &3631645280523521666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5862,6 +5866,8 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 1548303045021405157}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
 --- !u!114 &6691442342065492463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6752,6 +6758,8 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 701378551013991242}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
 --- !u!114 &7181636141546356476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7056,6 +7064,8 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 6584440821843749129}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
 --- !u!1 &9076873877088175695
 GameObject:
   m_ObjectHideFlags: 0

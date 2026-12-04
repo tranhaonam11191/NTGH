@@ -283,7 +283,6 @@ MonoBehaviour:
   m_cardPrefab: {fileID: 7944308249307905231, guid: c2049f9d544fc4b45a4a793571d4ebd7, type: 3}
   m_toastCanvasGroup: {fileID: 4551236805945444810}
   m_toastText: {fileID: 4756853282775560949}
-  m_simulateAdWhenUnavailable: 1
 --- !u!1 &1850453909307838856
 GameObject:
   m_ObjectHideFlags: 0

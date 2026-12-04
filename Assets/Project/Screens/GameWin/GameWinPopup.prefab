@@ -519,7 +519,6 @@ MonoBehaviour:
   m_multiplierBadge: {fileID: 3486044416079052170}
   m_watchAdX2Button: {fileID: 6724356837703225853}
   m_nextButton: {fileID: 5911099656848073344}
-  m_simulateAdWhenUnavailable: 1
 --- !u!1 &1611378094534093592
 GameObject:
   m_ObjectHideFlags: 0

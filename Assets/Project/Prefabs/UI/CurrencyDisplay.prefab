@@ -496,6 +496,8 @@ MonoBehaviour:
   m_addButton: {fileID: 5168803758110428611}
   m_autoRefreshOnEnable: 1
   m_formatWithSeparator: 1
+  m_openNotEnoughGoldPopupOnClick: 1
+  m_adRewardGold: 500
 --- !u!1001 &664208230311435990
 PrefabInstance:
   m_ObjectHideFlags: 0

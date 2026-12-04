@@ -2525,7 +2525,6 @@ MonoBehaviour:
   m_toastCanvasGroup: {fileID: 5987589393700333228}
   m_toastText: {fileID: 1112060212110518954}
   m_defaultFullRefillCoinCost: 500
-  m_simulateAdWhenUnavailable: 1
 --- !u!1 &5447201576839787900
 GameObject:
   m_ObjectHideFlags: 0
