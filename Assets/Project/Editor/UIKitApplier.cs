@@ -545,6 +545,21 @@ namespace NTGH.Editor
                 }
             }
 
+            // Concept 5.3: 78x112 on a 720 canvas, sticking out ~13 px past the frame.
+            // Above the frame, below the content and the close button.
+            EnsureCorners(host, lastFrameIndex + 1, new Vector2(78f, 112f), 13f);
+
+            // The close button sits in the top-right corner: draw it over the dragon.
+            for (int i = host.childCount - 1; i >= 0; i--)
+            {
+                var child = host.GetChild(i);
+                if (IsCloseButton(child.name) && child.GetComponent<Button>() != null) child.SetAsLastSibling();
+            }
+        }
+
+        /// <summary>Adds (or refreshes) the 4 bronze dragon corners on a frame.</summary>
+        private static RectTransform EnsureCorners(RectTransform host, int siblingIndex, Vector2 size, float overhang)
+        {
             var corners = host.Find(CornersName) as RectTransform;
             if (corners == null)
             {
@@ -558,23 +573,13 @@ namespace NTGH.Editor
             corners.offsetMin = Vector2.zero;
             corners.offsetMax = Vector2.zero;
             corners.pivot = new Vector2(0.5f, 0.5f);
-            // Above the frame, below the content and the close button.
-            corners.SetSiblingIndex(Mathf.Min(lastFrameIndex + 1, host.childCount - 1));
+            corners.SetSiblingIndex(Mathf.Clamp(siblingIndex, 0, host.childCount - 1));
 
-            // Concept 5.3: 78x112 on a 720 canvas, sticking out ~13 px past the frame.
-            const float overhang = 13f;
-            var size = new Vector2(78f, 112f);
             PlaceCorner(corners, "tl", new Vector2(0f, 1f), new Vector2(-overhang, overhang), size);
             PlaceCorner(corners, "tr", new Vector2(1f, 1f), new Vector2(overhang, overhang), size);
             PlaceCorner(corners, "bl", new Vector2(0f, 0f), new Vector2(-overhang, -overhang), size);
             PlaceCorner(corners, "br", new Vector2(1f, 0f), new Vector2(overhang, -overhang), size);
-
-            // The close button sits in the top-right corner: draw it over the dragon.
-            for (int i = host.childCount - 1; i >= 0; i--)
-            {
-                var child = host.GetChild(i);
-                if (IsCloseButton(child.name) && child.GetComponent<Button>() != null) child.SetAsLastSibling();
-            }
+            return corners;
         }
 
         private static void PlaceCorner(RectTransform parent, string key, Vector2 anchor, Vector2 offset, Vector2 size)
@@ -826,6 +831,162 @@ namespace NTGH.Editor
             EditorSceneManager.SaveScene(scene);
         }
 
+        // ---------------------------------------------------------------- battle HUD (Game.unity)
+
+        private const string GameScenePath = "Assets/Project/Scenes/Game.unity";
+        private static readonly Color Lacquer = new Color(0.078f, 0.102f, 0.129f, 1f); // #141A21
+
+        [MenuItem("NTGH/UI/UI Kit/4. Apply To Game HUD")]
+        public static void ApplyToGameScene()
+        {
+            var scene = EditorSceneManager.GetActiveScene();
+            if (scene.path != GameScenePath) scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+
+            var gc = Object.FindAnyObjectByType<GameController>(FindObjectsInactive.Include);
+            var canvas = gc != null ? gc.transform.Find("Canvas") as RectTransform : null;
+            if (canvas == null)
+            {
+                Debug.LogError("[UIKitApplier] GameController/Canvas not found in Game.unity");
+                return;
+            }
+
+            ApplyToGameHud(canvas);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>
+        /// Lacquer + bronze battle HUD: bronze settings square, lacquer character panels with a red (enemy) /
+        /// jade (player) level badge instead of neon outlines, bronze board rim with the Battle dragon corners.
+        /// Called by GameUILayoutBuilder too, so re-running the layout keeps the skin.
+        /// </summary>
+        public static void ApplyToGameHud(RectTransform canvas)
+        {
+            // Top bar: settings becomes the same bronze icon square as Home, as tall as the HUD pills.
+            var settings = canvas.Find("BtnSettings") as RectTransform;
+            if (settings != null)
+            {
+                // Pass the visible button itself: the hidden legacy Header holds another BtnSettings.
+                SkinFeatureButton(settings, null, -1, "icon_feat_settings", 74f, 56f);
+                settings.anchoredPosition = new Vector2(-24f, -24f);
+            }
+            var heart = canvas.Find("HeartDisplay") as RectTransform;
+            if (heart != null) heart.anchoredPosition = new Vector2(-112f, heart.anchoredPosition.y);
+
+            var debug = canvas.Find("BtnDebug");
+            if (debug != null)
+            {
+                var image = debug.GetComponent<Image>();
+                if (image != null) SetSliced(image, "btn_neutral_slate_normal", Color.white, 2f);
+                HideChildrenWithSprite(debug, "ui_neon_border_outer", "ui_neon_border_inner");
+                foreach (var text in debug.GetComponentsInChildren<TextMeshProUGUI>(true)) text.color = Cream;
+            }
+
+            var body = canvas.Find("Body");
+            if (body != null)
+            {
+                SkinCharacterPanel(body.Find("EnemyPanel"), "btn_cta_red_normal");
+                SkinCharacterPanel(body.Find("PlayerPanel"), "btn_confirm_jade_normal");
+                SkinBoardFrame(body.Find("BoardFrame") as RectTransform);
+            }
+
+            // Booster toast / targeting banner: dark plate with a thin bronze rim.
+            var footer = canvas.Find("Footer");
+            if (footer != null)
+            {
+                foreach (var name in new[] { "BoosterToast", "BoosterTargetingBanner" })
+                {
+                    var plate = footer.Find(name);
+                    var image = plate != null ? plate.GetComponent<Image>() : null;
+                    if (image == null) continue;
+                    SetSliced(image, "ui_stage_ribbon", Color.white, 1f);
+                    HideChildrenWithSprite(plate, "ui_neon_border_outer", "ui_neon_border_inner");
+                }
+            }
+
+            RecordPrefabOverrides(canvas);
+        }
+
+        private static void SkinCharacterPanel(Transform panel, string badgeSprite)
+        {
+            if (panel == null) return;
+
+            var image = panel.GetComponent<Image>();
+            if (image != null) SetSliced(image, "ui_panel_lacquer_bronze", Color.white, 1f);
+            // Side color now lives in the level badge and the HP bar, not in a neon outline.
+            HideChildrenWithSprite(panel, "ui_neon_border_outer", "ui_neon_border_inner");
+
+            var avatarFrame = panel.Find("AvatarFrame");
+            if (avatarFrame != null)
+            {
+                var frameImage = avatarFrame.GetComponent<Image>();
+                if (frameImage != null) frameImage.color = Lacquer;
+                TintBorders(avatarFrame, Bronze);
+            }
+
+            var badge = FindDeep(panel, "LevelBadge");
+            if (badge != null)
+            {
+                var badgeImage = badge.GetComponent<Image>();
+                if (badgeImage != null) SetSliced(badgeImage, badgeSprite, Color.white, 2.5f);
+                HideChildrenWithSprite(badge, "ui_neon_label_border", "ui_neon_border_outer");
+                foreach (var text in badge.GetComponentsInChildren<TextMeshProUGUI>(true)) text.color = Cream;
+            }
+
+            foreach (var name in new[] { "TxtName", "TxtMPLabel" })
+            {
+                var text = FindDeep(panel, name)?.GetComponent<TextMeshProUGUI>();
+                if (text != null) text.color = Cream;
+            }
+        }
+
+        private static void SkinBoardFrame(RectTransform board)
+        {
+            if (board == null) return;
+
+            var image = board.GetComponent<Image>();
+            if (image != null) image.color = new Color(Lacquer.r, Lacquer.g, Lacquer.b, 0.9f);
+
+            var outer = board.Find("BorderOuter")?.GetComponent<Image>();
+            if (outer != null) outer.color = Bronze;
+            var inner = board.Find("BorderInner");
+            if (inner != null) inner.gameObject.SetActive(false);
+
+            // board_frame_7x5 look: dragon corners over the board corners, smaller than on popups.
+            var corners = EnsureCorners(board, board.childCount, new Vector2(56f, 80f), 10f);
+            corners.SetAsLastSibling();
+        }
+
+        private static void SetSliced(Image image, string spriteName, Color color, float pixelsPerUnitMultiplier)
+        {
+            var sprite = S(spriteName);
+            if (sprite == null) return;
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = color;
+            image.pixelsPerUnitMultiplier = pixelsPerUnitMultiplier;
+            EditorUtility.SetDirty(image);
+        }
+
+        private static void HideChildrenWithSprite(Transform root, params string[] spriteNames)
+        {
+            for (int i = 0; i < root.childCount; i++)
+            {
+                var child = root.GetChild(i);
+                var image = child.GetComponent<Image>();
+                if (image == null || image.sprite == null) continue;
+                if (System.Array.IndexOf(spriteNames, image.sprite.name) >= 0) child.gameObject.SetActive(false);
+            }
+        }
+
+        private static void TintBorders(Transform root, Color color)
+        {
+            foreach (var image in root.GetComponentsInChildren<Image>(true))
+            {
+                if (image.sprite != null && image.sprite.name == "ui_neon_border_outer") image.color = color;
+            }
+        }
+
         /// <summary>
         /// Direct field writes on prefab instances (BtnSettings, BtnHouse, ...) are not saved
         /// unless recorded as overrides, so record every component under the root.
@@ -881,6 +1042,11 @@ namespace NTGH.Editor
                 Debug.LogWarning("[UIKitApplier] Home button not found: " + buttonName);
                 return;
             }
+            SkinFeatureButton(button, column, index, iconName, size, iconSize);
+        }
+
+        private static void SkinFeatureButton(RectTransform button, RectTransform column, int index, string iconName, float size, float iconSize)
+        {
 
             if (column != null)
             {

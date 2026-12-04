@@ -74,6 +74,9 @@ namespace NTGH.Editor
             ConfigureAdBannerZone(canvasRect);
             ConfigureShapesManager();
 
+            // Re-skin with the lacquer + bronze UI kit so re-running the layout keeps the redesign.
+            UIKitApplier.ApplyToGameHud(canvasRect);
+
             EditorSceneManager.MarkSceneDirty(activeScene);
             EditorSceneManager.SaveScene(activeScene);
             Debug.Log("[GameUILayoutBuilder] Applied Battle HUD 7x5 Layout and saved Game.unity.");
