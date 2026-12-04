@@ -174,6 +174,7 @@ namespace NTGH.Editor
                 S("ui_header_lightbox_red"),
                 S("ui_toggle_on"),
                 S("ui_toggle_off"));
+            skin.SetTab(S("ui_stage_ribbon"));
             EditorUtility.SetDirty(skin);
             AssetDatabase.SaveAssets();
         }
@@ -815,9 +816,33 @@ namespace NTGH.Editor
 
             ApplyToRoot(hud.gameObject, PopupHeaderTone.Jade);
 
+            // The Home canvas raycaster was saved disabled (9482d93), which made every Home button dead.
+            var raycaster = controller.GetComponentInChildren<GraphicRaycaster>(true);
+            if (raycaster != null) raycaster.enabled = true;
+
+            RecordPrefabOverrides(controller.transform);
             EditorUtility.SetDirty(controller);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>
+        /// Direct field writes on prefab instances (BtnSettings, BtnHouse, ...) are not saved
+        /// unless recorded as overrides, so record every component under the root.
+        /// </summary>
+        private static void RecordPrefabOverrides(Transform root)
+        {
+            foreach (var component in root.GetComponentsInChildren<Component>(true))
+            {
+                if (component == null) continue;
+                if (PrefabUtility.IsPartOfPrefabInstance(component))
+                {
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(component);
+                    // SetActive is a GameObject property, so record the object too.
+                    if (component is Transform) PrefabUtility.RecordPrefabInstancePropertyModifications(component.gameObject);
+                }
+                EditorUtility.SetDirty(component);
+            }
         }
 
         private static RectTransform CreateColumn(RectTransform hud, RectTransform template, string name)
