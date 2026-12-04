@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NTGH.Teammates.TeammateCardDatabaseSO
   m_attackTheme: {fileID: 11400000, guid: f34ac4c9344bca04ba35254201c26439, type: 2}
   m_supportTheme: {fileID: 11400000, guid: ffed79b613e27334c8b8c4fee080c92d, type: 2}
+  m_healTheme: {fileID: 11400000, guid: 028d3bd2fe02fb44b9ba8fed75406c90, type: 2}
   m_cards:
   - {fileID: 11400000, guid: 2cc0f763af9ccf04b84202491aceea25, type: 2}
   - {fileID: 11400000, guid: b84a4850b4def904bb39045a0a0aaa4a, type: 2}

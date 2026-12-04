@@ -17,6 +17,12 @@ namespace NTGH.Teammates
         [SerializeField] private Color m_badgeColor = new Color(0.82f, 0.16f, 0.20f, 1f);
         [SerializeField] private Color m_barFillColor = new Color(0.95f, 0.30f, 0.28f, 1f);
 
+        [Header("Collectible Card Layers (UI redesign, docs/concepts/ui-redesign)")]
+        [Tooltip("Name strip at the bottom of the card, gradient in the type color (9-slice).")]
+        [SerializeField] private Sprite m_nameplateSprite;
+        [Tooltip("Bronze type badge with the type icon. When set it replaces the text badge.")]
+        [SerializeField] private Sprite m_typeBadgeSprite;
+
         public TeammateCardType CardType => m_cardType;
         public string TypeLabel => m_typeLabel;
         public Sprite CardBackgroundSprite => m_cardBackgroundSprite;
@@ -25,6 +31,14 @@ namespace NTGH.Teammates
         public Color BorderTint => m_borderTint;
         public Color BadgeColor => m_badgeColor;
         public Color BarFillColor => m_barFillColor;
+        public Sprite NameplateSprite => m_nameplateSprite;
+        public Sprite TypeBadgeSprite => m_typeBadgeSprite;
+
+        public void SetCollectibleLayers(Sprite nameplateSprite, Sprite typeBadgeSprite)
+        {
+            m_nameplateSprite = nameplateSprite;
+            m_typeBadgeSprite = typeBadgeSprite;
+        }
 
         public void Configure(
             TeammateCardType cardType,

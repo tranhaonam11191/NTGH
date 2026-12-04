@@ -164,7 +164,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 2.2
+  m_PixelsPerUnitMultiplier: 3
 --- !u!1 &4995124903681131412
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,6 +265,11 @@ MonoBehaviour:
   m_txtTypeBadge: {fileID: 0}
   m_miniBarFill: {fileID: 0}
   m_emptyIndicator: {fileID: 0}
+  m_badgeNew: {fileID: 0}
+  m_openDetailOnClick: 1
+  m_nameplate: {fileID: 0}
+  m_deployedTag: {fileID: 0}
+  m_statPill: {fileID: 0}
 --- !u!1 &7408629869591295961
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,11 +27,21 @@ namespace NTGH.Teammates
         [SerializeField] private GameObject m_badgeNew;
         [SerializeField] private bool m_openDetailOnClick = true;
 
+        [Header("Collectible Card Layers (optional)")]
+        [Tooltip("Name strip at the bottom; gets the theme's nameplate sprite.")]
+        [SerializeField] private Image m_nameplate;
+        [Tooltip("RA TRẬN tag shown while the card is in the squad.")]
+        [SerializeField] private GameObject m_deployedTag;
+        [Tooltip("Pill behind the stat text; hidden with the stat on empty slots.")]
+        [SerializeField] private GameObject m_statPill;
+
         private static readonly Color ColAttackBg = new Color(0.32f, 0.06f, 0.08f, 0.96f);
         private static readonly Color ColSupportBg = new Color(0.05f, 0.16f, 0.28f, 0.96f);
+        private static readonly Color ColHealBg = new Color(0.04f, 0.22f, 0.12f, 0.96f);
         private static readonly Color ColEmptyBg = new Color(0.06f, 0.07f, 0.10f, 0.65f);
         private static readonly Color ColAttackBorder = new Color(0.92f, 0.26f, 0.24f, 1f);
         private static readonly Color ColSupportBorder = new Color(0.20f, 0.72f, 0.96f, 1f);
+        private static readonly Color ColHealBorder = new Color(0.18f, 0.90f, 0.54f, 1f);
         private static readonly Color ColEmptyBorder = new Color(0.38f, 0.42f, 0.48f, 0.55f);
         private static readonly Color ColNewBadgeBg = new Color(0.96f, 0.22f, 0.28f, 1f);
         private static readonly Color ColNewBadgeText = new Color(1f, 0.96f, 0.72f, 1f);
@@ -122,7 +132,7 @@ namespace NTGH.Teammates
 
             if (m_emptyIndicator != null) m_emptyIndicator.SetActive(false);
 
-            bool isAttack = card.CardType == TeammateCardType.Attack;
+            Color fallbackBorder = GetFallbackTypeColor(card.CardType);
 
             if (m_cardBackground != null)
             {
@@ -134,7 +144,7 @@ namespace NTGH.Teammates
                 }
                 else
                 {
-                    m_cardBackground.color = isAttack ? ColAttackBg : ColSupportBg;
+                    m_cardBackground.color = GetFallbackBgColor(card.CardType);
                 }
             }
 
@@ -143,10 +153,25 @@ namespace NTGH.Teammates
                 if (theme != null && theme.CardBorderSprite != null)
                 {
                     m_cardBorder.sprite = theme.CardBorderSprite;
+                    m_cardBorder.type = theme.CardBorderSprite.border.sqrMagnitude > 0f
+                        ? Image.Type.Sliced
+                        : Image.Type.Simple;
                 }
-                m_cardBorder.color = theme != null
-                    ? theme.BorderTint
-                    : (isAttack ? ColAttackBorder : ColSupportBorder);
+                m_cardBorder.color = theme != null ? theme.BorderTint : fallbackBorder;
+            }
+
+            if (m_nameplate != null)
+            {
+                bool hasNameplate = theme != null && theme.NameplateSprite != null;
+                m_nameplate.enabled = hasNameplate;
+                if (hasNameplate)
+                {
+                    m_nameplate.sprite = theme.NameplateSprite;
+                    m_nameplate.type = theme.NameplateSprite.border.sqrMagnitude > 0f
+                        ? Image.Type.Sliced
+                        : Image.Type.Simple;
+                    m_nameplate.color = Color.white;
+                }
             }
 
             if (m_portraitImage != null)
@@ -171,33 +196,71 @@ namespace NTGH.Teammates
                 m_txtStat.gameObject.SetActive(true);
                 m_txtStat.text = card.GetStatShortText();
             }
+            if (m_statPill != null) m_statPill.SetActive(true);
+
+            bool hasBadgeIcon = theme != null && theme.TypeBadgeSprite != null;
 
             if (m_typeBadgeBg != null)
             {
                 m_typeBadgeBg.gameObject.SetActive(true);
-                m_typeBadgeBg.color = theme != null
-                    ? theme.BadgeColor
-                    : (isAttack ? ColAttackBorder : ColSupportBorder);
+                if (hasBadgeIcon)
+                {
+                    // The bronze badge sprite already carries the type color and icon.
+                    m_typeBadgeBg.sprite = theme.TypeBadgeSprite;
+                    m_typeBadgeBg.type = Image.Type.Simple;
+                    m_typeBadgeBg.preserveAspect = true;
+                    m_typeBadgeBg.color = Color.white;
+                }
+                else
+                {
+                    m_typeBadgeBg.color = theme != null ? theme.BadgeColor : fallbackBorder;
+                }
             }
 
             if (m_txtTypeBadge != null)
             {
+                m_txtTypeBadge.gameObject.SetActive(!hasBadgeIcon);
                 m_txtTypeBadge.text = theme != null && !string.IsNullOrEmpty(theme.TypeLabel)
                     ? theme.TypeLabel
-                    : (isAttack ? "CÔNG" : "THỦ");
+                    : GetFallbackTypeLabel(card.CardType);
             }
 
             if (m_miniBarFill != null)
             {
                 m_miniBarFill.enabled = true;
                 m_miniBarFill.fillAmount = 1f;
-                m_miniBarFill.color = theme != null
-                    ? theme.BarFillColor
-                    : (isAttack ? ColAttackBorder : ColSupportBorder);
+                m_miniBarFill.color = theme != null ? theme.BarFillColor : fallbackBorder;
             }
 
             CacheBaseColors();
             EvaluateFirstSeenBadge(card);
+        }
+
+        /// <summary>Shows the RA TRẬN tag (card is in the squad). Call after Bind.</summary>
+        public void SetDeployed(bool deployed)
+        {
+            if (m_deployedTag != null)
+            {
+                m_deployedTag.SetActive(deployed && CurrentCard != null);
+            }
+        }
+
+        private static Color GetFallbackTypeColor(TeammateCardType type)
+        {
+            if (type == TeammateCardType.Attack) return ColAttackBorder;
+            return type.IsHeal() ? ColHealBorder : ColSupportBorder;
+        }
+
+        private static Color GetFallbackBgColor(TeammateCardType type)
+        {
+            if (type == TeammateCardType.Attack) return ColAttackBg;
+            return type.IsHeal() ? ColHealBg : ColSupportBg;
+        }
+
+        private static string GetFallbackTypeLabel(TeammateCardType type)
+        {
+            if (type == TeammateCardType.Attack) return "CÔNG";
+            return type.IsHeal() ? "HỒI" : "THỦ";
         }
 
         private void EvaluateFirstSeenBadge(TeammateCardSO card)
@@ -456,6 +519,7 @@ namespace NTGH.Teammates
             {
                 m_txtStat.gameObject.SetActive(false);
             }
+            if (m_statPill != null) m_statPill.SetActive(false);
             if (m_typeBadgeBg != null)
             {
                 m_typeBadgeBg.gameObject.SetActive(false);
@@ -463,6 +527,14 @@ namespace NTGH.Teammates
             if (m_miniBarFill != null)
             {
                 m_miniBarFill.enabled = false;
+            }
+            if (m_nameplate != null)
+            {
+                m_nameplate.enabled = false;
+            }
+            if (m_deployedTag != null)
+            {
+                m_deployedTag.SetActive(false);
             }
         }
 
@@ -488,6 +560,13 @@ namespace NTGH.Teammates
             m_txtTypeBadge = txtTypeBadge;
             m_miniBarFill = miniBarFill;
             if (badgeNew != null) m_badgeNew = badgeNew;
+        }
+
+        public void SetCollectibleReferences(Image nameplate, GameObject deployedTag, GameObject statPill = null)
+        {
+            m_nameplate = nameplate;
+            m_deployedTag = deployedTag;
+            m_statPill = statPill;
         }
     }
 }

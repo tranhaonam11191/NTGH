@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NTGH.Teammates.TeammateCardThemeSO
   m_cardType: 1
   m_typeLabel: "TH\u1EE6"
-  m_cardBackgroundSprite: {fileID: 21300000, guid: 2c666c3480f9ccb43a0c4e37a6271ec9, type: 3}
-  m_cardBorderSprite: {fileID: 0}
+  m_cardBackgroundSprite: {fileID: 21300000, guid: 469fbb9ba23fbb444918bd397916e733, type: 3}
+  m_cardBorderSprite: {fileID: 21300000, guid: df24c7e9005e42144ae122b48c849582, type: 3}
   m_backgroundTint: {r: 1, g: 1, b: 1, a: 1}
-  m_borderTint: {r: 0, g: 0, b: 0, a: 0}
+  m_borderTint: {r: 1, g: 1, b: 1, a: 1}
   m_badgeColor: {r: 0.14, g: 0.66, b: 0.9, a: 1}
   m_barFillColor: {r: 0.2, g: 0.8, b: 0.96, a: 1}
+  m_nameplateSprite: {fileID: 21300000, guid: 9dd07af4b6065494a9087d14fc02027a, type: 3}
+  m_typeBadgeSprite: {fileID: 21300000, guid: 29191426e61f3e14c83b71f8fb4d388d, type: 3}

@@ -18,7 +18,7 @@ namespace NTGH.UI
     {
         public const string ScreenResourceName = "TeammateSquadPopup";
 
-        private enum FilterMode { All, Attack, Support }
+        private enum FilterMode { All, Attack, Support, Heal }
 
         [Header("Header & Currency")]
         [SerializeField] private TextMeshProUGUI m_txtTitle;
@@ -35,6 +35,8 @@ namespace NTGH.UI
         [SerializeField] private Button m_btnFilterAll;
         [SerializeField] private Button m_btnFilterAttack;
         [SerializeField] private Button m_btnFilterSupport;
+        [Tooltip("Optional HỒI MÁU tab. When set, the support tab shows only Defender cards.")]
+        [SerializeField] private Button m_btnFilterHeal;
 
         [Header("Shop / Collection Grid")]
         [SerializeField] private ScrollRect m_scrollRect;
@@ -44,6 +46,12 @@ namespace NTGH.UI
         [Header("Pre-Battle Action")]
         [SerializeField] private Button m_btnStartBattle;
         [SerializeField] private TextMeshProUGUI m_txtStartBattleLabel;
+
+        // Button presets from docs/concepts/ui-redesign/concept.md.
+        private static readonly Color ColBtnBuyAmber = new Color(0.96f, 0.65f, 0.14f, 1f);     // #F5A623
+        private static readonly Color ColBtnConfirmJade = new Color(0.10f, 0.72f, 0.56f, 1f);  // jade, darker than #2EE6B8 for white text
+        private static readonly Color ColBtnNeutralSlate = new Color(0.20f, 0.24f, 0.30f, 1f);
+        private static readonly Color ColBtnLocked = new Color(0.30f, 0.32f, 0.36f, 1f);
 
         private TeammateCardDatabaseSO m_database;
         private Action m_onChanged;
@@ -211,6 +219,7 @@ namespace NTGH.UI
             if (m_btnFilterAll != null) m_btnFilterAll.onClick.AddListener(() => SetFilter(FilterMode.All));
             if (m_btnFilterAttack != null) m_btnFilterAttack.onClick.AddListener(() => SetFilter(FilterMode.Attack));
             if (m_btnFilterSupport != null) m_btnFilterSupport.onClick.AddListener(() => SetFilter(FilterMode.Support));
+            if (m_btnFilterHeal != null) m_btnFilterHeal.onClick.AddListener(() => SetFilter(FilterMode.Heal));
 
             if (m_squadSlotButtons != null)
             {
@@ -448,6 +457,7 @@ namespace NTGH.UI
             SetTabStyle(m_btnFilterAll, m_filterMode == FilterMode.All);
             SetTabStyle(m_btnFilterAttack, m_filterMode == FilterMode.Attack);
             SetTabStyle(m_btnFilterSupport, m_filterMode == FilterMode.Support);
+            SetTabStyle(m_btnFilterHeal, m_filterMode == FilterMode.Heal);
         }
 
         private static void SetTabStyle(Button btn, bool active)
@@ -488,7 +498,8 @@ namespace NTGH.UI
                 if (!unlocked && (IsTutorial || !TeammateFeatureGate.IsShopUnlocked)) continue;
 
                 if (m_filterMode == FilterMode.Attack && card.CardType != TeammateCardType.Attack) continue;
-                if (m_filterMode == FilterMode.Support && !card.CardType.IsSupport()) continue;
+                if (m_filterMode == FilterMode.Support && !MatchesSupportFilter(card.CardType)) continue;
+                if (m_filterMode == FilterMode.Heal && !card.CardType.IsHeal()) continue;
 
                 if (m_sessionNewCardIds.Contains(card.Id))
                 {
@@ -512,6 +523,12 @@ namespace NTGH.UI
 
                 BindShopItem(itemGo, card);
             }
+        }
+
+        /// <summary>With a separate heal tab the support tab keeps only Defender cards.</summary>
+        private bool MatchesSupportFilter(TeammateCardType type)
+        {
+            return m_btnFilterHeal != null ? type == TeammateCardType.Defender : type.IsSupport();
         }
 
         private void BindShopItem(GameObject itemGo, TeammateCardSO card)
@@ -545,6 +562,11 @@ namespace NTGH.UI
             bool unlocked = User.data != null && User.data.IsTeammateUnlocked(card.Id);
             bool equipped = User.data != null && User.data.IsTeammateEquipped(card.Id);
 
+            if (cardView != null)
+            {
+                cardView.SetDeployed(equipped);
+            }
+
             if (actionLabel != null)
             {
                 if (!unlocked)
@@ -553,7 +575,7 @@ namespace NTGH.UI
                 }
                 else if (equipped)
                 {
-                    actionLabel.text = "THÁO RA";
+                    actionLabel.text = "GỠ";
                 }
                 else if (levelLocked)
                 {
@@ -569,19 +591,19 @@ namespace NTGH.UI
             {
                 if (!unlocked)
                 {
-                    actionBg.color = new Color(0.82f, 0.56f, 0.12f, 1f);
+                    actionBg.color = ColBtnBuyAmber;
                 }
                 else if (equipped)
                 {
-                    actionBg.color = new Color(0.62f, 0.18f, 0.22f, 1f);
+                    actionBg.color = ColBtnNeutralSlate;
                 }
                 else if (levelLocked)
                 {
-                    actionBg.color = new Color(0.30f, 0.32f, 0.36f, 1f);
+                    actionBg.color = ColBtnLocked;
                 }
                 else
                 {
-                    actionBg.color = new Color(0.12f, 0.62f, 0.58f, 1f);
+                    actionBg.color = ColBtnConfirmJade;
                 }
             }
 
@@ -740,8 +762,10 @@ namespace NTGH.UI
             RectTransform gridContent,
             GameObject shopItemTemplate,
             Button btnStartBattle,
-            TextMeshProUGUI txtStartBattleLabel)
+            TextMeshProUGUI txtStartBattleLabel,
+            Button btnFilterHeal = null)
         {
+            m_btnFilterHeal = btnFilterHeal;
             m_txtTitle = txtTitle;
             m_txtGold = txtGold;
             m_txtSquadHeader = txtSquadHeader;

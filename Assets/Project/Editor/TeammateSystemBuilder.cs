@@ -22,6 +22,15 @@ namespace NTGH.Editor
         private const string AttackFramePath = "Assets/Project/Textures/UI/TeammateCards/card_frame_attack.png";
         private const string SupportFramePath = "Assets/Project/Textures/UI/TeammateCards/card_frame_support.png";
 
+        // Collectible card layers (docs/concepts/ui-redesign). Used when present, else the legacy frames above.
+        private const string CardLayersFolder = "Assets/Project/Textures/UI/Cards";
+        private static readonly string[] CardTypeKeys = { "atk", "def", "heal" };
+        private const string FoilSheenPath = CardLayersFolder + "/card_foil_sheen.png";
+        private const string DeployedTagPath = CardLayersFolder + "/card_deployed_tag.png";
+        private const string StatPillPath = CardLayersFolder + "/card_stat_pill.png";
+
+        private static string CardLayerPath(string layer, string typeKey) => $"{CardLayersFolder}/card_{layer}_{typeKey}.png";
+
         private const string DataRoot = "Assets/Project/Data/Teammates";
         private const string ThemesFolder = DataRoot + "/CardThemes";
         private const string CardsFolder = DataRoot + "/Cards";
@@ -43,6 +52,7 @@ namespace NTGH.Editor
         {
             EnsureSpriteImport(AttackFramePath);
             EnsureSpriteImport(SupportFramePath);
+            EnsureCardLayerImports();
             AssetDatabase.Refresh();
 
             var database = BuildScriptableObjects();
@@ -160,6 +170,59 @@ namespace NTGH.Editor
             if (dirty) importer.SaveAndReimport();
         }
 
+        /// <summary>Swaps a theme to the collectible card sprites (bg / bronze frame / nameplate / badge) when they exist.</summary>
+        private static void ApplyCollectibleLayers(TeammateCardThemeSO theme, string typeKey)
+        {
+            var bg = AssetDatabase.LoadAssetAtPath<Sprite>(CardLayerPath("bg", typeKey));
+            var frame = AssetDatabase.LoadAssetAtPath<Sprite>(CardLayerPath("frame", typeKey));
+            if (bg == null || frame == null) return;
+
+            theme.Configure(
+                theme.CardType,
+                theme.TypeLabel,
+                bg,
+                frame,
+                Color.white,
+                Color.white,
+                theme.BadgeColor,
+                theme.BarFillColor);
+            theme.SetCollectibleLayers(
+                AssetDatabase.LoadAssetAtPath<Sprite>(CardLayerPath("nameplate", typeKey)),
+                AssetDatabase.LoadAssetAtPath<Sprite>(CardLayerPath("badge", typeKey)));
+            EditorUtility.SetDirty(theme);
+        }
+
+        /// <summary>Sprite import + 9-slice borders (L, B, R, T) for the collectible card layers.</summary>
+        [MenuItem("NTGH/Teammates/Setup Collectible Card Sprite Imports")]
+        public static void EnsureCardLayerImports()
+        {
+            foreach (var key in CardTypeKeys)
+            {
+                EnsureSpriteImport(CardLayerPath("frame", key), new Vector4(36f, 36f, 36f, 36f));
+                EnsureSpriteImport(CardLayerPath("bg", key), Vector4.zero);
+                EnsureSpriteImport(CardLayerPath("nameplate", key), new Vector4(24f, 0f, 24f, 0f));
+                EnsureSpriteImport(CardLayerPath("badge", key), Vector4.zero);
+            }
+            EnsureSpriteImport(FoilSheenPath, Vector4.zero);
+            EnsureSpriteImport(StatPillPath, new Vector4(20f, 0f, 20f, 0f));
+            EnsureSpriteImport(DeployedTagPath, new Vector4(16f, 0f, 16f, 0f));
+            EnsureSpriteImport(CardLayersFolder + "/card_back.png", Vector4.zero);
+            EnsureSpriteImport(CardLayersFolder + "/card_unowned_frame.png", new Vector4(36f, 36f, 36f, 36f));
+        }
+
+        private static void EnsureSpriteImport(string assetPath, Vector4 border)
+        {
+            var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null) return;
+            EnsureSpriteImport(assetPath);
+            if (importer.spriteBorder != border || importer.mipmapEnabled)
+            {
+                importer.spriteBorder = border;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
+            }
+        }
+
         private static TeammateCardDatabaseSO BuildScriptableObjects()
         {
             EnsureFolder(DataRoot);
@@ -192,6 +255,22 @@ namespace NTGH.Editor
                 new Color(0.14f, 0.66f, 0.90f, 1f),
                 new Color(0.20f, 0.80f, 0.96f, 1f));
             EditorUtility.SetDirty(supportTheme);
+
+            var healTheme = GetOrCreateAsset<TeammateCardThemeSO>(ThemesFolder + "/CardTheme_Heal.asset");
+            healTheme.Configure(
+                TeammateCardType.HealOnMatch,
+                "HỒI",
+                supportFrame,
+                null,
+                Color.white,
+                new Color(0f, 0f, 0f, 0f),
+                new Color(0.18f, 0.90f, 0.54f, 1f),
+                new Color(0.18f, 0.90f, 0.54f, 1f));
+            EditorUtility.SetDirty(healTheme);
+
+            ApplyCollectibleLayers(attackTheme, "atk");
+            ApplyCollectibleLayers(supportTheme, "def");
+            ApplyCollectibleLayers(healTheme, "heal");
 
             var cardTranHaoNam = CreateOrUpdateCard(
                 "Card_TranHaoNam", "tm_tran_hao_nam", "Trần Hạo Nam",
@@ -278,6 +357,7 @@ namespace NTGH.Editor
                 }
             }
             database.Configure(attackTheme, supportTheme, cards);
+            database.SetHealTheme(healTheme);
             EditorUtility.SetDirty(database);
             return database;
         }
@@ -491,8 +571,9 @@ namespace NTGH.Editor
             filterHlg.childForceExpandHeight = true;
 
             var btnAll = CreateFilterTab(filterRow, "Tab_All", "TẤT CẢ");
-            var btnAttack = CreateFilterTab(filterRow, "Tab_Attack", "CÔNG (ĐỎ)");
-            var btnSupport = CreateFilterTab(filterRow, "Tab_Support", "THỦ (XANH)");
+            var btnAttack = CreateFilterTab(filterRow, "Tab_Attack", "TẤN CÔNG");
+            var btnSupport = CreateFilterTab(filterRow, "Tab_Support", "PHÒNG THỦ");
+            var btnHeal = CreateFilterTab(filterRow, "Tab_Heal", "HỒI MÁU");
 
             // ScrollRect for Collection / Shop Cards
             var scrollRectRt = CreateUI("ScrollView", panel);
@@ -579,7 +660,7 @@ namespace NTGH.Editor
                 txtTitle, txtGold, txtSquadHeader, txtNotice, btnClose,
                 slotViews, slotButtons, btnAll, btnAttack, btnSupport,
                 scrollRect, content, shopItem.gameObject,
-                btnStartBattle, txtStartBattleLabel);
+                btnStartBattle, txtStartBattleLabel, btnHeal);
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, PopupPrefabPath);
             Object.DestroyImmediate(root);
@@ -729,6 +810,11 @@ namespace NTGH.Editor
             EditorUtility.SetDirty(screenRef);
         }
 
+        /// <summary>
+        /// Collectible card layout (docs/concepts/ui-redesign/08_card_sheet.png), back to front:
+        /// background (theme bg) → portrait → foil sheen → nameplate (name + stat) → bronze frame (theme border)
+        /// → type badge (top-left) → RA TRẬN tag / NEW badge (top-right).
+        /// </summary>
         private static RectTransform BuildReusableCardUI(RectTransform parent, string name, float width, float height, out TeammateCardView view)
         {
             var card = CreateUI(name, parent);
@@ -736,10 +822,9 @@ namespace NTGH.Editor
             var bgImg = card.gameObject.AddComponent<Image>();
             bgImg.color = new Color(0.08f, 0.10f, 0.14f, 0.90f);
 
-            // Upper portrait window (matches card_frame_attack / card_frame_support window)
             var mask = CreateUI("PortraitMask", card);
-            mask.anchorMin = new Vector2(0.11f, 0.38f);
-            mask.anchorMax = new Vector2(0.89f, 0.91f);
+            mask.anchorMin = new Vector2(0.05f, 0.20f);
+            mask.anchorMax = new Vector2(0.95f, 0.97f);
             mask.offsetMin = Vector2.zero;
             mask.offsetMax = Vector2.zero;
             mask.gameObject.AddComponent<RectMask2D>();
@@ -748,53 +833,91 @@ namespace NTGH.Editor
             StretchFull(portrait);
             var pImg = portrait.gameObject.AddComponent<Image>();
             pImg.preserveAspect = false;
+            pImg.raycastTarget = false;
             var fitter = portrait.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
 
-            // Type badge (top-right corner of portrait)
-            var badge = CreateUI("TypeBadge", card);
-            badge.anchorMin = new Vector2(1f, 1f);
-            badge.anchorMax = new Vector2(1f, 1f);
-            badge.pivot = new Vector2(1f, 1f);
-            badge.anchoredPosition = new Vector2(-10f, -10f);
-            badge.sizeDelta = new Vector2(46f, 20f);
-            var badgeBg = badge.gameObject.AddComponent<Image>();
-            AssignSliced(badgeBg, PanelFillPath, new Color(0.84f, 0.16f, 0.20f, 1f), 2.5f);
-            var badgeTxtRt = CreateUI("Label", badge);
-            StretchFull(badgeTxtRt);
-            var badgeTmp = MakeTMP(badgeTxtRt, "CÔNG", 11f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
+            var foil = CreateUI("FoilSheen", card);
+            StretchFull(foil);
+            var foilImg = foil.gameObject.AddComponent<Image>();
+            foilImg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(FoilSheenPath);
+            foilImg.enabled = foilImg.sprite != null;
+            foilImg.raycastTarget = false;
 
-            // Lower nameplate box
-            var nameRt = CreateUI("TxtName", card);
-            nameRt.anchorMin = new Vector2(0.08f, 0.18f);
-            nameRt.anchorMax = new Vector2(0.92f, 0.34f);
+            var plate = CreateUI("Nameplate", card);
+            plate.anchorMin = new Vector2(0.03f, 0.03f);
+            plate.anchorMax = new Vector2(0.97f, 0.27f);
+            plate.offsetMin = Vector2.zero;
+            plate.offsetMax = Vector2.zero;
+            var plateImg = plate.gameObject.AddComponent<Image>();
+            plateImg.raycastTarget = false;
+            plateImg.enabled = false;
+
+            var nameRt = CreateUI("TxtName", plate);
+            nameRt.anchorMin = new Vector2(0.04f, 0.42f);
+            nameRt.anchorMax = new Vector2(0.96f, 0.98f);
             nameRt.offsetMin = Vector2.zero;
             nameRt.offsetMax = Vector2.zero;
             var nameTmp = MakeTMP(nameRt, "Đồng đội", 14f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
             nameTmp.enableAutoSizing = true;
-            nameTmp.fontSizeMin = 10f;
-            nameTmp.fontSizeMax = 14f;
+            nameTmp.fontSizeMin = 9f;
+            nameTmp.fontSizeMax = 15f;
 
-            var statRt = CreateUI("TxtStat", card);
-            statRt.anchorMin = new Vector2(0.08f, 0.06f);
-            statRt.anchorMax = new Vector2(0.92f, 0.18f);
+            var statRt = CreateUI("TxtStat", plate);
+            statRt.anchorMin = new Vector2(0.18f, 0.04f);
+            statRt.anchorMax = new Vector2(0.82f, 0.42f);
             statRt.offsetMin = Vector2.zero;
             statRt.offsetMax = Vector2.zero;
-            var statTmp = MakeTMP(statRt, "+18 ST", 13f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(1f, 0.88f, 0.42f, 1f));
+            var statPill = statRt.gameObject.AddComponent<Image>();
+            AssignSliced(statPill, StatPillPath, new Color(0.04f, 0.05f, 0.08f, 0.85f));
+            statPill.enabled = statPill.sprite != null;
+            statPill.raycastTarget = false;
+            var statTxtRt = CreateUI("Label", statRt);
+            StretchFull(statTxtRt);
+            var statTmp = MakeTMP(statTxtRt, "+18 ST", 12f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(1f, 0.92f, 0.62f, 1f));
+            statTmp.enableAutoSizing = true;
+            statTmp.fontSizeMin = 8f;
+            statTmp.fontSizeMax = 13f;
 
-            // Optional outer border (for empty slots)
             var border = CreateUI("Border", card);
             StretchFull(border);
             var borderImg = border.gameObject.AddComponent<Image>();
             AssignSliced(borderImg, BorderOuterPath, new Color(0.4f, 0.45f, 0.52f, 0.6f), 2.2f);
             borderImg.raycastTarget = false;
 
-            // First-seen NEW badge (top-left corner of card, opposite TypeBadge)
+            var badge = CreateUI("TypeBadge", card);
+            badge.anchorMin = new Vector2(0f, 1f);
+            badge.anchorMax = new Vector2(0f, 1f);
+            badge.pivot = new Vector2(0f, 1f);
+            badge.anchoredPosition = new Vector2(8f, -8f);
+            badge.sizeDelta = new Vector2(34f, 34f);
+            var badgeBg = badge.gameObject.AddComponent<Image>();
+            AssignSliced(badgeBg, PanelFillPath, new Color(0.84f, 0.16f, 0.20f, 1f), 2.5f);
+            badgeBg.raycastTarget = false;
+            var badgeTxtRt = CreateUI("Label", badge);
+            StretchFull(badgeTxtRt);
+            var badgeTmp = MakeTMP(badgeTxtRt, "CÔNG", 9f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
+
+            var deployed = CreateUI("DeployedTag", card);
+            deployed.anchorMin = new Vector2(1f, 1f);
+            deployed.anchorMax = new Vector2(1f, 1f);
+            deployed.pivot = new Vector2(1f, 1f);
+            deployed.anchoredPosition = new Vector2(-8f, -8f);
+            deployed.sizeDelta = new Vector2(64f, 20f);
+            var deployedImg = deployed.gameObject.AddComponent<Image>();
+            AssignSliced(deployedImg, DeployedTagPath, new Color(0.18f, 0.90f, 0.72f, 1f));
+            deployedImg.raycastTarget = false;
+            var deployedLbl = CreateUI("Label", deployed);
+            StretchFull(deployedLbl);
+            var deployedTmp = MakeTMP(deployedLbl, "RA TRẬN", 10f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(0.04f, 0.10f, 0.09f, 1f));
+            deployedTmp.raycastTarget = false;
+            deployed.gameObject.SetActive(false);
+
             var badgeNew = CreateUI("BadgeNew", card);
-            badgeNew.anchorMin = new Vector2(0f, 1f);
-            badgeNew.anchorMax = new Vector2(0f, 1f);
-            badgeNew.pivot = new Vector2(0f, 1f);
-            badgeNew.anchoredPosition = new Vector2(6f, -6f);
+            badgeNew.anchorMin = new Vector2(1f, 1f);
+            badgeNew.anchorMax = new Vector2(1f, 1f);
+            badgeNew.pivot = new Vector2(1f, 1f);
+            badgeNew.anchoredPosition = new Vector2(-8f, -32f);
             badgeNew.sizeDelta = new Vector2(48f, 20f);
             var badgeNewImg = badgeNew.gameObject.AddComponent<Image>();
             AssignSliced(badgeNewImg, PanelFillPath, new Color(0.96f, 0.22f, 0.28f, 1f), 2.5f);
@@ -807,6 +930,7 @@ namespace NTGH.Editor
 
             view = card.gameObject.AddComponent<TeammateCardView>();
             view.SetReferences(bgImg, borderImg, pImg, fitter, nameTmp, statTmp, badgeBg, badgeTmp, null, badgeNew.gameObject);
+            view.SetCollectibleReferences(plateImg, deployed.gameObject, statRt.gameObject);
             return card;
         }
 

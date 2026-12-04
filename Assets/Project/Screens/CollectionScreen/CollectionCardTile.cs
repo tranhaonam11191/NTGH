@@ -17,6 +17,7 @@ namespace NTGH.UI
         private static readonly Color ColLockedBg = new Color(0.06f, 0.07f, 0.10f, 1f);
         private static readonly Color ColAttackBorder = new Color(0.86f, 0.22f, 0.24f, 1f);
         private static readonly Color ColSupportBorder = new Color(0.20f, 0.70f, 0.92f, 1f);
+        private static readonly Color ColHealBorder = new Color(0.18f, 0.90f, 0.54f, 1f);
 
         [SerializeField] private Button m_button;
         [SerializeField] private Image m_background;
@@ -24,6 +25,13 @@ namespace NTGH.UI
         [SerializeField] private AspectRatioFitter m_portraitFitter;
         [SerializeField] private Image m_border;
         [SerializeField] private GameObject m_lockedMark;
+
+        [Header("Collectible Card Layers (optional)")]
+        [SerializeField] private Image m_nameplate;
+        [SerializeField] private TMPro.TextMeshProUGUI m_txtName;
+        [SerializeField] private Image m_typeBadge;
+        [Tooltip("Grey frame used for cards not met yet.")]
+        [SerializeField] private Sprite m_unownedFrameSprite;
 
         private TeammateCardSO m_card;
         private bool m_isCollected;
@@ -59,22 +67,83 @@ namespace NTGH.UI
                 }
             }
 
-            bool isAttack = card != null && card.CardType == TeammateCardType.Attack;
-            Color typeColor = theme != null ? theme.BadgeColor : (isAttack ? ColAttackBorder : ColSupportBorder);
+            Color typeColor = theme != null ? theme.BadgeColor : GetFallbackTypeColor(card);
             typeColor.a = 1f;
 
             if (m_background != null)
             {
-                m_background.color = m_isCollected ? Color.Lerp(ColLockedBg, typeColor, 0.22f) : ColLockedBg;
+                bool useBgSprite = m_isCollected && theme != null && theme.CardBackgroundSprite != null;
+                if (useBgSprite)
+                {
+                    m_background.sprite = theme.CardBackgroundSprite;
+                    m_background.type = Image.Type.Simple;
+                    m_background.color = Color.white;
+                }
+                else
+                {
+                    m_background.color = m_isCollected ? Color.Lerp(ColLockedBg, typeColor, 0.22f) : ColLockedBg;
+                }
             }
 
             if (m_border != null)
             {
-                m_border.color = m_isCollected ? typeColor : ColLockedBorder;
+                Sprite frame = m_isCollected
+                    ? (theme != null ? theme.CardBorderSprite : null)
+                    : m_unownedFrameSprite;
+                if (frame != null)
+                {
+                    // Bronze frame sprites carry their own colors.
+                    m_border.sprite = frame;
+                    m_border.type = frame.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    m_border.color = Color.white;
+                }
+                else
+                {
+                    m_border.color = m_isCollected ? typeColor : ColLockedBorder;
+                }
+            }
+
+            if (m_nameplate != null)
+            {
+                Sprite plate = m_isCollected && theme != null ? theme.NameplateSprite : null;
+                m_nameplate.enabled = plate != null || !m_isCollected;
+                if (plate != null)
+                {
+                    m_nameplate.sprite = plate;
+                    m_nameplate.type = plate.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    m_nameplate.color = Color.white;
+                }
+                else
+                {
+                    m_nameplate.color = ColLockedBg;
+                }
+            }
+
+            if (m_txtName != null)
+            {
+                m_txtName.text = m_isCollected && card != null ? card.DisplayName : "???";
+            }
+
+            if (m_typeBadge != null)
+            {
+                Sprite badge = theme != null ? theme.TypeBadgeSprite : null;
+                m_typeBadge.enabled = badge != null;
+                if (badge != null)
+                {
+                    m_typeBadge.sprite = badge;
+                    m_typeBadge.preserveAspect = true;
+                    m_typeBadge.color = m_isCollected ? Color.white : new Color(0.45f, 0.48f, 0.55f, 0.8f);
+                }
             }
 
             if (m_lockedMark != null) m_lockedMark.SetActive(!m_isCollected);
             if (m_button != null) m_button.interactable = m_isCollected;
+        }
+
+        private static Color GetFallbackTypeColor(TeammateCardSO card)
+        {
+            if (card == null || card.CardType == TeammateCardType.Attack) return ColAttackBorder;
+            return card.CardType.IsHeal() ? ColHealBorder : ColSupportBorder;
         }
 
         private void HandleClick()
@@ -97,6 +166,14 @@ namespace NTGH.UI
             m_portraitFitter = portraitFitter;
             m_border = border;
             m_lockedMark = lockedMark;
+        }
+
+        public void SetCollectibleReferences(Image nameplate, TMPro.TextMeshProUGUI txtName, Image typeBadge, Sprite unownedFrameSprite)
+        {
+            m_nameplate = nameplate;
+            m_txtName = txtName;
+            m_typeBadge = typeBadge;
+            m_unownedFrameSprite = unownedFrameSprite;
         }
     }
 }

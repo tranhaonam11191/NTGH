@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NTGH.Teammates.TeammateCardThemeSO
   m_cardType: 0
   m_typeLabel: "C\xD4NG"
-  m_cardBackgroundSprite: {fileID: 21300000, guid: 7eb8e796840633246a87ccd45c2a7c71, type: 3}
-  m_cardBorderSprite: {fileID: 0}
+  m_cardBackgroundSprite: {fileID: 21300000, guid: 5caa8c3b2f48f4a4a8ccb1cfc102ab83, type: 3}
+  m_cardBorderSprite: {fileID: 21300000, guid: d3a73645ef60cb049826d9b4f059bbbd, type: 3}
   m_backgroundTint: {r: 1, g: 1, b: 1, a: 1}
-  m_borderTint: {r: 0, g: 0, b: 0, a: 0}
+  m_borderTint: {r: 1, g: 1, b: 1, a: 1}
   m_badgeColor: {r: 0.84, g: 0.16, b: 0.2, a: 1}
   m_barFillColor: {r: 0.96, g: 0.28, b: 0.26, a: 1}
+  m_nameplateSprite: {fileID: 21300000, guid: cc9f59379f39b7144995e291502e49ae, type: 3}
+  m_typeBadgeSprite: {fileID: 21300000, guid: 1cd015dde2df18b4699692e4fc955555, type: 3}
