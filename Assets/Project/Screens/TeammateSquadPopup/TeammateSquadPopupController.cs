@@ -464,6 +464,9 @@ namespace NTGH.UI
         {
             if (btn == null) return;
             var img = btn.GetComponent<Image>();
+            if (UIKitSkinSO.ApplyTab(img, active, btn.GetComponentInChildren<TextMeshProUGUI>(true)))
+                return;
+
             if (img != null)
             {
                 img.color = active

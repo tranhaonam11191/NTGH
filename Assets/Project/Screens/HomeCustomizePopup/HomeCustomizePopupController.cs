@@ -53,18 +53,18 @@ namespace NTGH.UI
         private bool m_isClosing;
         private Sequence m_toastSequence;
 
-        // Tab Neon 90s palettes
-        private static readonly Color ColTabActiveFill = new Color(0.06f, 0.20f, 0.24f, 0.96f);
-        private static readonly Color ColTabActiveOuter = new Color(0.16f, 0.92f, 0.88f, 1f);
-        private static readonly Color ColTabActiveInner = new Color(1.00f, 0.78f, 0.30f, 1f);
-        private static readonly Color ColTabActiveIcon = new Color(1.00f, 0.88f, 0.45f, 1f);
-        private static readonly Color ColTabActiveLabel = new Color(1.00f, 0.96f, 0.86f, 1f);
+        // Tab palettes (lacquer + bronze UI kit): active = jade rim, inactive = dim bronze rim.
+        private static readonly Color ColTabActiveFill = new Color(0.07f, 0.15f, 0.15f, 0.98f);
+        private static readonly Color ColTabActiveOuter = new Color(0.18f, 0.90f, 0.70f, 1f);
+        private static readonly Color ColTabActiveInner = new Color(0f, 0f, 0f, 0f);
+        private static readonly Color ColTabActiveIcon = new Color(1.00f, 0.97f, 0.88f, 1f);
+        private static readonly Color ColTabActiveLabel = new Color(1.00f, 0.97f, 0.88f, 1f);
 
-        private static readonly Color ColTabInactiveFill = new Color(0.05f, 0.07f, 0.10f, 0.86f);
-        private static readonly Color ColTabInactiveOuter = new Color(0.24f, 0.38f, 0.44f, 0.75f);
-        private static readonly Color ColTabInactiveInner = new Color(0.45f, 0.38f, 0.24f, 0.40f);
-        private static readonly Color ColTabInactiveIcon = new Color(0.55f, 0.65f, 0.70f, 0.85f);
-        private static readonly Color ColTabInactiveLabel = new Color(0.62f, 0.70f, 0.76f, 0.90f);
+        private static readonly Color ColTabInactiveFill = new Color(0.06f, 0.07f, 0.09f, 0.95f);
+        private static readonly Color ColTabInactiveOuter = new Color(0.45f, 0.36f, 0.22f, 1f);
+        private static readonly Color ColTabInactiveInner = new Color(0f, 0f, 0f, 0f);
+        private static readonly Color ColTabInactiveIcon = new Color(0.78f, 0.74f, 0.66f, 1f);
+        private static readonly Color ColTabInactiveLabel = new Color(0.78f, 0.74f, 0.66f, 1f);
 
         private void Awake()
         {

@@ -58,6 +58,9 @@ namespace NTGH.UI
         [SerializeField] private Sprite m_toggleOn;
         [SerializeField] private Sprite m_toggleOff;
 
+        [Header("Tab (dark lacquer plate, thin bronze rim)")]
+        [SerializeField] private Sprite m_tab;
+
         private static UIKitSkinSO s_instance;
 
         public static UIKitSkinSO Instance
@@ -73,6 +76,33 @@ namespace NTGH.UI
         public Sprite Panel => m_panel;
         public Sprite ToggleOn => m_toggleOn;
         public Sprite ToggleOff => m_toggleOff;
+        public Sprite Tab => m_tab;
+
+        private static readonly Color TabActiveTint = new Color(0.55f, 1f, 0.85f, 1f);
+        private static readonly Color TabInactiveTint = new Color(1f, 1f, 1f, 0.9f);
+        private static readonly Color TabActiveLabel = new Color(1f, 0.97f, 0.88f, 1f);
+        private static readonly Color TabInactiveLabel = new Color(0.78f, 0.74f, 0.66f, 1f);
+
+        /// <summary>
+        /// Styles a filter tab: lacquer plate with a jade rim when active, bronze rim otherwise.
+        /// Returns false when the kit has no tab sprite, so callers can fall back to tinting.
+        /// </summary>
+        public static bool ApplyTab(Image image, bool active, Graphic label = null)
+        {
+            var kit = Instance;
+            if (image == null || kit == null || kit.m_tab == null) return false;
+
+            image.sprite = kit.m_tab;
+            image.type = Image.Type.Sliced;
+            image.color = active ? TabActiveTint : TabInactiveTint;
+            if (label != null) label.color = active ? TabActiveLabel : TabInactiveLabel;
+            return true;
+        }
+
+        public void SetTab(Sprite tab)
+        {
+            m_tab = tab;
+        }
 
         public Sprite GetHeader(PopupHeaderTone tone)
         {

@@ -504,15 +504,9 @@ namespace NTGH.Editor
 
             // Header
             var txtTitleRect = CreateUI("TxtTitle", panel);
-            SetTop(txtTitleRect, 20f, 44f, 24f);
             var txtTitle = MakeTMP(txtTitleRect, "ĐỘI HÌNH ĐỒNG ĐỘI", 30f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.94f, 0.76f, 1f));
 
             var txtGoldRect = CreateUI("TxtGold", panel);
-            txtGoldRect.anchorMin = new Vector2(1f, 1f);
-            txtGoldRect.anchorMax = new Vector2(1f, 1f);
-            txtGoldRect.pivot = new Vector2(1f, 1f);
-            txtGoldRect.anchoredPosition = new Vector2(-84f, -24f);
-            txtGoldRect.sizeDelta = new Vector2(190f, 38f);
             var txtGold = MakeTMP(txtGoldRect, "0 $", 24f, FontStyles.Bold, TextAlignmentOptions.MidlineRight, new Color(1f, 0.84f, 0.24f, 1f));
 
             var closeRect = CreateUI("BtnClose", panel);
@@ -534,6 +528,7 @@ namespace NTGH.Editor
             var squadHeaderRect = CreateUI("TxtSquadHeader", panel);
             SetTop(squadHeaderRect, 80f, 28f, 24f);
             var txtSquadHeader = MakeTMP(squadHeaderRect, "ĐỘI HÌNH XUẤT TRẬN (0/4)", 18f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, new Color(0.70f, 0.92f, 0.98f, 1f));
+            LayoutSquadHeader(txtTitleRect, txtGold, txtSquadHeader);
 
             var squadRow = CreateUI("SquadSlotsRow", panel);
             SetTop(squadRow, 114f, 210f, 20f);
@@ -1135,6 +1130,44 @@ namespace NTGH.Editor
                     AssetDatabase.CreateFolder(current, parts[i]);
                 }
                 current = next;
+            }
+        }
+
+        /// <summary>
+        /// Concept layout: a narrow title lightbox centered on the panel's top edge (UIKitApplier sizes the
+        /// lightbox from the title rect), and the gold amount moved to the right end of the squad header row
+        /// so it no longer overlaps the lightbox.
+        /// </summary>
+        public static void LayoutSquadHeader(RectTransform title, TextMeshProUGUI gold, TextMeshProUGUI squadHeader)
+        {
+            if (title != null)
+            {
+                title.anchorMin = title.anchorMax = new Vector2(0.5f, 1f);
+                title.pivot = new Vector2(0.5f, 0.5f);
+                title.anchoredPosition = new Vector2(0f, -6f);
+                title.sizeDelta = new Vector2(460f, 48f);
+            }
+
+            if (gold != null)
+            {
+                var rt = gold.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+                rt.pivot = new Vector2(1f, 1f);
+                rt.anchoredPosition = new Vector2(-24f, -80f);
+                rt.sizeDelta = new Vector2(140f, 28f);
+                gold.fontSize = 20f;
+                gold.enableAutoSizing = false;
+                gold.alignment = TextAlignmentOptions.MidlineRight;
+            }
+
+            if (squadHeader != null)
+            {
+                // Leave room for the gold amount on the right.
+                squadHeader.margin = new Vector4(0f, 0f, 150f, 0f);
+                squadHeader.textWrappingMode = TextWrappingModes.NoWrap;
+                squadHeader.enableAutoSizing = true;
+                squadHeader.fontSizeMin = 13f;
+                squadHeader.fontSizeMax = 18f;
             }
         }
 
