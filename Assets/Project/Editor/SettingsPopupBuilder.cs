@@ -430,6 +430,8 @@ namespace NTGH.Editor
 
         private static void SavePrefabAndScreenRef(GameObject root, string prefabPath, string refPath)
         {
+            // Re-skin with the lacquer + bronze UI kit so rebuilding keeps the redesign.
+            UIKitApplier.ApplyToRoot(root, UIKitApplier.ToneFor(prefabPath));
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
 

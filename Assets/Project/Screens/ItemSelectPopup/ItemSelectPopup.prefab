@@ -567,6 +567,8 @@ MonoBehaviour:
   m_labelBorderColor: {r: 0.16, g: 0.9, b: 0.86, a: 1}
   m_badgeColor: {r: 1, g: 0.18, b: 0.22, a: 1}
   m_showBadge: 0
+  m_preset: 0
+  m_autoPresetFromPalette: 1
   m_enablePulse: 0
   m_pulseScale: 1.035
   m_pulseDuration: 0.85
@@ -948,6 +950,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -30
       objectReference: {fileID: 0}
+    - target: {fileID: 6254984225326633741, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254984225326633741, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254984225326633741, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 526
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254984225326633741, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254984225326633741, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -28.55
+      objectReference: {fileID: 0}
     - target: {fileID: 6259770516651152157, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1195,7 +1217,6 @@ MonoBehaviour:
   m_scrollRect: {fileID: 4894326821817208779}
   m_gridContent: {fileID: 5044740071881051514}
   m_cardPrefab: {fileID: 7944308249307905231, guid: c2049f9d544fc4b45a4a793571d4ebd7, type: 3}
-  m_simulateAdWhenUnavailable: 1
 --- !u!224 &6451123850849099253 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3152772726985846270, guid: 3a0adc0fdcbccaa40be1549083b41a84, type: 3}

@@ -79,6 +79,10 @@ namespace NTGH.UI
         private static readonly Color ColCream = new Color(1.00f, 0.96f, 0.86f, 1f);
         private static readonly Color ColMutedText = new Color(0.70f, 0.75f, 0.82f, 1f);
         private static readonly Color ColDimmedPreview = new Color(0.42f, 0.44f, 0.50f, 1f);
+        // UI redesign: antique bronze frame, jade glow on the equipped card.
+        private static readonly Color ColBronze = new Color(0.84f, 0.66f, 0.34f, 1f);
+        private static readonly Color ColBronzeDim = new Color(0.55f, 0.43f, 0.24f, 1f);
+        private static readonly Color ColJade = new Color(0.18f, 0.90f, 0.72f, 1f);
 
         private Action m_onActionClicked;
         private Tween m_feedbackTween;
@@ -150,8 +154,8 @@ namespace NTGH.UI
                 case CustomizeItemVisualState.Equipped:
                     ApplyColors(
                         cardFill: ColCardFillEquipped,
-                        cardOuter: ColCyan,
-                        cardInner: ColGold,
+                        cardOuter: ColJade,
+                        cardInner: ColBronze,
                         previewBg: new Color(0.06f, 0.18f, 0.22f, 0.85f),
                         tagBg: new Color(0.07f, 0.36f, 0.38f, 0.95f),
                         tagText: "ĐANG DÙNG",
@@ -166,14 +170,15 @@ namespace NTGH.UI
                         actionIconColor: ColCyan,
                         actionText: string.IsNullOrEmpty(model.ActionText) ? "ĐANG DÙNG" : model.ActionText,
                         actionTextColor: ColCyan,
-                        interactable: false);
+                        interactable: false,
+                        actionPreset: NeonButtonPreset.NeutralSlate);
                     break;
 
                 case CustomizeItemVisualState.Unlocked:
                     ApplyColors(
                         cardFill: ColCardFillDefault,
-                        cardOuter: ColEmerald,
-                        cardInner: new Color(0.16f, 0.94f, 0.58f, 0.45f),
+                        cardOuter: ColBronze,
+                        cardInner: new Color(ColBronze.r, ColBronze.g, ColBronze.b, 0.35f),
                         previewBg: new Color(0.05f, 0.14f, 0.14f, 0.82f),
                         tagBg: new Color(0.06f, 0.28f, 0.20f, 0.95f),
                         tagText: "ĐÃ MỞ",
@@ -184,11 +189,13 @@ namespace NTGH.UI
                         actionFill: new Color(0.07f, 0.26f, 0.19f, 0.96f),
                         actionOuter: ColEmerald,
                         actionInner: ColGold,
-                        actionIcon: null,
-                        actionIconColor: Color.white,
-                        actionText: string.IsNullOrEmpty(model.ActionText) ? "CHỌN" : model.ActionText,
+                        // Concept 3.2: only a big check mark, no label.
+                        actionIcon: m_spriteCheck,
+                        actionIconColor: ColCream,
+                        actionText: string.Empty,
                         actionTextColor: ColCream,
-                        interactable: true);
+                        interactable: true,
+                        actionPreset: NeonButtonPreset.ConfirmJade);
                     break;
 
                 case CustomizeItemVisualState.LockedGold:
@@ -206,7 +213,7 @@ namespace NTGH.UI
 
                     ApplyColors(
                         cardFill: ColCardFillLocked,
-                        cardOuter: accent,
+                        cardOuter: ColBronzeDim,
                         cardInner: new Color(accent.r, accent.g, accent.b, 0.42f),
                         previewBg: new Color(0.09f, 0.08f, 0.11f, 0.90f),
                         tagBg: new Color(0.24f, 0.16f, 0.04f, 0.95f),
@@ -222,7 +229,8 @@ namespace NTGH.UI
                         actionIconColor: model.CanAffordGold ? ColEmerald : ColCrimson,
                         actionText: model.ActionText,
                         actionTextColor: model.CanAffordGold ? ColCream : new Color(1f, 0.72f, 0.74f, 1f),
-                        interactable: true);
+                        interactable: true,
+                        actionPreset: model.CanAffordGold ? NeonButtonPreset.BuyAmber : NeonButtonPreset.NeutralSlate);
                     break;
                 }
 
@@ -240,7 +248,7 @@ namespace NTGH.UI
 
                     ApplyColors(
                         cardFill: ColCardFillLocked,
-                        cardOuter: ColMagenta,
+                        cardOuter: ColBronzeDim,
                         cardInner: new Color(ColCyan.r, ColCyan.g, ColCyan.b, 0.45f),
                         previewBg: new Color(0.12f, 0.06f, 0.13f, 0.90f),
                         tagBg: new Color(0.28f, 0.06f, 0.18f, 0.95f),
@@ -256,7 +264,8 @@ namespace NTGH.UI
                         actionIconColor: ColCream,
                         actionText: model.ActionText,
                         actionTextColor: ColCream,
-                        interactable: model.AdAvailable);
+                        interactable: model.AdAvailable,
+                        actionPreset: NeonButtonPreset.AdViolet);
                     break;
                 }
             }
@@ -285,7 +294,8 @@ namespace NTGH.UI
             Color actionIconColor,
             string actionText,
             Color actionTextColor,
-            bool interactable)
+            bool interactable,
+            NeonButtonPreset actionPreset)
         {
             if (m_cardFill != null) m_cardFill.color = cardFill;
             if (m_cardOuterBorder != null) m_cardOuterBorder.color = cardOuter;
@@ -315,13 +325,23 @@ namespace NTGH.UI
                     actionInner,
                     actionIconColor,
                     actionTextColor);
+                // UI kit sprites carry the button colors; without a kit the tinted palette stays.
+                if (UIKitSkinSO.Instance != null)
+                {
+                    m_actionButtonStyle.SetPreset(actionPreset);
+                }
             }
-            else
+            else if (!UIKitSkinSO.ApplyButtonSkin(m_actionFill, actionPreset))
             {
                 if (m_actionFill != null) m_actionFill.color = actionFill;
                 if (m_actionOuterBorder != null) m_actionOuterBorder.color = actionOuter;
                 if (m_actionInnerBorder != null) m_actionInnerBorder.color = actionInner;
             }
+
+            bool skinned = m_actionButtonStyle != null
+                ? m_actionButtonStyle.Preset != NeonButtonPreset.None && UIKitSkinSO.Instance != null
+                : UIKitSkinSO.Instance != null;
+            bool iconOnly = string.IsNullOrEmpty(actionText);
 
             if (m_actionIcon != null)
             {
@@ -330,14 +350,17 @@ namespace NTGH.UI
                 if (showIcon)
                 {
                     m_actionIcon.sprite = actionIcon;
-                    m_actionIcon.color = actionIconColor;
+                    // Kit icons (cash bill) carry their own colors on the colored button sprite.
+                    m_actionIcon.color = skinned ? Color.white : actionIconColor;
+                    m_actionIcon.rectTransform.localScale = iconOnly ? Vector3.one * 1.6f : Vector3.one;
                 }
             }
 
             if (m_actionLabel != null)
             {
+                m_actionLabel.gameObject.SetActive(!iconOnly);
                 m_actionLabel.text = actionText;
-                m_actionLabel.color = actionTextColor;
+                m_actionLabel.color = skinned ? UIKitSkinSO.Instance.ButtonLabelColor : actionTextColor;
                 if (m_actionLabel.transform.parent is RectTransform contentRt)
                 {
                     LayoutRebuilder.ForceRebuildLayoutImmediate(contentRt);

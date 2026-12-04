@@ -180,7 +180,21 @@ namespace NTGH.UI
             }
 
             if (trackImage != null)
-                trackImage.color = isOn ? ToggleOnTrackColor : ToggleOffTrackColor;
+            {
+                // UI kit toggle sprites carry their colors; tint only when they are missing.
+                var kit = UIKitSkinSO.Instance;
+                Sprite trackSprite = kit != null ? (isOn ? kit.ToggleOn : kit.ToggleOff) : null;
+                if (trackSprite != null)
+                {
+                    trackImage.sprite = trackSprite;
+                    trackImage.type = Image.Type.Simple;
+                    trackImage.color = Color.white;
+                }
+                else
+                {
+                    trackImage.color = isOn ? ToggleOnTrackColor : ToggleOffTrackColor;
+                }
+            }
 
             if (knob != null)
                 knob.anchoredPosition = new Vector2(isOn ? 24f : -24f, 0f);

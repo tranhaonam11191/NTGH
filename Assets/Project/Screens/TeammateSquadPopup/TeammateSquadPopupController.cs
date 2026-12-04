@@ -589,21 +589,33 @@ namespace NTGH.UI
 
             if (actionBg != null)
             {
+                NeonButtonPreset preset;
+                Color fallback;
                 if (!unlocked)
                 {
-                    actionBg.color = ColBtnBuyAmber;
+                    preset = NeonButtonPreset.BuyAmber;
+                    fallback = ColBtnBuyAmber;
                 }
                 else if (equipped)
                 {
-                    actionBg.color = ColBtnNeutralSlate;
+                    preset = NeonButtonPreset.NeutralSlate;
+                    fallback = ColBtnNeutralSlate;
                 }
                 else if (levelLocked)
                 {
-                    actionBg.color = ColBtnLocked;
+                    preset = NeonButtonPreset.NeutralSlate;
+                    fallback = ColBtnLocked;
                 }
                 else
                 {
-                    actionBg.color = ColBtnConfirmJade;
+                    preset = NeonButtonPreset.ConfirmJade;
+                    fallback = ColBtnConfirmJade;
+                }
+
+                // UI kit sprites carry their own colors; tint only when no skin is set up.
+                if (!UIKitSkinSO.ApplyButtonSkin(actionBg, preset))
+                {
+                    actionBg.color = fallback;
                 }
             }
 

@@ -58,16 +58,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.24, g: 0.06, b: 0.12, a: 0.95}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fccd0e0c9b7a2874eb47060b15fc01f5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 932c1b4339527c449a88bceb06d79c29, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -192,15 +192,17 @@ MonoBehaviour:
   m_labelFill: {fileID: 0}
   m_labelBorder: {fileID: 0}
   m_badgeDot: {fileID: 0}
-  m_fillColor: {r: 0.24, g: 0.06, b: 0.12, a: 0.95}
-  m_outerBorderColor: {r: 1, g: 0.24, b: 0.45, a: 1}
+  m_fillColor: {r: 1, g: 1, b: 1, a: 1}
+  m_outerBorderColor: {r: 0, g: 0, b: 0, a: 0}
   m_innerBorderColor: {r: 0, g: 0, b: 0, a: 0}
-  m_iconColor: {r: 1, g: 0.94, b: 0.94, a: 1}
+  m_iconColor: {r: 0, g: 0, b: 0, a: 0}
   m_labelColor: {r: 1, g: 1, b: 1, a: 1}
   m_labelFillColor: {r: 0.24, g: 0.06, b: 0.12, a: 0.95}
   m_labelBorderColor: {r: 1, g: 0.24, b: 0.45, a: 1}
   m_badgeColor: {r: 1, g: 0.18, b: 0.22, a: 1}
   m_showBadge: 0
+  m_preset: 0
+  m_autoPresetFromPalette: 1
   m_enablePulse: 0
   m_pulseScale: 1.035
   m_pulseDuration: 0.85
@@ -227,7 +229,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5481193506757045797
 RectTransform:
   m_ObjectHideFlags: 0
@@ -268,7 +270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.24, b: 0.45, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -302,7 +304,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &717215893286326683
 RectTransform:
   m_ObjectHideFlags: 0
@@ -343,14 +345,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.94, b: 0.94, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 246f28fb8c886e44bb8587f2a47ab599, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fe5be3e0753cf294a9c28b8d4e2627d9, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

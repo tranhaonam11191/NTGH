@@ -662,6 +662,8 @@ namespace NTGH.Editor
                 scrollRect, content, shopItem.gameObject,
                 btnStartBattle, txtStartBattleLabel, btnHeal);
 
+            // Re-skin with the lacquer + bronze UI kit so rebuilding keeps the redesign.
+            UIKitApplier.ApplyToRoot(root, PopupHeaderTone.Jade);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, PopupPrefabPath);
             Object.DestroyImmediate(root);
 

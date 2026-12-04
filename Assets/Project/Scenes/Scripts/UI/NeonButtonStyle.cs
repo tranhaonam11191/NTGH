@@ -38,6 +38,12 @@ namespace NTGH.UI
         [SerializeField] private Color m_badgeColor = new Color(1.00f, 0.18f, 0.22f, 1f);
         [SerializeField] private bool m_showBadge;
 
+        [Header("UI Kit Skin (sprite carries the colors)")]
+        [Tooltip("None keeps the old tinted neon frame. Any other preset puts the UIKitSkin sprite on the fill and hides the borders.")]
+        [SerializeField] private NeonButtonPreset m_preset = NeonButtonPreset.None;
+        [Tooltip("When a preset is set, SetPalette() picks the closest preset from the palette's border color.")]
+        [SerializeField] private bool m_autoPresetFromPalette = true;
+
         [Header("Idle Animation")]
         [SerializeField] private bool m_enablePulse;
         [SerializeField] private float m_pulseScale = 1.035f;
@@ -64,6 +70,7 @@ namespace NTGH.UI
         public Image InnerBorderImage => m_innerBorder;
         public Image IconImage => m_icon;
         public TextMeshProUGUI LabelText => m_label;
+        public NeonButtonPreset Preset => m_preset;
 
         private void Awake()
         {
@@ -133,6 +140,7 @@ namespace NTGH.UI
                 .SetUpdate(true);
 
             TweenColors(pressed: true, duration: m_pressDuration);
+            ApplySkinSprite(pressed: true);
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -160,6 +168,7 @@ namespace NTGH.UI
                 .OnComplete(StartIdlePulseIfEnabled);
 
             TweenColors(pressed: false, duration: m_releaseDuration);
+            ApplySkinSprite(pressed: false);
         }
 
         private void TweenColors(bool pressed, float duration)
@@ -177,9 +186,18 @@ namespace NTGH.UI
 
             Ease ease = pressed ? Ease.OutQuad : Ease.OutSine;
 
-            if (m_fill != null) m_colorSequence.Join(m_fill.DOColor(fillTarget, duration).SetEase(ease));
-            if (m_outerBorder != null) m_colorSequence.Join(m_outerBorder.DOColor(outerTarget, duration).SetEase(ease));
-            if (m_innerBorder != null) m_colorSequence.Join(m_innerBorder.DOColor(innerTarget, duration).SetEase(ease));
+            if (TryGetSkin(out _))
+            {
+                // Skinned buttons swap to the pressed sprite instead of glowing their frame.
+                iconTarget = SkinContentColor;
+                labelTarget = SkinContentColor;
+            }
+            else
+            {
+                if (m_fill != null) m_colorSequence.Join(m_fill.DOColor(fillTarget, duration).SetEase(ease));
+                if (m_outerBorder != null) m_colorSequence.Join(m_outerBorder.DOColor(outerTarget, duration).SetEase(ease));
+                if (m_innerBorder != null) m_colorSequence.Join(m_innerBorder.DOColor(innerTarget, duration).SetEase(ease));
+            }
             if (m_icon != null) m_colorSequence.Join(m_icon.DOColor(iconTarget, duration).SetEase(ease));
             if (m_label != null) m_colorSequence.Join(m_label.DOColor(labelTarget, duration).SetEase(ease));
             if (m_labelFill != null) m_colorSequence.Join(m_labelFill.DOColor(labelFillTarget, duration).SetEase(ease));
@@ -243,8 +261,58 @@ namespace NTGH.UI
             m_colorSequence = null;
         }
 
+        private Color SkinContentColor
+        {
+            get
+            {
+                var kit = UIKitSkinSO.Instance;
+                return kit != null ? kit.ButtonLabelColor : Color.white;
+            }
+        }
+
+        private bool TryGetSkin(out UIKitSkinSO.ButtonSkin skin)
+        {
+            skin = default(UIKitSkinSO.ButtonSkin);
+            if (m_preset == NeonButtonPreset.None || m_fill == null) return false;
+            var kit = UIKitSkinSO.Instance;
+            return kit != null && kit.TryGetButton(m_preset, out skin);
+        }
+
+        private void ApplySkinSprite(bool pressed)
+        {
+            if (!TryGetSkin(out UIKitSkinSO.ButtonSkin skin)) return;
+            m_fill.sprite = pressed && skin.pressed != null ? skin.pressed : skin.normal;
+        }
+
+        public void SetPreset(NeonButtonPreset preset)
+        {
+            m_preset = preset;
+            if (!m_isPressed)
+            {
+                m_colorSequence?.Kill();
+                m_colorSequence = null;
+                ApplyStyle();
+            }
+        }
+
         public void ApplyStyle()
         {
+            if (TryGetSkin(out UIKitSkinSO.ButtonSkin skin))
+            {
+                m_fill.sprite = m_isPressed && skin.pressed != null ? skin.pressed : skin.normal;
+                m_fill.type = Image.Type.Sliced;
+                m_fill.color = Color.white;
+                if (m_outerBorder != null && m_outerBorder != m_fill) m_outerBorder.enabled = false;
+                if (m_innerBorder != null && m_innerBorder != m_fill) m_innerBorder.enabled = false;
+                Color content = SkinContentColor;
+                if (m_icon != null) m_icon.color = content;
+                if (m_label != null) m_label.color = content;
+                if (m_labelFill != null) m_labelFill.color = m_labelFillColor;
+                if (m_labelBorder != null) m_labelBorder.color = m_labelBorderColor;
+                ApplyBadge();
+                return;
+            }
+
             if (m_fill != null) m_fill.color = m_fillColor;
             if (m_outerBorder != null) m_outerBorder.color = m_outerBorderColor;
             if (m_innerBorder != null) m_innerBorder.color = m_innerBorderColor;
@@ -252,6 +320,11 @@ namespace NTGH.UI
             if (m_label != null) m_label.color = m_labelColor;
             if (m_labelFill != null) m_labelFill.color = m_labelFillColor;
             if (m_labelBorder != null) m_labelBorder.color = m_labelBorderColor;
+            ApplyBadge();
+        }
+
+        private void ApplyBadge()
+        {
             if (m_badgeDot != null)
             {
                 m_badgeDot.color = m_badgeColor;
@@ -295,6 +368,10 @@ namespace NTGH.UI
             m_labelColor = labelColor;
             m_labelFillColor = labelFillColor ?? fillColor;
             m_labelBorderColor = labelBorderColor ?? outerBorderColor;
+            if (m_preset != NeonButtonPreset.None && m_autoPresetFromPalette)
+            {
+                m_preset = UIKitSkinSO.GuessPreset(outerBorderColor);
+            }
 
             if (!m_isPressed)
             {

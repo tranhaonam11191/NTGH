@@ -35,8 +35,10 @@ public class HomeController : MonoBehaviour
     [SerializeField] private GameObject m_outfitButton;
     [Tooltip("Nút VŨ KHÍ. Để trống sẽ tự tìm GameObject tên BtnWeapon.")]
     [SerializeField] private GameObject m_weaponButton;
-    [Tooltip("Nút PLAY. Để trống sẽ tự tìm GameObject tên BtnPlay. Được căn giữa khi NHÀ CỬA chưa mở.")]
+    [Tooltip("Nút CHƠI. Để trống sẽ tự tìm GameObject tên BtnPlay. Luôn neo giữa đáy màn.")]
     [SerializeField] private RectTransform m_playButton;
+    [Tooltip("Dải tên màn ngay trên nút CHƠI (MÀN 5 · TÊN MÀN). Có thể để trống.")]
+    [SerializeField] private TextMeshProUGUI m_stageRibbonText;
     private const string HouseButtonName = "BtnHouse";
     private const string OutfitButtonName = "BtnOutfit";
     private const string WeaponButtonName = "BtnWeapon";
@@ -102,6 +104,21 @@ public class HomeController : MonoBehaviour
 
         if (m_heartDisplay != null)
             m_heartDisplay.RefreshFromUserData();
+
+        RefreshStageRibbon();
+    }
+
+    private void RefreshStageRibbon()
+    {
+        if (m_stageRibbonText == null || SOManager.instance == null) return;
+
+        var level = SOManager.instance.CurrentLevelData;
+        string title = level != null && !string.IsNullOrEmpty(level.displayName)
+            ? level.displayName.ToUpperInvariant()
+            : string.Empty;
+        m_stageRibbonText.text = string.IsNullOrEmpty(title)
+            ? $"MÀN {SOManager.instance.CurrentLevelNumber}"
+            : $"MÀN {SOManager.instance.CurrentLevelNumber} · {title}";
     }
     public void onCLickPlay()
     {
@@ -330,7 +347,7 @@ public class HomeController : MonoBehaviour
         RefreshPlayButtonLayout(HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.House));
     }
 
-    /// <summary>PLAY sits beside NHÀ CỬA; while the house button is hidden (FTUE) it moves to the bottom center.</summary>
+    /// <summary>CHƠI stays at the bottom center whether or not NHÀ CỬA is unlocked (UI redesign, concept 3.1).</summary>
     private void RefreshPlayButtonLayout(bool houseVisible)
     {
         if (m_playButton == null)
@@ -346,10 +363,9 @@ public class HomeController : MonoBehaviour
             m_hasPlayButtonOrigin = true;
         }
 
-        // BtnPlay is anchored at bottom-center, so x = 0 centers it.
-        m_playButton.anchoredPosition = houseVisible
-            ? m_playButtonOrigin
-            : new Vector2(0f, m_playButtonOrigin.y);
+        // BtnPlay is anchored at bottom-center, so x = 0 centers it. NHÀ CỬA sits on the left
+        // without pushing CHƠI off center, so houseVisible no longer moves it.
+        m_playButton.anchoredPosition = new Vector2(0f, m_playButtonOrigin.y);
     }
 
     private GameObject ResolveHomeFeatureButton(HomeFeatureGate.Feature feature)
