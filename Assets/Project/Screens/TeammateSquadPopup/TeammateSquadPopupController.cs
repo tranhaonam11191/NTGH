@@ -493,7 +493,8 @@ namespace NTGH.UI
             for (int i = 0; i < cards.Count; i++)
             {
                 var card = cards[i];
-                if (card == null) continue;
+                // The main hero (Đầu Bự) is the player, never a teammate.
+                if (card == null || card.IsMainHero) continue;
 
                 bool unlocked = User.data != null && User.data.IsTeammateUnlocked(card.Id);
                 if (card.StoryOnly && !unlocked) continue;

@@ -232,6 +232,7 @@ public static partial class User
         data.EnsureConversationsInitialized();
         data.EnsureHomeDefaults();
         data.EnsureHeartDefaults();
+        data.EnsureHomeHeroDefaults();
         data.EnsureBoosterStorage();
         Save();
         NotifyGoldChanged(data.gold);
@@ -256,6 +257,11 @@ public static partial class User
         }
 
         if (data.EnsureHeartDefaults())
+        {
+            changed = true;
+        }
+
+        if (data.EnsureHomeHeroDefaults())
         {
             changed = true;
         }

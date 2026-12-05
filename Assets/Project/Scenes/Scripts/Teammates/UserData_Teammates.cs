@@ -224,10 +224,20 @@ public partial class UserData
             changed = true;
         }
 
+        // The main hero's card (Đầu Bự) is owned from the very start, onboarding or not.
+        TeammateCardSO mainHero = database != null ? database.MainHeroCard : null;
+        string mainHeroId = mainHero != null ? mainHero.Id : null;
+        if (!string.IsNullOrEmpty(mainHeroId) && !unlocked_teammate_ids.Contains(mainHeroId))
+        {
+            unlocked_teammate_ids.Add(mainHeroId);
+            changed = true;
+        }
+
         // Default cards are only handed out once the story onboarding has granted the intro cards.
         if (database != null && teammate_intro_cards_claimed)
         {
-            bool hadAnyUnlocked = unlocked_teammate_ids.Count > 0;
+            // The main hero card does not count: it is no squad card.
+            bool hadAnyUnlocked = unlocked_teammate_ids.Count > (string.IsNullOrEmpty(mainHeroId) ? 0 : 1);
             var defaults = database.GetDefaultUnlockedCards();
             for (int i = 0; i < defaults.Count; i++)
             {

@@ -11,7 +11,7 @@ public class HomeController : MonoBehaviour
 {
     public static HomeController instance;
 
-    [SerializeField] private HomeOutfitView m_outfitView;
+    [SerializeField] private HomeHeroView m_outfitView;
     [SerializeField] private HomeHouseTheme m_houseTheme;
     [SerializeField] private CurrencyDisplayView m_currencyDisplay;
     [SerializeField] private HeartDisplayView m_heartDisplay;

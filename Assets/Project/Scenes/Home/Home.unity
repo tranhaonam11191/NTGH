@@ -7084,7 +7084,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 369c1ff077d64316b4a5c56d1034778f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_prefab: {fileID: 5671474714662020995, guid: e7eed36c01ca62a41bd068acd47d6a07, type: 3}
+  m_outfits:
+  - {fileID: 11400000, guid: 05309bb35820c354f8efd834eb58373a, type: 2}
+  - {fileID: 11400000, guid: 547b709a6a79f8b45aa7d06f0f34f879, type: 2}
+  - {fileID: 11400000, guid: fb986950dfc89c04b9cf2c715ccbf2b4, type: 2}
+  - {fileID: 11400000, guid: e9ffde9c4068f894cb7415b735de724d, type: 2}
+  - {fileID: 11400000, guid: 14f72d64e2ba13247be84445711192cf, type: 2}
+  m_image: {fileID: 0}
+  m_breathSeconds: 1.8
+  m_breathScale: 0.015
+  m_swayDegrees: 0.6
 --- !u!1 &1769107912
 GameObject:
   m_ObjectHideFlags: 0

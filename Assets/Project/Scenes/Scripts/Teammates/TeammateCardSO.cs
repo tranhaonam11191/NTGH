@@ -21,6 +21,13 @@ namespace NTGH.Teammates
         [Header("Character Portrait (Separate from Card Frame)")]
         [SerializeField] private Sprite m_avatar;
 
+        [Header("Home Display")]
+        [Tooltip("Nhân vật chính (Đầu Bự): có sẵn từ đầu game, không vào đội hình; trang phục theo hệ cấp và cộng máu trong trận.")]
+        [SerializeField] private bool m_isMainHero;
+        [Tooltip("Trang phục của nhân vật (kéo OutfitData vào). Mục đầu là trang phục mặc định, có sẵn khi sở hữu thẻ. " +
+                 "Để trống thì không đặt ra Home được. Mua ở nút TRANG PHỤC trên Home khi nhân vật đang đứng ở Home.")]
+        [SerializeField] private List<OutfitData> m_outfits = new List<OutfitData>();
+
         [Header("Combat Effect")]
         [Tooltip("Attack: +X Công. Defender: giảm X sát thương mỗi đòn địch. " +
                  "HealOnMatch: hồi tối thiểu X máu mỗi lần ăn ô. HealOverTime: hồi X máu mỗi chu kỳ.")]
@@ -47,6 +54,12 @@ namespace NTGH.Teammates
         public string Detail => m_detail;
         public string SkillDetail => m_skillDetail;
         public Sprite Avatar => m_avatar;
+        public bool IsMainHero => m_isMainHero;
+        public IReadOnlyList<OutfitData> Outfits => m_outfits;
+        /// <summary>Default outfit (first entry), or null when the card has none.</summary>
+        public OutfitData DefaultOutfit => m_outfits != null && m_outfits.Count > 0 ? m_outfits[0] : null;
+        /// <summary>True when the card has full-body art and can stand on Home.</summary>
+        public bool HasHomeArt => DefaultOutfit != null && DefaultOutfit.HomeSprite != null;
         public int EffectValue => Mathf.Max(0, m_effectValue);
         /// <summary>Upper bound of the HealOnMatch roll (never below <see cref="EffectValue"/>).</summary>
         public int EffectValueMax => Mathf.Max(EffectValue, m_effectValueMax);
@@ -125,6 +138,10 @@ namespace NTGH.Teammates
 
         public string GetUnlockSourceText()
         {
+            if (m_isMainHero)
+            {
+                return "Nhân vật chính, có sẵn từ đầu game";
+            }
             if (m_unlockedByDefault)
             {
                 return "Mở khóa mặc định ngay từ đầu";

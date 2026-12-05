@@ -71,6 +71,9 @@ Nút TỰ DO (`BtnFreePlay`, trường `m_freePlayButton`) nằm ngay dưới C�
 
 Chỉ khi không còn bước FTUE nào, Home mới hỏi "chơi tiếp cốt truyện mới" của chế độ chơi lại (`TryPromptContinueLatestStory`).
 
+### 6. Gợi ý "Nhân vật ở Home" (màn chi tiết thẻ)
+Không nằm trong chuỗi trên Home. Lần đầu người chơi mở chi tiết một thẻ **đã sở hữu, có trang phục Home và chưa đứng ở Home** (thường là Trần Hạo Nam sau Màn 3, mở từ Đội hình hoặc Bộ sưu tập), ô "NHÂN VẬT Ở HOME" ở đầu danh sách hiện chữ vàng *"MỚI! Bấm ĐẶT RA HOME…"* và nút ĐẶT RA HOME nhấp nháy. Thẻ Đầu Bự (có sẵn từ đầu) không hiện gợi ý khi Đầu Bự đang đứng ở Home. Bấm nút thì `home_hero_tutorial_done = true`. Chi tiết luồng: `docs/HomeHero/HomeHero.md`.
+
 ## Dữ liệu lưu (`User.data`)
 
 | Trường | File | Ghi khi |
@@ -84,6 +87,7 @@ Chỉ khi không còn bước FTUE nào, Home mới hỏi "chơi tiếp cốt tr
 | `home_outfit_unlocked` / `home_outfit_tutorial_done` | như trên | Thắng Màn 4 / bấm TRANG PHỤC trong tutorial |
 | `home_weapon_unlocked` / `home_weapon_tutorial_done` | như trên | Thắng Màn 5 / bấm VŨ KHÍ trong tutorial |
 | `home_feature_gate_version` | như trên | Lần chuyển đổi save đầu tiên |
+| `home_hero_tutorial_done` | `Home/UserData_HomeHero.cs` | Bấm ĐẶT RA HOME trong chi tiết thẻ |
 | `free_battle_tutorial_done` | `FreeBattle/UserData_FreeBattle.cs` | Bấm TỰ DO trong tutorial. Không có cờ mở khóa riêng: TỰ DO mở theo `FreeBattleGate.IsUnlocked`. |
 
 Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, không bao giờ khóa lại, nên **chơi lại từ đầu** (`level = 0`) vẫn giữ nút và không chạy lại FTUE. `ftue_level1_completed` cũng được giữ, nên chơi lại không bị ép vào Màn 1 FTUE.

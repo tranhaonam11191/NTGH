@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629708ba56b37c34c872f190a889d769, type: 3}
+  m_Name: OutfitData_hat_tieu_sporty
+  m_EditorClassIdentifier: Assembly-CSharp::OutfitData
+  m_outfitId: hat_tieu_sporty
+  m_displayName: "N\u0103ng \u0110\u1ed9ng"
+  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_priceGold: 5000
+  m_unlockMethod: 1
+  m_adsRequired: 1
+  m_bonusHealth: 0
+  m_bonusDefence: 0
+  m_homeSprite: {fileID: 21300000, guid: e5c196acf60c82c045b476ca1564efc9, type: 3}
+  m_previewSprite: {fileID: 21300000, guid: 4b2e75a171c09389cbc621cd4b8baf4e, type: 3}

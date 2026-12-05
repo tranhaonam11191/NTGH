@@ -48,13 +48,28 @@ namespace NTGH.Teammates
             return null;
         }
 
+        /// <summary>The main hero's card (Đầu Bự): owned from the start, never in the squad.</summary>
+        public TeammateCardSO MainHeroCard
+        {
+            get
+            {
+                if (m_cards == null) return null;
+                for (int i = 0; i < m_cards.Count; i++)
+                {
+                    if (m_cards[i] != null && m_cards[i].IsMainHero) return m_cards[i];
+                }
+                return null;
+            }
+        }
+
+        /// <summary>Squad cards handed out by default (the main hero card is granted separately).</summary>
         public List<TeammateCardSO> GetDefaultUnlockedCards()
         {
             var result = new List<TeammateCardSO>();
             if (m_cards == null) return result;
             for (int i = 0; i < m_cards.Count; i++)
             {
-                if (m_cards[i] != null && m_cards[i].UnlockedByDefault)
+                if (m_cards[i] != null && m_cards[i].UnlockedByDefault && !m_cards[i].IsMainHero)
                 {
                     result.Add(m_cards[i]);
                 }

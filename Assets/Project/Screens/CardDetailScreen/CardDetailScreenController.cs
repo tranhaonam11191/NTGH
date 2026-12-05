@@ -47,6 +47,10 @@ namespace NTGH.UI
         [Header("Footer")]
         [SerializeField] private Button m_btnConfirmClose;
 
+        [Header("Home Hero")]
+        [Tooltip("Để trống: tự dựng từ BoxUnlock và nút xác nhận khi mở màn.")]
+        [SerializeField] private CardHomeHeroPanel m_homeHeroPanel;
+
         private Action m_onClosed;
         private bool m_isClosing;
 
@@ -104,6 +108,12 @@ namespace NTGH.UI
             if (m_btnConfirmClose != null)
             {
                 m_btnConfirmClose.onClick.AddListener(CloseScreen);
+            }
+
+            if (m_homeHeroPanel == null && m_txtUnlockInfo != null)
+            {
+                m_homeHeroPanel = CardHomeHeroPanel.Create(
+                    m_txtUnlockInfo.transform.parent as RectTransform, m_btnConfirmClose);
             }
         }
 
@@ -201,6 +211,11 @@ namespace NTGH.UI
             if (m_txtUnlockInfo != null)
             {
                 m_txtUnlockInfo.text = card.GetUnlockSourceText();
+            }
+
+            if (m_homeHeroPanel != null)
+            {
+                m_homeHeroPanel.Bind(card);
             }
 
             if (m_scrollRect != null)

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using NTGH.Boosters;
-using NTGH.Demo.OutfitSystem;
 using NTGH.Economy;
 using NTGH.Teammates;
 using NTGH.UI;

@@ -24,6 +24,29 @@ public class SOManager : MonoBehaviour
     /// <summary>True once every authored level has been beaten (the save stays at TotalLevels, no wrap-around).</summary>
     public bool IsCampaignCompleted => m_Levels != null && m_Levels.Count > 0 && m_LevelIndex >= m_Levels.Count;
 
+    /// <summary>0-based arc of the current level (the last arc once the campaign is completed); -1 without data.</summary>
+    public int CurrentArcIndex
+    {
+        get
+        {
+            if (m_ArcsData == null || m_Levels == null || m_Levels.Count == 0) return -1;
+            int flat = Mathf.Clamp(m_LevelIndex, 0, m_Levels.Count - 1);
+            return m_ArcsData.TryGetArcAndLevelIndex(flat, out int arc, out _, out _) ? arc : -1;
+        }
+    }
+
+    /// <summary>Hero card of the current arc; null means Đầu Bự.</summary>
+    public NTGH.Teammates.TeammateCardSO CurrentArcHeroCard
+    {
+        get
+        {
+            int arc = CurrentArcIndex;
+            return arc >= 0 && arc < m_ArcsData.Arcs.Count && m_ArcsData.Arcs[arc] != null
+                ? m_ArcsData.Arcs[arc].heroCard
+                : null;
+        }
+    }
+
     /// <summary>Level 1 never reserves or consumes hearts.</summary>
     public static bool IsHeartFreeLevel(int levelNumber) => levelNumber == 1;
     public bool CurrentLevelRequiresHeart => !IsHeartFreeLevel(CurrentLevelNumber);

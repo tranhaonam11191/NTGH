@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using DG.Tweening;
-using NTGH.Demo.OutfitSystem;
 using SS.UI;
 using TMPro;
 using UnityEngine;
@@ -176,7 +175,7 @@ namespace NTGH.UI
                 m_houseSubTabBar.SetActive(!isOutfit);
 
             if (m_titleText != null)
-                m_titleText.text = isOutfit ? "CHỌN TRANG PHỤC" : "NÂNG CẤP NHÀ CỬA";
+                m_titleText.text = isOutfit ? OutfitTitle() : "NÂNG CẤP NHÀ CỬA";
 
             UpdateHouseSubTabVisuals();
         }
@@ -232,9 +231,26 @@ namespace NTGH.UI
             }
         }
 
+        // The outfit tab sells the outfits of whoever stands on Home (Đầu Bự or another character).
+        private OutfitProgression CurrentOutfits()
+        {
+            HomeHeroView view = HomeHeroView.Active;
+            if (view != null && view.CurrentProgression != null)
+                return view.CurrentProgression;
+            return m_homeController != null ? m_homeController.Outfits : null;
+        }
+
+        private static string OutfitTitle()
+        {
+            NTGH.Teammates.TeammateCardSO card = HomeHero.CurrentCard;
+            return card != null && !card.IsMainHero && !string.IsNullOrEmpty(card.DisplayName)
+                ? $"TRANG PHỤC · {card.DisplayName.ToUpperInvariant()}"
+                : "CHỌN TRANG PHỤC";
+        }
+
         private void PopulateOutfitCards()
         {
-            OutfitProgression progression = m_homeController != null ? m_homeController.Outfits : null;
+            OutfitProgression progression = CurrentOutfits();
             if (progression == null || progression.Outfits == null)
             {
                 SetActiveCardCount(0);
@@ -265,7 +281,7 @@ namespace NTGH.UI
                 CustomizeCardViewModel vm = new CustomizeCardViewModel
                 {
                     Title = outfit.DisplayName,
-                    Subtitle = $"{outfit.RankTitle} • +{outfit.BonusHealth} HP",
+                    Subtitle = outfit.BonusHealth > 0 ? $"{outfit.RankTitle} • +{outfit.BonusHealth} HP" : outfit.RankTitle,
                     PreviewSprite = ResolveOutfitPreview(outfit),
                     AdsWatched = adsWatched,
                     AdsRequired = adsRequired,
@@ -369,7 +385,7 @@ namespace NTGH.UI
 
         private void HandleOutfitCardClicked(int outfitIndex, CustomizeItemCardView card)
         {
-            OutfitProgression progression = m_homeController != null ? m_homeController.Outfits : null;
+            OutfitProgression progression = CurrentOutfits();
             if (progression == null || outfitIndex < 0 || outfitIndex >= progression.Outfits.Count)
                 return;
 
@@ -492,11 +508,7 @@ namespace NTGH.UI
 
         private static Sprite ResolveOutfitPreview(OutfitData outfit)
         {
-            if (outfit == null) return null;
-            if (outfit.PreviewSprite != null) return outfit.PreviewSprite;
-            if (outfit.SpriteLibraryAsset != null)
-                return outfit.SpriteLibraryAsset.GetSprite("Torso", "Default");
-            return null;
+            return outfit != null ? outfit.PreviewSprite : null;
         }
 
         private void SetActiveCardCount(int count)

@@ -1,21 +1,30 @@
 using System;
 using System.Collections.Generic;
-using NTGH.Demo.OutfitSystem;
 using UnityEngine;
 
+/// <summary>
+/// Outfits of one Home character. Đầu Bự (no card id) keeps the rank system: outfit_rank, current_outfit_id
+/// and the battle HP bonus. Any other character (card id given) is cosmetic: the first outfit is its default,
+/// the worn one is saved per card in home_hero_outfits, bought ones join unlocked_outfit_ids.
+/// </summary>
 public sealed class OutfitProgression
 {
     private readonly IReadOnlyList<OutfitData> m_outfits;
+    private readonly string m_cardId;
 
     public event Action<int> RankChanged;
     public event Action<string> OutfitChanged;
 
     public IReadOnlyList<OutfitData> Outfits => m_outfits;
 
+    /// <summary>True for Đầu Bự's rank outfits; false for another character's cosmetic outfits.</summary>
+    public bool IsMainHero => m_cardId == null;
+
     public int CurrentRank
     {
         get
         {
+            if (!IsMainHero) return 1;
             User.EnsureLoaded();
             return Mathf.Clamp(User.data.outfit_rank, 1, m_outfits.Count);
         }
@@ -26,8 +35,8 @@ public sealed class OutfitProgression
         get
         {
             User.EnsureLoaded();
-            string savedId = User.data.current_outfit_id;
-            if (!string.IsNullOrEmpty(savedId) && FindOutfitIndexById(savedId) >= 0)
+            string savedId = IsMainHero ? User.data.current_outfit_id : User.data.GetHomeHeroOutfitId(m_cardId);
+            if (!string.IsNullOrEmpty(savedId) && FindOutfitIndexById(savedId) >= 0 && (IsMainHero || IsUnlocked(savedId)))
             {
                 return savedId;
             }
@@ -48,13 +57,17 @@ public sealed class OutfitProgression
 
     public OutfitData NextOutfit => CurrentRank < m_outfits.Count ? m_outfits[CurrentRank] : null;
 
-    public OutfitProgression(IReadOnlyList<OutfitData> outfits)
+    /// <param name="cardId">Null for Đầu Bự's rank outfits; the card id for another character.</param>
+    public OutfitProgression(IReadOnlyList<OutfitData> outfits, string cardId = null)
     {
         if (outfits == null || outfits.Count == 0)
             throw new ArgumentException("At least one outfit is required.", nameof(outfits));
 
         m_outfits = outfits;
+        m_cardId = string.IsNullOrEmpty(cardId) ? null : cardId;
         User.EnsureLoaded();
+        if (!IsMainHero)
+            return; // Nothing to migrate: the default outfit is index 0 and needs no save entry.
 
         bool changed = false;
 
@@ -192,7 +205,7 @@ public sealed class OutfitProgression
             User.data.UnlockOutfit(outfit.OutfitId);
 
         bool rankUpdated = false;
-        if (index + 1 > User.data.outfit_rank)
+        if (IsMainHero && index + 1 > User.data.outfit_rank)
         {
             User.data.outfit_rank = index + 1;
             rankUpdated = true;
@@ -200,7 +213,7 @@ public sealed class OutfitProgression
 
         if (autoEquip && !string.IsNullOrEmpty(outfit.OutfitId))
         {
-            User.data.current_outfit_id = outfit.OutfitId;
+            SaveWornOutfit(outfit.OutfitId);
         }
 
         User.Save();
@@ -214,8 +227,18 @@ public sealed class OutfitProgression
 
     private static string GetAdProgressKey(string outfitId) => $"outfit_{outfitId}";
 
+    private void SaveWornOutfit(string outfitId)
+    {
+        if (IsMainHero)
+            User.data.current_outfit_id = outfitId ?? string.Empty;
+        else
+            User.data.SetHomeHeroOutfitId(m_cardId, outfitId);
+    }
+
     public bool TryUpgrade()
     {
+        if (!IsMainHero)
+            return false;
         User.EnsureLoaded();
         int rank = CurrentRank;
         if (rank >= m_outfits.Count)
@@ -257,9 +280,9 @@ public sealed class OutfitProgression
             return false;
 
         User.EnsureLoaded();
-        User.data.current_outfit_id = outfit.OutfitId ?? string.Empty;
+        SaveWornOutfit(outfit.OutfitId);
         User.Save();
-        OutfitChanged?.Invoke(User.data.current_outfit_id);
+        OutfitChanged?.Invoke(CurrentOutfitId);
         return true;
     }
 
