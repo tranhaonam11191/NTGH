@@ -34,11 +34,17 @@ namespace NTGH.UI
         private Action m_onNext;
         private Tween m_rewardPopTween;
         private bool m_elevatedGameHeart;
+        private string m_defaultNextLabel;
+        private float m_extraRowHeight;
 
+        /// <param name="nextLabel">Main button label; null keeps the prefab's (TIẾP TỤC).</param>
+        /// <param name="extraActions">Optional second row of buttons (free battle: ĐỔI ĐỘI HÌNH / VỀ HOME).</param>
         public static void Open(
             int rewardGold,
             Action onNext,
-            Canvas callerCanvas = null)
+            Canvas callerCanvas = null,
+            string nextLabel = null,
+            System.Collections.Generic.IList<PopupExtraAction> extraActions = null)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
 
@@ -47,7 +53,11 @@ namespace NTGH.UI
                 showAnimation: "ScaleShow",
                 hideAnimation: "ScaleHide",
                 useExistingScreen: true,
-                onScreenLoad: popup => popup.Setup(rewardGold, onNext),
+                onScreenLoad: popup =>
+                {
+                    popup.Setup(rewardGold, onNext);
+                    popup.SetActions(nextLabel, extraActions);
+                },
                 hasShield: true,
                 shieldAlpha: 0.78f,
                 hideTopScreen: false);
@@ -121,6 +131,31 @@ namespace NTGH.UI
             UpdateRewardDisplay(m_baseRewardGold, animate: true);
 
             RefreshWatchAdButton();
+        }
+
+        /// <summary>Relabels the main button and adds the optional second row (rebuilt on every open).</summary>
+        public void SetActions(string nextLabel, System.Collections.Generic.IList<PopupExtraAction> extraActions)
+        {
+            var nextStyle = m_nextButton != null ? m_nextButton.GetComponent<NeonButtonStyle>() : null;
+            var nextText = nextStyle != null ? nextStyle.LabelText : (m_nextButton != null ? m_nextButton.GetComponentInChildren<TextMeshProUGUI>(true) : null);
+            if (nextText != null)
+            {
+                if (m_defaultNextLabel == null) m_defaultNextLabel = nextText.text;
+                nextText.text = string.IsNullOrEmpty(nextLabel) ? m_defaultNextLabel : nextLabel;
+            }
+
+            PopupExtraActionRow.Clear(m_nextButton, ref m_extraRowHeight);
+            m_extraRowHeight = PopupExtraActionRow.Build(m_nextButton, extraActions, OnClickExtra);
+        }
+
+        private void OnClickExtra(PopupExtraAction action)
+        {
+            if (m_isResolved) return;
+            m_isResolved = true;
+
+            PlayClickSfx();
+            m_onNext = null;
+            Core.Close(this, () => action.OnClick?.Invoke());
         }
 
         public void OnKeyBack()

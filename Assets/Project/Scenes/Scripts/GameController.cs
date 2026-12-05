@@ -495,7 +495,8 @@ public class GameController : MonoBehaviour
         if (win)
         {
             User.ClearPendingBattleHeartAndSave();
-            SOManager.instance?.AdvanceAfterWin(Data);
+            if (!m_IsFreeBattle)
+                SOManager.instance?.AdvanceAfterWin(Data);
             QueueConversations(ConversationTrigger.Victory);
         }
         QueueConversations(ConversationTrigger.End);
@@ -593,6 +594,14 @@ public class GameController : MonoBehaviour
             Setup(SOManager.instance.CurrentLevelData, openingPlayed: false, playerLoadout: SOManager.instance.BuildPlayerBattleLoadout());
     }
 
+    /// <summary>Starts a free battle (ĐẤU TỰ DO) built by <see cref="NTGH.FreeBattle.FreeBattleSetup"/>.</summary>
+    public void SetupFreeBattle(LevelData level, BattleLoadout playerLoadout)
+    {
+        if (Data != null) return;
+        m_IsFreeBattle = true;
+        Setup(level, openingPlayed: true, playerLoadout: playerLoadout);
+    }
+
     public void Setup(LevelData level, bool openingPlayed = false, BattleLoadout playerLoadout = null)
     {
         if (Data != null) return;
@@ -605,8 +614,8 @@ public class GameController : MonoBehaviour
         m_BattleLevelNumber = SOManager.instance != null ? SOManager.instance.CurrentLevelNumber : 1;
         User.EnsureLoaded();
         // Captured at start: winning Level 1 sets the FTUE flag mid-battle.
-        m_IsFtueBattle = User.data != null && !User.data.HasCompletedLevel1();
-        m_IsHeartFreeBattle = SOManager.IsHeartFreeLevel(m_BattleLevelNumber);
+        m_IsFtueBattle = !m_IsFreeBattle && User.data != null && !User.data.HasCompletedLevel1();
+        m_IsHeartFreeBattle = !m_IsFreeBattle && SOManager.IsHeartFreeLevel(m_BattleLevelNumber);
         RefreshSettingsButtonVisibility();
         AdsController.EnsureInstance().ShowBanner();
         if (!m_IsHeartFreeBattle)
@@ -628,7 +637,9 @@ public class GameController : MonoBehaviour
         canClick = true;
         moving = false;
 
-        m_StageTitle.text = $"STAGE {SOManager.instance.CurrentLevelNumber}\n{Data.displayName}";
+        m_StageTitle.text = m_IsFreeBattle
+            ? $"{Data.displayName}\n{Data.defaultPlayer.Character.Name} vs {Data.enemy.Character.Name}"
+            : $"STAGE {SOManager.instance.CurrentLevelNumber}\n{Data.displayName}";
         SetupCharacter();
         SetupWeapon();
         if (m_effAttack != null)
@@ -747,7 +758,10 @@ public class GameController : MonoBehaviour
             bool shouldShowInterstitial = User.data != null && User.data.RegisterWinForInterstitial(m_BattleLevelNumber);
             User.Save();
             // Every win continues to the next level (pending story video first, Coming Soon after the last level).
-            Action onContinueAfterWin = () => SOManager.instance?.ContinueAfterWin(battleCanvas);
+            // A free battle has no next level: its main button is ĐẤU LẠI, with ĐỔI ĐỘI HÌNH / VỀ HOME below.
+            Action onContinueAfterWin = m_IsFreeBattle
+                ? (Action)(() => NTGH.FreeBattle.FreeBattleSession.Retry(battleCanvas))
+                : () => SOManager.instance?.ContinueAfterWin(battleCanvas);
             GameWinPopupController.Open(
                 winReward,
                 onNext: () =>
@@ -770,7 +784,9 @@ public class GameController : MonoBehaviour
                         onContinueAfterWin.Invoke();
                     }
                 },
-                callerCanvas: battleCanvas);
+                callerCanvas: battleCanvas,
+                nextLabel: m_IsFreeBattle ? "ĐẤU LẠI" : null,
+                extraActions: m_IsFreeBattle ? BuildFreeBattleResultActions(includeHome: true) : null);
 
             if (Data != null && Data.itemReward != null &&
                 AdsController.instance != null && AdsController.instance.checkReward())
@@ -845,12 +861,37 @@ public class GameController : MonoBehaviour
 
         Canvas battleCanvas = GetBattleCanvas();
         bool allowHome = !m_IsFtueBattle;
+        if (m_IsFreeBattle)
+        {
+            // The close button already goes Home, so only ĐỔI ĐỘI HÌNH is added under ĐẤU LẠI.
+            GameLosePopupController.Open(
+                deducted,
+                onRetry: () => NTGH.FreeBattle.FreeBattleSession.Retry(battleCanvas),
+                onHome: NTGH.FreeBattle.FreeBattleSession.GoHome,
+                callerCanvas: battleCanvas,
+                allowHome: true,
+                extraActions: BuildFreeBattleResultActions(includeHome: false));
+            return;
+        }
+
         GameLosePopupController.Open(
             deducted,
             onRetry: () => SOManager.instance?.PlayCurrentLevel(battleCanvas),
             onHome: SOManager.LoadHome,
             callerCanvas: battleCanvas,
             allowHome: allowHome);
+    }
+
+    /// <summary>Second-row buttons of the free battle result popups.</summary>
+    static List<PopupExtraAction> BuildFreeBattleResultActions(bool includeHome)
+    {
+        var actions = new List<PopupExtraAction>
+        {
+            new PopupExtraAction("ĐỔI ĐỘI HÌNH", NeonButtonPreset.BuyAmber, NTGH.FreeBattle.FreeBattleSession.ReturnToSetup),
+        };
+        if (includeHome)
+            actions.Add(new PopupExtraAction("VỀ HOME", NeonButtonPreset.NeutralSlate, NTGH.FreeBattle.FreeBattleSession.GoHome));
+        return actions;
     }
 
     void OnDestroy()
@@ -1294,7 +1335,8 @@ public class GameController : MonoBehaviour
         if (m_Result == resultType.win)
         {
             User.ClearPendingBattleHeartAndSave();
-            SOManager.instance.AdvanceAfterWin(Data);
+            if (!m_IsFreeBattle)
+                SOManager.instance.AdvanceAfterWin(Data);
             QueueConversations(ConversationTrigger.Victory);
         }
         QueueConversations(ConversationTrigger.End);
@@ -1305,6 +1347,8 @@ public class GameController : MonoBehaviour
     int m_BattleLevelNumber = 1;
     bool m_IsFtueBattle;
     bool m_IsHeartFreeBattle;
+    // ĐẤU TỰ DO: a player-built level (NTGH.FreeBattle). Costs a heart, pays the win reward, never advances the story.
+    bool m_IsFreeBattle;
 
     #region PlayerAction
     public void AttackWithMatch(int clearedItems, Vector3 boardPosition)

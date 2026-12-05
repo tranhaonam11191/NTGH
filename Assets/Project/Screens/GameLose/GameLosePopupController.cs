@@ -32,13 +32,16 @@ namespace NTGH.UI
         private bool m_allowHome = true;
         private bool m_isResolved;
         private bool m_elevatedGameHeart;
+        private float m_extraRowHeight;
 
+        /// <param name="extraActions">Optional row under ĐẤU LẠI (free battle: ĐỔI ĐỘI HÌNH).</param>
         public static void Open(
             int goldLost,
             Action onRetry,
             Action onHome,
             Canvas callerCanvas = null,
-            bool allowHome = true)
+            bool allowHome = true,
+            System.Collections.Generic.IList<PopupExtraAction> extraActions = null)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
 
@@ -47,7 +50,11 @@ namespace NTGH.UI
                 showAnimation: "ScaleShow",
                 hideAnimation: "ScaleHide",
                 useExistingScreen: true,
-                onScreenLoad: popup => popup.Setup(goldLost, onRetry, onHome, allowHome),
+                onScreenLoad: popup =>
+                {
+                    popup.Setup(goldLost, onRetry, onHome, allowHome);
+                    popup.SetExtraActions(extraActions);
+                },
                 hasShield: true,
                 shieldAlpha: 0.78f,
                 hideTopScreen: false);
@@ -97,6 +104,24 @@ namespace NTGH.UI
 
             if (m_goldLostText != null && clampedLost > 0)
                 m_goldLostText.text = $"-{clampedLost:N0} Tiền";
+        }
+
+        /// <summary>Adds the optional row under ĐẤU LẠI (rebuilt on every open).</summary>
+        public void SetExtraActions(System.Collections.Generic.IList<PopupExtraAction> extraActions)
+        {
+            PopupExtraActionRow.Clear(m_retryButton, ref m_extraRowHeight);
+            m_extraRowHeight = PopupExtraActionRow.Build(m_retryButton, extraActions, OnClickExtra);
+        }
+
+        private void OnClickExtra(PopupExtraAction action)
+        {
+            if (m_isResolved) return;
+            m_isResolved = true;
+
+            PlayClickSfx();
+            m_onHome = null;
+            m_onRetry = null;
+            Core.Close(this, () => action.OnClick?.Invoke());
         }
 
         public void OnKeyBack()

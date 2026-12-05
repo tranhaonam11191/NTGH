@@ -1,0 +1,423 @@
+using System;
+using System.Collections.Generic;
+using NTGH.Teammates;
+using NTGH.UI;
+using SS.UI;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace NTGH.FreeBattle
+{
+    /// <summary>
+    /// Bottom-sheet picker of the free battle setup (concept 3.2 / 3.3): teammate cards for one side
+    /// (player: owned cards only, enemy: every card) or a fighter for one side.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public class FreeBattlePickerController : MonoBehaviour, IKeyBack
+    {
+        public const string ScreenResourceName = "FreeBattlePicker";
+
+        enum Mode { Cards, Fighters }
+        enum Filter { All, Attack, Defense, Heal }
+
+        static readonly Color Jade = new Color(0.18f, 0.90f, 0.72f, 1f);
+        static readonly Color Red = new Color(0.92f, 0.26f, 0.24f, 1f);
+        static readonly Color Slate = new Color(0.45f, 0.50f, 0.56f, 1f);
+
+        [Header("Header")]
+        [SerializeField] private Image m_headerImage;
+        [SerializeField] private TextMeshProUGUI m_txtTitle;
+        [SerializeField] private TextMeshProUGUI m_txtSubtitle;
+        [SerializeField] private Button m_btnClose;
+
+        [Header("Filter (cards only)")]
+        [SerializeField] private GameObject m_filterRoot;
+        [SerializeField] private Button[] m_filterButtons = new Button[4];
+
+        [Header("Grid")]
+        [SerializeField] private ScrollRect m_scroll;
+        [SerializeField] private RectTransform m_gridContent;
+        [SerializeField] private GridLayoutGroup m_grid;
+        [SerializeField] private FreeBattlePickerItem m_cardTemplate;
+        [SerializeField] private FreeBattlePickerItem m_fighterTemplate;
+        [SerializeField] private Vector2 m_cardCellSize = new Vector2(184f, 268f);
+        [SerializeField] private Vector2 m_fighterCellSize = new Vector2(196f, 248f);
+
+        [Header("Footer")]
+        [SerializeField] private TextMeshProUGUI m_txtFooter;
+
+        readonly List<FreeBattlePickerItem> m_items = new List<FreeBattlePickerItem>();
+        FreeBattleSetup m_setup;
+        FreeBattleSetupController m_owner;
+        Action m_onChanged;
+        Mode m_mode;
+        bool m_forEnemy;
+        Filter m_filter;
+        bool m_closing;
+
+        public static void OpenCards(FreeBattleSetup setup, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        {
+            Open(setup, Mode.Cards, forEnemy, owner, onChanged);
+        }
+
+        public static void OpenFighters(FreeBattleSetup setup, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        {
+            Open(setup, Mode.Fighters, forEnemy, owner, onChanged);
+        }
+
+        static void Open(FreeBattleSetup setup, Mode mode, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        {
+            if (setup == null) return;
+            Core.Add<FreeBattlePickerController>(
+                ScreenResourceName,
+                showAnimation: "ScaleShow",
+                hideAnimation: "ScaleHide",
+                useExistingScreen: true,
+                onScreenLoad: picker => picker.Setup(setup, mode, forEnemy, owner, onChanged),
+                hasShield: true,
+                shieldAlpha: 0.75f,
+                hideTopScreen: false);
+        }
+
+        void Awake()
+        {
+            if (m_btnClose != null) m_btnClose.onClick.AddListener(Close);
+            for (int i = 0; i < m_filterButtons.Length; i++)
+            {
+                if (m_filterButtons[i] == null) continue;
+                var filter = (Filter)i;
+                m_filterButtons[i].onClick.AddListener(() => SetFilter(filter));
+            }
+            if (m_cardTemplate != null) m_cardTemplate.gameObject.SetActive(false);
+            if (m_fighterTemplate != null) m_fighterTemplate.gameObject.SetActive(false);
+        }
+
+        void Setup(FreeBattleSetup setup, Mode mode, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        {
+            m_setup = setup;
+            m_mode = mode;
+            m_forEnemy = forEnemy;
+            m_owner = owner;
+            m_onChanged = onChanged;
+            m_filter = Filter.All;
+            m_closing = false;
+
+            string side = forEnemy ? "ĐỐI THỦ" : "PHE TA";
+            if (m_txtTitle != null) m_txtTitle.text = (mode == Mode.Cards ? "CHỌN THẺ · " : "CHỌN ĐẤU THỦ · ") + side;
+            if (m_headerImage != null && UIKitSkinSO.Instance != null)
+            {
+                var sprite = UIKitSkinSO.Instance.GetHeader(forEnemy ? PopupHeaderTone.Red : PopupHeaderTone.Jade);
+                if (sprite != null) m_headerImage.sprite = sprite;
+            }
+            if (m_filterRoot != null) m_filterRoot.SetActive(mode == Mode.Cards);
+            if (m_grid != null) m_grid.cellSize = mode == Mode.Cards ? m_cardCellSize : m_fighterCellSize;
+
+            Rebuild();
+            if (m_scroll != null) m_scroll.verticalNormalizedPosition = 1f;
+        }
+
+        void SetFilter(Filter filter)
+        {
+            PlayClick();
+            m_filter = filter;
+            Rebuild();
+        }
+
+        void RefreshFilterTabs()
+        {
+            for (int i = 0; i < m_filterButtons.Length; i++)
+            {
+                var button = m_filterButtons[i];
+                if (button == null) continue;
+                UIKitSkinSO.ApplyTab(button.targetGraphic as Image, i == (int)m_filter, button.GetComponentInChildren<TextMeshProUGUI>(true));
+            }
+        }
+
+        #region Build
+
+        void Rebuild()
+        {
+            ClearItems();
+            if (m_mode == Mode.Cards) BuildCards();
+            else BuildFighters();
+            RefreshFilterTabs();
+        }
+
+        void ClearItems()
+        {
+            for (int i = 0; i < m_items.Count; i++)
+            {
+                if (m_items[i] != null) Destroy(m_items[i].gameObject);
+            }
+            m_items.Clear();
+        }
+
+        FreeBattlePickerItem Spawn(FreeBattlePickerItem template)
+        {
+            var item = Instantiate(template, m_gridContent);
+            item.gameObject.SetActive(true);
+            m_items.Add(item);
+            return item;
+        }
+
+        void BuildCards()
+        {
+            var db = m_setup.Database;
+            if (db == null || m_cardTemplate == null) return;
+
+            int hiddenUnowned = 0;
+            int shown = 0;
+            for (int i = 0; i < db.Cards.Count; i++)
+            {
+                var card = db.Cards[i];
+                if (card == null || !PassesFilter(card)) continue;
+                if (!m_forEnemy && !FreeBattleSetup.IsOwned(card))
+                {
+                    hiddenUnowned++;
+                    continue;
+                }
+
+                var item = Spawn(m_cardTemplate);
+                item.BindCard(card, db.GetTheme(card.CardType));
+                ApplyCardState(item, card);
+                var captured = card;
+                item.Clicked += () => OnCardClicked(captured);
+                item.LongPressed += () => CardDetailScreenController.Open(captured, db.GetTheme(captured.CardType), GetComponentInParent<Canvas>());
+                shown++;
+            }
+
+            if (m_txtSubtitle != null)
+            {
+                int count = m_setup.GetSide(m_forEnemy).CardCount;
+                m_txtSubtitle.text = $"ĐÃ CHỌN: {count} / {TeammateCardDatabaseSO.MaxSquadSlots}   ·   Nhấn giữ thẻ để xem chi tiết";
+            }
+            if (m_txtFooter != null)
+            {
+                if (m_forEnemy) m_txtFooter.text = "Đối thủ dùng được mọi thẻ";
+                else if (shown == 0 && hiddenUnowned > 0) m_txtFooter.text = "Chưa có thẻ nào · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color>";
+                else if (hiddenUnowned > 0) m_txtFooter.text = $"Còn {hiddenUnowned} thẻ chưa sở hữu · Chiêu mộ thêm ở <color=#FFD147>ĐỘI HÌNH</color>";
+                else m_txtFooter.text = string.Empty;
+            }
+        }
+
+        bool PassesFilter(TeammateCardSO card)
+        {
+            switch (m_filter)
+            {
+                case Filter.Attack: return card.CardType == TeammateCardType.Attack;
+                case Filter.Defense: return card.CardType == TeammateCardType.Defender;
+                case Filter.Heal: return card.CardType == TeammateCardType.HealOnMatch || card.CardType == TeammateCardType.HealOverTime;
+                default: return true;
+            }
+        }
+
+        void ApplyCardState(FreeBattlePickerItem item, TeammateCardSO card)
+        {
+            Color self = m_forEnemy ? Red : Jade;
+            Color other = m_forEnemy ? Jade : Red;
+            string otherLabel = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
+            var usage = m_setup.GetCardUsage(card, m_forEnemy);
+
+            item.SetSelected(usage == FreeBattleSetup.Usage.CardThisSide, self);
+            item.SetDimmed(usage == FreeBattleSetup.Usage.FighterThisSide || usage == FreeBattleSetup.Usage.FighterOtherSide ? "ĐANG LÀ ĐẤU THỦ" : null);
+            switch (usage)
+            {
+                case FreeBattleSetup.Usage.CardThisSide: item.SetTag("ĐANG CHỌN", self); break;
+                case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(otherLabel, other); break;
+                default: item.SetTag(null, Slate); break;
+            }
+        }
+
+        void BuildFighters()
+        {
+            var roster = m_setup.Roster;
+            if (roster == null || m_fighterTemplate == null) return;
+
+            for (int i = 0; i < roster.Fighters.Count; i++)
+            {
+                var fighter = roster.Fighters[i];
+                if (fighter == null || fighter.Character == null) continue;
+                var item = Spawn(m_fighterTemplate);
+                item.BindFighter(fighter);
+                ApplyFighterState(item, fighter);
+                var captured = fighter;
+                item.Clicked += () => OnFighterClicked(captured);
+            }
+
+            if (m_txtSubtitle != null)
+            {
+                m_txtSubtitle.text = m_forEnemy
+                    ? "Chọn đấu thủ đối diện · Chỉ số gốc + thẻ của đối thủ"
+                    : "Chọn nhân vật cầm quân · Vũ khí & trang phục đang dùng vẫn được cộng";
+            }
+            if (m_txtFooter != null) m_txtFooter.text = string.Empty;
+        }
+
+        void ApplyFighterState(FreeBattlePickerItem item, CharacterData fighter)
+        {
+            Color self = m_forEnemy ? Red : Jade;
+            Color other = m_forEnemy ? Jade : Red;
+            var usage = m_setup.GetFighterUsage(fighter, m_forEnemy);
+
+            item.SetSelected(usage == FreeBattleSetup.Usage.FighterThisSide, self);
+            item.SetDimmed(null);
+            switch (usage)
+            {
+                case FreeBattleSetup.Usage.FighterThisSide: item.SetTag("ĐANG CHỌN", self); break;
+                case FreeBattleSetup.Usage.FighterOtherSide: item.SetTag(m_forEnemy ? "PHE TA" : "ĐỐI THỦ", other); break;
+                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(m_forEnemy ? "THẺ · ĐỐI THỦ" : "THẺ · PHE TA", self); break;
+                case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(m_forEnemy ? "THẺ · PHE TA" : "THẺ · ĐỐI THỦ", other); break;
+                default: item.SetTag(null, Slate); break;
+            }
+        }
+
+        #endregion
+
+        #region Clicks
+
+        void OnCardClicked(TeammateCardSO card)
+        {
+            PlayClick();
+            var usage = m_setup.GetCardUsage(card, m_forEnemy);
+            switch (usage)
+            {
+                case FreeBattleSetup.Usage.CardThisSide:
+                    m_setup.RemoveCard(card, m_forEnemy);
+                    Changed();
+                    return;
+
+                case FreeBattleSetup.Usage.FighterThisSide:
+                case FreeBattleSetup.Usage.FighterOtherSide:
+                    Toast("Nhân vật này đang là đấu thủ trong trận");
+                    return;
+
+                case FreeBattleSetup.Usage.CardOtherSide:
+                    if (IsFull())
+                    {
+                        Toast("Đã đủ 4 thẻ, gỡ bớt 1 thẻ trước");
+                        return;
+                    }
+                    string from = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
+                    string to = m_forEnemy ? "ĐỐI THỦ" : "PHE TA";
+                    NeonDialogPopupController.ShowConfirm(
+                        "Chuyển bên",
+                        $"Chuyển {card.DisplayName} từ {from} sang {to}?",
+                        onYes: () =>
+                        {
+                            if (m_setup.TryMoveCard(card, m_forEnemy)) Changed();
+                        },
+                        yesLabel: "CHUYỂN SANG",
+                        noLabel: "HỦY",
+                        callerCanvas: GetComponentInParent<Canvas>());
+                    return;
+
+                default:
+                    if (IsFull())
+                    {
+                        Toast("Đã đủ 4 thẻ, gỡ bớt 1 thẻ trước");
+                        return;
+                    }
+                    if (m_setup.TryAddCard(card, m_forEnemy)) Changed();
+                    return;
+            }
+        }
+
+        bool IsFull() => m_setup.GetSide(m_forEnemy).CardCount >= TeammateCardDatabaseSO.MaxSquadSlots;
+
+        void OnFighterClicked(CharacterData fighter)
+        {
+            PlayClick();
+            var usage = m_setup.GetFighterUsage(fighter, m_forEnemy);
+            switch (usage)
+            {
+                case FreeBattleSetup.Usage.FighterThisSide:
+                    Close();
+                    return;
+
+                case FreeBattleSetup.Usage.FighterOtherSide:
+                    NeonDialogPopupController.ShowConfirm(
+                        "Đổi đấu thủ",
+                        $"{fighter.Character.Name} đang là đấu thủ bên kia. Đổi chỗ hai đấu thủ?",
+                        onYes: () => PickFighter(fighter),
+                        yesLabel: "ĐỔI CHỖ",
+                        noLabel: "HỦY",
+                        callerCanvas: GetComponentInParent<Canvas>());
+                    return;
+
+                case FreeBattleSetup.Usage.CardThisSide:
+                case FreeBattleSetup.Usage.CardOtherSide:
+                    NeonDialogPopupController.ShowConfirm(
+                        "Chọn đấu thủ",
+                        $"Dùng {fighter.Character.Name} làm đấu thủ? Thẻ đồng đội của nhân vật này sẽ tự gỡ khỏi khay.",
+                        onYes: () => PickFighter(fighter),
+                        yesLabel: "ĐỒNG Ý",
+                        noLabel: "HỦY",
+                        callerCanvas: GetComponentInParent<Canvas>());
+                    return;
+
+                default:
+                    PickFighter(fighter);
+                    return;
+            }
+        }
+
+        void PickFighter(CharacterData fighter)
+        {
+            m_setup.SetFighter(fighter, m_forEnemy);
+            m_onChanged?.Invoke();
+            Close();
+        }
+
+        void Changed()
+        {
+            m_onChanged?.Invoke();
+            Rebuild();
+        }
+
+        void Toast(string message)
+        {
+            if (m_txtFooter != null) m_txtFooter.text = $"<color=#FFD147>{message}</color>";
+            m_owner?.Toast(message);
+        }
+
+        #endregion
+
+        public void OnKeyBack() => Close();
+
+        void Close()
+        {
+            if (m_closing) return;
+            m_closing = true;
+            Core.Close(this);
+        }
+
+        static void PlayClick()
+        {
+            if (SOManager.instance != null) SOManager.instance.PlayAudio("Click2");
+        }
+
+#if UNITY_EDITOR
+        public void SetReferences(
+            Image headerImage, TextMeshProUGUI title, TextMeshProUGUI subtitle, Button close,
+            GameObject filterRoot, Button[] filterButtons,
+            ScrollRect scroll, RectTransform gridContent, GridLayoutGroup grid,
+            FreeBattlePickerItem cardTemplate, FreeBattlePickerItem fighterTemplate,
+            TextMeshProUGUI footer)
+        {
+            m_headerImage = headerImage;
+            m_txtTitle = title;
+            m_txtSubtitle = subtitle;
+            m_btnClose = close;
+            m_filterRoot = filterRoot;
+            m_filterButtons = filterButtons;
+            m_scroll = scroll;
+            m_gridContent = gridContent;
+            m_grid = grid;
+            m_cardTemplate = cardTemplate;
+            m_fighterTemplate = fighterTemplate;
+            m_txtFooter = footer;
+        }
+#endif
+    }
+}

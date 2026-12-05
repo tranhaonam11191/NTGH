@@ -39,12 +39,18 @@ public class HomeController : MonoBehaviour
     [SerializeField] private RectTransform m_playButton;
     [Tooltip("Dải tên màn ngay trên nút CHƠI (MÀN 5 · TÊN MÀN). Có thể để trống.")]
     [SerializeField] private TextMeshProUGUI m_stageRibbonText;
+    [Tooltip("Nút TỰ DO (đấu tự do) dưới nút CỐT TRUYỆN. Để trống sẽ tự tìm GameObject tên BtnFreePlay.")]
+    [SerializeField] private GameObject m_freePlayButton;
+    private const string FreePlayButtonName = "BtnFreePlay";
     private const string HouseButtonName = "BtnHouse";
     private const string OutfitButtonName = "BtnOutfit";
     private const string WeaponButtonName = "BtnWeapon";
     private const string PlayButtonName = "BtnPlay";
     private Vector2 m_playButtonOrigin;
+    private Vector2 m_stageRibbonOrigin;
     private bool m_hasPlayButtonOrigin;
+    // Distance from the CỐT TRUYỆN row down to the TỰ DO row in Home.unity (300 -> 190).
+    private const float FreePlayRowDrop = 110f;
 
     public HomeHouseTheme HouseTheme => m_houseTheme;
     public OutfitProgression Outfits => m_outfitView != null ? m_outfitView.Progression : null;
@@ -64,10 +70,12 @@ public class HomeController : MonoBehaviour
         SetData();
         RefreshTeammateFeatureVisibility();
         RefreshHomeFeatureVisibility();
+        RefreshFreePlayVisibility();
 
         User.EnsureLoaded();
         if (User.data != null &&
-            (User.data.HasPendingTeammateOnboarding() || User.data.HasPendingHomeFeatureOnboarding()))
+            (User.data.HasPendingTeammateOnboarding() || User.data.HasPendingHomeFeatureOnboarding() ||
+             NTGH.FreeBattle.FreeBattleGate.IsTutorialPending))
         {
             StartCoroutine(RunHomeOnboarding());
         }
@@ -357,15 +365,20 @@ public class HomeController : MonoBehaviour
         }
         if (m_playButton == null) return;
 
+        RectTransform ribbon = m_stageRibbonText != null ? m_stageRibbonText.transform.parent as RectTransform : null;
         if (!m_hasPlayButtonOrigin)
         {
             m_playButtonOrigin = m_playButton.anchoredPosition;
+            if (ribbon != null) m_stageRibbonOrigin = ribbon.anchoredPosition;
             m_hasPlayButtonOrigin = true;
         }
 
         // BtnPlay is anchored at bottom-center, so x = 0 centers it. NHÀ CỬA sits on the left
         // without pushing CHƠI off center, so houseVisible no longer moves it.
-        m_playButton.anchoredPosition = new Vector2(0f, m_playButtonOrigin.y);
+        // CỐT TRUYỆN sits above TỰ DO; while TỰ DO is locked it drops into TỰ DO's row (with its stage ribbon).
+        float drop = NTGH.FreeBattle.FreeBattleGate.IsUnlocked ? 0f : FreePlayRowDrop;
+        m_playButton.anchoredPosition = new Vector2(0f, m_playButtonOrigin.y - drop);
+        if (ribbon != null) ribbon.anchoredPosition = m_stageRibbonOrigin - new Vector2(0f, drop);
     }
 
     private GameObject ResolveHomeFeatureButton(HomeFeatureGate.Feature feature)
@@ -409,6 +422,63 @@ public class HomeController : MonoBehaviour
                 yield return RunHomeFeatureTutorial(feature);
             }
         }
+
+        // The whole chain is done: TỰ DO appears and gets its own spotlight once.
+        RefreshFreePlayVisibility();
+        if (NTGH.FreeBattle.FreeBattleGate.IsTutorialPending)
+        {
+            yield return RunFreePlayTutorial();
+        }
+    }
+
+    private IEnumerator RunFreePlayTutorial()
+    {
+        var button = ResolveFreePlayButton();
+        if (button == null || !button.activeInHierarchy) yield break;
+
+        bool clicked = false;
+        HomeSquadTutorialOverlay.Show(
+            button.transform as RectTransform,
+            "Đã mở khóa Đấu tự do!\nChạm <color=#FFD147>TỰ DO</color> để tự chọn đấu thủ và thẻ cho cả hai bên.",
+            () =>
+            {
+                clicked = true;
+                User.EnsureLoaded();
+                if (User.data != null)
+                {
+                    User.data.free_battle_tutorial_done = true;
+                    User.Save();
+                }
+                OnClickFreePlay();
+            });
+
+        while (!clicked) yield return null;
+        yield return WaitForHomeIdle();
+    }
+
+    private GameObject ResolveFreePlayButton()
+    {
+        if (m_freePlayButton == null) m_freePlayButton = FindChildRecursive(transform, FreePlayButtonName);
+        return m_freePlayButton;
+    }
+
+    /// <summary>TỰ DO stays hidden until the Home tutorial chain is done (docs/FTUE/FTUE.md).</summary>
+    private void RefreshFreePlayVisibility()
+    {
+        var button = ResolveFreePlayButton();
+        if (button != null) button.SetActive(NTGH.FreeBattle.FreeBattleGate.IsUnlocked);
+        RefreshPlayButtonLayout(HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.House));
+    }
+
+    /// <summary>TỰ DO: opens the free battle setup screen.</summary>
+    public void OnClickFreePlay()
+    {
+        if (!NTGH.FreeBattle.FreeBattleGate.IsUnlocked) return;
+
+        if (SOManager.instance != null)
+            SOManager.instance.PlayAudio("Click2");
+
+        NTGH.FreeBattle.FreeBattleSetupController.Open(GetComponentInChildren<Canvas>(), onClosed: SetData);
     }
 
     private IEnumerator RunHomeFeatureTutorial(HomeFeatureGate.Feature feature)

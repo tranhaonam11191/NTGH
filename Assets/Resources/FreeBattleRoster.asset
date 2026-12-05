@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e9b986170646442a2bf2318f166b6c, type: 3}
+  m_Name: FreeBattleRoster
+  m_EditorClassIdentifier: Assembly-CSharp::NTGH.FreeBattle.FreeBattleRosterSO
+  m_fighters:
+  - {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
+  - {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
+  - {fileID: 11400000, guid: d2d8c4afa8b5a5c4bbbb96b891e7f700, type: 2}
+  - {fileID: 11400000, guid: c4798a07b0d74bc096aa167b4b7fe3bc, type: 2}
+  - {fileID: 11400000, guid: 932450b96a1a4060bd098bef4a7e7f5b, type: 2}
+  - {fileID: 11400000, guid: a63f1f66235d4a688592dbee9411af23, type: 2}
+  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
+  - {fileID: 11400000, guid: e1772aea82bc463f84318a522fa312cc, type: 2}
+  - {fileID: 11400000, guid: 4724a2937e7ec6d4aae946f30fe8d7b6, type: 2}
+  - {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
+  - {fileID: 11400000, guid: bbbacba66f54cbe4890956b4bebc73e9, type: 2}
+  - {fileID: 11400000, guid: 57297d653d6d6aa42a4742c27f0a50c5, type: 2}
+  - {fileID: 11400000, guid: e09c54b907904368af7c2a500bc3a1f0, type: 2}
+  - {fileID: 11400000, guid: ed1f5c959ddd40046ab7254e3506ce34, type: 2}
+  m_defaultPlayerFighter: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}

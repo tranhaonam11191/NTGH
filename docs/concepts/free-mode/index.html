@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NTGH — Prototype Chế Độ TỰ DO (Free Battle) & Xếp Đội Hình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  @font-face {
+    font-family: 'NotoSansProject';
+    src: url('../../../Assets/Project/Font/NotoSans/NotoSans-Bold.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+  }
+
+  :root {
+    --lacquer-deep: #0B0F14;
+    --lacquer-bg: #141A21;
+    --lacquer-mid: #1C242E;
+    --lacquer-light: #273240;
+
+    --bronze-hi: #F7E4A6;
+    --bronze-main: #D6A856;
+    --bronze-mid: #A87C32;
+    --bronze-dark: #5C3F14;
+
+    --crimson-hi: #FF555C;
+    --crimson-main: #B81D24;
+    --crimson-deep: #6E0D12;
+
+    --jade-hi: #80FFE0;
+    --jade-main: #2EE6B8;
+    --jade-mid: #149E7B;
+    --jade-deep: #0A4D3D;
+
+    --amber-hi: #FFE082;
+    --amber-main: #F5A623;
+    --amber-deep: #6B3C04;
+
+    --violet-hi: #E3C7FF;
+    --violet-main: #8A42F5;
+    --violet-deep: #321070;
+
+    --el-atk: #EB423D;
+    --el-atk-dark: #4A0D10;
+    --el-atk-glow: rgba(235, 66, 61, 0.55);
+
+    --el-def: #33B8F5;
+    --el-def-dark: #0A2842;
+    --el-def-glow: rgba(51, 184, 245, 0.55);
+
+    --el-heal: #2EE68A;
+    --el-heal-dark: #0A3822;
+    --el-heal-glow: rgba(46, 230, 138, 0.55);
+
+    --text-ivory: #FAF4E6;
+    --text-soft: #C7D0DB;
+    --text-muted: #8492A6;
+
+    --font-ui: 'Noto Sans', 'NotoSansProject', sans-serif;
+    --scale: 0.52;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: radial-gradient(circle at 50% 0%, #1C2530 0%, #0A0D12 75%);
+    color: var(--text-ivory);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ===== STUDIO SHELL ===== */
+  .studio-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 18px 34px;
+    gap: 12px;
+  }
+  .studio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    max-width: 1180px;
+    padding: 9px 14px;
+    background: rgba(20, 26, 33, 0.94);
+    border: 1.5px solid rgba(214, 168, 86, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+  .studio-brand {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--bronze-hi);
+    padding-right: 10px;
+    border-right: 1px solid rgba(214, 168, 86, 0.35);
+    margin-right: 2px;
+  }
+  .studio-btn {
+    background: #1B242E;
+    color: #DCE4EE;
+    border: 1px solid rgba(214, 168, 86, 0.35);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .studio-btn:hover { border-color: var(--jade-main); color: #fff; }
+  .studio-btn.active {
+    background: linear-gradient(180deg, #B81D24, #7A1016);
+    border-color: var(--bronze-hi);
+    color: #FFF7E0;
+    box-shadow: 0 0 12px rgba(184, 29, 36, 0.45);
+  }
+  .studio-hint {
+    font-size: 12px;
+    color: #9AA7B8;
+    text-align: center;
+    max-width: 820px;
+    line-height: 1.45;
+  }
+
+  .viewport-frame {
+    position: relative;
+    width: calc(720px * var(--scale));
+    height: calc(1600px * var(--scale));
+    border-radius: 26px;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.85), 0 0 0 3px rgba(214, 168, 86, 0.48);
+    overflow: hidden;
+    background: #000;
+  }
+  .phone-stage {
+    position: relative;
+    width: 720px;
+    height: 1600px;
+    transform-origin: top left;
+    transform: scale(var(--scale));
+    overflow: hidden;
+    background: #0B0F14;
+  }
+
+  /* ===== SHARED HUD PILLS & BUTTONS ===== */
+  .top-hud {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    z-index: 15;
+  }
+  .hud-pill {
+    flex: 1;
+    height: 76px;
+    border-radius: 38px;
+    padding: 3px;
+    background: linear-gradient(165deg, var(--bronze-hi) 0%, var(--bronze-main) 34%, #7A541C 68%, #DFB565 100%);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 250, 224, 0.7);
+    display: flex;
+    cursor: pointer;
+  }
+  .hud-pill.compact { height: 58px; border-radius: 29px; }
+  .hud-pill-inner {
+    flex: 1;
+    border-radius: 35px;
+    background: linear-gradient(180deg, #1E2732 0%, #11171E 56%, #0B0F14 100%);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(214, 168, 86, 0.25);
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 12px;
+    gap: 8px;
+  }
+  .hud-pill.compact .hud-pill-inner { border-radius: 26px; padding: 0 7px 0 11px; }
+  .hud-val-col { flex: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+  .hud-val-main { font-size: 28px; font-weight: 900; color: #FFFDF7; text-shadow: 0 2px 4px #000; }
+  .hud-pill.compact .hud-val-main { font-size: 23px; }
+  .hud-pill.cash .hud-val-main { color: #FFE7A0; }
+  .hud-val-sub { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--jade-main); }
+  .hud-plus-btn {
+    width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid var(--bronze-hi);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.65), inset 0 2px 2px rgba(255,255,255,0.45);
+  }
+  .hud-pill.compact .hud-plus-btn { width: 40px; height: 40px; border-width: 2px; }
+  .hud-plus-btn.jade { background: linear-gradient(180deg, #3EF4C6 0%, #159A77 55%, #0D614B 100%); }
+  .hud-plus-btn.amber { background: linear-gradient(180deg, #FFD366 0%, #E08D12 58%, #9B5704 100%); }
+
+  .btn-3d {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 88px;
+    padding: 0 20px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    color: #FFFDF7;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    transition: transform 0.08s ease, filter 0.12s ease;
+  }
+  .btn-3d:active { transform: translateY(4px); }
+  .btn-3d.compact { min-height: 52px; height: 52px; font-size: 17px; padding: 0 14px; border-radius: 11px; gap: 7px; }
+  .btn-cta-red {
+    background: linear-gradient(180deg, #E6323B 0%, #B81D24 48%, #820E15 100%);
+    border: 2.5px solid var(--bronze-hi);
+    box-shadow: 0 7px 0 #4D080D, 0 12px 24px rgba(0,0,0,0.75), 0 0 22px rgba(212,34,44,0.45), inset 0 2px 2px rgba(255,224,210,0.58);
+  }
+  .btn-confirm-jade {
+    background: linear-gradient(180deg, #35E6B8 0%, #15A37E 50%, #0D6B53 100%);
+    border: 2.5px solid #B6FFE9;
+    box-shadow: 0 6px 0 #074032, 0 10px 20px rgba(0,0,0,0.65), 0 0 18px rgba(46,230,184,0.35), inset 0 2px 2px rgba(235,255,248,0.55);
+  }
+  .btn-buy-amber {
+    background: linear-gradient(180deg, #FFC94A 0%, #E59210 52%, #A65E04 100%);
+    border: 2.5px solid #FFF0BC;
+    box-shadow: 0 6px 0 #5E3402, 0 10px 20px rgba(0,0,0,0.65), inset 0 2px 2px rgba(255,249,224,0.65);
+  }
+  .btn-ad-violet {
+    background: linear-gradient(180deg, #A262FF 0%, #7430DE 52%, #48179B 100%);
+    border: 2.5px solid var(--violet-hi);
+    box-shadow: 0 6px 0 #280B5E, 0 10px 20px rgba(0,0,0,0.65), 0 0 18px rgba(138,66,245,0.42), inset 0 2px 2px rgba(240,224,255,0.6);
+  }
+  .btn-neutral-slate {
+    background: linear-gradient(180deg, #3A4654 0%, #242D37 52%, #171E26 100%);
+    border: 2px solid #8D7444;
+    color: #C7D0DB;
+    box-shadow: 0 6px 0 #0C1015, 0 8px 16px rgba(0,0,0,0.55), inset 0 2px 1px rgba(255,255,255,0.14);
+  }
+  .btn-disabled {
+    filter: grayscale(0.55) brightness(0.75);
+    opacity: 0.78;
+    cursor: not-allowed;
+  }
+
+  /* ===== HOME SCREEN ===== */
+  .screen-layer { position: absolute; inset: 0; }
+  .house-street-root {
+    position: absolute; width: 900.48px; height: 1600px; left: calc(50% - 450.24px); top: 0;
+  }
+  .house-street-root img { position: absolute; display: block; pointer-events: none; }
+  .layer-street { inset: 0; width: 100%; height: 100%; object-fit: fill; }
+  .layer-wall { left: 0%; width: 85.6536%; top: 0%; height: 75.4785%; }
+  .layer-door { left: 9.3518%; width: 40.2763%; top: 28.7679%; height: 41.0287%; }
+  .layer-awning { left: 0%; width: 55.4729%; top: 13.2177%; height: 19.0789%; }
+  .home-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,14,20,0.72) 0%, rgba(10,14,20,0.12) 15%, rgba(10,14,20,0) 38%, rgba(10,14,20,0.18) 70%, rgba(9,13,18,0.92) 92%, rgba(7,10,14,0.98) 100%);
+  }
+  .daubu-wrap {
+    position: absolute; left: 50%; bottom: 274px; transform: translateX(-48%);
+    width: 310px; height: 760px; pointer-events: none; z-index: 4; transition: bottom 0.2s ease;
+  }
+  .daubu-wrap.single-mode { bottom: 248px; }
+  .daubu-shadow { position: absolute; left: 50%; bottom: -36px; transform: translateX(-52%); width: 340px; opacity: 0.85; }
+  .daubu-sprite { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 735px; width: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.58)); }
+
+  .side-rail { position: absolute; top: 142px; display: flex; flex-direction: column; gap: 18px; z-index: 15; }
+  .side-rail.left { left: 18px; }
+  .side-rail.right { right: 18px; }
+  .feature-btn { position: relative; width: 124px; height: 124px; cursor: pointer; }
+  .feature-frame {
+    width: 100%; height: 100%; border-radius: 24px; padding: 4px;
+    background: linear-gradient(155deg, var(--bronze-hi) 0%, var(--bronze-main) 32%, #6C4B1B 66%, #E8C57B 100%);
+    box-shadow: 0 12px 22px rgba(0,0,0,0.78), 0 0 0 1.5px rgba(0,0,0,0.88);
+  }
+  .feature-core {
+    position: relative; width: 100%; height: 100%; border-radius: 20px;
+    background: radial-gradient(circle at 50% 28%, rgba(255,255,255,0.09) 0%, rgba(20,26,33,0.96) 62%, #0B0F14 100%);
+    box-shadow: inset 0 3px 7px rgba(0,0,0,0.88);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-core::before {
+    content: ""; position: absolute; inset: 5px; border-radius: 15px; border: 1.2px solid rgba(214,168,86,0.28);
+  }
+  .notif-dot {
+    position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FF787E 0%, #E01D28 55%, #8A0810 100%);
+    border: 2.8px solid #FFECC2; box-shadow: 0 0 14px rgba(255,50,60,0.95); z-index: 6;
+  }
+
+  .bottom-dock {
+    position: absolute; left: 0; right: 0; bottom: 32px; height: 248px; z-index: 15; pointer-events: none;
+  }
+  .bottom-dock > * { pointer-events: auto; }
+  .btn-home-house-square {
+    position: absolute; left: 20px; bottom: 4px; width: 120px; height: 120px; cursor: pointer;
+  }
+  .play-anchor-center {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .story-btn-group { display: flex; flex-direction: column; align-items: center; }
+  .stage-ribbon {
+    position: relative; margin-bottom: -12px; z-index: 5; padding: 6px 20px 7px; border-radius: 10px;
+    background: linear-gradient(180deg, #1E2732 0%, #0B0F15 100%);
+    border: 1.8px solid var(--bronze-main);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.82), 0 0 14px rgba(46,230,184,0.24);
+    white-space: nowrap; font-size: 14.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--bronze-hi);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stage-ribbon .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--jade-main); box-shadow: 0 0 8px var(--jade-main); }
+
+  .btn-home-story {
+    position: relative; width: 392px; height: 104px; border-radius: 18px; padding: 4px; border: none;
+    background: linear-gradient(160deg, #FFF0B8 0%, #D6A856 26%, #754E17 54%, #E6BD6E 80%, #5B3B0E 100%);
+    box-shadow: 0 8px 0 #3C060A, 0 16px 30px rgba(0,0,0,0.85), 0 0 26px rgba(208,30,40,0.48);
+    cursor: pointer; transition: transform 0.08s ease;
+  }
+  .btn-home-story.tall { height: 112px; }
+  .btn-home-story:active { transform: translateY(4px); }
+  .btn-home-story-core {
+    position: relative; width: 100%; height: 100%; border-radius: 14px;
+    background: linear-gradient(180deg, #F03D46 0%, #C41F27 38%, #8F1017 78%, #63080D 100%);
+    box-shadow: inset 0 2px 1px rgba(255,232,212,0.65), inset 0 -5px 10px rgba(45,2,6,0.78);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .btn-home-story-core::before {
+    content: ""; position: absolute; left: 10px; right: 10px; top: 4px; height: 38%;
+    border-radius: 10px 10px 42% 42%;
+    background: linear-gradient(180deg, rgba(255,236,214,0.34) 0%, rgba(255,210,190,0.05) 100%);
+  }
+  .btn-home-story-text {
+    position: relative; z-index: 3; font-weight: 900; font-size: 35px; letter-spacing: 0.09em; color: #FFF9EB;
+    text-shadow: 0 3px 0 #59070C, 0 5px 12px rgba(0,0,0,0.78); margin-top: 4px;
+  }
+
+  .btn-home-free {
+    position: relative; width: 392px; height: 88px; border-radius: 16px; padding: 3.5px; border: none;
+    background: linear-gradient(160deg, #FFF0B8 0%, #D6A856 30%, #754E17 58%, #E6BD6E 86%, #5B3B0E 100%);
+    box-shadow: 0 7px 0 #074032, 0 14px 26px rgba(0,0,0,0.82), 0 0 22px rgba(46,230,184,0.38);
+    cursor: pointer; transition: transform 0.08s ease;
+  }
+  .btn-home-free:active { transform: translateY(4px); }
+  .btn-home-free-core {
+    position: relative; width: 100%; height: 100%; border-radius: 12.5px;
+    background: linear-gradient(180deg, #35E6B8 0%, #15A37E 48%, #0D6B53 100%);
+    box-shadow: inset 0 2px 1px rgba(235,255,248,0.62), inset 0 -4px 8px rgba(4,48,37,0.72);
+    display: flex; align-items: center; justify-content: center; gap: 12px; overflow: hidden;
+  }
+  .btn-home-free-core::before {
+    content: ""; position: absolute; left: 10px; right: 10px; top: 3px; height: 38%;
+    border-radius: 8px 8px 42% 42%;
+    background: linear-gradient(180deg, rgba(235,255,248,0.34) 0%, rgba(235,255,248,0.04) 100%);
+  }
+  .btn-home-free-text {
+    position: relative; z-index: 3; font-weight: 900; font-size: 29px; letter-spacing: 0.1em; color: #FFFDF7;
+    text-shadow: 0 2.5px 0 #063D2F, 0 4px 10px rgba(0,0,0,0.78);
+  }
+  .play-mini-corner { position: absolute; width: 22px; height: 22px; z-index: 4; pointer-events: none; }
+  .play-mini-corner.tl { top: -2px; left: -2px; }
+  .play-mini-corner.tr { top: -2px; right: -2px; transform: scaleX(-1); }
+  .play-mini-corner.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .play-mini-corner.br { bottom: -2px; right: -2px; transform: scale(-1,-1); }
+
+  /* Unlock Tutorial Spotlight */
+  .tutorial-spotlight {
+    position: absolute; inset: 0; z-index: 25; cursor: pointer;
+    background: radial-gradient(ellipse 250px 76px at 360px 1524px, transparent 62%, rgba(4, 7, 11, 0.84) 74%);
+  }
+  .tutorial-bubble {
+    position: absolute; left: 50%; bottom: 146px; transform: translateX(-50%);
+    width: 560px; padding: 16px 22px; border-radius: 16px;
+    background: linear-gradient(180deg, #1B2531 0%, #0E141B 100%);
+    border: 2.5px solid var(--jade-main);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.85), 0 0 24px rgba(46,230,184,0.45);
+    text-align: center;
+  }
+  .tutorial-bubble-title { font-size: 20px; font-weight: 900; color: var(--jade-main); margin-bottom: 6px; letter-spacing: 0.06em; }
+  .tutorial-bubble-body { font-size: 16px; color: var(--text-ivory); line-height: 1.4; }
+
+  /* ===== FREE BATTLE SETUP SCREEN (FULLSCREEN 720x1600, ZERO SCROLL) ===== */
+  .free-setup-screen {
+    position: absolute; inset: 0; z-index: 20;
+    background: #0B0F14;
+    overflow: hidden;
+  }
+  .free-bg-img {
+    position: absolute; inset: 0;
+    background-image: url('../../../Assets/Project/Scenes/Sprites/Bgr/Bgr_HongKong_Night_90s.jpg');
+    background-size: cover; background-position: center;
+    filter: blur(4px) brightness(0.28) saturate(1.1);
+    transform: scale(1.06);
+  }
+  .free-bg-split {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 24%, rgba(210, 32, 42, 0.24) 0%, transparent 56%),
+      radial-gradient(ellipse at 50% 74%, rgba(46, 230, 184, 0.20) 0%, transparent 56%),
+      linear-gradient(180deg, rgba(10,14,20,0.75) 0%, rgba(10,14,20,0.45) 50%, rgba(8,12,17,0.92) 100%);
+  }
+
+  .free-content {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    padding: 20px 20px 30px;
+    display: flex; flex-direction: column;
+  }
+
+  /* Top Bar (2 compact rows) */
+  .free-top-row1 {
+    display: flex; align-items: center; justify-content: center; position: relative; height: 74px; margin-bottom: 10px;
+  }
+  .btn-back-bronze {
+    position: absolute; left: 0; top: 1px; width: 72px; height: 72px; border-radius: 16px; padding: 3.5px;
+    background: linear-gradient(155deg, var(--bronze-hi) 0%, var(--bronze-main) 40%, #6C4B1B 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.75); cursor: pointer;
+  }
+  .btn-back-bronze-inner {
+    width: 100%; height: 100%; border-radius: 13px;
+    background: linear-gradient(180deg, #1E2732 0%, #0E1319 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lightbox-inline {
+    min-width: 356px; height: 72px; border-radius: 14px; padding: 3px;
+    background: linear-gradient(180deg, var(--bronze-hi) 0%, var(--bronze-main) 45%, #6A4918 100%);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8), 0 0 22px rgba(46,230,184,0.34);
+  }
+  .lightbox-inline-core {
+    height: 100%; border-radius: 11px;
+    background: linear-gradient(180deg, #101A24 0%, #090E14 100%);
+    border: 2px solid var(--jade-main);
+    box-shadow: inset 0 0 16px rgba(46,230,184,0.32);
+    display: flex; align-items: center; justify-content: center; padding: 0 36px;
+  }
+  .lightbox-inline-text {
+    font-weight: 900; font-size: 30px; letter-spacing: 0.1em; color: #FFF9EB;
+    text-shadow: 0 0 12px rgba(46,230,184,0.68), 0 2px 4px #000;
+  }
+  .free-top-row2 { display: flex; gap: 14px; height: 58px; margin-bottom: 14px; }
+
+  /* Side Panels (Enemy & Player) */
+  .side-panel {
+    position: relative; width: 100%; border-radius: 18px; padding: 3px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.75);
+  }
+  .side-panel.enemy {
+    height: 556px;
+    background: linear-gradient(160deg, var(--bronze-hi) 0%, #EB423D 40%, #6E1016 74%, var(--bronze-main) 100%);
+  }
+  .side-panel.player {
+    height: 584px;
+    background: linear-gradient(160deg, var(--bronze-hi) 0%, #2EE6B8 40%, #0A4D3D 74%, var(--bronze-main) 100%);
+  }
+  .side-panel-inner {
+    position: relative; width: 100%; height: 100%; border-radius: 15px;
+    background: linear-gradient(180deg, #19212B 0%, #121820 55%, #0D1218 100%);
+    padding: 12px 14px 14px;
+    display: flex; flex-direction: column;
+  }
+  .side-panel.enemy .side-panel-inner { box-shadow: inset 0 0 26px rgba(235, 66, 61, 0.14); }
+  .side-panel.player .side-panel-inner { box-shadow: inset 0 0 26px rgba(46, 230, 184, 0.14); }
+
+  .side-head {
+    display: flex; align-items: center; justify-content: space-between; height: 42px; margin-bottom: 10px;
+  }
+  .side-label {
+    display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 20px; letter-spacing: 0.08em;
+  }
+  .side-panel.enemy .side-label { color: #FF7B76; }
+  .side-panel.player .side-label { color: var(--jade-main); }
+  .side-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .side-panel.enemy .side-dot { background: #FF4D4D; box-shadow: 0 0 10px #FF4D4D; }
+  .side-panel.player .side-dot { background: var(--jade-main); box-shadow: 0 0 10px var(--jade-main); }
+
+  .side-actions { display: flex; gap: 8px; }
+  .mini-act-btn {
+    height: 40px; padding: 0 13px; border-radius: 9px;
+    border: 1.5px solid rgba(214, 168, 86, 0.55);
+    background: linear-gradient(180deg, #283340 0%, #161D26 100%);
+    color: var(--bronze-hi); font-family: var(--font-ui); font-weight: 800; font-size: 13.5px; letter-spacing: 0.05em;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+  }
+  .mini-act-btn.jade { border-color: rgba(46,230,184,0.65); color: #A6FFE8; background: linear-gradient(180deg, #163C34 0%, #0D231F 100%); }
+  .mini-act-btn.crimson { border-color: rgba(235,66,61,0.65); color: #FFD0CE; background: linear-gradient(180deg, #42181B 0%, #260E10 100%); }
+  .mini-act-btn:active { transform: scale(0.96); }
+
+  /* Fighter Row */
+  .fighter-row {
+    display: flex; gap: 14px; align-items: stretch; margin-bottom: 12px;
+  }
+  .side-panel.enemy .fighter-row { height: 170px; }
+  .side-panel.player .fighter-row { height: 196px; }
+
+  .fighter-slot {
+    position: relative; width: 152px; border-radius: 14px; padding: 3.5px; cursor: pointer; flex-shrink: 0;
+    background: linear-gradient(155deg, var(--bronze-hi) 0%, var(--bronze-main) 45%, #6A4918 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.7);
+  }
+  .fighter-slot.empty {
+    background: transparent;
+    border: 2.5px dashed rgba(235, 100, 95, 0.65);
+    padding: 0;
+    box-shadow: inset 0 0 22px rgba(235, 66, 61, 0.14);
+  }
+  .fighter-slot-inner {
+    position: relative; width: 100%; height: 100%; border-radius: 11px; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #273240 0%, #0D1218 85%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .fighter-slot-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .fighter-change-tag {
+    position: absolute; bottom: 6px; right: 6px; padding: 3px 9px; border-radius: 6px;
+    background: rgba(10, 14, 20, 0.88); border: 1.2px solid var(--bronze-hi);
+    color: var(--bronze-hi); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .fighter-role-tag {
+    position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 5px;
+    background: rgba(10, 14, 20, 0.85); border: 1px solid rgba(255,255,255,0.28);
+    color: #FFFDF7; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+  }
+
+  .fighter-info-col {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  }
+  .fighter-name-line { display: flex; align-items: center; gap: 8px; }
+  .fighter-name-big {
+    font-size: 24px; font-weight: 900; color: #FFF9EB; letter-spacing: 0.04em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fighter-name-big.muted { color: var(--text-muted); font-size: 20px; }
+  .faction-pill {
+    padding: 3px 9px; border-radius: 6px; background: rgba(214,168,86,0.16);
+    border: 1px solid rgba(214,168,86,0.5); color: var(--bronze-hi);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .fighter-sub-line { font-size: 13.5px; color: var(--text-soft); margin-top: 2px; }
+
+  .equip-chip-row { display: flex; gap: 8px; margin-top: 4px; }
+  .equip-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+    background: rgba(11, 15, 20, 0.82); border: 1.2px solid rgba(214, 168, 86, 0.42);
+    font-size: 12px; font-weight: 800; color: #F5E6BE;
+  }
+
+  .stats-grid-4 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px;
+  }
+  .stat-box {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 10px; border-radius: 8px;
+    background: rgba(9, 13, 18, 0.82); border: 1.2px solid rgba(255,255,255,0.12);
+    font-size: 13px; font-weight: 800;
+  }
+  .stat-box .lbl { color: var(--text-muted); font-size: 11.5px; letter-spacing: 0.05em; }
+  .stat-box.hp { border-color: rgba(255, 100, 120, 0.4); }
+  .stat-box.hp .val { color: #FF8CA0; }
+  .stat-box.atk { border-color: rgba(235, 66, 61, 0.45); }
+  .stat-box.atk .val { color: #FF9478; }
+  .stat-box.def { border-color: rgba(51, 184, 245, 0.42); }
+  .stat-box.def .val { color: #7FD8FF; }
+  .stat-box.heal { border-color: rgba(46, 230, 138, 0.42); }
+  .stat-box.heal .val { color: #85FFC1; }
+
+  /* 4-Card Tray inside Setup */
+  .free-tray-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; align-items: center;
+  }
+  .free-empty-card {
+    width: 100%; height: 214px; border-radius: 13px;
+    border: 2.2px dashed rgba(214, 168, 86, 0.48);
+    background: radial-gradient(circle at 50% 45%, rgba(214,168,86,0.08) 0%, rgba(10,14,20,0.88) 80%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    color: var(--bronze-main); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; cursor: pointer;
+  }
+  .side-panel.enemy .free-empty-card { border-color: rgba(235, 86, 80, 0.5); }
+  .side-panel.player .free-empty-card { border-color: rgba(46, 230, 184, 0.5); }
+  .empty-plus-ring {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 2px solid rgba(214,168,86,0.65); background: rgba(214,168,86,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* VS Divider */
+  .vs-divider {
+    position: relative; height: 68px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .vs-line {
+    position: absolute; left: 10px; right: 10px; height: 3px;
+    background: linear-gradient(90deg, rgba(235,66,61,0.1) 0%, rgba(235,66,61,0.85) 35%, #F7E4A6 50%, rgba(46,230,184,0.85) 65%, rgba(46,230,184,0.1) 100%);
+    box-shadow: 0 0 12px rgba(214,168,86,0.5);
+  }
+  .vs-emblem {
+    position: relative; z-index: 3; width: 112px; height: 70px;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.88));
+  }
+
+  /* Bottom CTA */
+  .free-bottom-cta {
+    margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .free-hint-line { font-size: 14.5px; font-weight: 700; color: var(--text-soft); letter-spacing: 0.02em; }
+  .free-hint-line.warn { color: var(--amber-hi); }
+  .btn-enter-battle {
+    width: 560px; height: 100px; font-size: 32px; letter-spacing: 0.1em;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+  }
+  .heart-cost-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(10, 14, 20, 0.72); border: 1.8px solid var(--bronze-hi);
+    font-size: 20px; font-weight: 900; color: #FFF9EB;
+  }
+
+  /* ===== TEAMMATE CARDS (REUSED EXACTLY FROM ui-redesign) ===== */
+  .tcard {
+    --el: var(--el-atk); --el-dark: var(--el-atk-dark); --el-glow: var(--el-atk-glow);
+    --plate-g: linear-gradient(180deg, #A31A22 0%, #630C12 58%, #310508 100%);
+    position: relative; border-radius: 14px; padding: 4.5px;
+    background: linear-gradient(142deg, #FFF5C8 0%, #DFB35B 18%, #734D16 38%, #F4D88A 56%, #8C601D 76%, #FFEBA8 100%);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.75), 0 0 0 1.5px #1E1305;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .tcard.el-def { --el: var(--el-def); --el-dark: var(--el-def-dark); --el-glow: var(--el-def-glow); --plate-g: linear-gradient(180deg, #166CA8 0%, #0C3F6B 58%, #061F38 100%); }
+  .tcard.el-heal { --el: var(--el-heal); --el-dark: var(--el-heal-dark); --el-glow: var(--el-heal-glow); --plate-g: linear-gradient(180deg, #168A52 0%, #0B5231 58%, #052918 100%); }
+  .tcard.size-md { width: 100%; height: 214px; }
+  .tcard.size-sm { width: 184px; height: 268px; border-radius: 16px; padding: 5px; }
+  .tcard.state-same-player { box-shadow: 0 10px 22px rgba(0,0,0,0.82), 0 0 0 2.5px #FFF2BA, 0 0 22px rgba(46,230,184,0.82); }
+  .tcard.state-same-enemy { box-shadow: 0 10px 22px rgba(0,0,0,0.82), 0 0 0 2.5px #FFF2BA, 0 0 22px rgba(235,66,61,0.85); }
+  .tcard.state-other-enemy { box-shadow: 0 8px 18px rgba(0,0,0,0.75), 0 0 0 2px #EB423D; }
+  .tcard.state-other-player { box-shadow: 0 8px 18px rgba(0,0,0,0.75), 0 0 0 2px #2EE6B8; }
+  .tcard.state-fighter-lock { filter: saturate(0.35) brightness(0.62); }
+
+  .tcard-body {
+    position: relative; width: 100%; height: 100%; border-radius: 10px;
+    border: 2px solid #241606; background: linear-gradient(180deg, var(--el-dark) 0%, #0D1218 100%);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .tcard-bg {
+    position: absolute; inset: 0;
+    background-image: url('../../../Assets/Project/Scenes/Sprites/Bgr/Bgr_HongKong_Night_90s.jpg');
+    background-size: cover; filter: blur(2px) brightness(0.45); z-index: 0;
+  }
+  .tcard-tint {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 40%, var(--el-glow) 0%, rgba(12,16,22,0.28) 54%, rgba(9,13,18,0.88) 100%);
+    z-index: 1;
+  }
+  .tcard-inner-frame {
+    position: absolute; inset: 4px; border-radius: 7px; border: 1.6px solid var(--el);
+    box-shadow: inset 0 0 10px var(--el-glow); opacity: 0.85; pointer-events: none; z-index: 5;
+  }
+  .tcard-portrait-wrap { position: relative; flex: 1; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; z-index: 2; }
+  .tcard-portrait { width: 96%; height: 98%; object-fit: cover; object-position: center top; }
+  .tcard-el-badge {
+    position: absolute; top: 6px; left: 6px; width: 30px; height: 30px; border-radius: 8px; padding: 2px;
+    background: linear-gradient(155deg, #FFF3C4 0%, #D6A856 45%, #704B15 100%); z-index: 8;
+  }
+  .tcard-el-badge-core {
+    width: 100%; height: 100%; border-radius: 6px; background: linear-gradient(180deg, var(--el) 0%, var(--el-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tcard-remove-btn {
+    position: absolute; top: -9px; right: -9px; width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(180deg, #F03C44 0%, #A6151C 100%); border: 2.2px solid var(--bronze-hi);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 12; cursor: pointer;
+  }
+  .tcard-plate {
+    position: relative; z-index: 6; background: var(--plate-g);
+    border-top: 2px solid var(--bronze-hi); padding: 4px 5px 6px; text-align: center;
+  }
+  .tcard-name { font-size: 13px; font-weight: 900; color: #FFFDF7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tcard.size-sm .tcard-name { font-size: 15.5px; }
+  .tcard-stat-mini {
+    margin-top: 2px; display: inline-block; padding: 1.5px 8px; border-radius: 999px;
+    background: rgba(8,12,17,0.75); border: 1px solid var(--bronze-hi); color: #FFF7DE; font-size: 11px; font-weight: 800;
+  }
+
+  /* State Tags on Picker Cards */
+  .picker-tag {
+    position: absolute; top: 7px; right: 7px; padding: 3px 8px; border-radius: 6px;
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.05em; z-index: 9;
+    display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 3px 8px rgba(0,0,0,0.8);
+  }
+  .picker-tag.jade { background: linear-gradient(180deg, #35F0C0, #108466); border: 1.5px solid #EAFFF8; color: #042119; }
+  .picker-tag.crimson { background: linear-gradient(180deg, #FF4F56, #A8141B); border: 1.5px solid #FFD8D6; color: #FFF; }
+  .picker-lock-banner {
+    position: absolute; left: 4px; right: 4px; top: 44%; transform: translateY(-50%);
+    padding: 6px 4px; background: rgba(11, 15, 20, 0.92);
+    border-top: 1.5px solid var(--bronze-main); border-bottom: 1.5px solid var(--bronze-main);
+    text-align: center; font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; color: var(--bronze-hi); z-index: 10;
+  }
+
+  /* ===== POPUPS & BOTTOM SHEETS ===== */
+  .popup-overlay {
+    position: absolute; inset: 0; background: rgba(5, 8, 12, 0.82); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; z-index: 40; padding: 30px 18px;
+  }
+  .popup-overlay.sheet-mode { align-items: flex-end; padding: 0 12px 0; }
+
+  .popup-panel {
+    position: relative; width: 100%; max-width: 684px; border-radius: 20px; padding: 4px;
+    background: linear-gradient(160deg, var(--bronze-hi) 0%, var(--bronze-main) 24%, #6D4B18 52%, #E2B86B 78%, #593B10 100%);
+    box-shadow: 0 26px 64px rgba(0,0,0,0.9), 0 0 0 2px #090D12;
+  }
+  .popup-panel.sheet { border-radius: 22px 22px 0 0; max-width: 696px; height: 1340px; display: flex; }
+  .popup-inner {
+    position: relative; width: 100%; border-radius: 17px;
+    background: radial-gradient(ellipse at 50% 0%, #222C38 0%, #141A21 48%, #0E1319 100%);
+    box-shadow: inset 0 2px 12px rgba(0,0,0,0.85);
+    padding: 62px 20px 22px;
+  }
+  .popup-panel.sheet .popup-inner { border-radius: 19px 19px 0 0; display: flex; flex-direction: column; height: 100%; padding-bottom: 18px; }
+  .dragon-corner { position: absolute; width: 74px; height: 106px; object-fit: contain; pointer-events: none; z-index: 8; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.85)); }
+  .dragon-corner.tl { top: -12px; left: -13px; }
+  .dragon-corner.tr { top: -12px; right: -13px; }
+  .dragon-corner.bl { bottom: -12px; left: -13px; }
+  .dragon-corner.br { bottom: -12px; right: -13px; }
+
+  .popup-lightbox-header {
+    position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+    min-width: 380px; max-width: 560px; height: 78px; border-radius: 14px; padding: 3.5px;
+    background: linear-gradient(180deg, var(--bronze-hi) 0%, var(--bronze-main) 45%, #6A4918 100%);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.85), 0 0 24px rgba(46,230,184,0.35); z-index: 12;
+  }
+  .popup-lightbox-header.crimson { box-shadow: 0 10px 24px rgba(0,0,0,0.85), 0 0 26px rgba(235,66,61,0.5); }
+  .popup-lightbox-header.amber { box-shadow: 0 10px 24px rgba(0,0,0,0.85), 0 0 26px rgba(245,166,35,0.5); }
+  .popup-lightbox-core {
+    height: 100%; border-radius: 11px; background: linear-gradient(180deg, #101A24 0%, #090E14 100%);
+    border: 2px solid var(--jade-main); box-shadow: inset 0 0 18px rgba(46,230,184,0.32);
+    display: flex; align-items: center; justify-content: center; padding: 0 34px;
+  }
+  .popup-lightbox-header.crimson .popup-lightbox-core { border-color: #FF4D54; box-shadow: inset 0 0 20px rgba(235,66,61,0.4); }
+  .popup-lightbox-header.amber .popup-lightbox-core { border-color: #FFCA4B; box-shadow: inset 0 0 20px rgba(245,166,35,0.4); }
+  .popup-title-text { font-weight: 900; font-size: 27px; letter-spacing: 0.08em; color: #FFF9EB; white-space: nowrap; text-shadow: 0 2px 4px #000; }
+
+  .btn-close-circle {
+    position: absolute; top: -28px; right: -10px; width: 70px; height: 70px; border-radius: 50%;
+    border: 3px solid var(--bronze-hi); background: linear-gradient(180deg, #E8323B 0%, #B81D24 52%, #720B11 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 15;
+  }
+
+  /* Filter Bar */
+  .filter-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .filter-tab {
+    height: 48px; border-radius: 10px; background: #121820; border: 1.5px solid rgba(214,168,86,0.28);
+    color: var(--text-soft); font-family: var(--font-ui); font-weight: 800; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+  }
+  .filter-tab.active { background: linear-gradient(180deg, #253340 0%, #15202A 100%); border: 2px solid var(--jade-main); color: #FFFDF7; }
+
+  .picker-scroll {
+    flex: 1; overflow-y: auto; padding: 6px 6px 18px;
+  }
+  .picker-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 14px; justify-items: center; }
+
+  /* Fighter Picker Tile */
+  .fighter-tile {
+    position: relative; width: 196px; height: 248px; border-radius: 14px; padding: 3.5px; cursor: pointer;
+    background: linear-gradient(155deg, #9A7A42 0%, #4E3B1D 50%, #8C6B32 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.72);
+  }
+  .fighter-tile.selected-player {
+    background: linear-gradient(155deg, var(--bronze-hi), var(--jade-main), var(--bronze-hi));
+    box-shadow: 0 0 20px rgba(46,230,184,0.65);
+  }
+  .fighter-tile.selected-enemy {
+    background: linear-gradient(155deg, var(--bronze-hi), #EB423D, var(--bronze-hi));
+    box-shadow: 0 0 20px rgba(235,66,61,0.65);
+  }
+  .fighter-tile-inner {
+    width: 100%; height: 100%; border-radius: 11px; overflow: hidden; background: #10161E;
+    display: flex; flex-direction: column;
+  }
+  .fighter-tile-art { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #24303D 0%, #0D1218 85%); }
+  .fighter-tile-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .fighter-tile-foot {
+    padding: 7px 8px 8px; background: linear-gradient(180deg, #1A232D 0%, #0E1319 100%);
+    border-top: 1.5px solid rgba(214,168,86,0.45); text-align: center;
+  }
+  .fighter-tile-name { font-size: 15px; font-weight: 900; color: #FFF9EB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fighter-tile-stats { display: flex; justify-content: center; gap: 10px; margin-top: 4px; font-size: 12.5px; font-weight: 800; }
+
+  .picker-footer-note {
+    margin-top: 10px; padding: 11px 16px; border-radius: 12px;
+    background: rgba(10,14,20,0.78); border: 1.5px solid rgba(214,168,86,0.32);
+    text-align: center; font-size: 14px; font-weight: 700; color: var(--text-soft);
+  }
+
+  /* Toast */
+  .toast-bar {
+    position: absolute; top: 176px; left: 50%; transform: translateX(-50%);
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(11, 15, 20, 0.94); border: 2px solid var(--amber-main);
+    color: var(--amber-hi); font-size: 15px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.85); z-index: 80;
+  }
+
+  /* Result Popup Extras */
+  .reward-tray {
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    padding: 18px; margin: 16px 0 22px; border-radius: 16px;
+    background: rgba(10,14,20,0.78); border: 1.5px solid rgba(214,168,86,0.38);
+  }
+  .reward-cash-box {
+    width: 172px; padding: 16px 12px; border-radius: 14px;
+    background: linear-gradient(180deg, #1D2733 0%, #10161E 100%);
+    border: 2px solid var(--amber-main); text-align: center;
+  }
+  .reward-cash-amt { font-size: 32px; font-weight: 900; color: #FFE494; margin-top: 6px; }
+  .reward-cash-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-soft); letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="brzC" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0BC"/><stop offset="35%" stop-color="#D6A856"/>
+      <stop offset="72%" stop-color="#8C6220"/><stop offset="100%" stop-color="#E6BF72"/>
+    </linearGradient>
+    <linearGradient id="hrtG" x1="12" y1="6" x2="36" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8AA0"/><stop offset="35%" stop-color="#F2294E"/><stop offset="100%" stop-color="#870B22"/>
+    </linearGradient>
+    <linearGradient id="billG" x1="4" y1="4" x2="52" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76F2A6"/><stop offset="45%" stop-color="#22A861"/><stop offset="100%" stop-color="#0E5C34"/>
+    </linearGradient>
+    <linearGradient id="billBand" x1="22" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE694"/><stop offset="100%" stop-color="#C98718"/>
+    </linearGradient>
+    <linearGradient id="icSet" x1="8" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF2BF"/><stop offset="1" stop-color="#C89235"/></linearGradient>
+    <linearGradient id="icEv" x1="10" y1="8" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9A8B"/><stop offset="0.55" stop-color="#FF473E"/><stop offset="1" stop-color="#A61414"/></linearGradient>
+    <linearGradient id="icWp" x1="8" y1="8" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC196"/><stop offset="0.5" stop-color="#FF6A2B"/><stop offset="1" stop-color="#A82A0B"/></linearGradient>
+    <linearGradient id="icOf" x1="10" y1="8" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#F7B8FF"/><stop offset="0.5" stop-color="#D94BFF"/><stop offset="1" stop-color="#6F1499"/></linearGradient>
+    <linearGradient id="icSq" x1="10" y1="6" x2="46" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#A8FFE8"/><stop offset="0.5" stop-color="#2EE6B8"/><stop offset="1" stop-color="#0E6B54"/></linearGradient>
+    <linearGradient id="icCo" x1="10" y1="8" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#B5EAFF"/><stop offset="0.5" stop-color="#38BDF8"/><stop offset="1" stop-color="#0C5682"/></linearGradient>
+    <linearGradient id="icHs" x1="8" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEBA6"/><stop offset="0.55" stop-color="#F5B942"/><stop offset="1" stop-color="#9A5C0C"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="studio-shell">
+  <div class="studio-bar" id="studioBar">
+    <span class="studio-brand">NTGH · CHẾ ĐỘ TỰ DO</span>
+    <button class="studio-btn active" onclick="goPreset('home-unlocked', this)">01 Home (Đủ 2 chế độ)</button>
+    <button class="studio-btn" onclick="goPreset('home-locked', this)">02 Home (Chưa mở Tự do)</button>
+    <button class="studio-btn" onclick="goPreset('home-tutorial', this)">Tutorial Mở Tự Do</button>
+    <button class="studio-btn" onclick="goPreset('setup-empty', this)">03 Xếp Đội (Trống)</button>
+    <button class="studio-btn" onclick="goPreset('setup-filled', this)">04 Xếp Đội (Đủ 2 bên)</button>
+    <button class="studio-btn" onclick="goPreset('card-picker', this)">05 Chọn Thẻ (Phe Ta)</button>
+    <button class="studio-btn" onclick="goPreset('fighter-picker', this)">06 Chọn Đấu Thủ</button>
+    <button class="studio-btn" onclick="goPreset('result-win', this)">07a Kết Quả Thắng</button>
+    <button class="studio-btn" onclick="goPreset('result-lose', this)">07b Kết Quả Thua</button>
+    <button class="studio-btn" onclick="toggleZeroHeart()">Giả lập Hết Tim (<span id="heartToggleLbl">5/5</span>)</button>
+  </div>
+
+  <div class="viewport-frame">
+    <div class="phone-stage" id="phoneStage">
+      <!-- SCREEN 1: HOME -->
+      <div class="screen-layer" id="homeScreen">
+        <div class="house-street-root">
+          <img class="layer-street" src="../../../Assets/Project/Textures/HomeHouse/Street.png" alt="Street" />
+          <img class="layer-wall" src="../../../Assets/Project/Textures/HomeHouse/Wall-Patched.png" alt="Wall" />
+          <img class="layer-door" src="../../../Assets/Project/Textures/HomeHouse/Door-Patched.png" alt="Door" />
+          <img class="layer-awning" src="../../../Assets/Project/Textures/HomeHouse/Awning-Patched.png" alt="Awning" />
+        </div>
+        <div class="home-vignette"></div>
+
+        <div class="daubu-wrap" id="homeDaubuWrap">
+          <img class="daubu-shadow" src="../../../Assets/Project/Textures/HomeHouse/DauBuShadow.png" alt="" />
+          <img class="daubu-sprite" src="../../../Assets/Project/Textures/DauBuSkins/Previews/OutfitPreview_Lv1_TuCuu.png" alt="Đầu Bự" />
+        </div>
+
+        <div class="top-hud" id="homeTopHud"></div>
+
+        <div class="side-rail left">
+          <div class="feature-btn"><div class="feature-frame"><div class="feature-core" data-icon="settings"></div></div></div>
+          <div class="feature-btn"><div class="notif-dot"></div><div class="feature-frame"><div class="feature-core" data-icon="event"></div></div></div>
+          <div class="feature-btn"><div class="notif-dot"></div><div class="feature-frame"><div class="feature-core" data-icon="collection"></div></div></div>
+        </div>
+        <div class="side-rail right">
+          <div class="feature-btn"><div class="feature-frame"><div class="feature-core" data-icon="squad"></div></div></div>
+          <div class="feature-btn"><div class="feature-frame"><div class="feature-core" data-icon="outfit"></div></div></div>
+          <div class="feature-btn" id="homeWeaponBtn"><div class="feature-frame"><div class="feature-core" data-icon="weapon"></div></div></div>
+        </div>
+
+        <div class="bottom-dock">
+          <div class="btn-home-house-square">
+            <div class="feature-frame"><div class="feature-core" data-icon="house"></div></div>
+          </div>
+          <div class="play-anchor-center">
+            <div class="story-btn-group">
+              <div class="stage-ribbon">
+                <span class="dot"></span>
+                <span id="homeStageLabel">MÀN 6 · ĐẠI CHIẾN ĐÔNG ANH</span>
+              </div>
+              <button class="btn-home-story" id="btnHomeStory" onclick="showToast('Đang vào Màn Cốt Truyện...')">
+                <span class="play-mini-corner tl" data-corner="mini"></span>
+                <span class="play-mini-corner tr" data-corner="mini"></span>
+                <span class="play-mini-corner bl" data-corner="mini"></span>
+                <span class="play-mini-corner br" data-corner="mini"></span>
+                <span class="btn-home-story-core"><span class="btn-home-story-text">CỐT TRUYỆN</span></span>
+              </button>
+            </div>
+            <button class="btn-home-free" id="btnHomeFree" onclick="openFreeSetup()">
+              <span class="btn-home-free-core">
+                <span id="freeBtnIcon"></span>
+                <span class="btn-home-free-text">TỰ DO</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tutorial-spotlight hidden" id="homeTutorial" onclick="dismissTutorialAndOpenFree()">
+          <div class="tutorial-bubble">
+            <div class="tutorial-bubble-title">ĐÃ MỞ KHÓA CHẾ ĐỘ TỰ DO!</div>
+            <div class="tutorial-bubble-body">Bạn đã hoàn thành chuỗi hướng dẫn Home. Bấm <strong>TỰ DO</strong> để tự chọn đấu thủ và xếp đội hình cho cả hai bên!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: FREE BATTLE SETUP -->
+      <div class="free-setup-screen hidden" id="freeSetupScreen">
+        <div class="free-bg-img"></div>
+        <div class="free-bg-split"></div>
+        <div class="free-content" id="freeSetupContent"></div>
+      </div>
+
+      <!-- POPUP / BOTTOM SHEET CONTAINER -->
+      <div class="popup-overlay hidden" id="popupOverlay" onclick="if(event.target===this) closePopup()">
+        <div class="popup-panel" id="popupPanel"></div>
+      </div>
+
+      <!-- CONFIRM DIALOG CONTAINER -->
+      <div class="popup-overlay hidden" id="confirmOverlay" style="z-index:60" onclick="if(event.target===this) closeConfirm()">
+        <div class="popup-panel" style="max-width:560px" id="confirmPanel"></div>
+      </div>
+
+      <!-- TOAST -->
+      <div class="toast-bar hidden" id="toastBar"></div>
+    </div>
+  </div>
+
+  <div class="studio-hint">
+    Bấm trực tiếp <strong>TỰ DO</strong> trên màn Home → bấm ô Đấu thủ / ô <strong>+ THÊM THẺ</strong> / <strong>NGẪU NHIÊN</strong> / <strong>DÙNG ĐỘI HÌNH</strong> / <strong>XÓA</strong> / <strong>VÀO TRẬN (-1 Tim)</strong>. Thử chọn thẻ đang ở bên kia để xem hộp thoại xác nhận chuyển bên, hoặc bấm <em>Giả lập Hết Tim</em> rồi bấm <strong>VÀO TRẬN</strong> để xem popup Mua Tim.
+  </div>
+</div>
+
+<script>
+const DRAGON_DIR = '../../../Assets/Project/Textures/UI/Battle/';
+const SVG_MINI_CORNER = `<svg viewBox="0 0 32 32" fill="none"><path d="M2 28 V6 C2 3.8 3.8 2 6 2 H28 L23 7 H9 C7.9 7 7 7.9 7 9 V23 L2 28Z" fill="url(#brzC)" stroke="#241606" stroke-width="1.5"/><circle cx="5.5" cy="5.5" r="1.7" fill="#FFF4CE"/></svg>`;
+
+const ICONS = {
+  heart: (sz=34) => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none"><path d="M24 42 C24 42 6 30.8 6 17.6 C6 11.4 10.8 7 16.5 7 C20 7 22.8 8.8 24 11.4 C25.2 8.8 28 7 31.5 7 C37.2 7 42 11.4 42 17.6 C42 30.8 24 42 24 42Z" fill="url(#hrtG)" stroke="#FFD7DF" stroke-width="2.2"/><path d="M14 14 C12 16 11.5 18.8 12.5 21" stroke="#FFF" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/></svg>`,
+  cash: (w=40, h=28) => `<svg width="${w}" height="${h}" viewBox="0 0 56 40" fill="none"><rect x="6" y="9" width="46" height="27" rx="4" fill="#0B3D22" stroke="#D6A856" stroke-width="1.6"/><rect x="3" y="4" width="48" height="28" rx="4" fill="url(#billG)" stroke="#F6E0A3" stroke-width="2.2"/><rect x="21" y="4" width="12" height="28" fill="url(#billBand)"/><text x="27" y="24" text-anchor="middle" fill="#1F1303" font-size="18" font-weight="900">$</text></svg>`,
+  plus: (sz=22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 4.5V19.5M4.5 12H19.5" stroke="#FFFDF7" stroke-width="3.6" stroke-linecap="round"/></svg>`,
+  minus: (sz=16) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/></svg>`,
+  close: (sz=26) => `<svg width="${sz}" height="${sz}" viewBox="0 0 28 28" fill="none"><path d="M6.5 6.5L21.5 21.5M21.5 6.5L6.5 21.5" stroke="#FFF8EB" stroke-width="4" stroke-linecap="round"/></svg>`,
+  back: (sz=34) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><path d="M21 6L11 16L21 26" stroke="#FFF4D4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ad: (sz=22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 28 28" fill="none"><rect x="2.5" y="4.5" width="23" height="19" rx="4.5" fill="rgba(0,0,0,0.28)" stroke="#FFFDF7" stroke-width="2.2"/><path d="M11.5 9.5L19 14L11.5 18.5V9.5Z" fill="#FFFDF7"/></svg>`,
+  dice: (sz=18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#2A1D0A" stroke="#F7E4A6" stroke-width="2"/><circle cx="8" cy="8" r="1.7" fill="#FFF4CC"/><circle cx="16" cy="8" r="1.7" fill="#FFF4CC"/><circle cx="12" cy="12" r="1.7" fill="#FFF4CC"/><circle cx="8" cy="16" r="1.7" fill="#FFF4CC"/><circle cx="16" cy="16" r="1.7" fill="#FFF4CC"/></svg>`,
+  swap: (sz=14) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M4 8H20M20 8L16 4M20 8L16 12M20 16H4M4 16L8 12M4 16L8 20" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  freeMode: (sz=38) => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="16" height="24" rx="3" transform="rotate(-12 14 22)" fill="#0B3B2E" stroke="#F7E4A6" stroke-width="2"/><rect x="26" y="10" width="16" height="24" rx="3" transform="rotate(12 34 22)" fill="#0B3B2E" stroke="#F7E4A6" stroke-width="2"/><path d="M10 10L36 36M38 10L12 36" stroke="#FFFDF7" stroke-width="4.2" stroke-linecap="round"/><path d="M10 10L36 36M38 10L12 36" stroke="#FFE494" stroke-width="2" stroke-linecap="round"/></svg>`,
+  el_atk: (sz=16) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M5 19L19 5M19 5L14 5.5L8.5 11L13 15.5L18.5 10L19 5Z" stroke="#FFFDF7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  el_def: (sz=16) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 3L19.5 6.2V11.8C19.5 16.5 16.3 20 12 21.5C7.7 20 4.5 16.5 4.5 11.8V6.2L12 3Z" fill="rgba(255,255,255,0.22)" stroke="#FFFDF7" stroke-width="2.3"/></svg>`,
+  el_heal: (sz=16) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M9.5 4.5H14.5V9.5H19.5V14.5H14.5V19.5H9.5V14.5H4.5V9.5H9.5V4.5Z" fill="#FFFDF7"/></svg>`,
+  vsEmblem: `<svg width="112" height="70" viewBox="0 0 112 70" fill="none">
+    <polygon points="56,3 96,15 108,35 96,55 56,67 16,55 4,35 16,15" fill="#121820" stroke="url(#brzC)" stroke-width="3.8"/>
+    <path d="M18,17 L56,6 L94,17" stroke="#FF5258" stroke-width="2.2" fill="none"/>
+    <path d="M18,53 L56,64 L94,53" stroke="#2EE6B8" stroke-width="2.2" fill="none"/>
+    <text x="56" y="45" text-anchor="middle" fill="#FFF6D6" font-size="31" font-weight="900" font-family="'Noto Sans', sans-serif" letter-spacing="2">VS</text>
+  </svg>`,
+  settings: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><path d="M23 4.5H33L35 11.4C37 12.1 38.8 13.1 40.4 14.4L47.2 11.8L51.8 19.8L46.1 24.4C46.4 25.6 46.5 26.8 46.5 28C46.5 29.2 46.4 30.4 46.1 31.6L51.8 36.2L47.2 44.2L40.4 41.6C38.8 42.9 37 43.9 35 44.6L33 51.5H23L21 44.6C19 43.9 17.2 42.9 15.6 41.6L8.8 44.2L4.2 36.2L9.9 31.6C9.6 30.4 9.5 29.2 9.5 28C9.5 26.8 9.6 25.6 9.9 24.4L4.2 19.8L8.8 11.8L15.6 14.4C17.2 13.1 19 12.1 21 11.4L23 4.5Z" fill="url(#icSet)" stroke="#241706" stroke-width="2.2"/><circle cx="28" cy="28" r="11.5" fill="#141A21" stroke="#FFF4C8" stroke-width="2.6"/><circle cx="28" cy="28" r="5.2" fill="url(#icSet)"/></svg>`,
+  event: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><rect x="6.5" y="12" width="43" height="37" rx="7" fill="url(#icEv)" stroke="#FFD8D1" stroke-width="2.3"/><path d="M6.5 22.5H49.5" stroke="#4D0A0A" stroke-width="2.8"/><rect x="15.5" y="5.5" width="6" height="12" rx="3" fill="#FFE8A8"/><rect x="34.5" y="5.5" width="6" height="12" rx="3" fill="#FFE8A8"/><path d="M28 25.5C31.2 29.5 35.5 32 35.5 37.2C35.5 41.4 32.1 44.6 28 44.6C23.9 44.6 20.5 41.4 20.5 37.2C20.5 33.8 22.7 31.2 24.8 29.4C24.8 31.4 26.2 32.5 27.5 32.5C26.1 29.9 26.8 27.3 28 25.5Z" fill="#FFF4BC"/></svg>`,
+  collection: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><rect x="5.5" y="12.5" width="23.5" height="33.5" rx="4.5" transform="rotate(-14 17 29)" fill="#0D3A59" stroke="#85DDFF" stroke-width="2.1"/><rect x="27" y="12.5" width="23.5" height="33.5" rx="4.5" transform="rotate(14 39 29)" fill="#0D3A59" stroke="#85DDFF" stroke-width="2.1"/><rect x="15.5" y="8.5" width="25" height="37" rx="4.8" fill="url(#icCo)" stroke="#ECFAFF" stroke-width="2.4"/><path d="M28 18 L32.8 27 L28 36 L23.2 27 Z" fill="#FFF4BE"/></svg>`,
+  squad: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><circle cx="12.5" cy="21" r="5.6" fill="#1DC99E" stroke="#C4FFF0" stroke-width="1.6"/><path d="M4 46.5 C4 36.5 7.5 30.5 14.5 30.5 C18 30.5 20.5 32 22 34.5 L21 46.5 Z" fill="#149A78" stroke="#A6FFE8" stroke-width="1.6"/><circle cx="43.5" cy="21" r="5.6" fill="#1DC99E" stroke="#C4FFF0" stroke-width="1.6"/><path d="M52 46.5 C52 36.5 48.5 30.5 41.5 30.5 C38 30.5 35.5 32 34 34.5 L35 46.5 Z" fill="#149A78" stroke="#A6FFE8" stroke-width="1.6"/><circle cx="28" cy="15.5" r="7.8" fill="url(#icSq)" stroke="#EAFFF9" stroke-width="2.2"/><path d="M13.5 48 C13.5 35.5 19.5 27.5 28 27.5 C36.5 27.5 42.5 35.5 42.5 48 Z" fill="url(#icSq)" stroke="#EAFFF9" stroke-width="2.2"/></svg>`,
+  outfit: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><path d="M16.5 8.5 L28 14.5 L39.5 8.5 L51 19 L45 30.5 L39.5 27 V48.5 H16.5 V27 L11 30.5 L5 19 L16.5 8.5Z" fill="url(#icOf)" stroke="#FCE6FF" stroke-width="2.3"/></svg>`,
+  weapon: `<svg width="92" height="92" viewBox="0 0 56 56" fill="none"><path d="M9 7.5 C12.5 7.5 16.5 9.5 19.5 12.5 L37.5 30.5 L30.5 37.5 L11 18 C7.5 14.5 6.8 10 9 7.5Z" fill="url(#icWp)" stroke="#FFE6D4" stroke-width="2.1"/><path d="M47 7.5 C43.5 7.5 39.5 9.5 36.5 12.5 L18.5 30.5 L25.5 37.5 L45 18 C48.5 14.5 49.2 10 47 7.5Z" fill="url(#icWp)" stroke="#FFE6D4" stroke-width="2.1"/></svg>`,
+  house: `<svg width="88" height="88" viewBox="0 0 56 56" fill="none"><path d="M5 26.5 L26.5 8 L48 26.5 H42.5 V48 H10.5 V26.5 H5Z" fill="url(#icHs)" stroke="#FFF6D8" stroke-width="2.3"/><rect x="19.5" y="30.5" width="14" height="17.5" rx="2.4" fill="#16212C" stroke="#FFEBA6" stroke-width="2"/><path d="M41.5 7 L51.5 17.5 H45.8 V28.5 H37.2 V17.5 H31.5 L41.5 7Z" fill="#2EE6B8" stroke="#063327" stroke-width="2"/></svg>`
+};
+
+/* ===== REAL GAME DATA ===== */
+const FIGHTERS = [
+  { id: 'dau_bu', name: 'Đầu Bự', faction: 'Đồng La Loan', atk: 7, hp: 100, img: '../../../Assets/Project/Textures/Characters/dau_bu_l01_giao_bao.png' },
+  { id: 'tran_hao_nam', name: 'Trần Hạo Nam', faction: 'Hồng Hưng', atk: 12, hp: 140, img: '../../../Assets/Project/Textures/LevelTextures/hao_nam_binh_tinh.png' },
+  { id: 'qua_den', name: 'Quạ Đen', faction: 'Đông Anh', atk: 25, hp: 155, img: '../../../Assets/Project/Textures/LevelTextures/qua_den_dac_y.png' },
+  { id: 'cuu_ca', name: 'Cửu Ca', faction: 'Giang Hồ', atk: 26, hp: 215, img: '../../../Assets/Project/Textures/LevelTextures/cuu_ca_l07_khieu_khich.png' },
+  { id: 'sat_thu', name: 'Sát Thủ', faction: 'Đông Anh', atk: 20, hp: 300, img: '../../../Assets/Project/Textures/LevelTextures/sat_thu_l09.png' },
+  { id: 'a_lac', name: 'A Lạc', faction: 'Đông Anh', atk: 17, hp: 150, img: '../../../Assets/Project/Textures/LevelTextures/a_lac_l02_canh_cua.png' },
+  { id: 'tieu_dien_ho', name: 'Tiếu Diện Hổ', faction: 'Đông Anh', atk: 10, hp: 120, img: '../../../Assets/Project/Textures/LevelTextures/tieu_dien_ho_dac_y.png' },
+  { id: 'lang_khanh', name: 'Lang Khánh', faction: 'Giang Hồ', atk: 10, hp: 90, img: '../../../Assets/Project/Textures/LevelTextures/lang_khanh_l03.png' },
+  { id: 'dai_thien_nhi', name: 'Đại Thiên Nhị', faction: 'Hồng Hưng', atk: 9, hp: 110, img: '../../../Assets/Project/Textures/LevelTextures/dai_thien_nhi_cang_thang.png' },
+  { id: 'a_dung', name: 'A Dũng', faction: 'Đồng La Loan', atk: 8, hp: 100, img: '../../../Assets/Project/Textures/LevelTextures/a_dung_l05_quyen_vuong.png' },
+  { id: 'han_han', name: 'Hân Hân', faction: 'Đồng La Loan', atk: 5, hp: 80, img: '../../../Assets/Project/Textures/LevelTextures/han_han_l03_bar.png' },
+  { id: 'hat_tieu', name: 'Hạt Tiêu', faction: 'Hồng Hưng', atk: 5, hp: 80, img: '../../../Assets/Project/Textures/LevelTextures/hat_tieu.png' },
+  { id: 'tuong_chay', name: 'Tướng Chạy', faction: 'Đường Phố', atk: 6, hp: 70, img: '../../../Assets/Project/Textures/LevelTextures/tuong_chay_l01.png' },
+  { id: 'ten_dau_xoan', name: 'Tên Đầu Xoăn', faction: 'Đường Phố', atk: 6, hp: 55, img: '../../../Assets/Project/Textures/LevelTextures/ten_dau_xoan_l01.png' }
+];
+
+const CARDS = [
+  { id: 'tran_hao_nam', name: 'Trần Hạo Nam', faction: 'Hồng Hưng', type: 'atk', atk: 2, def: 0, healMin: 0, healMax: 0, statShort: '+2 CÔNG', owned: true, img: '../../../Assets/Project/Textures/Characters/TranHaoNam.png' },
+  { id: 'a_dung', name: 'A Dũng', faction: 'Đồng La Loan', type: 'def', atk: 0, def: 3, healMin: 0, healMax: 0, statShort: '-3 ST', owned: true, img: '../../../Assets/Project/Textures/Characters/a_dung_l01_giao_bao.png' },
+  { id: 'han_han', name: 'Hân Hân', faction: 'Đồng La Loan', type: 'heal', atk: 0, def: 0, healMin: 1, healMax: 3, statShort: 'Hồi 1–3 HP', owned: true, img: '../../../Assets/Project/Textures/LevelTextures/han_han_l03_bar.png' },
+  { id: 'hat_tieu', name: 'Hạt Tiêu', faction: 'Hồng Hưng', type: 'heal', atk: 0, def: 0, healMin: 1, healMax: 3, statShort: 'Hồi 1–3 HP', owned: true, img: '../../../Assets/Project/Textures/LevelTextures/hat_tieu.png' },
+  { id: 'dai_thien_nhi', name: 'Đại Thiên Nhị', faction: 'Hồng Hưng', type: 'atk', atk: 2, def: 0, healMin: 0, healMax: 0, statShort: '+2 CÔNG', owned: true, img: '../../../Assets/Project/Textures/LevelTextures/dai_thien_nhi_binh_thuong.png' },
+  { id: 'thai_tu', name: 'Thái Tử', faction: 'Hồng Hưng', type: 'atk', atk: 3, def: 0, healMin: 0, healMax: 0, statShort: '+3 CÔNG', owned: true, img: '../../../Assets/Project/Textures/Characters/ThaiTu.png' },
+  { id: 'dieu_duong', name: 'Diệu Dương', faction: 'Đông Anh', type: 'def', atk: 0, def: 5, healMin: 0, healMax: 0, statShort: '-5 ST', owned: false, img: '../../../Assets/Project/Textures/Characters/DieuDuong.png' },
+  { id: 'qua_den', name: 'Quạ Đen', faction: 'Đông Anh', type: 'atk', atk: 3, def: 0, healMin: 0, healMax: 0, statShort: '+3 CÔNG', owned: false, img: '../../../Assets/Project/Textures/Characters/QuaDen.png' },
+  { id: 'tieu_dien_ho', name: 'Tiếu Diện Hổ', faction: 'Đông Anh', type: 'def', atk: 0, def: 4, healMin: 0, healMax: 0, statShort: '-4 ST', owned: false, img: '../../../Assets/Project/Textures/LevelTextures/tieu_dien_ho_dac_y.png' }
+];
+
+const SAVED_HOME_SQUAD = ['tran_hao_nam', 'a_dung', 'han_han', 'hat_tieu'];
+const PLAYER_EQUIP_ATK = 2; // Ống Tuýp Sắt
+const PLAYER_EQUIP_HP = 20; // Áo Tứ Cửu
+
+let state = {
+  hearts: 5,
+  cash: 2100,
+  freeUnlocked: true,
+  playerFighter: 'dau_bu',
+  playerCards: ['tran_hao_nam', 'a_dung', 'han_han', 'hat_tieu'],
+  enemyFighter: 'qua_den',
+  enemyCards: ['thai_tu', 'dieu_duong', 'tieu_dien_ho', 'dai_thien_nhi'],
+  pickerSide: 'player',
+  pickerFilter: 'all'
+};
+
+function dragonCornersHTML() {
+  return `
+    <img class="dragon-corner tl" src="${DRAGON_DIR}dragon_corner_tl.png" alt="" />
+    <img class="dragon-corner tr" src="${DRAGON_DIR}dragon_corner_tr.png" alt="" />
+    <img class="dragon-corner bl" src="${DRAGON_DIR}dragon_corner_bl.png" alt="" />
+    <img class="dragon-corner br" src="${DRAGON_DIR}dragon_corner_br.png" alt="" />
+  `;
+}
+function elIcon(type, sz=15) { return type==='atk'?ICONS.el_atk(sz):type==='def'?ICONS.el_def(sz):ICONS.el_heal(sz); }
+
+function renderHudPills(compact=false) {
+  const heartSub = state.hearts >= 5 ? 'FULL' : (state.hearts === 0 ? 'HẾT TIM' : '14:32');
+  const subColor = state.hearts === 0 ? '#FF6B6B' : 'var(--jade-main)';
+  return `
+    <div class="hud-pill heart ${compact?'compact':''}" onclick="openBuyHeartPopup()">
+      <div class="hud-pill-inner">
+        <div>${ICONS.heart(compact?30:38)}</div>
+        <div class="hud-val-col">
+          <div class="hud-val-main">${state.hearts}/5</div>
+          <div class="hud-val-sub" style="color:${subColor}">${heartSub}</div>
+        </div>
+        <div class="hud-plus-btn jade">${ICONS.plus(compact?18:22)}</div>
+      </div>
+    </div>
+    <div class="hud-pill cash ${compact?'compact':''}" onclick="showToast('Tiền mặt dùng để nâng cấp Vũ khí, Trang phục & Đội hình')">
+      <div class="hud-pill-inner">
+        <div>${ICONS.cash(compact?34:42, compact?24:30)}</div>
+        <div class="hud-val-col">
+          <div class="hud-val-main">${state.cash.toLocaleString()}</div>
+        </div>
+        <div class="hud-plus-btn amber">${ICONS.plus(compact?18:22)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function calcSideTotals(side) {
+  const fId = side === 'player' ? state.playerFighter : state.enemyFighter;
+  const cIds = side === 'player' ? state.playerCards : state.enemyCards;
+  const f = FIGHTERS.find(x => x.id === fId);
+  let hp = f ? f.hp : 0;
+  let atk = f ? f.atk : 0;
+  if (side === 'player' && f) { hp += PLAYER_EQUIP_HP; atk += PLAYER_EQUIP_ATK; }
+  let def = 0, hMin = 0, hMax = 0;
+  cIds.forEach(id => {
+    const c = CARDS.find(x => x.id === id);
+    if (!c) return;
+    atk += c.atk; def += c.def; hMin += c.healMin; hMax += c.healMax;
+  });
+  return {
+    hpText: f ? String(hp) : '—',
+    atkText: f ? String(atk) : '—',
+    defText: def > 0 ? `-${def}` : '0',
+    healText: hMax > 0 ? `${hMin}–${hMax}` : '0'
+  };
+}
+
+function renderCardMini(c, side) {
+  return `
+    <div class="tcard size-md el-${c.type}" onclick="openCardPicker('${side}')">
+      <div class="tcard-remove-btn" onclick="event.stopPropagation(); removeCard('${side}','${c.id}')">${ICONS.minus(15)}</div>
+      <div class="tcard-body">
+        <div class="tcard-bg"></div><div class="tcard-tint"></div><div class="tcard-inner-frame"></div>
+        <div class="tcard-el-badge"><div class="tcard-el-badge-core">${elIcon(c.type, 14)}</div></div>
+        <div class="tcard-portrait-wrap"><img class="tcard-portrait" src="${c.img}" alt="${c.name}"/></div>
+        <div class="tcard-plate">
+          <div class="tcard-name">${c.name.toUpperCase()}</div>
+          <div class="tcard-stat-mini">${c.statShort}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderSidePanel(side) {
+  const isPlayer = side === 'player';
+  const fId = isPlayer ? state.playerFighter : state.enemyFighter;
+  const f = FIGHTERS.find(x => x.id === fId);
+  const cIds = isPlayer ? state.playerCards : state.enemyCards;
+  const totals = calcSideTotals(side);
+
+  const slotsHTML = [0,1,2,3].map(i => {
+    const cid = cIds[i];
+    if (cid) {
+      const c = CARDS.find(x => x.id === cid);
+      return renderCardMini(c, side);
+    }
+    return `
+      <div class="free-empty-card" onclick="openCardPicker('${side}')">
+        <div class="empty-plus-ring">${ICONS.plus(22)}</div>
+        <div>THÊM THẺ</div>
+      </div>`;
+  }).join('');
+
+  const fighterBoxHTML = f
+    ? `<div class="fighter-slot" onclick="openFighterPicker('${side}')">
+        <div class="fighter-slot-inner">
+          <img class="fighter-slot-img" src="${f.img}" alt="${f.name}" />
+          <div class="fighter-role-tag">ĐẤU THỦ</div>
+          <div class="fighter-change-tag">ĐỔI</div>
+        </div>
+      </div>`
+    : `<div class="fighter-slot empty" onclick="openFighterPicker('${side}')">
+        <div class="fighter-slot-inner" style="background:rgba(12,16,22,0.86);gap:8px;padding:10px;text-align:center">
+          <div class="empty-plus-ring">${ICONS.plus(24)}</div>
+          <div style="font-size:13px;font-weight:900;color:#FF8C87;letter-spacing:0.06em">CHỌN ĐỐI THỦ</div>
+        </div>
+      </div>`;
+
+  const equipRow = isPlayer
+    ? `<div class="equip-chip-row">
+        <div class="equip-chip">⚔ Ống Tuýp Sắt <span style="color:#FF9478">+2 CÔNG</span></div>
+        <div class="equip-chip">👕 Áo Tứ Cửu <span style="color:#FF8CA0">+20 MÁU</span></div>
+      </div>`
+    : '';
+
+  return `
+    <div class="side-panel ${side}">
+      <div class="side-panel-inner">
+        <div class="side-head">
+          <div class="side-label">
+            <span class="side-dot"></span>
+            <span>${isPlayer ? 'PHE TA' : 'ĐỐI THỦ'} (${cIds.length}/4)</span>
+          </div>
+          <div class="side-actions">
+            ${isPlayer
+              ? `<button class="mini-act-btn jade" onclick="loadHomeSquad()">DÙNG ĐỘI HÌNH</button>`
+              : `<button class="mini-act-btn crimson" onclick="randomizeEnemy()">${ICONS.dice(16)}<span>NGẪU NHIÊN</span></button>`}
+            <button class="mini-act-btn" onclick="clearSide('${side}')">XÓA</button>
+          </div>
+        </div>
+
+        <div class="fighter-row">
+          ${fighterBoxHTML}
+          <div class="fighter-info-col">
+            <div>
+              <div class="fighter-name-line">
+                <div class="fighter-name-big ${f?'':'muted'}">${f ? f.name.toUpperCase() : 'CHƯA CHỌN ĐỐI THỦ'}</div>
+                ${f ? `<span class="faction-pill">${f.faction.toUpperCase()}</span>` : ''}
+              </div>
+              <div class="fighter-sub-line">${f ? `Gốc: ${f.hp} Máu · ${f.atk} Công` : 'Bấm ô bên trái để chọn nhân vật đối đầu'}</div>
+              ${equipRow}
+            </div>
+            <div class="stats-grid-4">
+              <div class="stat-box hp"><span class="lbl">MÁU</span><span class="val">${totals.hpText}</span></div>
+              <div class="stat-box atk"><span class="lbl">CÔNG</span><span class="val">${totals.atkText}</span></div>
+              <div class="stat-box def"><span class="lbl">GIẢM ST</span><span class="val">${totals.defText}</span></div>
+              <div class="stat-box heal"><span class="lbl">HỒI MÁU</span><span class="val">${totals.healText}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="free-tray-row">${slotsHTML}</div>
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  document.getElementById('homeTopHud').innerHTML = renderHudPills(false);
+  document.getElementById('btnHomeFree').classList.toggle('hidden', !state.freeUnlocked);
+  document.getElementById('homeWeaponBtn').classList.toggle('hidden', !state.freeUnlocked);
+  document.getElementById('btnHomeStory').classList.toggle('tall', !state.freeUnlocked);
+  document.getElementById('homeDaubuWrap').classList.toggle('single-mode', !state.freeUnlocked);
+  document.getElementById('homeStageLabel').textContent = state.freeUnlocked
+    ? 'MÀN 6 · ĐẠI CHIẾN ĐÔNG ANH'
+    : 'MÀN 5 · THẬP NHỊ ĐÊ HỒNG HƯNG';
+}
+
+function saveLastSetup() {
+  try {
+    localStorage.setItem('ntgh_free_last_setup', JSON.stringify({
+      playerFighter: state.playerFighter,
+      playerCards: state.playerCards,
+      enemyFighter: state.enemyFighter,
+      enemyCards: state.enemyCards
+    }));
+  } catch (e) {}
+}
+
+function loadLastSetup() {
+  try {
+    const raw = localStorage.getItem('ntgh_free_last_setup');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.playerFighter) state.playerFighter = d.playerFighter;
+    if (Array.isArray(d.playerCards)) state.playerCards = d.playerCards;
+    if ('enemyFighter' in d) state.enemyFighter = d.enemyFighter;
+    if (Array.isArray(d.enemyCards)) state.enemyCards = d.enemyCards;
+  } catch (e) {}
+}
+
+let holdTimer = null;
+function startCardHold(cardId) {
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(() => {
+    holdTimer = null;
+    openCardDetailModal(cardId);
+  }, 420);
+}
+function cancelCardHold() {
+  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+}
+
+function openCardDetailModal(cardId) {
+  const c = CARDS.find(x => x.id === cardId);
+  if (!c) return;
+  openConfirm(
+    `CHI TIẾT THẺ · ${c.name.toUpperCase()}`,
+    `<div style="display:flex;gap:16px;align-items:center;text-align:left">
+      <img src="${c.img}" alt="${c.name}" style="width:110px;height:146px;object-fit:cover;border-radius:10px;border:2px solid var(--bronze-hi)" />
+      <div>
+        <div style="color:var(--bronze-hi);font-weight:900;font-size:15px;margin-bottom:4px">PHE: ${c.faction.toUpperCase()}</div>
+        <div style="color:var(--jade-main);font-weight:900;font-size:18px;margin-bottom:8px">${c.statShort}</div>
+        <div style="font-size:14px;color:var(--text-soft)">Thẻ đồng đội chế độ Tự do · Không mua bán trong màn này. Nhấn giữ thẻ bất kỳ trong bảng chọn để xem thông tin chi tiết.</div>
+      </div>
+    </div>`,
+    'ĐÓNG',
+    () => {}
+  );
+}
+
+function renderFreeSetup() {
+  saveLastSetup();
+  const ready = !!state.enemyFighter && !!state.playerFighter;
+  document.getElementById('freeSetupContent').innerHTML = `
+    <div class="free-top-row1">
+      <div class="btn-back-bronze" onclick="closeFreeSetup()">
+        <div class="btn-back-bronze-inner">${ICONS.back(32)}</div>
+      </div>
+      <div class="lightbox-inline">
+        <div class="lightbox-inline-core"><div class="lightbox-inline-text">ĐẤU TỰ DO</div></div>
+      </div>
+    </div>
+    <div class="free-top-row2">${renderHudPills(true)}</div>
+
+    ${renderSidePanel('enemy')}
+
+    <div class="vs-divider">
+      <div class="vs-line"></div>
+      <div class="vs-emblem">${ICONS.vsEmblem}</div>
+    </div>
+
+    ${renderSidePanel('player')}
+
+    <div class="free-bottom-cta">
+      <div class="free-hint-line ${ready?'':'warn'}">
+        ${ready ? 'Thưởng tiền mặt như trận thường · Không tiến màn cốt truyện' : 'Chọn đấu thủ bên Đối thủ để mở khóa nút VÀO TRẬN'}
+      </div>
+      <button class="btn-3d btn-enter-battle ${ready ? 'btn-cta-red' : 'btn-neutral-slate btn-disabled'}" onclick="tryStartFreeBattle()">
+        <span>VÀO TRẬN</span>
+        <span class="heart-cost-pill">${ICONS.heart(22)}<span>-1</span></span>
+      </button>
+    </div>
+  `;
+}
+
+function openFreeSetup() {
+  document.getElementById('homeTutorial').classList.add('hidden');
+  document.getElementById('freeSetupScreen').classList.remove('hidden');
+  renderFreeSetup();
+}
+function closeFreeSetup() {
+  closePopup();
+  document.getElementById('freeSetupScreen').classList.add('hidden');
+  renderHome();
+}
+function dismissTutorialAndOpenFree() {
+  document.getElementById('homeTutorial').classList.add('hidden');
+  openFreeSetup();
+}
+
+function removeCard(side, cardId) {
+  if (side === 'player') state.playerCards = state.playerCards.filter(x => x !== cardId);
+  else state.enemyCards = state.enemyCards.filter(x => x !== cardId);
+  renderFreeSetup();
+}
+
+function clearSide(side) {
+  if (side === 'player') {
+    state.playerCards = [];
+    state.playerFighter = 'dau_bu';
+    showToast('Đã xóa 4 thẻ Phe ta · Đặt lại Đấu thủ Đầu Bự');
+  } else {
+    state.enemyCards = [];
+    state.enemyFighter = null;
+    showToast('Đã xóa đội hình Đối thủ');
+  }
+  renderFreeSetup();
+}
+
+function loadHomeSquad() {
+  const blocked = new Set([state.playerFighter, state.enemyFighter, ...state.enemyCards].filter(Boolean));
+  let skipped = 0;
+  const next = [];
+  SAVED_HOME_SQUAD.forEach(id => {
+    if (blocked.has(id)) skipped++;
+    else if (next.length < 4) next.push(id);
+  });
+  state.playerCards = next;
+  renderFreeSetup();
+  showToast(skipped > 0 ? `Đã nạp đội hình · Bỏ qua ${skipped} thẻ đang bận ở bên Đối thủ` : 'Đã nạp nhanh 4 thẻ từ ĐỘI HÌNH');
+}
+
+function randomizeEnemy() {
+  const usedByPlayer = new Set([state.playerFighter, ...state.playerCards].filter(Boolean));
+  const availFighters = FIGHTERS.filter(f => !usedByPlayer.has(f.id));
+  const chosenF = availFighters[Math.floor(Math.random() * availFighters.length)];
+  state.enemyFighter = chosenF ? chosenF.id : null;
+  const availCards = CARDS.filter(c => !usedByPlayer.has(c.id) && c.id !== state.enemyFighter);
+  availCards.sort(() => Math.random() - 0.5);
+  state.enemyCards = availCards.slice(0, 4).map(c => c.id);
+  renderFreeSetup();
+  showToast(`Ngẫu nhiên Đối thủ: ${chosenF ? chosenF.name : '—'} + ${state.enemyCards.length} thẻ`);
+}
+
+/* ===== CARD PICKER SHEET ===== */
+function openCardPicker(side) {
+  state.pickerSide = side;
+  state.pickerFilter = 'all';
+  renderCardPicker();
+}
+
+function renderCardPicker() {
+  const side = state.pickerSide;
+  const isPlayer = side === 'player';
+  const ownCards = isPlayer ? state.playerCards : state.enemyCards;
+  const otherCards = isPlayer ? state.enemyCards : state.playerCards;
+  const list = CARDS
+    .filter(c => isPlayer ? c.owned : true)
+    .filter(c => state.pickerFilter === 'all' || c.type === state.pickerFilter);
+  const unownedCount = CARDS.filter(c => !c.owned).length;
+
+  const gridHTML = list.map(c => {
+    const isFighter = (c.id === state.playerFighter || c.id === state.enemyFighter);
+    const inOwn = ownCards.includes(c.id);
+    const inOther = otherCards.includes(c.id);
+    let cls = '';
+    let badge = '';
+    if (isFighter) {
+      cls = 'state-fighter-lock';
+      badge = `<div class="picker-lock-banner">ĐANG LÀM ĐẤU THỦ</div>`;
+    } else if (inOwn) {
+      cls = isPlayer ? 'state-same-player' : 'state-same-enemy';
+      badge = `<div class="picker-tag ${isPlayer?'jade':'crimson'}">✓ ĐANG CHỌN</div>`;
+    } else if (inOther) {
+      cls = isPlayer ? 'state-other-enemy' : 'state-other-player';
+      badge = `<div class="picker-tag ${isPlayer?'crimson':'jade'}">${ICONS.swap(12)}<span>${isPlayer?'ĐỐI THỦ':'PHE TA'}</span></div>`;
+    }
+    return `
+      <div class="tcard size-sm el-${c.type} ${cls}"
+        onpointerdown="startCardHold('${c.id}')"
+        onpointerup="cancelCardHold()"
+        onpointerleave="cancelCardHold()"
+        onclick="onTapPickerCard('${c.id}')">
+        <div class="tcard-body">
+          <div class="tcard-bg"></div><div class="tcard-tint"></div><div class="tcard-inner-frame"></div>
+          <div class="tcard-el-badge"><div class="tcard-el-badge-core">${elIcon(c.type, 16)}</div></div>
+          ${badge}
+          <div class="tcard-portrait-wrap"><img class="tcard-portrait" src="${c.img}" alt="${c.name}" /></div>
+          <div class="tcard-plate">
+            <div class="tcard-name">${c.name.toUpperCase()}</div>
+            <div class="tcard-stat-mini">${c.statShort}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const overlay = document.getElementById('popupOverlay');
+  const panel = document.getElementById('popupPanel');
+  overlay.classList.remove('hidden');
+  overlay.classList.add('sheet-mode');
+  panel.className = 'popup-panel sheet';
+  panel.innerHTML = `
+    ${dragonCornersHTML()}
+    <div class="popup-lightbox-header ${isPlayer?'':'crimson'}">
+      <div class="popup-lightbox-core"><div class="popup-title-text">CHỌN THẺ · ${isPlayer?'PHE TA':'ĐỐI THỦ'}</div></div>
+    </div>
+    <div class="btn-close-circle" onclick="closePopup()">${ICONS.close(26)}</div>
+    <div class="popup-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px">
+        <div style="font-size:17px;font-weight:900;color:${isPlayer?'var(--jade-main)':'#FF8C87'}">ĐÃ CHỌN: ${ownCards.length} / 4</div>
+        <div style="font-size:13.5px;color:var(--text-soft)">Nhấn giữ thẻ để xem chi tiết</div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-tab ${state.pickerFilter==='all'?'active':''}" onclick="setPickerFilter('all')">TẤT CẢ</button>
+        <button class="filter-tab ${state.pickerFilter==='atk'?'active':''}" onclick="setPickerFilter('atk')">${ICONS.el_atk(14)}<span>TẤN CÔNG</span></button>
+        <button class="filter-tab ${state.pickerFilter==='def'?'active':''}" onclick="setPickerFilter('def')">${ICONS.el_def(14)}<span>PHÒNG THỦ</span></button>
+        <button class="filter-tab ${state.pickerFilter==='heal'?'active':''}" onclick="setPickerFilter('heal')">${ICONS.el_heal(14)}<span>HỒI MÁU</span></button>
+      </div>
+      <div class="picker-scroll">
+        <div class="picker-grid-3">${gridHTML}</div>
+        ${isPlayer ? `<div class="picker-footer-note">Còn ${unownedCount} thẻ chưa sở hữu · Chiêu mộ thêm tại mục <strong style="color:var(--jade-main)">ĐỘI HÌNH</strong></div>` : `<div class="picker-footer-note">Đối thủ được chọn tự do từ toàn bộ ${CARDS.length} thẻ đồng đội trong game</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function setPickerFilter(f) { state.pickerFilter = f; renderCardPicker(); }
+
+function onTapPickerCard(cardId) {
+  const side = state.pickerSide;
+  const isPlayer = side === 'player';
+  const c = CARDS.find(x => x.id === cardId);
+  if (cardId === state.playerFighter || cardId === state.enemyFighter) {
+    showToast(`${c.name} đang làm Đấu thủ trong trận!`);
+    return;
+  }
+  const own = isPlayer ? state.playerCards : state.enemyCards;
+  const other = isPlayer ? state.enemyCards : state.playerCards;
+
+  if (own.includes(cardId)) {
+    removeCard(side, cardId);
+    renderCardPicker();
+    return;
+  }
+  if (own.length >= 4) {
+    showToast('Đã đủ 4 thẻ đồng đội! Hãy gỡ bớt 1 thẻ trước.');
+    return;
+  }
+  if (other.includes(cardId)) {
+    openConfirm(
+      'CHUYỂN THẺ SANG BÊN NÀY?',
+      `<strong>${c.name}</strong> đang ở đội <strong>${isPlayer?'ĐỐI THỦ':'PHE TA'}</strong>. Chuyển sang <strong>${isPlayer?'PHE TA':'ĐỐI THỦ'}</strong>?`,
+      'CHUYỂN SANG',
+      () => {
+        if (isPlayer) {
+          state.enemyCards = state.enemyCards.filter(x => x !== cardId);
+          state.playerCards.push(cardId);
+        } else {
+          state.playerCards = state.playerCards.filter(x => x !== cardId);
+          state.enemyCards.push(cardId);
+        }
+        renderFreeSetup();
+        renderCardPicker();
+      }
+    );
+    return;
+  }
+  own.push(cardId);
+  renderFreeSetup();
+  renderCardPicker();
+}
+
+/* ===== FIGHTER PICKER SHEET ===== */
+function openFighterPicker(side) {
+  state.pickerSide = side;
+  const isPlayer = side === 'player';
+  const curId = isPlayer ? state.playerFighter : state.enemyFighter;
+  const otherId = isPlayer ? state.enemyFighter : state.playerFighter;
+
+  const gridHTML = FIGHTERS.map(f => {
+    const isCur = f.id === curId;
+    const isOther = f.id === otherId;
+    const inPCard = state.playerCards.includes(f.id);
+    const inECard = state.enemyCards.includes(f.id);
+    let cls = '';
+    let tag = '';
+    if (isCur) {
+      cls = isPlayer ? 'selected-player' : 'selected-enemy';
+      tag = `<div class="picker-tag ${isPlayer?'jade':'crimson'}">✓ ĐANG CHỌN</div>`;
+    } else if (isOther) {
+      cls = isPlayer ? 'selected-enemy' : 'selected-player';
+      tag = `<div class="picker-tag ${isPlayer?'crimson':'jade'}">${ICONS.swap(11)}<span>${isPlayer?'ĐỐI THỦ':'PHE TA'}</span></div>`;
+    } else if (inPCard) {
+      tag = `<div class="picker-tag jade">THẺ · PHE TA</div>`;
+    } else if (inECard) {
+      tag = `<div class="picker-tag crimson">THẺ · ĐỐI THỦ</div>`;
+    }
+
+    return `
+      <div class="fighter-tile ${cls}" onclick="onTapFighter('${f.id}')">
+        <div class="fighter-tile-inner">
+          <div class="fighter-tile-art">
+            <img src="${f.img}" alt="${f.name}" />
+            ${tag}
+          </div>
+          <div class="fighter-tile-foot">
+            <div class="fighter-tile-name">${f.name.toUpperCase()}</div>
+            <div class="fighter-tile-stats">
+              <span style="color:#FF8CA0">♥ ${f.hp}</span>
+              <span style="color:#FF9478">⚔ ${f.atk}</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const overlay = document.getElementById('popupOverlay');
+  const panel = document.getElementById('popupPanel');
+  overlay.classList.remove('hidden');
+  overlay.classList.add('sheet-mode');
+  panel.className = 'popup-panel sheet';
+  panel.innerHTML = `
+    ${dragonCornersHTML()}
+    <div class="popup-lightbox-header ${isPlayer?'':'crimson'}">
+      <div class="popup-lightbox-core"><div class="popup-title-text">CHỌN ĐẤU THỦ · ${isPlayer?'PHE TA':'ĐỐI THỦ'}</div></div>
+    </div>
+    <div class="btn-close-circle" onclick="closePopup()">${ICONS.close(26)}</div>
+    <div class="popup-inner">
+      <div style="font-size:14.5px;color:var(--text-soft);text-align:center;margin-bottom:14px">
+        ${isPlayer ? 'Chọn nhân vật cầm quân · Chỉ số Vũ khí & Trang phục đang dùng vẫn được cộng thêm' : 'Chọn đối thủ bất kỳ từ danh sách 14 nhân vật trong game'}
+      </div>
+      <div class="picker-scroll">
+        <div class="picker-grid-3">${gridHTML}</div>
+      </div>
+    </div>
+  `;
+}
+
+function onTapFighter(fId) {
+  const side = state.pickerSide;
+  const isPlayer = side === 'player';
+  const f = FIGHTERS.find(x => x.id === fId);
+  const otherId = isPlayer ? state.enemyFighter : state.playerFighter;
+  const inCard = state.playerCards.includes(fId) || state.enemyCards.includes(fId);
+
+  if (fId === otherId) {
+    openConfirm(
+      'HOÁN ĐỔI ĐẤU THỦ?',
+      `<strong>${f.name}</strong> đang làm Đấu thủ bên kia. Đổi chỗ hai đấu thủ với nhau?`,
+      'HOÁN ĐỔI',
+      () => {
+        const tmp = state.playerFighter;
+        state.playerFighter = state.enemyFighter;
+        state.enemyFighter = tmp;
+        closePopup(); renderFreeSetup();
+      }
+    );
+    return;
+  }
+  if (inCard) {
+    openConfirm(
+      'DÙNG LÀM ĐẤU THỦ?',
+      `<strong>${f.name}</strong> đang là thẻ đồng đội trong trận. Dùng làm Đấu thủ sẽ tự gỡ thẻ đó khỏi khay.`,
+      'XÁC NHẬN',
+      () => {
+        state.playerCards = state.playerCards.filter(x => x !== fId);
+        state.enemyCards = state.enemyCards.filter(x => x !== fId);
+        if (isPlayer) state.playerFighter = fId; else state.enemyFighter = fId;
+        closePopup(); renderFreeSetup();
+      }
+    );
+    return;
+  }
+  if (isPlayer) state.playerFighter = fId; else state.enemyFighter = fId;
+  closePopup();
+  renderFreeSetup();
+}
+
+/* ===== BATTLE START & RESULT POPUPS ===== */
+function tryStartFreeBattle() {
+  if (!state.enemyFighter) {
+    showToast('Vui lòng chọn Đấu thủ bên Đối thủ trước!');
+    return;
+  }
+  if (state.hearts <= 0) {
+    openBuyHeartPopup();
+    return;
+  }
+  state.hearts--;
+  updateHeartLabel();
+  renderFreeSetup();
+  openResultPopup('win');
+}
+
+function openResultPopup(type) {
+  const isWin = type === 'win';
+  const pf = FIGHTERS.find(x => x.id === state.playerFighter) || FIGHTERS[0];
+  const ef = FIGHTERS.find(x => x.id === state.enemyFighter) || FIGHTERS[2];
+  const overlay = document.getElementById('popupOverlay');
+  const panel = document.getElementById('popupPanel');
+  overlay.classList.remove('hidden');
+  overlay.classList.remove('sheet-mode');
+  panel.className = 'popup-panel';
+
+  if (isWin) {
+    panel.innerHTML = `
+      ${dragonCornersHTML()}
+      <div class="popup-lightbox-header amber">
+        <div class="popup-lightbox-core"><div class="popup-title-text" style="font-size:34px">CHIẾN THẮNG!</div></div>
+      </div>
+      <div class="popup-inner" style="text-align:center">
+        <div style="display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(46,230,184,0.16);border:1.5px solid var(--jade-main);color:var(--jade-main);font-size:13px;font-weight:900;letter-spacing:0.1em;margin-bottom:8px">CHẾ ĐỘ TỰ DO</div>
+        <div style="font-size:21px;font-weight:900;color:var(--bronze-hi)">${pf.name.toUpperCase()}  vs  ${ef.name.toUpperCase()}</div>
+        <div style="font-size:14px;color:var(--text-soft);margin-top:4px">PHẦN THƯỞNG TRẬN ĐẤU · KHÔNG TIẾN CỐT TRUYỆN</div>
+        <div class="reward-tray">
+          <div class="reward-cash-box">
+            ${ICONS.cash(64, 46)}
+            <div class="reward-cash-amt">+350</div>
+            <div class="reward-cash-lbl">TIỀN MẶT</div>
+          </div>
+          <button class="btn-3d btn-ad-violet" style="flex-direction:column;gap:4px;min-height:110px;padding:10px 22px;font-size:20px" onclick="state.cash+=700;closePopup();renderFreeSetup();showToast('Đã nhận +700 tiền mặt (x2 QC)!')">
+            <span style="display:flex;align-items:center;gap:8px">${ICONS.ad(24)}<span>XEM QC</span></span>
+            <span style="font-size:22px;color:#FFE694">x2 TIỀN THƯỞNG</span>
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <button class="btn-3d btn-cta-red" style="width:100%" onclick="rematchFree()">
+            <span>ĐẤU LẠI</span>
+            <span class="heart-cost-pill">${ICONS.heart(20)}<span>-1</span></span>
+          </button>
+          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:12px">
+            <button class="btn-3d btn-confirm-jade" style="font-size:20px" onclick="state.cash+=350;closePopup();renderFreeSetup()">ĐỔI ĐỘI HÌNH</button>
+            <button class="btn-3d btn-neutral-slate" style="font-size:20px" onclick="state.cash+=350;closeFreeSetup()">VỀ HOME</button>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    panel.innerHTML = `
+      ${dragonCornersHTML()}
+      <div class="popup-lightbox-header crimson">
+        <div class="popup-lightbox-core"><div class="popup-title-text" style="font-size:34px">THẤT BẠI</div></div>
+      </div>
+      <div class="popup-inner" style="text-align:center">
+        <div style="display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(235,66,61,0.16);border:1.5px solid #FF6B66;color:#FF8C87;font-size:13px;font-weight:900;letter-spacing:0.1em;margin-bottom:8px">CHẾ ĐỘ TỰ DO</div>
+        <div style="font-size:21px;font-weight:900;color:#FF9E9A;margin-bottom:16px">${pf.name.toUpperCase()}  vs  ${ef.name.toUpperCase()}</div>
+        <div style="padding:18px 20px;border-radius:14px;background:rgba(184,29,36,0.16);border:1.5px solid rgba(235,66,61,0.4);font-size:18px;line-height:1.48;margin-bottom:22px">
+          <strong>${pf.name}</strong> đã gục ngã trước <strong>${ef.name}</strong>.<br/>
+          <span style="font-size:15.5px;color:var(--text-soft)">Thử đổi đấu thủ hoặc sắp lại 4 thẻ đồng đội rồi tái đấu!</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <button class="btn-3d btn-cta-red" style="width:100%" onclick="rematchFree()">
+            <span>ĐẤU LẠI</span>
+            <span class="heart-cost-pill">${ICONS.heart(20)}<span>-1</span></span>
+          </button>
+          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:12px">
+            <button class="btn-3d btn-confirm-jade" style="font-size:20px" onclick="closePopup();renderFreeSetup()">ĐỔI ĐỘI HÌNH</button>
+            <button class="btn-3d btn-neutral-slate" style="font-size:20px" onclick="closeFreeSetup()">VỀ HOME</button>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+function rematchFree() {
+  if (state.hearts <= 0) { openBuyHeartPopup(); return; }
+  state.hearts--;
+  updateHeartLabel();
+  renderFreeSetup();
+  showToast('Bắt đầu tái đấu (-1 Tim) · Giữ nguyên đội hình!');
+}
+
+function openBuyHeartPopup() {
+  const overlay = document.getElementById('popupOverlay');
+  const panel = document.getElementById('popupPanel');
+  overlay.classList.remove('hidden');
+  overlay.classList.remove('sheet-mode');
+  panel.className = 'popup-panel';
+  panel.innerHTML = `
+    ${dragonCornersHTML()}
+    <div class="popup-lightbox-header crimson">
+      <div class="popup-lightbox-core"><div class="popup-title-text">MUA TIM</div></div>
+    </div>
+    <div class="btn-close-circle" onclick="closePopup()">${ICONS.close(26)}</div>
+    <div class="popup-inner" style="text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px">
+        ${ICONS.heart(48)}
+        <div style="font-size:48px;font-weight:900">${state.hearts} / 5</div>
+      </div>
+      <div style="display:inline-flex;gap:8px;padding:7px 18px;border-radius:999px;background:#0C1117;border:1.5px solid rgba(46,230,184,0.45);color:var(--jade-main);font-size:15px;font-weight:800;margin-bottom:22px">
+        <span>HỒI TIM TIẾP THEO:</span><span style="color:#FFF">14:32</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <button class="btn-3d btn-buy-amber" style="flex-direction:column;gap:2px;font-size:18px" onclick="state.hearts=5;state.cash=Math.max(0,state.cash-500);updateHeartLabel();closePopup();renderHome();renderFreeSetup();showToast('Đã nạp đầy 5/5 tim!')">
+          <span style="font-size:15px">NẠP ĐẦY (5/5)</span>
+          <span style="display:inline-flex;align-items:center;gap:6px">${ICONS.cash(28,20)}<span>500</span></span>
+        </button>
+        <button class="btn-3d btn-ad-violet" style="flex-direction:column;gap:2px;font-size:18px" onclick="state.hearts=Math.min(5,state.hearts+1);updateHeartLabel();closePopup();renderHome();renderFreeSetup();showToast('Đã nhận +1 tim từ Xem QC!')">
+          <span style="display:inline-flex;align-items:center;gap:6px">${ICONS.ad(20)}<span>XEM QC</span></span>
+          <span style="font-size:15px;color:#F0E2FF">+1 TIM</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+function openConfirm(title, body, okLabel, onOk) {
+  const overlay = document.getElementById('confirmOverlay');
+  const panel = document.getElementById('confirmPanel');
+  overlay.classList.remove('hidden');
+  panel.innerHTML = `
+    <div class="popup-inner" style="padding:26px 22px 22px;text-align:center">
+      <div style="font-size:22px;font-weight:900;color:var(--bronze-hi);margin-bottom:12px">${title}</div>
+      <div style="font-size:17px;line-height:1.45;color:var(--text-ivory);margin-bottom:22px">${body}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <button class="btn-3d compact btn-neutral-slate" onclick="closeConfirm()">HỦY</button>
+        <button class="btn-3d compact btn-confirm-jade" id="confirmOkBtn">${okLabel}</button>
+      </div>
+    </div>`;
+  document.getElementById('confirmOkBtn').onclick = () => { closeConfirm(); onOk(); };
+}
+function closeConfirm() { document.getElementById('confirmOverlay').classList.add('hidden'); }
+function closePopup() { document.getElementById('popupOverlay').classList.add('hidden'); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastBar');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function toggleZeroHeart() {
+  state.hearts = state.hearts === 0 ? 5 : 0;
+  updateHeartLabel();
+  renderHome();
+  if (!document.getElementById('freeSetupScreen').classList.contains('hidden')) renderFreeSetup();
+}
+function updateHeartLabel() { document.getElementById('heartToggleLbl').textContent = `${state.hearts}/5`; }
+
+function goPreset(name, btn) {
+  document.querySelectorAll('.studio-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  closePopup(); closeConfirm();
+  document.getElementById('homeTutorial').classList.add('hidden');
+
+  if (name === 'home-unlocked') {
+    state.freeUnlocked = true; closeFreeSetup();
+  } else if (name === 'home-locked') {
+    state.freeUnlocked = false; closeFreeSetup();
+  } else if (name === 'home-tutorial') {
+    state.freeUnlocked = true; closeFreeSetup();
+    document.getElementById('homeTutorial').classList.remove('hidden');
+  } else if (name === 'setup-empty') {
+    state.playerFighter = 'dau_bu'; state.playerCards = [];
+    state.enemyFighter = null; state.enemyCards = [];
+    openFreeSetup();
+  } else if (name === 'setup-filled') {
+    state.playerFighter = 'dau_bu'; state.playerCards = ['tran_hao_nam','a_dung','han_han','hat_tieu'];
+    state.enemyFighter = 'qua_den'; state.enemyCards = ['thai_tu','dieu_duong','tieu_dien_ho','dai_thien_nhi'];
+    openFreeSetup();
+  } else if (name === 'card-picker') {
+    state.playerFighter = 'dau_bu'; state.playerCards = ['tran_hao_nam','a_dung','han_han'];
+    state.enemyFighter = 'thai_tu'; state.enemyCards = ['dai_thien_nhi','dieu_duong','tieu_dien_ho'];
+    openFreeSetup(); openCardPicker('player');
+  } else if (name === 'fighter-picker') {
+    state.playerFighter = 'dau_bu'; state.playerCards = ['tran_hao_nam','a_dung','han_han'];
+    state.enemyFighter = 'qua_den'; state.enemyCards = ['tieu_dien_ho','dai_thien_nhi'];
+    openFreeSetup(); openFighterPicker('player');
+  } else if (name === 'result-win') {
+    state.playerFighter = 'dau_bu'; state.enemyFighter = 'qua_den';
+    openFreeSetup(); openResultPopup('win');
+  } else if (name === 'result-lose') {
+    state.playerFighter = 'dau_bu'; state.enemyFighter = 'qua_den';
+    openFreeSetup(); openResultPopup('lose');
+  }
+}
+
+/* INIT */
+loadLastSetup();
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = ICONS[el.dataset.icon] || ''; });
+document.querySelectorAll('[data-corner="mini"]').forEach(el => { el.innerHTML = SVG_MINI_CORNER; });
+document.getElementById('freeBtnIcon').innerHTML = ICONS.freeMode(38);
+renderHome();
+</script>
+</body>
+</html>

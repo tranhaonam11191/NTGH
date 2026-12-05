@@ -12,7 +12,7 @@ Tài liệu này mô tả luồng FTUE hiện tại của NTGH: game mở dần 
 | Thắng Màn 2 | Mở **Đội hình**. Ép về Home: tặng thẻ Hàn Hàn, tutorial ĐỘI HÌNH. | Có |
 | Thắng Màn 3 | Mở **Nhà cửa**. Ép về Home: hiện nút NHÀ CỬA, tutorial NHÀ CỬA. (Trần Hạo Nam đến từ thoại Victory của Màn 3.) | Có |
 | Thắng Màn 4 | Mở **Trang phục**. Ép về Home: hiện nút TRANG PHỤC, tutorial TRANG PHỤC. Quảng cáo xen kẽ bắt đầu từ trận thắng này. | Có |
-| Thắng Màn 5 | Mở **Vũ khí** và **mua thẻ đồng đội**. Ép về Home: hiện nút VŨ KHÍ, tutorial VŨ KHÍ. Mở mua thẻ không có tutorial. | Có |
+| Thắng Màn 5 | Mở **Vũ khí** và **mua thẻ đồng đội**. Ép về Home: hiện nút VŨ KHÍ, tutorial VŨ KHÍ. Mở mua thẻ không có tutorial. Xong tutorial VŨ KHÍ thì mở **Đấu tự do**: hiện nút TỰ DO, tutorial TỰ DO. | Có |
 | Từ Màn 6 | Không còn FTUE. Next sang thẳng màn kế. | Không |
 
 "Thắng Màn N" nghĩa là bấm Next trên popup thắng. Nếu màn kế có story video chưa xem, video phát trước rồi mới vào Home.
@@ -48,7 +48,9 @@ Thắng thì `AdvanceAfterWin` ghi `ftue_level1_completed = true`, `level = 1`.
 
 Nút được tìm theo tên nếu trường tương ứng trên `HomeController` (`m_teammateButton`, `m_houseButton`, `m_outfitButton`, `m_weaponButton`) để trống. Các hàm `OnClickHouse/Outfit/Weapon/Teammates` cũng tự chặn khi tính năng chưa mở.
 
-Nút CHƠI (`BtnPlay`, trường `m_playButton`) luôn nằm **giữa đáy màn hình** (`anchoredPosition.x = 0`), dù NHÀ CỬA đã mở hay chưa. NHÀ CỬA là nút icon vuông ở góc dưới bên trái, không đẩy CHƠI lệch tâm. Xem `HomeController.RefreshPlayButtonLayout`.
+Nút CỐT TRUYỆN (`BtnPlay`, trường `m_playButton`; trước đây là CHƠI) luôn nằm **giữa đáy màn hình** (`anchoredPosition.x = 0`), dù NHÀ CỬA đã mở hay chưa. NHÀ CỬA là nút icon vuông ở góc dưới bên trái, không đẩy CỐT TRUYỆN lệch tâm.
+
+Nút TỰ DO (`BtnFreePlay`, trường `m_freePlayButton`) nằm ngay dưới CỐT TRUYỆN và chỉ hiện khi `FreeBattleGate.IsUnlocked`: đã mở VŨ KHÍ, không còn bước Đội hình hay Home nào dang dở. Khi TỰ DO còn ẩn, CỐT TRUYỆN và dải tên màn (`StageRibbon`) hạ xuống `FreePlayRowDrop` (110) để lấp chỗ trống. Xem `HomeController.RefreshPlayButtonLayout` và `RefreshFreePlayVisibility`.
 
 ### 4. Ép về Home sau màn mở khóa
 `SOManager.ContinueAfterWin` (nút Next của popup thắng) gọi `LoadHome()` thay vì vào màn kế khi còn FTUE dang dở:
@@ -63,8 +65,9 @@ Nút CHƠI (`BtnPlay`, trường `m_playButton`) luôn nằm **giữa đáy màn
 2. **Nhà cửa** (sau Màn 3): overlay quanh NHÀ CỬA: *"Đã mở khóa Nhà cửa! Chạm NHÀ CỬA để dùng vàng sửa sang căn nhà."* Bấm thì vào house mode (`HomeHouseUpgradeMode.EnterHouseMode`).
 3. **Trang phục** (sau Màn 4): overlay quanh TRANG PHỤC: *"Đã mở khóa Trang phục! Chạm TRANG PHỤC để thay đồ và tăng máu khi chiến đấu."* Bấm thì mở popup chọn trang phục.
 4. **Vũ khí** (sau Màn 5): overlay quanh VŨ KHÍ: *"Đã mở khóa Vũ khí! Chạm VŨ KHÍ để trang bị vũ khí mạnh hơn."* Bấm thì mở popup chọn vũ khí.
+5. **Đấu tự do** (sau khi xong cả 4 bước trên): nút TỰ DO hiện ra, overlay quanh nó: *"Đã mở khóa Đấu tự do! Chạm TỰ DO để tự chọn đấu thủ và thẻ cho cả hai bên."* Bấm thì ghi `free_battle_tutorial_done = true` và mở màn xếp đội hình `FreeBattleSetup` (`HomeController.RunFreePlayTutorial`).
 
-Ở bước 2–4, cờ `home_*_tutorial_done` được ghi ngay khi người chơi bấm vào nút được khoanh. Overlay (`HomeSquadTutorialOverlay`) chặn mọi chạm ngoài lỗ khoét, nên người chơi phải bấm đúng nút. Nếu tắt game giữa chừng, lần mở Home sau chạy tiếp từ bước còn dở.
+Ở bước 2–5, cờ `home_*_tutorial_done` được ghi ngay khi người chơi bấm vào nút được khoanh. Overlay (`HomeSquadTutorialOverlay`) chặn mọi chạm ngoài lỗ khoét, nên người chơi phải bấm đúng nút. Nếu tắt game giữa chừng, lần mở Home sau chạy tiếp từ bước còn dở.
 
 Chỉ khi không còn bước FTUE nào, Home mới hỏi "chơi tiếp cốt truyện mới" của chế độ chơi lại (`TryPromptContinueLatestStory`).
 
@@ -81,6 +84,7 @@ Chỉ khi không còn bước FTUE nào, Home mới hỏi "chơi tiếp cốt tr
 | `home_outfit_unlocked` / `home_outfit_tutorial_done` | như trên | Thắng Màn 4 / bấm TRANG PHỤC trong tutorial |
 | `home_weapon_unlocked` / `home_weapon_tutorial_done` | như trên | Thắng Màn 5 / bấm VŨ KHÍ trong tutorial |
 | `home_feature_gate_version` | như trên | Lần chuyển đổi save đầu tiên |
+| `free_battle_tutorial_done` | `FreeBattle/UserData_FreeBattle.cs` | Bấm TỰ DO trong tutorial. Không có cờ mở khóa riêng: TỰ DO mở theo `FreeBattleGate.IsUnlocked`. |
 
 Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, không bao giờ khóa lại, nên **chơi lại từ đầu** (`level = 0`) vẫn giữ nút và không chạy lại FTUE. `ftue_level1_completed` cũng được giữ, nên chơi lại không bị ép vào Màn 1 FTUE.
 
@@ -98,6 +102,7 @@ Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, k
 | Ẩn/hiện nút Home, chuỗi tutorial | `Assets/Project/Scenes/Home/HomeController.cs` (`RefreshHomeFeatureVisibility`, `RunHomeOnboarding`) |
 | Overlay khoét lỗ quanh nút | `Assets/Project/Scenes/Home/HomeSquadTutorialOverlay.cs` |
 | Mốc mở NHÀ CỬA / TRANG PHỤC / VŨ KHÍ | `Assets/Project/Scenes/Home/HomeFeatureGate.cs` |
+| Mốc mở Đấu tự do | `Assets/Project/Scenes/Scripts/FreeBattle/FreeBattleGate.cs` |
 | Mốc mở Đội hình, mua thẻ, thẻ intro | `Assets/Project/Scenes/Scripts/Teammates/TeammateFeatureGate.cs` |
 | Popup Đội hình ở chế độ tutorial | `Assets/Project/Screens/TeammateSquadPopup/TeammateSquadPopupController.cs` (`OpenForTutorial`) |
 | Cờ lưu | `UserData_Core.cs`, `UserData_Campaign.cs`, `Teammates/UserData_TeammateOnboarding.cs`, `UserData_HomeFeatures.cs` |
@@ -115,7 +120,7 @@ Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, k
 3. Thắng Màn 1, Next sang Màn 2. Thua Màn 2 rồi về Home: không có ĐỘI HÌNH, NHÀ CỬA, TRANG PHỤC, VŨ KHÍ.
 4. Thắng Màn 2: về Home, nhận thẻ Hàn Hàn, tutorial ĐỘI HÌNH.
 5. Thắng Màn 3: về Home, nút NHÀ CỬA hiện và được khoanh; bấm vào thì vào house mode.
-6. Thắng Màn 4: tutorial TRANG PHỤC. Thắng Màn 5: tutorial VŨ KHÍ. Thắng Màn 6: Next sang thẳng Màn 7.
+6. Thắng Màn 4: tutorial TRANG PHỤC. Thắng Màn 5: tutorial VŨ KHÍ, đóng popup vũ khí thì nút TỰ DO hiện ra kèm tutorial TỰ DO; bấm vào mở màn xếp đội hình tự do. Trước đó Home chỉ có CỐT TRUYỆN, nằm thấp hơn. Thắng Màn 6: Next sang thẳng Màn 7.
 7. Tắt game khi overlay đang hiện rồi mở lại: Home chạy lại đúng bước đó.
 
 Có thể nhảy màn nhanh bằng Debug screen (`SOManager.ForceLoadLevel`): các gate cũng mở theo `level` đã lưu (chỉ mở thêm, không khóa lại), nên nhảy tới Màn 4 rồi về Home sẽ thấy NHÀ CỬA và chạy tutorial của nó.
