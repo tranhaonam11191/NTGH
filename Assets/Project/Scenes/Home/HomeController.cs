@@ -189,19 +189,60 @@ public class HomeController : MonoBehaviour
     {
         if (!HomeFeatureGate.IsUnlocked(HomeFeatureGate.Feature.Outfit)) return;
 
-        if (m_outfitCatalog == null)
+        // Outfits of whoever stands on Home: Đầu Bự's rank catalog, another card's own outfits, or nothing.
+        if (HomeHero.IsMainHeroOnHome)
         {
-            Debug.LogWarning("[HomeController] Outfit catalog is not assigned.");
+            if (m_outfitCatalog == null)
+            {
+                Debug.LogWarning("[HomeController] Outfit catalog is not assigned.");
+                return;
+            }
+
+            ItemSelectPopupController.Open(
+                m_outfitCatalog,
+                onItemSelected: HandleOutfitSelected,
+                isEquipped: item => Outfits != null && Outfits.CurrentOutfitId == item.Id,
+                isUnlocked: item => Outfits != null && Outfits.IsUnlocked(item.Id),
+                labelOverride: "TRANG PHỤC",
+                callerCanvas: GetComponentInChildren<Canvas>());
             return;
         }
 
+        OutfitProgression progression = m_outfitView != null ? m_outfitView.CurrentProgression : null;
         ItemSelectPopupController.Open(
-            m_outfitCatalog,
-            onItemSelected: HandleOutfitSelected,
-            isEquipped: item => Outfits != null && Outfits.CurrentOutfitId == item.Id,
-            isUnlocked: item => Outfits != null && Outfits.IsUnlocked(item.Id),
-            labelOverride: "TRANG PHỤC",
+            BuildOutfitEntries(progression),
+            "TRANG PHỤC",
+            onItemSelected: item =>
+            {
+                if (item == null || progression == null) return;
+                progression.UnlockAndEquipById(item.Id);
+                SetData();
+            },
+            isEquipped: item => progression != null && progression.CurrentOutfitId == item.Id,
+            isUnlocked: item => progression != null && progression.IsUnlocked(item.Id),
             callerCanvas: GetComponentInChildren<Canvas>());
+    }
+
+    // Popup entries for a non-main character's outfits; empty when the character has none.
+    private static List<SelectableItemEntry> BuildOutfitEntries(OutfitProgression progression)
+    {
+        var entries = new List<SelectableItemEntry>();
+        if (progression == null) return entries;
+
+        foreach (OutfitData outfit in progression.Outfits)
+        {
+            if (outfit == null || string.IsNullOrEmpty(outfit.OutfitId)) continue;
+            entries.Add(new SelectableItemEntry(
+                outfit.OutfitId,
+                outfit.DisplayName,
+                outfit.RankTitle,
+                outfit.PreviewSprite,
+                outfit.UnlockMethod,
+                outfit.PriceGold,
+                outfit.AdsRequired));
+        }
+
+        return entries;
     }
 
     public void OnClickHouse()
