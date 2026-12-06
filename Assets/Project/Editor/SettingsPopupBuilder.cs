@@ -56,8 +56,8 @@ namespace NTGH.Editor
             var rootRt = root.GetComponent<RectTransform>();
             StretchFull(rootRt);
 
-            // Main Neon Panel (600 x 610 default; resized at runtime between Home 460 and Game 610)
-            var panel = CreateNeonPanel(rootRt, "PanelRoot", new Vector2(600f, 610f), PanelFill, CyanOuter, GoldInner, out var borderOuter, out var borderInner);
+            // Main Neon Panel (600 x 680 default; resized at runtime between Home 500 and Game 680)
+            var panel = CreateNeonPanel(rootRt, "PanelRoot", new Vector2(600f, 680f), PanelFill, CyanOuter, GoldInner, out var borderOuter, out var borderInner);
 
             // Close Button (top-right corner)
             var btnClose = CreateCloseButton(panel, CyanOuter, new Color(0.08f, 0.12f, 0.18f, 1f));
@@ -83,8 +83,9 @@ namespace NTGH.Editor
             divImg.raycastTarget = false;
 
             // Audio Rows Container
-            var sfxRow = CreateAudioToggleRow(panel, "RowSfx", -126f, "ÂM THANH", out var sfxToggle, out var sfxStateText, out var sfxTrackImg, out var sfxKnob);
-            var bgmRow = CreateAudioToggleRow(panel, "RowBgm", -246f, "NHẠC NỀN", out var bgmToggle, out var bgmStateText, out var bgmTrackImg, out var bgmKnob);
+            var sfxRow = CreateAudioToggleRow(panel, "RowSfx", -126f, LocalizedKey.LABEL_SFX, out var sfxToggle, out var sfxStateText, out var sfxTrackImg, out var sfxKnob);
+            var bgmRow = CreateAudioToggleRow(panel, "RowBgm", -246f, LocalizedKey.LABEL_BGM, out var bgmToggle, out var bgmStateText, out var bgmTrackImg, out var bgmKnob);
+            CreateLanguageRow(panel, "RowLanguage", -366f, out var languageButton, out var languageValueText);
 
             // Game-only Exit Section (bottom of panel)
             var exitSectionRt = CreateUI("ExitSection", panel);
@@ -125,6 +126,7 @@ namespace NTGH.Editor
                 bgmKnob,
                 exitSectionRt.gameObject,
                 btnExit);
+            controller.SetEditorLanguageReferences(languageButton, languageValueText);
 
             SavePrefabAndScreenRef(root, SettingsPrefabPath, SettingsRefPath);
             AssetDatabase.SaveAssets();
@@ -244,33 +246,13 @@ namespace NTGH.Editor
             RectTransform parent,
             string name,
             float topOffsetY,
-            string label,
+            LocalizedKey label,
             out Toggle toggle,
             out TextMeshProUGUI stateText,
             out Image trackImage,
             out RectTransform knobRt)
         {
-            var row = CreateUI(name, parent);
-            row.anchorMin = new Vector2(0f, 1f);
-            row.anchorMax = new Vector2(1f, 1f);
-            row.pivot = new Vector2(0.5f, 1f);
-            row.anchoredPosition = new Vector2(0f, topOffsetY);
-            row.sizeDelta = new Vector2(-56f, 96f);
-            AssignSliced(row.gameObject.AddComponent<Image>(), PanelFillPath, RowFill);
-
-            var border = CreateUI("Border", row);
-            StretchFull(border);
-            var bImg = border.gameObject.AddComponent<Image>();
-            AssignSliced(bImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.30f));
-            bImg.raycastTarget = false;
-
-            // Row label
-            var lblRt = CreateUI("TxtLabel", row);
-            lblRt.anchorMin = new Vector2(0f, 0f);
-            lblRt.anchorMax = new Vector2(0.55f, 1f);
-            lblRt.offsetMin = new Vector2(28f, 0f);
-            lblRt.offsetMax = new Vector2(0f, 0f);
-            MakeTMP(lblRt, label, 28f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, Color.white);
+            var row = CreateSettingsRow(parent, name, topOffsetY, label);
 
             // State text ("BẬT" / "TẮT")
             var stateRt = CreateUI("TxtState", row);
@@ -316,6 +298,73 @@ namespace NTGH.Editor
             return row;
         }
 
+        /// <summary>Row background + border + localized label shared by the audio and language rows.</summary>
+        private static RectTransform CreateSettingsRow(RectTransform parent, string name, float topOffsetY, LocalizedKey label)
+        {
+            var row = CreateUI(name, parent);
+            row.anchorMin = new Vector2(0f, 1f);
+            row.anchorMax = new Vector2(1f, 1f);
+            row.pivot = new Vector2(0.5f, 1f);
+            row.anchoredPosition = new Vector2(0f, topOffsetY);
+            row.sizeDelta = new Vector2(-56f, 96f);
+            AssignSliced(row.gameObject.AddComponent<Image>(), PanelFillPath, RowFill);
+
+            var border = CreateUI("Border", row);
+            StretchFull(border);
+            var bImg = border.gameObject.AddComponent<Image>();
+            AssignSliced(bImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.30f));
+            bImg.raycastTarget = false;
+
+            var lblRt = CreateUI("TxtLabel", row);
+            lblRt.anchorMin = new Vector2(0f, 0f);
+            lblRt.anchorMax = new Vector2(0.55f, 1f);
+            lblRt.offsetMin = new Vector2(28f, 0f);
+            lblRt.offsetMax = new Vector2(0f, 0f);
+            MakeLocalizedTMP(lblRt, label, 28f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, Color.white);
+
+            return row;
+        }
+
+        /// <summary>Language row: tapping the button cycles through <see cref="SupportedLanguage.All"/>.</summary>
+        private static RectTransform CreateLanguageRow(
+            RectTransform parent,
+            string name,
+            float topOffsetY,
+            out Button languageButton,
+            out TextMeshProUGUI valueText)
+        {
+            var row = CreateSettingsRow(parent, name, topOffsetY, LocalizedKey.LABEL_LANGUAGE);
+
+            var btnRt = CreateUI("BtnLanguage", row);
+            btnRt.anchorMin = new Vector2(1f, 0.5f);
+            btnRt.anchorMax = new Vector2(1f, 0.5f);
+            btnRt.pivot = new Vector2(1f, 0.5f);
+            btnRt.anchoredPosition = new Vector2(-24f, 0f);
+            btnRt.sizeDelta = new Vector2(230f, 60f);
+
+            var bgImg = btnRt.gameObject.AddComponent<Image>();
+            AssignSliced(bgImg, PanelFillPath, new Color(0.10f, 0.52f, 0.50f, 1f));
+
+            var btnBorder = CreateUI("Border", btnRt);
+            StretchFull(btnBorder);
+            var bbImg = btnBorder.gameObject.AddComponent<Image>();
+            AssignSliced(bbImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.70f));
+            bbImg.raycastTarget = false;
+
+            var valueRt = CreateUI("TxtValue", btnRt);
+            StretchFull(valueRt);
+            valueRt.offsetMin = new Vector2(12f, 0f);
+            valueRt.offsetMax = new Vector2(-12f, 0f);
+            valueText = MakeTMP(valueRt, "TIẾNG VIỆT", 24f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
+            valueText.enableAutoSizing = true;
+            valueText.fontSizeMin = 16f;
+            valueText.fontSizeMax = 24f;
+
+            languageButton = btnRt.gameObject.AddComponent<Button>();
+            languageButton.targetGraphic = bgImg;
+            return row;
+        }
+
         private static Button CreateExitGameButton(RectTransform parent)
         {
             var btnRt = CreateUI("BtnExitGame", parent);
@@ -345,14 +394,14 @@ namespace NTGH.Editor
             titleRt.anchorMax = new Vector2(1f, 0.94f);
             titleRt.offsetMin = new Vector2(16f, 0f);
             titleRt.offsetMax = new Vector2(-16f, 0f);
-            MakeTMP(titleRt, "THOÁT GAME", 30f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
+            MakeLocalizedTMP(titleRt, LocalizedKey.BUTTON_EXIT_GAME, 30f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
 
             var subRt = CreateUI("TxtExitSub", btnRt);
             subRt.anchorMin = new Vector2(0f, 0.08f);
             subRt.anchorMax = new Vector2(1f, 0.46f);
             subRt.offsetMin = new Vector2(16f, 0f);
             subRt.offsetMax = new Vector2(-16f, 0f);
-            MakeTMP(subRt, "Trừ 1 tim khi thoát giữa trận", 20f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(1f, 0.62f, 0.68f, 1f));
+            MakeLocalizedTMP(subRt, LocalizedKey.TEXT_EXIT_GAME_PENALTY, 20f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(1f, 0.62f, 0.68f, 1f));
 
             var btn = btnRt.gameObject.AddComponent<Button>();
             btn.targetGraphic = bgImg;
@@ -491,6 +540,21 @@ namespace NTGH.Editor
             tmp.alignment = align;
             tmp.color = color;
             tmp.raycastTarget = false;
+            return tmp;
+        }
+
+        /// <summary>TMP text whose content comes from LocalizedData.json; the Vietnamese text is baked in as the edit-time preview.</summary>
+        private static TextMeshProUGUI MakeLocalizedTMP(
+            RectTransform rt,
+            LocalizedKey key,
+            float size,
+            FontStyles style,
+            TextAlignmentOptions align,
+            Color color)
+        {
+            Localizes.Reload();
+            var tmp = MakeTMP(rt, Localizes.GetString(key.ToString(), SupportedLanguage.Default), size, style, align, color);
+            rt.gameObject.AddComponent<LocalizedTMproText>().SetId(key);
             return tmp;
         }
 

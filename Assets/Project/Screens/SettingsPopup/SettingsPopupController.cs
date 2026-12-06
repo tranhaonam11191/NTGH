@@ -10,6 +10,7 @@ namespace NTGH.UI
     /// Shared Neon 90s Settings popup (SS.UI screen) used by both Home and Game scenes.
     /// - Home mode: audio settings only (SFX / BGM).
     /// - Game mode: audio settings + Exit Game button (deducts 1 heart with confirmation).
+    /// Both modes have a language picker; texts come from <see cref="Localizes"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public class SettingsPopupController : MonoBehaviour, IKeyBack
@@ -31,14 +32,18 @@ namespace NTGH.UI
         [SerializeField] private Image m_bgmTrackImage;
         [SerializeField] private RectTransform m_bgmKnob;
 
+        [Header("Language")]
+        [SerializeField] private Button m_languageButton;
+        [SerializeField] private TextMeshProUGUI m_languageValueText;
+
         [Header("Game-Only Exit Action")]
         [SerializeField] private GameObject m_exitSection;
         [SerializeField] private Button m_exitGameButton;
         [SerializeField] private RectTransform m_panelRoot;
 
         [Header("Panel Heights")]
-        [SerializeField] private float m_homePanelHeight = 460f;
-        [SerializeField] private float m_gamePanelHeight = 610f;
+        [SerializeField] private float m_homePanelHeight = 500f;
+        [SerializeField] private float m_gamePanelHeight = 680f;
 
         private static readonly Color ToggleOnTrackColor = new Color(0.10f, 0.52f, 0.50f, 1f);
         private static readonly Color ToggleOffTrackColor = new Color(0.16f, 0.19f, 0.25f, 1f);
@@ -90,6 +95,11 @@ namespace NTGH.UI
 
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.AddListener(OnClickExitGame);
+
+            if (m_languageButton != null)
+                m_languageButton.onClick.AddListener(OnClickLanguage);
+
+            Localizes.OnLanguageChanged += RefreshTexts;
         }
 
         private void OnDestroy()
@@ -106,6 +116,11 @@ namespace NTGH.UI
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.RemoveListener(OnClickExitGame);
 
+            if (m_languageButton != null)
+                m_languageButton.onClick.RemoveListener(OnClickLanguage);
+
+            Localizes.OnLanguageChanged -= RefreshTexts;
+
             NotifyClosedOnce();
         }
 
@@ -118,9 +133,6 @@ namespace NTGH.UI
             m_isClosing = false;
             m_hasNotifiedClosed = false;
 
-            if (m_titleText != null)
-                m_titleText.text = "CÀI ĐẶT";
-
             if (m_exitSection != null)
                 m_exitSection.SetActive(m_showExitGame);
 
@@ -131,7 +143,27 @@ namespace NTGH.UI
                 m_panelRoot.sizeDelta = size;
             }
 
+            RefreshTexts();
+        }
+
+        private void RefreshTexts()
+        {
+            if (m_titleText != null)
+                m_titleText.text = Localizes.GetString(LocalizedKey.TITLE_SETTINGS);
+
+            if (m_languageValueText != null)
+                m_languageValueText.text = Localizes.GetLanguageDisplayName(Localizes.CurrentLanguage());
+
             RefreshAudioToggles();
+        }
+
+        private void OnClickLanguage()
+        {
+            if (m_isClosing)
+                return;
+
+            PlayClickSfx();
+            Localizes.SetLanguage(Localizes.NextLanguage());
         }
 
         private void RefreshAudioToggles()
@@ -175,7 +207,7 @@ namespace NTGH.UI
         {
             if (stateText != null)
             {
-                stateText.text = isOn ? "BẬT" : "TẮT";
+                stateText.text = Localizes.GetString(isOn ? LocalizedKey.TEXT_ON : LocalizedKey.TEXT_OFF);
                 stateText.color = isOn ? ToggleOnTextColor : ToggleOffTextColor;
             }
 
@@ -208,12 +240,12 @@ namespace NTGH.UI
             PlayClickSfx();
 
             NeonDialogPopupController.ShowConfirm(
-                title: "THOÁT GAME",
-                message: "Thoát giữa trận sẽ bị trừ <color=#FF5C77>1 tim</color>.\nBạn có chắc chắn muốn thoát?",
+                title: Localizes.GetString(LocalizedKey.BUTTON_EXIT_GAME),
+                message: Localizes.GetString(LocalizedKey.MESSAGE_CONFIRM_EXIT_GAME),
                 onYes: ConfirmExitGame,
                 onNo: null,
-                yesLabel: "THOÁT",
-                noLabel: "TIẾP TỤC",
+                yesLabel: Localizes.GetString(LocalizedKey.BUTTON_EXIT),
+                noLabel: Localizes.GetString(LocalizedKey.BUTTON_CONTINUE),
                 callerCanvas: m_callerCanvas);
         }
 
@@ -302,6 +334,12 @@ namespace NTGH.UI
             m_bgmKnob = bgmKnob;
             m_exitSection = exitSection;
             m_exitGameButton = exitGameButton;
+        }
+
+        public void SetEditorLanguageReferences(Button languageButton, TextMeshProUGUI languageValueText)
+        {
+            m_languageButton = languageButton;
+            m_languageValueText = languageValueText;
         }
     }
 }
