@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using NTGH.UI;
 using SS.UI;
@@ -48,6 +49,7 @@ public class HomeHouseUpgradeMode : MonoBehaviour
 
     private bool m_isHouseMode;
     private bool m_hasCapturedPositions;
+    private bool m_hasCapturedBackOrigin;
     private Vector2 m_topLeftOrigin;
     private Vector2 m_topCenterOrigin;
     private Vector2 m_topRightOrigin;
@@ -55,6 +57,16 @@ public class HomeHouseUpgradeMode : MonoBehaviour
     private Vector2 m_bottomLeftOrigin;
     private Vector2 m_bottomRightOrigin;
     private Vector2 m_backButtonOrigin;
+
+    private struct ExtraHud
+    {
+        public RectTransform Rect;
+        public Vector2 HiddenOffset;
+        public Vector2 Origin;
+    }
+
+    // HUD added after this component was wired (e.g. NHÂN VẬT from HomeCharacterMode).
+    private readonly List<ExtraHud> m_extraHud = new List<ExtraHud>();
 
     private Sequence m_transitionSeq;
     private Canvas m_ownerCanvas;
@@ -129,6 +141,8 @@ public class HomeHouseUpgradeMode : MonoBehaviour
         if (m_isHouseMode)
             return;
 
+        // Re-read resting positions: CỐT TRUYỆN and its ribbon move after Awake (TỰ DO lock state).
+        m_hasCapturedPositions = false;
         CaptureOriginalPositions();
         m_isHouseMode = true;
 
@@ -143,6 +157,8 @@ public class HomeHouseUpgradeMode : MonoBehaviour
         AddSlideTween(m_transitionSeq, m_leftMenuGroup, m_leftMenuOrigin + new Vector2(-m_leftSlideOffset, 0f), m_slideDuration, Ease.InBack);
         AddSlideTween(m_transitionSeq, m_bottomLeftBtn, m_bottomLeftOrigin + new Vector2(0f, -m_bottomSlideOffset), m_slideDuration, Ease.InBack);
         AddSlideTween(m_transitionSeq, m_bottomRightBtn, m_bottomRightOrigin + new Vector2(0f, -m_bottomSlideOffset), m_slideDuration, Ease.InBack);
+        foreach (ExtraHud extra in m_extraHud)
+            AddSlideTween(m_transitionSeq, extra.Rect, extra.Origin + extra.HiddenOffset, m_slideDuration, Ease.InBack);
 
         // Slide Back button IN from top-right
         if (m_backButtonRect != null)
@@ -202,6 +218,8 @@ public class HomeHouseUpgradeMode : MonoBehaviour
         InsertSlideTween(m_transitionSeq, inStart, m_leftMenuGroup, m_leftMenuOrigin, m_slideDuration, Ease.OutBack);
         InsertSlideTween(m_transitionSeq, inStart, m_bottomLeftBtn, m_bottomLeftOrigin, m_slideDuration, Ease.OutBack);
         InsertSlideTween(m_transitionSeq, inStart, m_bottomRightBtn, m_bottomRightOrigin, m_slideDuration, Ease.OutBack);
+        foreach (ExtraHud extra in m_extraHud)
+            InsertSlideTween(m_transitionSeq, inStart, extra.Rect, extra.Origin, m_slideDuration, Ease.OutBack);
 
         if (m_homeController != null)
         {
@@ -334,15 +352,43 @@ public class HomeHouseUpgradeMode : MonoBehaviour
         if (m_hasCapturedPositions)
             return;
 
-        if (ShouldTweenTopLeftHud()) m_topLeftOrigin = m_topLeftHud.anchoredPosition;
-        if (m_topCenterHud != null) m_topCenterOrigin = m_topCenterHud.anchoredPosition;
-        if (m_topRightHud != null) m_topRightOrigin = m_topRightHud.anchoredPosition;
-        if (m_leftMenuGroup != null) m_leftMenuOrigin = m_leftMenuGroup.anchoredPosition;
-        if (m_bottomLeftBtn != null) m_bottomLeftOrigin = m_bottomLeftBtn.anchoredPosition;
-        if (m_bottomRightBtn != null) m_bottomRightOrigin = m_bottomRightBtn.anchoredPosition;
-        if (m_backButtonRect != null) m_backButtonOrigin = m_backButtonRect.anchoredPosition;
+        // A rect still sliding back (from house or character mode) keeps the origin read before.
+        if (ShouldTweenTopLeftHud()) Capture(m_topLeftHud, ref m_topLeftOrigin);
+        Capture(m_topCenterHud, ref m_topCenterOrigin);
+        Capture(m_topRightHud, ref m_topRightOrigin);
+        Capture(m_leftMenuGroup, ref m_leftMenuOrigin);
+        Capture(m_bottomLeftBtn, ref m_bottomLeftOrigin);
+        Capture(m_bottomRightBtn, ref m_bottomRightOrigin);
+        // The Back button rests off-screen, so its origin is read once, in Awake.
+        if (m_backButtonRect != null && !m_hasCapturedBackOrigin)
+        {
+            m_backButtonOrigin = m_backButtonRect.anchoredPosition;
+            m_hasCapturedBackOrigin = true;
+        }
+
+        for (int i = 0; i < m_extraHud.Count; i++)
+        {
+            ExtraHud extra = m_extraHud[i];
+            Capture(extra.Rect, ref extra.Origin);
+            m_extraHud[i] = extra;
+        }
 
         m_hasCapturedPositions = true;
+    }
+
+    private static void Capture(RectTransform rect, ref Vector2 origin)
+    {
+        if (rect != null && !DOTween.IsTweening(rect))
+            origin = rect.anchoredPosition;
+    }
+
+    /// <summary>Adds a HUD rect that slides out by <paramref name="hiddenOffset"/> while in house mode.</summary>
+    public void AddExtraHud(RectTransform rect, Vector2 hiddenOffset)
+    {
+        if (rect == null) return;
+        for (int i = 0; i < m_extraHud.Count; i++)
+            if (m_extraHud[i].Rect == rect) return;
+        m_extraHud.Add(new ExtraHud { Rect = rect, HiddenOffset = hiddenOffset, Origin = rect.anchoredPosition });
     }
 
     private static void AddSlideTween(Sequence seq, RectTransform target, Vector2 endPos, float duration, Ease ease)

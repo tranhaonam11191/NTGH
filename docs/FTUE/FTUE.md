@@ -45,10 +45,13 @@ Thắng thì `AdvanceAfterWin` ghi `ftue_level1_completed = true`, `level = 1`.
 | NHÀ CỬA (`BtnHouse`) | thắng Màn 3 | `HomeFeatureGate.HouseUnlockAfterLevelNumber = 3` |
 | TRANG PHỤC (`BtnOutfit`) | thắng Màn 4 | `HomeFeatureGate.OutfitUnlockAfterLevelNumber = 4` |
 | VŨ KHÍ (`BtnWeapon`) | thắng Màn 5 | `HomeFeatureGate.WeaponUnlockAfterLevelNumber = 5` |
+| NHÂN VẬT (`BtnCharacter`, tạo lúc chạy) | thắng Màn 2 (cùng ĐỘI HÌNH) hoặc đã mở TRANG PHỤC | `HomeCharacterMode.IsUnlocked`. Nút nâng cấp trang phục bên trong chỉ hiện khi đã mở TRANG PHỤC. Không có tutorial riêng. |
 
 Nút được tìm theo tên nếu trường tương ứng trên `HomeController` (`m_teammateButton`, `m_houseButton`, `m_outfitButton`, `m_weaponButton`) để trống. Các hàm `OnClickHouse/Outfit/Weapon/Teammates` cũng tự chặn khi tính năng chưa mở.
 
 Nút CỐT TRUYỆN (`BtnPlay`, trường `m_playButton`; trước đây là CHƠI) luôn nằm **giữa đáy màn hình** (`anchoredPosition.x = 0`), dù NHÀ CỬA đã mở hay chưa. NHÀ CỬA là nút icon vuông ở góc dưới bên trái, không đẩy CỐT TRUYỆN lệch tâm.
+
+NHÂN VẬT (`BtnCharacter`) là nút icon vuông ở góc dưới bên **phải**, đối xứng NHÀ CỬA, icon là avatar của nhân vật đang đứng ở Home. `HomeCharacterMode` nhân bản nó từ `BtnHouse` lúc chạy (cùng nút Back, nút CHỌN NHÂN VẬT nhân bản từ `BtnPlay`, mũi tên nâng cấp nhân bản từ `BtnUpgradeDoor`). Bấm vào thì giống house mode: toàn bộ HUD trượt ra ngoài, chỉ còn nhân vật, mũi tên **TRANG PHỤC** cạnh nhân vật (mở popup trang phục của nhân vật đó, `HomeController.OnClickOutfit`) và nút **CHỌN NHÂN VẬT** ở giữa đáy (popup các thẻ đã mở khóa có ảnh toàn thân, chọn thì `HomeHero.SetCard`). House mode cũng trượt NHÂN VẬT, nhóm nút phải, TỰ DO và dải tên màn ra ngoài (`HomeHouseUpgradeMode.AddExtraHud`).
 
 Nút TỰ DO (`BtnFreePlay`, trường `m_freePlayButton`) nằm ngay dưới CỐT TRUYỆN và chỉ hiện khi `FreeBattleGate.IsUnlocked`: đã mở VŨ KHÍ, không còn bước Đội hình hay Home nào dang dở. Khi TỰ DO còn ẩn, CỐT TRUYỆN và dải tên màn (`StageRibbon`) hạ xuống `FreePlayRowDrop` (110) để lấp chỗ trống. Xem `HomeController.RefreshPlayButtonLayout` và `RefreshFreePlayVisibility`.
 
@@ -106,6 +109,7 @@ Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, k
 | Ẩn/hiện nút Home, chuỗi tutorial | `Assets/Project/Scenes/Home/HomeController.cs` (`RefreshHomeFeatureVisibility`, `RunHomeOnboarding`) |
 | Overlay khoét lỗ quanh nút | `Assets/Project/Scenes/Home/HomeSquadTutorialOverlay.cs` |
 | Mốc mở NHÀ CỬA / TRANG PHỤC / VŨ KHÍ | `Assets/Project/Scenes/Home/HomeFeatureGate.cs` |
+| Nút NHÂN VẬT, chế độ nhân vật (nâng cấp trang phục, chọn nhân vật) | `Assets/Project/Scenes/Home/HomeCharacterMode.cs` |
 | Mốc mở Đấu tự do | `Assets/Project/Scenes/Scripts/FreeBattle/FreeBattleGate.cs` |
 | Mốc mở Đội hình, mua thẻ, thẻ intro | `Assets/Project/Scenes/Scripts/Teammates/TeammateFeatureGate.cs` |
 | Popup Đội hình ở chế độ tutorial | `Assets/Project/Screens/TeammateSquadPopup/TeammateSquadPopupController.cs` (`OpenForTutorial`) |

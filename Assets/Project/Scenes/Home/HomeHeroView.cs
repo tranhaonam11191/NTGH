@@ -112,12 +112,19 @@ public class HomeHeroView : MonoBehaviour
             .SetLink(gameObject);
     }
 
-    private Sprite ResolveSprite()
+    /// <summary>Rect of the hero image (feet pivot, sized to the sprite by <see cref="Fit"/>).</summary>
+    public RectTransform ImageRect => m_image != null ? m_image.rectTransform : null;
+
+    private Sprite ResolveSprite() => GetHomeSprite(HomeHero.CurrentCard);
+
+    /// <summary>Full-body Home art of the card in the outfit it wears now; Đầu Bự's for null or the main hero.</summary>
+    public Sprite GetHomeSprite(TeammateCardSO card)
     {
-        OutfitProgression progression = CurrentProgression ?? Progression;
+        OutfitProgression progression = GetProgression(card) ?? Progression;
         int index = progression.CurrentOutfitIndex;
         OutfitData outfit = index >= 0 && index < progression.Outfits.Count ? progression.Outfits[index] : null;
-        return outfit != null ? outfit.HomeSprite : null;
+        if (outfit != null && outfit.HomeSprite != null) return outfit.HomeSprite;
+        return card != null && card.DefaultOutfit != null ? card.DefaultOutfit.HomeSprite : null;
     }
 
     private void Apply(Sprite sprite)

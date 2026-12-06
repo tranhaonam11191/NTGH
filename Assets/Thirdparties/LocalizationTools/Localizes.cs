@@ -327,4 +327,11 @@ public enum LocalizedKey
     TEXT_EXIT_GAME_PENALTY,
     MESSAGE_CONFIRM_EXIT_GAME,
     BUTTON_EXIT,
+
+    // Home character mode
+    BUTTON_CHARACTER,
+    BUTTON_SELECT_CHARACTER,
+    BUTTON_SELECT,
+    LABEL_OUTFIT,
+    TEXT_ON_HOME,
 }

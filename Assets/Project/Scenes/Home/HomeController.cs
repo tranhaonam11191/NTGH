@@ -16,6 +16,8 @@ public class HomeController : MonoBehaviour
     [SerializeField] private CurrencyDisplayView m_currencyDisplay;
     [SerializeField] private HeartDisplayView m_heartDisplay;
     [SerializeField] private HomeHouseUpgradeMode m_houseUpgradeMode;
+    [Tooltip("Chế độ NHÂN VẬT. Để trống sẽ tự thêm component lúc chạy.")]
+    [SerializeField] private HomeCharacterMode m_characterMode;
 
     [Header("Item Catalogs (ScriptableObjects)")]
     [SerializeField] private ItemCatalogSO m_outfitCatalog;
@@ -71,6 +73,7 @@ public class HomeController : MonoBehaviour
         RefreshTeammateFeatureVisibility();
         RefreshHomeFeatureVisibility();
         RefreshFreePlayVisibility();
+        RefreshCharacterVisibility();
 
         User.EnsureLoaded();
         if (User.data != null &&
@@ -243,6 +246,30 @@ public class HomeController : MonoBehaviour
         }
 
         return entries;
+    }
+
+    /// <summary>NHÂN VẬT: hides the Home HUD and shows outfit upgrade + character pick around the hero.</summary>
+    public void OnClickCharacter()
+    {
+        if (!HomeCharacterMode.IsUnlocked) return;
+        ResolveCharacterMode().EnterCharacterMode();
+    }
+
+    private HomeCharacterMode ResolveCharacterMode()
+    {
+        if (m_characterMode == null)
+        {
+            m_characterMode = GetComponent<HomeCharacterMode>();
+            if (m_characterMode == null) m_characterMode = gameObject.AddComponent<HomeCharacterMode>();
+        }
+        m_characterMode.EnsureBuilt();
+        return m_characterMode;
+    }
+
+    /// <summary>NHÂN VẬT appears with the squad or the outfits (docs/FTUE/FTUE.md).</summary>
+    private void RefreshCharacterVisibility()
+    {
+        ResolveCharacterMode().RefreshVisibility();
     }
 
     public void OnClickHouse()
@@ -466,6 +493,7 @@ public class HomeController : MonoBehaviour
 
         // The whole chain is done: TỰ DO appears and gets its own spotlight once.
         RefreshFreePlayVisibility();
+        RefreshCharacterVisibility();
         if (NTGH.FreeBattle.FreeBattleGate.IsTutorialPending)
         {
             yield return RunFreePlayTutorial();
@@ -527,6 +555,7 @@ public class HomeController : MonoBehaviour
         var button = ResolveHomeFeatureButton(feature);
         if (button != null) button.SetActive(true);
         if (feature == HomeFeatureGate.Feature.House) RefreshPlayButtonLayout(true);
+        RefreshCharacterVisibility();
 
         bool clicked = false;
         HomeSquadTutorialOverlay.Show(
@@ -576,7 +605,8 @@ public class HomeController : MonoBehaviour
     {
         // Give a just-opened popup a frame to register with the screen manager.
         yield return null;
-        while (!SS.UI.Core.IsNoMoreScreen() || (m_houseUpgradeMode != null && m_houseUpgradeMode.IsHouseMode))
+        while (!SS.UI.Core.IsNoMoreScreen() || (m_houseUpgradeMode != null && m_houseUpgradeMode.IsHouseMode)
+               || (m_characterMode != null && m_characterMode.IsCharacterMode))
         {
             yield return null;
         }
@@ -637,6 +667,7 @@ public class HomeController : MonoBehaviour
     {
         var button = ResolveTeammateButton();
         if (button != null) button.SetActive(true);
+        RefreshCharacterVisibility();
 
         HomeSquadTutorialOverlay.Show(
             button != null ? button.transform as RectTransform : null,
