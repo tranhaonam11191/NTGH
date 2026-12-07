@@ -301,7 +301,8 @@ namespace NTGH.UI
                 else if (outfit.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
-                    vm.AdAvailable = AdsController.IsRewardedReady;
+                    // A multi-ad item opens the progress popup, which waits for the ad itself.
+                    vm.AdAvailable = AdsController.IsRewardedReady || adsRequired > 1;
                     vm.ActionText = adsRequired > 1 ? $"QC {adsWatched}/{adsRequired}" : "XEM QC";
                 }
                 else
@@ -368,7 +369,7 @@ namespace NTGH.UI
                 else if (spec.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
-                    vm.AdAvailable = AdsController.IsRewardedReady;
+                    vm.AdAvailable = AdsController.IsRewardedReady || spec.AdsRequired > 1;
                     vm.ActionText = spec.AdsRequired > 1 ? $"QC {adsWatched}/{spec.AdsRequired}" : "XEM QC";
                 }
                 else
@@ -406,24 +407,25 @@ namespace NTGH.UI
 
             if (outfit.UnlockMethod == CustomizeUnlockMethod.WatchAd)
             {
-                WatchRewardedAd(() =>
+                AdUnlockPopupController.WatchOrOpen(new AdUnlockRequest
                 {
-                    if (progression.TryRecordAdWatch(outfitIndex, out bool unlockedNow, autoEquip: true))
+                    ItemName = outfit.DisplayName,
+                    Subtitle = outfit.RankTitle,
+                    Preview = ResolveOutfitPreview(outfit),
+                    AdsRequired = outfit.AdsRequired,
+                    GetProgress = () => progression.GetAdProgress(outfit),
+                    RecordWatch = () => progression.TryRecordAdWatch(outfitIndex, out bool unlockedNow, autoEquip: true) && unlockedNow,
+                    OnWatched = unlockedNow =>
                     {
                         m_homeController?.SetData();
+                        if (this == null) return;
                         card.PlayUnlockPunch();
-                        if (unlockedNow)
-                        {
-                            ShowToast($"Đã mở khóa & mặc {outfit.DisplayName}!");
-                        }
-                        else
-                        {
-                            int progress = progression.GetAdProgress(outfit);
-                            ShowToast($"Đã xem quảng cáo ({progress}/{outfit.AdsRequired})");
-                        }
+                        ShowToast(unlockedNow
+                            ? $"Đã mở khóa & mặc {outfit.DisplayName}!"
+                            : $"Đã xem quảng cáo ({progression.GetAdProgress(outfit)}/{outfit.AdsRequired})");
                         RebuildGrid();
                     }
-                });
+                }, GetComponentInParent<Canvas>(), ShowToast);
                 return;
             }
 
@@ -460,23 +462,25 @@ namespace NTGH.UI
 
             if (spec.UnlockMethod == CustomizeUnlockMethod.WatchAd)
             {
-                WatchRewardedAd(() =>
+                AdUnlockPopupController.WatchOrOpen(new AdUnlockRequest
                 {
-                    if (houseTheme.TryRecordAdWatch(part, level, out bool unlockedNow, autoEquip: true))
+                    ItemName = spec.DisplayName,
+                    Subtitle = spec.TierLabel,
+                    Preview = houseTheme.GetPartSprite(part, level),
+                    AdsRequired = spec.AdsRequired,
+                    GetProgress = () => houseTheme.GetAdProgress(part, level),
+                    RecordWatch = () => houseTheme.TryRecordAdWatch(part, level, out bool unlockedNow, autoEquip: true) && unlockedNow,
+                    OnWatched = unlockedNow =>
                     {
+                        m_homeController?.SetData();
+                        if (this == null) return;
                         card.PlayUnlockPunch();
-                        if (unlockedNow)
-                        {
-                            ShowToast($"Đã mở khóa {spec.DisplayName}!");
-                        }
-                        else
-                        {
-                            int progress = houseTheme.GetAdProgress(part, level);
-                            ShowToast($"Đã xem quảng cáo ({progress}/{spec.AdsRequired})");
-                        }
+                        ShowToast(unlockedNow
+                            ? $"Đã mở khóa {spec.DisplayName}!"
+                            : $"Đã xem quảng cáo ({houseTheme.GetAdProgress(part, level)}/{spec.AdsRequired})");
                         RebuildGrid();
                     }
-                });
+                }, GetComponentInParent<Canvas>(), ShowToast);
                 return;
             }
 
@@ -492,18 +496,6 @@ namespace NTGH.UI
                 card.PlayErrorShake();
                 ShowToast("Không đủ tiền để nâng cấp!");
             }
-        }
-
-        private void WatchRewardedAd(System.Action onEarnedReward)
-        {
-            if (AdsController.IsRewardedReady)
-            {
-                AdsController.instance.UserChoseToWatchAd(() => onEarnedReward?.Invoke());
-                return;
-            }
-
-            RebuildGrid();
-            ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
         }
 
         private static Sprite ResolveOutfitPreview(OutfitData outfit)

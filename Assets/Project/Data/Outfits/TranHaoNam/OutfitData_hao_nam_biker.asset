@@ -16,8 +16,8 @@ MonoBehaviour:
   m_displayName: "Biker"
   m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
   m_priceGold: 3500
-  m_unlockMethod: 1
-  m_adsRequired: 1
+  m_unlockMethod: 2
+  m_adsRequired: 2
   m_bonusHealth: 0
   m_bonusDefence: 0
   m_homeSprite: {fileID: 21300000, guid: 60bfdd6b30778f2a73fdcdf1654e052a, type: 3}

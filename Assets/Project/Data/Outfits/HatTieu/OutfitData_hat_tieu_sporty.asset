@@ -16,7 +16,7 @@ MonoBehaviour:
   m_displayName: "N\u0103ng \u0110\u1ed9ng"
   m_rankTitle: "H\u1ea1t Ti\xeau"
   m_priceGold: 5000
-  m_unlockMethod: 1
+  m_unlockMethod: 2
   m_adsRequired: 1
   m_bonusHealth: 0
   m_bonusDefence: 0

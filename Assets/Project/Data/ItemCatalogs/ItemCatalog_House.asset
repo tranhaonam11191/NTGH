@@ -30,7 +30,7 @@ MonoBehaviour:
     m_subtitle: "C\u1EA5p 2 \u2022 N\xE2ng C\u1EA5p"
     m_groupLabel: "M\xE1i Hi\xEAn"
     m_previewSprite: {fileID: 21300000, guid: 34efb2fe29fa46f44bc8a4934da1b09b, type: 3}
-    m_unlockMethod: 1
+    m_unlockMethod: 2
     m_priceGold: 300
     m_adsRequired: 1
     m_payload: Awning:2
@@ -41,7 +41,7 @@ MonoBehaviour:
     m_previewSprite: {fileID: 21300000, guid: 10a153cd369b0fc83afb224e6dbf5bcf, type: 3}
     m_unlockMethod: 2
     m_priceGold: 800
-    m_adsRequired: 1
+    m_adsRequired: 2
     m_payload: Awning:3
   - m_id: house_Door_1
     m_displayName: "C\u1EEDa S\u1EAFt R\u1EC9 S\xE9t"
@@ -57,7 +57,7 @@ MonoBehaviour:
     m_subtitle: "C\u1EA5p 2 \u2022 N\xE2ng C\u1EA5p"
     m_groupLabel: "C\u1EEDa Cu\u1ED1n"
     m_previewSprite: {fileID: 21300000, guid: 481392865326ed871aaf88db53ac8de6, type: 3}
-    m_unlockMethod: 1
+    m_unlockMethod: 2
     m_priceGold: 450
     m_adsRequired: 1
     m_payload: Door:2
@@ -84,7 +84,7 @@ MonoBehaviour:
     m_subtitle: "C\u1EA5p 2 \u2022 N\xE2ng C\u1EA5p"
     m_groupLabel: "T\u01B0\u1EDDng Nh\xE0"
     m_previewSprite: {fileID: 21300000, guid: ac48dd78bfd7efe524bd9264f54dd21d, type: 3}
-    m_unlockMethod: 1
+    m_unlockMethod: 2
     m_priceGold: 600
     m_adsRequired: 1
     m_payload: Wall:2
@@ -95,5 +95,5 @@ MonoBehaviour:
     m_previewSprite: {fileID: 21300000, guid: 0edbbe1e043f357ef8338a9f3351e078, type: 3}
     m_unlockMethod: 2
     m_priceGold: 1600
-    m_adsRequired: 2
+    m_adsRequired: 3
     m_payload: Wall:3

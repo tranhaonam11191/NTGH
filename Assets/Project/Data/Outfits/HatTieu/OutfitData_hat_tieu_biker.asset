@@ -16,7 +16,7 @@ MonoBehaviour:
   m_displayName: "Biker"
   m_rankTitle: "H\u1ea1t Ti\xeau"
   m_priceGold: 1500
-  m_unlockMethod: 1
+  m_unlockMethod: 2
   m_adsRequired: 1
   m_bonusHealth: 0
   m_bonusDefence: 0

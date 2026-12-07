@@ -16,7 +16,7 @@ MonoBehaviour:
   m_displayName: "\u0110\u1ea7m Da"
   m_rankTitle: "H\xe2n H\xe2n"
   m_priceGold: 5000
-  m_unlockMethod: 1
+  m_unlockMethod: 2
   m_adsRequired: 1
   m_bonusHealth: 0
   m_bonusDefence: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   m_displayName: "Vest \u0110en"
   m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
   m_priceGold: 2000
-  m_unlockMethod: 1
+  m_unlockMethod: 2
   m_adsRequired: 1
   m_bonusHealth: 0
   m_bonusDefence: 0

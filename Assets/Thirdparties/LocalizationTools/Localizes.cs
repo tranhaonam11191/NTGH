@@ -334,4 +334,14 @@ public enum LocalizedKey
     BUTTON_SELECT,
     LABEL_OUTFIT,
     TEXT_ON_HOME,
+
+    // Rewarded-ad unlock (outfits, house upgrades)
+    TITLE_AD_UNLOCK,
+    TEXT_AD_UNLOCK_REMAINING_FORMAT,
+    TEXT_AD_UNLOCK_SAVED,
+    TEXT_AD_UNLOCK_DONE,
+    TEXT_AD_NOT_READY,
+    BUTTON_WATCH_AD_PROGRESS_FORMAT,
+    BUTTON_AD_LOADING,
+    LABEL_AD_PROGRESS_FORMAT,
 }

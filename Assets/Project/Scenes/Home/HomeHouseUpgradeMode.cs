@@ -11,8 +11,8 @@ using UnityEngine.UI;
 ///   leaving only the house backdrop and Dau Bu character visible.
 /// - Slides in a Back button at the top-right corner and pops in direct upgrade buttons
 ///   over Awning, Door, and Wall.
-/// - Upgrades the clicked part if the player has enough gold, or opens NotEnoughGoldPopup
-///   with a Rewarded Ad button to earn gold.
+/// - Upgrades the clicked part with rewarded ads (one ad plays at once; 2-3 ads open AdUnlockPopup).
+///   A gold-priced level (if the config sets one) still spends gold or opens NotEnoughGoldPopup.
 /// - Reverses all slide animations when returning to normal Home view.
 /// </summary>
 [DisallowMultipleComponent]
@@ -269,6 +269,27 @@ public class HomeHouseUpgradeMode : MonoBehaviour
             return;
         }
 
+        if (spec.UnlockMethod == CustomizeUnlockMethod.WatchAd)
+        {
+            AdUnlockPopupController.WatchOrOpen(new AdUnlockRequest
+            {
+                ItemName = spec.DisplayName,
+                Subtitle = spec.TierLabel,
+                Preview = m_houseTheme.GetPartSprite(part, nextLevel),
+                AdsRequired = spec.AdsRequired,
+                GetProgress = () => m_houseTheme.GetAdProgress(part, nextLevel),
+                RecordWatch = () => m_houseTheme.TryRecordAdWatch(part, nextLevel, out bool unlockedNow, autoEquip: true) && unlockedNow,
+                OnWatched = unlockedNow =>
+                {
+                    if (this == null) return;
+                    if (unlockedNow && btn != null) btn.PlayUpgradePunch();
+                    RefreshUpgradeButtons();
+                    if (m_homeController != null) m_homeController.SetData();
+                }
+            }, m_ownerCanvas, ShowNotice);
+            return;
+        }
+
         User.EnsureLoaded();
         if (User.data.TrySpendGold(spec.PriceGold))
         {
@@ -288,6 +309,15 @@ public class HomeHouseUpgradeMode : MonoBehaviour
                 onRewardClaimed: RefreshUpgradeButtons,
                 callerCanvas: m_ownerCanvas);
         }
+    }
+
+    private void ShowNotice(string message)
+    {
+        NeonDialogPopupController.ShowNotice(
+            title: Localizes.GetString(LocalizedKey.TITLE_AD_UNLOCK),
+            message: message,
+            okLabel: "OK",
+            callerCanvas: m_ownerCanvas);
     }
 
     private void HandleGoldChanged(int _)

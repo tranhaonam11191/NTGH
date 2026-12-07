@@ -354,7 +354,8 @@ namespace NTGH.UI
                 else if (item.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
                     vm.State = CustomizeItemVisualState.LockedWatchAd;
-                    vm.AdAvailable = AdsController.IsRewardedReady;
+                    // A multi-ad item opens the progress popup, which waits for the ad itself.
+                    vm.AdAvailable = AdsController.IsRewardedReady || item.AdsRequired > 1;
                     vm.ActionText = item.AdsRequired > 1 ? $"QC {adsWatched}/{item.AdsRequired}" : "XEM QC";
                 }
                 else
@@ -385,27 +386,36 @@ namespace NTGH.UI
 
             if (item.UnlockMethod == CustomizeUnlockMethod.WatchAd)
             {
-                WatchRewardedAd(() =>
+                // One ad plays at once; 2-3 ads open AdUnlockPopup, which shows the progress per ad.
+                AdUnlockPopupController.WatchOrOpen(new AdUnlockRequest
                 {
-                    User.EnsureLoaded();
-                    int watched = User.data.IncrementCustomizeAdProgress(GetAdProgressKey(item));
-                    if (watched >= item.AdsRequired)
+                    ItemName = item.DisplayName,
+                    Subtitle = item.Subtitle,
+                    Preview = item.PreviewSprite,
+                    AdsRequired = item.AdsRequired,
+                    GetProgress = () => GetAdProgress(item),
+                    RecordWatch = () =>
                     {
-                        UnlockInUserData(item);
+                        User.EnsureLoaded();
+                        int watched = User.data.IncrementCustomizeAdProgress(GetAdProgressKey(item));
+                        bool unlocked = watched >= item.AdsRequired;
+                        if (unlocked)
+                            UnlockInUserData(item);
                         User.Save();
-                        m_onItemSelected?.Invoke(item);
-                        card.PlayUnlockPunch();
-                        ShowToast($"Đã mở khóa & chọn {item.DisplayName}!");
-                    }
-                    else
+                        if (unlocked)
+                            m_onItemSelected?.Invoke(item);
+                        return unlocked;
+                    },
+                    OnWatched = unlockedNow =>
                     {
-                        User.Save();
+                        if (this == null) return;
                         card.PlayUnlockPunch();
-                        ShowToast($"Đã xem quảng cáo ({watched}/{item.AdsRequired})");
+                        ShowToast(unlockedNow
+                            ? $"Đã mở khóa & chọn {item.DisplayName}!"
+                            : $"Đã xem quảng cáo ({GetAdProgress(item)}/{item.AdsRequired})");
+                        RebuildGrid();
                     }
-
-                    RebuildGrid();
-                });
+                }, GetComponentInParent<Canvas>(), ShowToast);
                 return;
             }
 
@@ -452,18 +462,6 @@ namespace NTGH.UI
         }
 
         private static string GetAdProgressKey(SelectableItemEntry item) => $"item_{item.Id}";
-
-        private void WatchRewardedAd(Action onEarnedReward)
-        {
-            if (AdsController.IsRewardedReady)
-            {
-                AdsController.instance.UserChoseToWatchAd(() => onEarnedReward?.Invoke());
-                return;
-            }
-
-            RebuildGrid();
-            ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
-        }
 
         private void SetActiveCardCount(int count)
         {

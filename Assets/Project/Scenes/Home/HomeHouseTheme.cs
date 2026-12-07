@@ -86,16 +86,17 @@ public sealed class HomeHouseTheme : MonoBehaviour
         HouseItemSpec fallback = (part, level) switch
         {
             (Part.Awning, Level.Dilapidated) => new HouseItemSpec(part, level, "Mái Bạt Rách", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
-            (Part.Awning, Level.Patched) => new HouseItemSpec(part, level, "Mái Hiên Chắp Vá", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 300, 1),
-            (Part.Awning, Level.Renovated) => new HouseItemSpec(part, level, "Mái Sọc Xanh Trắng", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 700, 1),
+            // Every upgrade is unlocked by rewarded ads; the final tier takes 2-3 ads.
+            (Part.Awning, Level.Patched) => new HouseItemSpec(part, level, "Mái Hiên Chắp Vá", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.WatchAd, 300, 1),
+            (Part.Awning, Level.Renovated) => new HouseItemSpec(part, level, "Mái Sọc Xanh Trắng", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 700, 2),
 
             (Part.Door, Level.Dilapidated) => new HouseItemSpec(part, level, "Cửa Sắt Rỉ Sét", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
-            (Part.Door, Level.Patched) => new HouseItemSpec(part, level, "Cửa Sắt Sơn Lại", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 450, 1),
+            (Part.Door, Level.Patched) => new HouseItemSpec(part, level, "Cửa Sắt Sơn Lại", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.WatchAd, 450, 1),
             (Part.Door, Level.Renovated) => new HouseItemSpec(part, level, "Cửa Cuốn Xanh Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1000, 2),
 
             (Part.Wall, Level.Dilapidated) => new HouseItemSpec(part, level, "Tường Loang Lổ", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
-            (Part.Wall, Level.Patched) => new HouseItemSpec(part, level, "Tường Trát Xi Măng", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.Gold, 600, 1),
-            (Part.Wall, Level.Renovated) => new HouseItemSpec(part, level, "Tường Gạch Men Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1400, 2),
+            (Part.Wall, Level.Patched) => new HouseItemSpec(part, level, "Tường Trát Xi Măng", "Cấp 2 • Nâng Cấp", CustomizeUnlockMethod.WatchAd, 600, 1),
+            (Part.Wall, Level.Renovated) => new HouseItemSpec(part, level, "Tường Gạch Men Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1400, 3),
             _ => new HouseItemSpec(part, level, $"{part} {(int)level}", $"Cấp {(int)level}", CustomizeUnlockMethod.Free, 0, 1)
         };
 

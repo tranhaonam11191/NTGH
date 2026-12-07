@@ -51,9 +51,9 @@ MonoBehaviour:
     m_subtitle: "Nh\u1ECB L\u1ED9 Nguy\xEAn So\xE1i \u2022 +150 HP"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: 95350a248d95e59d2d2f8da9e7de5a38, type: 3}
-    m_unlockMethod: 1
+    m_unlockMethod: 2
     m_priceGold: 50000
-    m_adsRequired: 1
+    m_adsRequired: 2
     m_payload: outfit_lv4_nhilo
     m_statValue: 150
   - m_id: outfit_lv5_longdau
@@ -61,8 +61,8 @@ MonoBehaviour:
     m_subtitle: "Long \u0110\u1EA7u \u2022 +250 HP"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: cf12b25302d27458d550e591606d33df, type: 3}
-    m_unlockMethod: 1
+    m_unlockMethod: 2
     m_priceGold: 100000
-    m_adsRequired: 1
+    m_adsRequired: 3
     m_payload: outfit_lv5_longdau
     m_statValue: 250

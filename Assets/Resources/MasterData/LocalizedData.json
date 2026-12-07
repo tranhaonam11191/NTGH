@@ -27,5 +27,13 @@
   {"id":"BUTTON_SELECT_CHARACTER","vietnamese":"CHỌN NHÂN VẬT","english":"SELECT CHARACTER","chinese":"选择角色","thai":"เลือกตัวละคร","indonesian":"PILIH KARAKTER"},
   {"id":"BUTTON_SELECT","vietnamese":"CHỌN","english":"SELECT","chinese":"选择","thai":"เลือก","indonesian":"PILIH"},
   {"id":"LABEL_OUTFIT","vietnamese":"TRANG PHỤC","english":"OUTFIT","chinese":"服装","thai":"ชุด","indonesian":"KOSTUM"},
-  {"id":"TEXT_ON_HOME","vietnamese":"ĐANG Ở NHÀ","english":"AT HOME","chinese":"在家中","thai":"อยู่ที่บ้าน","indonesian":"DI RUMAH"}
+  {"id":"TEXT_ON_HOME","vietnamese":"ĐANG Ở NHÀ","english":"AT HOME","chinese":"在家中","thai":"อยู่ที่บ้าน","indonesian":"DI RUMAH"},
+  {"id":"TITLE_AD_UNLOCK","vietnamese":"MỞ KHÓA BẰNG QUẢNG CÁO","english":"UNLOCK WITH ADS","chinese":"观看广告解锁","thai":"ปลดล็อกด้วยโฆษณา","indonesian":"BUKA DENGAN IKLAN"},
+  {"id":"TEXT_AD_UNLOCK_REMAINING_FORMAT","vietnamese":"Xem thêm {0} quảng cáo để mở khóa","english":"Watch {0} more ads to unlock","chinese":"再观看 {0} 个广告即可解锁","thai":"ดูโฆษณาอีก {0} ครั้งเพื่อปลดล็อก","indonesian":"Tonton {0} iklan lagi untuk membuka"},
+  {"id":"TEXT_AD_UNLOCK_SAVED","vietnamese":"Tiến độ được lưu lại, có thể xem tiếp lúc khác.","english":"Progress is saved, you can continue later.","chinese":"进度会保存，可以稍后继续。","thai":"ความคืบหน้าถูกบันทึกไว้ ดูต่อภายหลังได้","indonesian":"Progres tersimpan, bisa dilanjutkan nanti."},
+  {"id":"TEXT_AD_UNLOCK_DONE","vietnamese":"ĐÃ MỞ KHÓA!","english":"UNLOCKED!","chinese":"已解锁！","thai":"ปลดล็อกแล้ว!","indonesian":"TERBUKA!"},
+  {"id":"TEXT_AD_NOT_READY","vietnamese":"Quảng cáo chưa sẵn sàng, thử lại sau!","english":"Ad not ready, try again later!","chinese":"广告尚未就绪，请稍后再试！","thai":"โฆษณายังไม่พร้อม ลองใหม่ภายหลัง!","indonesian":"Iklan belum siap, coba lagi nanti!"},
+  {"id":"BUTTON_WATCH_AD_PROGRESS_FORMAT","vietnamese":"XEM QC ({0}/{1})","english":"WATCH AD ({0}/{1})","chinese":"看广告 ({0}/{1})","thai":"ดูโฆษณา ({0}/{1})","indonesian":"TONTON IKLAN ({0}/{1})"},
+  {"id":"BUTTON_AD_LOADING","vietnamese":"ĐANG TẢI QC...","english":"LOADING AD...","chinese":"广告加载中...","thai":"กำลังโหลดโฆษณา...","indonesian":"MEMUAT IKLAN..."},
+  {"id":"LABEL_AD_PROGRESS_FORMAT","vietnamese":"QC {0}/{1}","english":"AD {0}/{1}","chinese":"广告 {0}/{1}","thai":"โฆษณา {0}/{1}","indonesian":"IKLAN {0}/{1}"}
 ]

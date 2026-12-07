@@ -16,7 +16,7 @@ MonoBehaviour:
   m_displayName: "S\u01a1 Mi Hoa"
   m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
   m_priceGold: 1000
-  m_unlockMethod: 1
+  m_unlockMethod: 2
   m_adsRequired: 1
   m_bonusHealth: 0
   m_bonusDefence: 0

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -84,9 +85,15 @@ namespace NTGH.UI
         private static readonly Color ColBronzeDim = new Color(0.55f, 0.43f, 0.24f, 1f);
         private static readonly Color ColJade = new Color(0.18f, 0.90f, 0.72f, 1f);
 
+        private static readonly Color ColPipDone = new Color(0.08f, 0.45f, 0.36f, 1f);
+        private static readonly Color ColPipTodo = new Color(0.40f, 0.07f, 0.26f, 1f);
+        private const float PipSize = 30f;
+
         private Action m_onActionClicked;
         private Tween m_feedbackTween;
         private NeonButtonStyle m_actionButtonStyle;
+        private RectTransform m_adPipRow;
+        private readonly List<(Image fill, Image icon)> m_adPips = new List<(Image fill, Image icon)>();
 
         private void Awake()
         {
@@ -273,6 +280,97 @@ namespace NTGH.UI
             if (m_subtitleText != null)
             {
                 m_subtitleText.color = isLocked ? ColMutedText : ColGold;
+            }
+
+            UpdateAdPips(model);
+        }
+
+        // Multi-ad items (2-3 rewarded ads): one small slot per ad over the bottom of the preview,
+        // jade + check when watched, magenta + ad icon when still to watch. Built at runtime.
+        private void UpdateAdPips(CustomizeCardViewModel model)
+        {
+            bool show = model.State == CustomizeItemVisualState.LockedWatchAd && model.AdsRequired > 1;
+            if (!show)
+            {
+                if (m_adPipRow != null) m_adPipRow.gameObject.SetActive(false);
+                return;
+            }
+
+            EnsureAdPips(model.AdsRequired);
+            if (m_adPipRow == null) return;
+            m_adPipRow.gameObject.SetActive(true);
+
+            for (int i = 0; i < m_adPips.Count; i++)
+            {
+                bool active = i < model.AdsRequired;
+                m_adPips[i].fill.transform.parent.gameObject.SetActive(active);
+                if (!active) continue;
+
+                bool watched = i < model.AdsWatched;
+                m_adPips[i].fill.color = watched ? ColPipDone : ColPipTodo;
+                m_adPips[i].icon.sprite = watched ? m_spriteCheck : m_spriteAd;
+                m_adPips[i].icon.enabled = m_adPips[i].icon.sprite != null;
+                m_adPips[i].icon.color = watched ? ColCream : new Color(1f, 1f, 1f, 0.85f);
+            }
+        }
+
+        private void EnsureAdPips(int count)
+        {
+            Transform host = m_previewBg != null ? m_previewBg.transform
+                : m_previewImage != null ? m_previewImage.transform.parent : null;
+            if (host == null) return;
+
+            if (m_adPipRow == null)
+            {
+                var rowGo = new GameObject("AdPips", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+                m_adPipRow = (RectTransform)rowGo.transform;
+                m_adPipRow.SetParent(host, false);
+                m_adPipRow.anchorMin = new Vector2(0.5f, 0f);
+                m_adPipRow.anchorMax = new Vector2(0.5f, 0f);
+                m_adPipRow.pivot = new Vector2(0.5f, 0f);
+                m_adPipRow.anchoredPosition = new Vector2(0f, 8f);
+                m_adPipRow.sizeDelta = new Vector2(160f, PipSize);
+                var layout = rowGo.GetComponent<HorizontalLayoutGroup>();
+                layout.spacing = 6f;
+                layout.childAlignment = TextAnchor.MiddleCenter;
+                layout.childControlWidth = false;
+                layout.childControlHeight = false;
+                layout.childForceExpandWidth = false;
+                layout.childForceExpandHeight = false;
+            }
+
+            while (m_adPips.Count < count)
+            {
+                var pipGo = new GameObject("Pip" + (m_adPips.Count + 1), typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                var pipRt = (RectTransform)pipGo.transform;
+                pipRt.SetParent(m_adPipRow, false);
+                pipRt.sizeDelta = new Vector2(PipSize, PipSize);
+                var rim = pipGo.GetComponent<Image>();
+                rim.color = ColBronze;
+                rim.raycastTarget = false;
+
+                var fillGo = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                var fillRt = (RectTransform)fillGo.transform;
+                fillRt.SetParent(pipRt, false);
+                fillRt.anchorMin = Vector2.zero;
+                fillRt.anchorMax = Vector2.one;
+                fillRt.offsetMin = new Vector2(2f, 2f);
+                fillRt.offsetMax = new Vector2(-2f, -2f);
+                var fill = fillGo.GetComponent<Image>();
+                fill.raycastTarget = false;
+
+                var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                var iconRt = (RectTransform)iconGo.transform;
+                iconRt.SetParent(fillRt, false);
+                iconRt.anchorMin = Vector2.zero;
+                iconRt.anchorMax = Vector2.one;
+                iconRt.offsetMin = new Vector2(4f, 4f);
+                iconRt.offsetMax = new Vector2(-4f, -4f);
+                var icon = iconGo.GetComponent<Image>();
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+
+                m_adPips.Add((fill, icon));
             }
         }
 

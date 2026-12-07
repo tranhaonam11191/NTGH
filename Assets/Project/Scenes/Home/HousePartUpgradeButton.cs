@@ -58,6 +58,7 @@ public class HousePartUpgradeButton : MonoBehaviour
 
     private static readonly Color ColPriceAfford = new Color(1.00f, 0.86f, 0.36f, 1f);
     private static readonly Color ColPriceLocked = new Color(1.00f, 0.52f, 0.58f, 1f);
+    private static readonly Color ColPriceAd = new Color(1.00f, 0.62f, 0.84f, 1f);
 
     public HomeHouseTheme.Part Part => m_part;
 
@@ -126,10 +127,16 @@ public class HousePartUpgradeButton : MonoBehaviour
             HomeHouseTheme.Level nextLevel = (HomeHouseTheme.Level)((int)currentLevel + 1);
             HomeHouseTheme.HouseItemSpec spec = HomeHouseTheme.GetItemSpec(m_part, nextLevel);
             bool alreadyUnlocked = houseTheme.IsPartLevelUnlocked(m_part, nextLevel);
-            bool canAfford = alreadyUnlocked || playerGold >= spec.PriceGold;
+            bool byAd = spec.UnlockMethod == CustomizeUnlockMethod.WatchAd;
+            // A rewarded-ad upgrade is always reachable, so it keeps the "can upgrade" palette.
+            bool canAfford = alreadyUnlocked || byAd || playerGold >= spec.PriceGold;
 
             // An already-bought level is applied for free, so it has no price to show.
-            SetPrice(alreadyUnlocked ? null : $"{spec.PriceGold:N0}$", canAfford ? ColPriceAfford : ColPriceLocked);
+            // An ad upgrade shows its ad progress (e.g. "QC 1/3") instead of a price.
+            string tag = alreadyUnlocked ? null
+                : byAd ? Localizes.Format(LocalizedKey.LABEL_AD_PROGRESS_FORMAT, houseTheme.GetAdProgress(m_part, nextLevel), spec.AdsRequired)
+                : $"{spec.PriceGold:N0}$";
+            SetPrice(tag, byAd ? ColPriceAd : canAfford ? ColPriceAfford : ColPriceLocked);
 
             if (m_neonStyle != null)
             {
