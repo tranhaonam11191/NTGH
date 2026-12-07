@@ -19,7 +19,7 @@ MonoBehaviour:
     health: 310
     defence: 0
     isPlayer: 0
-  linkedCard: {fileID: 11400000, guid: b84a4850b4def904bb39045a0a0aaa4a, type: 2}
+  linkedCard: {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
   equippedWeaponId: Katana
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0
@@ -27,5 +27,5 @@ MonoBehaviour:
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
   equippedTeammates:
-  - {fileID: 11400000, guid: fd0d2d1bf3ec67945987c28326001aa8, type: 2}
-  - {fileID: 11400000, guid: a1f05e1c0ac844ddb1752580cb422aca, type: 2}
+  - {fileID: 11400000, guid: b00a35d17840444099127f6cb4e0938d, type: 2}
+  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace NTGH.Teammates
 {
     /// <summary>
-    /// "Mở thẻ cùng": a card can list companion cards (<see cref="TeammateCardSO.UnlockWithCards"/>)
+    /// "Mở thẻ cùng": a card can list companion cards (<see cref="CharacterData.UnlockWithCards"/>)
     /// that are granted at the same moment it is granted, e.g. Hạt Tiêu together with Trần Hạo Nam.
     /// Companions chain (a companion's own companions are included) and cycles are ignored.
     /// </summary>
@@ -13,9 +13,9 @@ namespace NTGH.Teammates
         /// Returns <paramref name="cards"/> followed by every companion not already in the list and not yet owned.
         /// Order is kept: each companion appears after the cards that bring it.
         /// </summary>
-        public static List<TeammateCardSO> ExpandWithCompanions(IReadOnlyList<TeammateCardSO> cards, UserData userData)
+        public static List<CharacterData> ExpandWithCompanions(IReadOnlyList<CharacterData> cards, UserData userData)
         {
-            var result = new List<TeammateCardSO>();
+            var result = new List<CharacterData>();
             if (cards == null) return result;
 
             var seenIds = new HashSet<string>();
@@ -48,7 +48,7 @@ namespace NTGH.Teammates
         /// Unlocks <paramref name="card"/> and all its companions. Returns the ids that were newly unlocked.
         /// Does not save.
         /// </summary>
-        public static List<string> UnlockWithCompanions(UserData userData, TeammateCardSO card, bool markAsNew)
+        public static List<string> UnlockWithCompanions(UserData userData, CharacterData card, bool markAsNew)
         {
             var unlocked = new List<string>();
             if (userData == null || card == null) return unlocked;
@@ -73,7 +73,7 @@ namespace NTGH.Teammates
         {
             if (userData == null || database == null || database.Cards == null) return false;
 
-            var owned = new List<TeammateCardSO>();
+            var owned = new List<CharacterData>();
             for (int i = 0; i < database.Cards.Count; i++)
             {
                 var card = database.Cards[i];

@@ -72,12 +72,12 @@ namespace NTGH.Editor
             }
 
             // 2. Teammate Cards
-            string[] cardGuids = AssetDatabase.FindAssets("t:TeammateCardSO");
+            string[] cardGuids = AssetDatabase.FindAssets("t:CharacterData");
             foreach (string guid in cardGuids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                TeammateCardSO card = AssetDatabase.LoadAssetAtPath<TeammateCardSO>(path);
-                if (card == null) continue;
+                CharacterData card = AssetDatabase.LoadAssetAtPath<CharacterData>(path);
+                if (card == null || !card.IsTeammateCard) continue;
 
                 if (CurrencyConfig.TryGetItem(card.Id, out CurrencyItemEntry entry))
                 {

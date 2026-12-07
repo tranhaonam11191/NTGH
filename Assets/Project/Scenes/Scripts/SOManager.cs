@@ -36,7 +36,7 @@ public class SOManager : MonoBehaviour
     }
 
     /// <summary>Hero card of the current arc; null means Đầu Bự.</summary>
-    public NTGH.Teammates.TeammateCardSO CurrentArcHeroCard
+    public CharacterData CurrentArcHeroCard
     {
         get
         {
@@ -342,7 +342,7 @@ public class SOManager : MonoBehaviour
         {
             for (int i = 0; i < loadout.Teammates.Length; i++)
             {
-                TeammateCardSO card = null;
+                CharacterData card = null;
                 if (useFixed && level.fixedPlayerTeammates != null && i < level.fixedPlayerTeammates.Count)
                 {
                     card = level.fixedPlayerTeammates[i];

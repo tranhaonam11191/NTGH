@@ -14,10 +14,10 @@ public static class HomeHero
     static TeammateCardDatabaseSO Database => SOManager.instance != null ? SOManager.instance.TeammateDatabase : null;
 
     /// <summary>Đầu Bự's card, or null when the database has none.</summary>
-    public static TeammateCardSO MainHeroCard => Database != null ? Database.MainHeroCard : null;
+    public static CharacterData MainHeroCard => Database != null ? Database.MainHeroCard : null;
 
     /// <summary>Card standing on Home. Null only when there is no main hero card (Đầu Bự is shown then).</summary>
-    public static TeammateCardSO CurrentCard
+    public static CharacterData CurrentCard
     {
         get
         {
@@ -26,7 +26,7 @@ public static class HomeHero
             if (User.data == null || so == null) return null;
 
             SyncArc(so);
-            TeammateCardSO picked = User.data.home_hero_manual
+            CharacterData picked = User.data.home_hero_manual
                 ? Usable(Database != null ? Database.GetCardById(User.data.home_hero_card_id) : null, true)
                 : Usable(so.CurrentArcHeroCard, false);
             return picked != null ? picked : MainHeroCard;
@@ -38,15 +38,15 @@ public static class HomeHero
     {
         get
         {
-            TeammateCardSO card = CurrentCard;
+            CharacterData card = CurrentCard;
             return card == null || card.IsMainHero;
         }
     }
 
-    public static bool IsOnHome(TeammateCardSO card) => card != null && CurrentCard == card;
+    public static bool IsOnHome(CharacterData card) => card != null && CurrentCard == card;
 
     /// <summary>A card can stand on Home once owned and given outfits; the main hero always can.</summary>
-    public static bool CanUse(TeammateCardSO card)
+    public static bool CanUse(CharacterData card)
     {
         if (card == null) return false;
         if (card.IsMainHero) return true;
@@ -55,7 +55,7 @@ public static class HomeHero
     }
 
     /// <summary>Puts the card on Home; null or the main hero card puts Đầu Bự back.</summary>
-    public static void SetCard(TeammateCardSO card)
+    public static void SetCard(CharacterData card)
     {
         if (card != null && !CanUse(card)) return;
         User.EnsureLoaded();
@@ -83,7 +83,7 @@ public static class HomeHero
     }
 
     // The arc hero shows without being owned; a manual pick must still be owned. Empty id = main hero.
-    static TeammateCardSO Usable(TeammateCardSO card, bool requireOwned)
+    static CharacterData Usable(CharacterData card, bool requireOwned)
     {
         if (card == null || card.IsMainHero || !card.HasHomeArt) return null;
         return !requireOwned || CanUse(card) ? card : null;

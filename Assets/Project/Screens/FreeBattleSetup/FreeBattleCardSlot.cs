@@ -15,7 +15,7 @@ namespace NTGH.FreeBattle
         public Button SlotButton => m_slotButton;
         public Button RemoveButton => m_removeButton;
 
-        public void Bind(TeammateCardSO card, TeammateCardDatabaseSO database)
+        public void Bind(CharacterData card, TeammateCardDatabaseSO database)
         {
             if (m_cardView != null)
             {

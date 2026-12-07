@@ -33,11 +33,11 @@ namespace NTGH.UI
         [Tooltip("Grey frame used for cards not met yet.")]
         [SerializeField] private Sprite m_unownedFrameSprite;
 
-        private TeammateCardSO m_card;
+        private CharacterData m_card;
         private bool m_isCollected;
-        private Action<TeammateCardSO> m_onClicked;
+        private Action<CharacterData> m_onClicked;
 
-        public TeammateCardSO Card => m_card;
+        public CharacterData Card => m_card;
 
         private void Awake()
         {
@@ -49,7 +49,7 @@ namespace NTGH.UI
             if (m_button != null) m_button.onClick.RemoveListener(HandleClick);
         }
 
-        public void Bind(TeammateCardSO card, bool isCollected, TeammateCardThemeSO theme, Action<TeammateCardSO> onClicked)
+        public void Bind(CharacterData card, bool isCollected, TeammateCardThemeSO theme, Action<CharacterData> onClicked)
         {
             m_card = card;
             m_isCollected = isCollected && card != null;
@@ -140,7 +140,7 @@ namespace NTGH.UI
             if (m_button != null) m_button.interactable = m_isCollected;
         }
 
-        private static Color GetFallbackTypeColor(TeammateCardSO card)
+        private static Color GetFallbackTypeColor(CharacterData card)
         {
             if (card == null || card.CardType == TeammateCardType.Attack) return ColAttackBorder;
             return card.CardType.IsHeal() ? ColHealBorder : ColSupportBorder;

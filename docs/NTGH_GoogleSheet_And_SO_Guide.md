@@ -32,7 +32,7 @@ flowchart LR
 
     LD -->|"defaultPlayer / enemy"| CD["CharacterData.asset"]
     LD -->|"lines[].imgCharacter"| TEX
-    LD -->|"lines[].rewardTeammateCards"| CARD["TeammateCardSO.asset"]
+    LD -->|"lines[].rewardTeammateCards"| CD
     CD -->|"equippedTeammates (tối đa 4)"| CARD
 ```
 
@@ -77,7 +77,7 @@ flowchart LR
 | E–G | `health`, `attack`, `defence` | Int | Chỉ số cơ bản trong trận |
 | H | `isPlayer` | Dropdown (`TRUE` / `FALSE`) | Phe mặc định của nhân vật |
 | I–J | `equippedWeaponId`, `equippedOutfitId` | String | Trang bị preset (chủ yếu cho Enemy) |
-| K | `rewardCardId` | String | Mã `TeammateCardSO` tương ứng (vd: `Card_ThaiTu`, `Card_DieuDuong`, `Card_QuaDen`) |
+| K | `rewardCardId` | String | Thẻ tương ứng: tên asset `CharacterData` có thẻ, `tm_*`, hoặc tên cũ `Card_*` (vd: `ThaiTu`, `tm_dieu_duong`, `Card_QuaDen`) |
 | L | `note` | String | Ghi chú phân loại |
 | M | `equippedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn)* Thẻ đồng đội trang bị cho nhân vật (tối đa 4, nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `CharacterData.equippedTeammates` |
 | N | `linkedCardId` | String | *(Tùy chọn, tìm theo tên cột)* Thẻ đại diện cho **chính nhân vật này**. Để trống thì dùng `rewardCardId`. Importer ghi vào `CharacterData.linkedCard` (kể cả nhân vật đã có sẵn; để trống không xóa liên kết cũ). Khi nhân vật này là `enemyId` của một màn, người chơi không được mang thẻ này vào trận — một nhân vật không thể ở cả hai phe trong cùng một màn |
@@ -175,7 +175,7 @@ flowchart LR
 | `content` | `string` | Nội dung câu thoại |
 | `imgCharacter` | `Sprite` | Ảnh chân dung nhân vật hiển thị (có thể `null` với câu dẫn chuyện) |
 | `isPlayer` | `bool` | `true` dùng prefab thoại phía Player, `false` dùng prefab thoại phía Enemy |
-| `rewardTeammateCards` | `List<TeammateCardSO>` | Tối đa `MaxRewardCardsPerLine = 3` thẻ đồng đội tặng miễn phí khi thoại chạy tới dòng này (tự bỏ qua thẻ người chơi đã sở hữu) |
+| `rewardTeammateCards` | `List<CharacterData>` | Tối đa `MaxRewardCardsPerLine = 3` thẻ đồng đội tặng miễn phí khi thoại chạy tới dòng này (tự bỏ qua thẻ người chơi đã sở hữu) |
 | `videoClip` | `VideoClip` | Cắt cảnh phát trong overlay `StoryInlineVideoView` (RawImage + VideoPlayer + RenderTexture runtime) trước khi hiện thoại; chạm để bỏ qua |
 
 *(Ngoài ra có `StoryConversations` SO trong [StoryConversation.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scripts/StoryConversation.cs) dùng làm container mảng `ConversationData[]` độc lập nếu cần.)*
@@ -195,16 +195,18 @@ flowchart LR
 | | `isPlayer` | `bool` | Cờ phe mặc định |
 | **Battle Loadout** | `equippedWeaponId` / `weaponIcon` / `weaponBonusAttack` | `string` / `Sprite` / `int` | Vũ khí preset & sát thương cộng thêm (dùng cho Enemy) |
 | | `equippedOutfitId` / `outfitIcon` / `outfitBonusHealth` | `string` / `Sprite` / `int` | Trang phục preset & máu cộng thêm |
-| | `equippedTeammates` | `List<TeammateCardSO>` | Tối đa 4 thẻ đồng đội trang bị cùng nhân vật |
+| | `equippedTeammates` | `List<CharacterData>` | Tối đa 4 thẻ đồng đội trang bị cùng nhân vật |
 
 ---
 
-### 4.5. `TeammateCardSO` (Card SO) & `TeammateCardDatabaseSO`
-- **Định nghĩa tại**: [TeammateCardSO.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/Teammates/TeammateCardSO.cs), [TeammateCardDatabaseSO.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/Teammates/TeammateCardDatabaseSO.cs)
-- **Menu tạo mới**: `Create → NTGH → Teammates → Teammate Card` / `Card Database`
-- **Thư mục dữ liệu hiện tại**: `Assets/Project/Data/Teammates/Cards/` (`Card_ADung`, `Card_DieuDuong`, `Card_QuaDen`, `Card_ThaiTu`, `Card_TranHaoNam`).
+### 4.5. Thẻ đồng đội (phần thẻ trên `CharacterData`) & `TeammateCardDatabaseSO`
+- **Đã gộp**: `TeammateCardSO` cũ được gộp vào `CharacterData` (12/2026). Mỗi nhân vật chỉ còn một asset; nhân vật **có thẻ** khi `m_id` khác rỗng (`CharacterData.IsTeammateCard`).
+- **Định nghĩa tại**: [CharacterData.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/CharacterData.cs), [TeammateCardDatabaseSO.cs](file:///D:/Projects_UNITY/NTGH2/ntgh/Assets/Project/Scenes/Scripts/Teammates/TeammateCardDatabaseSO.cs)
+- **Menu tạo mới**: `Create → ScriptableObjects → CharacterData` (điền `m_id` để thành thẻ, rồi kéo vào `m_cards` của `TeammateCardDatabase`) / `Create → NTGH → Teammates → Card Database`
+- **Thư mục dữ liệu hiện tại**: `Assets/Project/Scenes/Data/Character/DauBu/` (`ADung`, `DaiThienNhi`, `DauBu`, `DieuDuong`, `HanHan`, `HatTieu`, `QuaDen`, `TieuDienHo`, `TranHaoNam`) và `Character/Player/ThaiTu`.
+- **Bản biến thể** (vd `ADung_L5_Boss`, `ALac_L8`) không có `m_id`; dùng `linkedCard` trỏ tới nhân vật gốc có thẻ. `CharacterData.Card` trả về chính nó nếu có thẻ, nếu không thì `linkedCard`.
 
-#### Các trường trên `TeammateCardSO`
+#### Các trường thẻ trên `CharacterData`
 | Nhóm | Trường | Kiểu | Mô tả |
 |---|---|---|---|
 | **Identity** | `m_id` | `string` | Mã thẻ duy nhất (lưu trong save user & tra cứu qua `TeammateCardDatabaseSO.GetCardById`) |
@@ -219,7 +221,7 @@ flowchart LR
 | | `m_storyOnly` | `bool` | Nếu `true`: ẩn khỏi shop khi chưa sở hữu, **chỉ nhận được qua `ConversationData.rewardTeammateCards`** |
 
 #### `TeammateCardDatabaseSO`
-- Quản lý danh sách toàn bộ `m_cards` (`List<TeammateCardSO>`), `m_attackTheme`, `m_supportTheme` và giới hạn đội hình `MaxSquadSlots = 4`.
+- Quản lý danh sách toàn bộ `m_cards` (`List<CharacterData>`, chỉ các nhân vật có thẻ), `m_attackTheme`, `m_supportTheme` và giới hạn đội hình `MaxSquadSlots = 4`.
 
 ---
 

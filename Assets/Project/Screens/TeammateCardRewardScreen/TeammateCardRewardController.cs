@@ -147,7 +147,7 @@ namespace NTGH.UI
         private sealed class RevealQueue
         {
             public TeammateCardDatabaseSO Database;
-            public List<TeammateCardSO> Cards;
+            public List<CharacterData> Cards;
             public int NextIndex;
             public Action OnAllClaimed;
             public Canvas CallerCanvas;
@@ -174,7 +174,7 @@ namespace NTGH.UI
             public TeammateCardView View;
             public CollectionCardTile Tile;
             public RectTransform NewBadge;
-            public TeammateCardSO Card;
+            public CharacterData Card;
             public TeammateCardThemeSO Theme;
             public int MoverSiblingIndex;
             public Vector2 BasePos;
@@ -194,13 +194,13 @@ namespace NTGH.UI
 
         public static void Open(
             TeammateCardDatabaseSO database,
-            IReadOnlyList<TeammateCardSO> cards,
+            IReadOnlyList<CharacterData> cards,
             Action onClaimed = null,
             Canvas callerCanvas = null,
             bool openSquadOnClose = false,
             string claimButtonLabel = null)
         {
-            var list = new List<TeammateCardSO>();
+            var list = new List<CharacterData>();
             var seenIds = new HashSet<string>();
             if (cards != null)
             {
@@ -281,7 +281,7 @@ namespace NTGH.UI
             queue.OnAllClaimed?.Invoke();
         }
 
-        private static void GrantAndSave(List<TeammateCardSO> cards)
+        private static void GrantAndSave(List<CharacterData> cards)
         {
             User.EnsureLoaded();
             if (User.data == null) return;
@@ -332,7 +332,7 @@ namespace NTGH.UI
             }
         }
 
-        private void Setup(RevealQueue queue, List<TeammateCardSO> cards, int remainingAfterThis)
+        private void Setup(RevealQueue queue, List<CharacterData> cards, int remainingAfterThis)
         {
             m_queue = queue;
             m_remainingAfterThis = remainingAfterThis;
@@ -428,7 +428,7 @@ namespace NTGH.UI
         }
 
         /// <summary>Shows the card like a collected tile in BỘ SƯU TẬP, plus a NEW badge the first time it is seen.</summary>
-        private void BindTile(FlipRig rig, TeammateCardSO card, TeammateCardThemeSO theme)
+        private void BindTile(FlipRig rig, CharacterData card, TeammateCardThemeSO theme)
         {
             rig.Tile.Bind(card, true, theme, OnTapCardFace);
 
@@ -452,7 +452,7 @@ namespace NTGH.UI
             }
         }
 
-        private void OnTapCardFace(TeammateCardSO card)
+        private void OnTapCardFace(CharacterData card)
         {
             if (m_isClosing || card == null) return;
             if (m_focusedRig != null)
@@ -577,7 +577,7 @@ namespace NTGH.UI
             rt.sizeDelta = new Vector2(-48f, height);
         }
 
-        private static Color ResolveBurstColor(TeammateCardSO card, TeammateCardThemeSO theme)
+        private static Color ResolveBurstColor(CharacterData card, TeammateCardThemeSO theme)
         {
             if (theme != null)
             {

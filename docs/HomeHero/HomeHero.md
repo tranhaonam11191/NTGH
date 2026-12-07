@@ -49,10 +49,10 @@ Nút **TRANG PHỤC** trên Home mở `HomeCustomizePopup`, tab trang phục bá
 | Ở đâu | Trường | Ý nghĩa |
 |---|---|---|
 | `OutfitData` (`Assets/Project/Data/Outfits/`, mỗi nhân vật một thư mục con) | `m_outfitId`, `m_displayName`, `m_rankTitle`, `m_priceGold`, `m_unlockMethod`, `m_adsRequired`, `m_bonusHealth`, `m_homeSprite`, `m_previewSprite` | Một trang phục. `m_homeSprite` là ảnh nguyên con, `m_previewSprite` là icon chỉ có quần áo. **Không đổi `m_outfitId`** sau khi phát hành. Dòng phụ trong shop là `m_rankTitle` (thêm "+HP" khi có cộng máu). |
-| `TeammateCardSO` | `m_outfits[]` | Kéo các `OutfitData` của nhân vật vào; mục đầu là mặc định. Trống = thẻ không ra Home được. |
-| | `m_isMainHero` | Chỉ bật cho `Card_DauBu`. |
+| `CharacterData` (phần thẻ đồng đội) | `m_outfits[]` | Kéo các `OutfitData` của nhân vật vào; mục đầu là mặc định. Trống = thẻ không ra Home được. |
+| | `m_isMainHero` | Chỉ bật cho `DauBu` (`Character/DauBu/DauBu.asset`). |
 | `ArcsData.Arc` | `heroCard` | Nhân vật chính của arc. |
-| `HomeHeroView` (Home scene) | `m_outfits` | Danh sách trang phục Đầu Bự theo cấp (cùng 5 asset với `Card_DauBu`). |
+| `HomeHeroView` (Home scene) | `m_outfits` | Danh sách trang phục Đầu Bự theo cấp (cùng 5 asset với `DauBu.asset`). |
 | Save (`Home/UserData_HomeHero.cs`) | `home_hero_manual`, `home_hero_card_id`, `home_hero_arc_index`, `home_hero_outfits` (cardId → outfitId đang mặc), `home_hero_tutorial_done` | Trang phục đã mua của mọi nhân vật nằm chung trong `unlocked_outfit_ids` (`UserData_Home`). |
 
 Thêm trang phục cho một nhân vật: tạo `OutfitData` (Create > NTGH > Outfit Data), gán ảnh và icon, rồi kéo vào `m_outfits` của thẻ.

@@ -8,7 +8,7 @@ Usage (from the repo root, Unity may stay open):
   with a GUID derived from the path, so re-running keeps references stable.
 - Đầu Bự: sets m_homeSprite / m_previewSprite on his OutfitData assets and the shop catalog preview.
 - Other characters: one OutfitData asset per outfit in Assets/Project/Data/Outfits/<Folder>/ (created once;
-  later runs only refresh the sprites, so prices tuned in Unity are kept), listed in the card's m_outfits
+  later runs only refresh the sprites, so prices tuned in Unity are kept), listed in the character's m_outfits (CharacterData)
   (first entry = default outfit, free with the card).
 Missing source files are skipped; their references are left untouched.
 """
@@ -21,7 +21,8 @@ import sys
 
 DEST = "Assets/Project/Textures/HomeHeroes"
 OUTFITS = "Assets/Project/Data/Outfits"
-CARDS = "Assets/Project/Data/Teammates/Cards"
+# Teammate cards live on CharacterData (the old TeammateCardSO assets were merged into it).
+CARDS = "Assets/Project/Scenes/Data/Character/DauBu"
 
 # Đầu Bự: source file -> OutfitData asset.
 CATALOG = "Assets/Project/Data/ItemCatalogs/ItemCatalog_Outfit.asset"
@@ -38,20 +39,20 @@ DAU_BU = [
 # Card asset -> (character name shown under each outfit, [(outfit id, display name, file, gold price)]).
 # The first outfit is the default one (free). Outfit ids go into saves: never rename. Prices are placeholders.
 CARD_ART = {
-    "Card_TranHaoNam.asset": ("Trần Hạo Nam", [
+    "TranHaoNam.asset": ("Trần Hạo Nam", [
         ("hao_nam_default", "Thường Ngày", "TranHaoNam/hao_nam_default.png", 0),
         ("hao_nam_street", "Sơ Mi Hoa", "TranHaoNam/hao_nam_01_street.png", 1000),
         ("hao_nam_suit", "Vest Đen", "TranHaoNam/hao_nam_02_suit.png", 2000),
         ("hao_nam_biker", "Biker", "TranHaoNam/hao_nam_03_biker.png", 3500),
         ("hao_nam_trenchcoat", "Măng Tô", "TranHaoNam/hao_nam_04_trenchcoat.png", 5000),
     ]),
-    "Card_HanHan.asset": ("Hân Hân", [
+    "HanHan.asset": ("Hân Hân", [
         ("han_han_default", "Thường Ngày", "HanHan/han_han_default.png", 0),
         ("han_han_nightclub", "Đầm Đỏ", "HanHan/han_han_01_nightclub.png", 1500),
         ("han_han_streetwear", "Streetwear", "HanHan/han_han_02_streetwear.png", 3000),
         ("han_han_leather", "Đầm Da", "HanHan/han_han_03_leather.png", 5000),
     ]),
-    "Card_HatTieu.asset": ("Hạt Tiêu", [
+    "HatTieu.asset": ("Hạt Tiêu", [
         ("hat_tieu_default", "Thường Ngày", "HatTieu/hat_tieu_default.png", 0),
         ("hat_tieu_biker", "Biker", "HatTieu/hat_tieu_01_biker.png", 1500),
         ("hat_tieu_party", "Dạ Tiệc", "HatTieu/hat_tieu_02_party.png", 3000),

@@ -242,7 +242,7 @@ namespace NTGH.UI
 
         private static string OutfitTitle()
         {
-            NTGH.Teammates.TeammateCardSO card = HomeHero.CurrentCard;
+            CharacterData card = HomeHero.CurrentCard;
             return card != null && !card.IsMainHero && !string.IsNullOrEmpty(card.DisplayName)
                 ? $"TRANG PHỤC · {card.DisplayName.ToUpperInvariant()}"
                 : "CHỌN TRANG PHỤC";

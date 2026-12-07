@@ -22,7 +22,7 @@ namespace NTGH.UI
         private TextMeshProUGUI m_buttonLabel;
         private Color m_bodyColor;
 
-        private TeammateCardSO m_card;
+        private CharacterData m_card;
         private Tween m_pulse;
 
         /// <summary>Clones <paramref name="boxTemplate"/> (Header + Body) as the first item of the detail list.</summary>
@@ -75,7 +75,7 @@ namespace NTGH.UI
             StopPulse();
         }
 
-        public void Bind(TeammateCardSO card)
+        public void Bind(CharacterData card)
         {
             m_card = card;
             bool show = card != null && card.HasHomeArt;

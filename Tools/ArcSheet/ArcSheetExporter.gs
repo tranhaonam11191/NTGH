@@ -373,7 +373,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
   var charSheet = ss.getSheetByName('Characters');
   if (charSheet) {
     var charRows = charSheet.getDataRange().getValues();
-    // Optional column (by header name): equippedCardIds = comma separated TeammateCardSO ids / characterIds
+    // Optional column (by header name): equippedCardIds = comma separated card ids (CharacterData with a card) / characterIds
     var equippedColIdx = findHeaderIndex(charRows[0], 'equippedcardids');
     // Optional column (by header name): linkedCardId = the card that IS this character (empty -> rewardCardId).
     // A level whose enemy has a linked card blocks the player from bringing that card.

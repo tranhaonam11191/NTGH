@@ -28,7 +28,7 @@ MonoBehaviour:
       isPlayer: 1
       enlargeImage: 1
       rewardTeammateCards:
-      - {fileID: 11400000, guid: ce4b75d821ce44fdbc4e9042d8845490, type: 2}
+      - {fileID: 11400000, guid: 4724a2937e7ec6d4aae946f30fe8d7b6, type: 2}
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: \u1EBE, \u0110\u1EA1i Thi\xEAn Nh\u1ECB!"
       imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}

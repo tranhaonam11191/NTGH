@@ -623,7 +623,7 @@ public class HomeController : MonoBehaviour
 
         if (!User.data.teammate_intro_cards_claimed)
         {
-            var cards = new List<TeammateCardSO>();
+            var cards = new List<CharacterData>();
             for (int i = 0; i < TeammateFeatureGate.IntroCardIds.Length; i++)
             {
                 var card = db.GetCardById(TeammateFeatureGate.IntroCardIds[i]);

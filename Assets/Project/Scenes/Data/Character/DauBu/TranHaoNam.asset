@@ -19,7 +19,7 @@ MonoBehaviour:
     health: 140
     defence: 0
     isPlayer: 0
-  linkedCard: {fileID: 11400000, guid: 2cc0f763af9ccf04b84202491aceea25, type: 2}
+  linkedCard: {fileID: 0}
   equippedWeaponId: Katana
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0
@@ -27,3 +27,27 @@ MonoBehaviour:
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
   equippedTeammates: []
+  m_id: tm_tran_hao_nam
+  m_displayName: "Tr\u1EA7n H\u1EA1o Nam"
+  m_cardType: 0
+  m_description: "\u0110\u1EA1i ca \u0110\u1ED3ng La Loan. T\u0103ng m\u1EA1nh s\xE1t th\u01B0\u01A1ng m\u1ED7i \u0111\xF2n t\u1EA5n c\xF4ng."
+  m_title: "\u0110\u1EA1i Ca \u0110\u1ED3ng La Loan"
+  m_faction: "H\u1ED3ng H\u01B0ng"
+  m_detail: "Tr\u1EA7n H\u1EA1o Nam \u2014 bi\u1EC3u t\u01B0\u1EE3ng ngh\u0129a kh\xED c\u1EE7a khu \u0110\u1ED3ng La Loan. N\u1ED5i ti\u1EBFng v\u1EDBi phong th\xE1i tr\u1EA7m t\u0129nh, tr\u1ECDng t\xECnh huynh \u0111\u1EC7 nh\u01B0ng ra tay c\u1EF1c k\u1EF3 quy\u1EBFt \u0111o\xE1n khi \u0111\u1ED1i m\u1EB7t k\u1EBB th\xF9."
+  m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, m\u1ED7i l\u01B0\u1EE3t t\u1EA5n c\xF4ng c\u1EE7a b\u1EA1n \u0111\u01B0\u1EE3c c\u1ED9ng th\xEAm +2 C\xF4ng tr\u1EF1c ti\u1EBFp, gi\xFAp \xE1p \u0111\u1EA3o \u0111\u1ED1i th\u1EE7 nhanh ch\xF3ng."
+  m_avatar: {fileID: 21300000, guid: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d, type: 3}
+  m_isMainHero: 0
+  m_outfits:
+  - {fileID: 11400000, guid: 46df8ca48ac64893b18fb7779a0faba0, type: 2}
+  - {fileID: 11400000, guid: 4027b4af1d25baddf0086e996fdc3a3f, type: 2}
+  - {fileID: 11400000, guid: 3c88b91a40015076955b08a127df0c7e, type: 2}
+  - {fileID: 11400000, guid: 173ed23e01694ee5717dabe8460d8db0, type: 2}
+  - {fileID: 11400000, guid: b5146679bdaabcea9baacc7ff72fb17b, type: 2}
+  m_effectValue: 2
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
+  m_priceGold: 0
+  m_unlockedByDefault: 0
+  m_storyOnly: 1
+  m_unlockWithCards:
+  - {fileID: 11400000, guid: 57297d653d6d6aa42a4742c27f0a50c5, type: 2}

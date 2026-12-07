@@ -27,6 +27,6 @@ MonoBehaviour:
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
   equippedTeammates:
-  - {fileID: 11400000, guid: fd0d2d1bf3ec67945987c28326001aa8, type: 2}
-  - {fileID: 11400000, guid: a1f05e1c0ac844ddb1752580cb422aca, type: 2}
-  - {fileID: 11400000, guid: 1290778d21684b718fa2ae433e559094, type: 2}
+  - {fileID: 11400000, guid: b00a35d17840444099127f6cb4e0938d, type: 2}
+  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
+  - {fileID: 11400000, guid: bbbacba66f54cbe4890956b4bebc73e9, type: 2}

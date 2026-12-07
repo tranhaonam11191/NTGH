@@ -33,7 +33,6 @@ namespace NTGH.Editor
 
         private const string DataRoot = "Assets/Project/Data/Teammates";
         private const string ThemesFolder = DataRoot + "/CardThemes";
-        private const string CardsFolder = DataRoot + "/Cards";
         private const string DatabasePath = DataRoot + "/TeammateCardDatabase.asset";
 
         private const string WeaponCatalogPath = "Assets/Project/Data/ItemCatalogs/ItemCatalog_Weapon.asset";
@@ -83,13 +82,13 @@ namespace NTGH.Editor
         public static void SetupStoryCardRewardTestData()
         {
             var level01 = AssetDatabase.LoadAssetAtPath<LevelData>("Assets/Project/Scenes/Data/DauBu/Level01.asset");
-            var cardThaiTu = AssetDatabase.LoadAssetAtPath<TeammateCardSO>(CardsFolder + "/Card_ThaiTu.asset");
-            var cardDieuDuong = AssetDatabase.LoadAssetAtPath<TeammateCardSO>(CardsFolder + "/Card_DieuDuong.asset");
-            var cardQuaDen = AssetDatabase.LoadAssetAtPath<TeammateCardSO>(CardsFolder + "/Card_QuaDen.asset");
+            var cardThaiTu = NTGH.EditorTools.CharacterCardAssets.FindById("tm_thai_tu");
+            var cardDieuDuong = NTGH.EditorTools.CharacterCardAssets.FindById("tm_dieu_duong");
+            var cardQuaDen = NTGH.EditorTools.CharacterCardAssets.FindById("tm_qua_den");
 
             if (level01 == null || cardThaiTu == null || cardDieuDuong == null || cardQuaDen == null)
             {
-                Debug.LogError("[TeammateSystemBuilder] Missing Level01 or TeammateCardSO assets for test data setup.");
+                Debug.LogError("[TeammateSystemBuilder] Missing Level01 or teammate card CharacterData assets for test data setup.");
                 return;
             }
 
@@ -108,7 +107,7 @@ namespace NTGH.Editor
             if (startGroup != null)
             {
                 var targetLine = startGroup.lines[startGroup.lines.Count - 1];
-                targetLine.rewardTeammateCards = new List<TeammateCardSO> { cardThaiTu, cardDieuDuong };
+                targetLine.rewardTeammateCards = new List<CharacterData> { cardThaiTu, cardDieuDuong };
             }
 
             // 3. Attach 1 card (Qua Den) to Level01 Victory conversation
@@ -116,7 +115,7 @@ namespace NTGH.Editor
             if (victoryGroup != null)
             {
                 var targetLine = victoryGroup.lines[1]; // "A Dũng: Tao nhờ anh Quạ Đen xử bọn nó rồi..."
-                targetLine.rewardTeammateCards = new List<TeammateCardSO> { cardQuaDen };
+                targetLine.rewardTeammateCards = new List<CharacterData> { cardQuaDen };
             }
 
             EditorUtility.SetDirty(level01);
@@ -227,7 +226,6 @@ namespace NTGH.Editor
         {
             EnsureFolder(DataRoot);
             EnsureFolder(ThemesFolder);
-            EnsureFolder(CardsFolder);
 
             var attackFrame = AssetDatabase.LoadAssetAtPath<Sprite>(AttackFramePath);
             var supportFrame = AssetDatabase.LoadAssetAtPath<Sprite>(SupportFramePath);
@@ -298,7 +296,7 @@ namespace NTGH.Editor
 
             EnsureCompanionUnlock(cardTranHaoNam, cardHatTieu);
 
-            var cards = new List<TeammateCardSO>
+            var cards = new List<CharacterData>
             {
                 cardTranHaoNam,
                 CreateOrUpdateCard(
@@ -362,7 +360,7 @@ namespace NTGH.Editor
             return database;
         }
 
-        private static TeammateCardSO CreateOrUpdateCard(
+        private static CharacterData CreateOrUpdateCard(
             string assetName,
             string id,
             string displayName,
@@ -380,9 +378,9 @@ namespace NTGH.Editor
             bool? storyOnly = null)
         {
             EnsureSpriteImport(avatarPath);
-            var card = GetOrCreateAsset<TeammateCardSO>($"{CardsFolder}/{assetName}.asset");
+            var card = NTGH.EditorTools.CharacterCardAssets.GetOrCreate(assetName, id, displayName);
             var avatar = AssetDatabase.LoadAssetAtPath<Sprite>(avatarPath);
-            card.Configure(id, displayName, cardType, avatar, effectValue, priceGold, unlockedByDefault, description, title, faction, detail, skillDetail);
+            card.ConfigureCard(id, displayName, cardType, avatar, effectValue, priceGold, unlockedByDefault, description, title, faction, detail, skillDetail);
 
             if (effectValueMax > 0 || storyOnly.HasValue)
             {
@@ -404,7 +402,7 @@ namespace NTGH.Editor
             return card;
         }
 
-        private static void EnsureCompanionUnlock(TeammateCardSO primaryCard, TeammateCardSO companionCard)
+        private static void EnsureCompanionUnlock(CharacterData primaryCard, CharacterData companionCard)
         {
             if (primaryCard == null || companionCard == null) return;
             var so = new SerializedObject(primaryCard);
@@ -463,7 +461,7 @@ namespace NTGH.Editor
                 {
                     cd.equippedWeaponId = "Katana";
                     cd.equippedOutfitId = "outfit_lv2_hongcon";
-                    cd.equippedTeammates = new List<TeammateCardSO>();
+                    cd.equippedTeammates = new List<CharacterData>();
                     if (quaDen != null) cd.equippedTeammates.Add(quaDen);
                     if (dieuDuong != null) cd.equippedTeammates.Add(dieuDuong);
                     if (thaiTu != null) cd.equippedTeammates.Add(thaiTu);

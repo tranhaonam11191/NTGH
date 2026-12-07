@@ -32,7 +32,7 @@ There are no test assemblies yet. New tests go in their own EditMode/PlayMode as
 
 **Feature modules** under `Assets/Project/Scenes/Scripts/`:
 - `Boosters/`: an abstract `BoosterBase` prefab with subclasses (Hammer, LineBlast, Shuffle, FreeSwap). Uses the `NTGH.Boosters` namespace.
-- `Teammates/`: card SOs and loadout. Uses the `NTGH.Teammates` namespace.
+- `Teammates/`: card database and loadout. Card data lives on `CharacterData` (the old `TeammateCardSO` was merged into it; a character has a card when its `m_id` is set). Uses the `NTGH.Teammates` namespace.
 - `UI/`: shared views such as `NeonPopupBase` and currency/heart displays. Uses the `NTGH.UI` namespace.
 
 **Content pipeline (arcs/levels/dialogue):** `LevelData` assets (Create > NTGH > Level Data) hold player and enemy `CharacterData`, rewards, an optional story video, and conversations triggered by start, HP threshold, or delay. Arcs are ordered in `Assets/Project/Scenes/Data/ArcsData.asset`; `docs/du-lieu-man-choi.md` gives the full authoring steps. Bulk authoring is also possible from a Google Sheet: `Tools/ArcSheet/ArcSheetExporter.gs` (Apps Script) exports arc JSON, and **NTGH > Arc > Import Arc from JSON** (`Assets/Project/Editor/ArcJsonImporterWindow.cs`) creates the assets.

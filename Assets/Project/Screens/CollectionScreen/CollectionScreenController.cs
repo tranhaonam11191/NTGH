@@ -48,7 +48,7 @@ namespace NTGH.UI
 
         private readonly List<CollectionCardTile> m_tiles = new List<CollectionCardTile>();
         private TeammateCardDatabaseSO m_database;
-        private TeammateCardSO m_viewerCardData;
+        private CharacterData m_viewerCardData;
         private Action m_onClosed;
         private bool m_isClosing;
         private bool m_viewerOnly;
@@ -86,7 +86,7 @@ namespace NTGH.UI
         }
 
         /// <summary>Opens only the card viewer (big card + info button) for one card, as when a collection tile is tapped.</summary>
-        public static void OpenCardViewer(TeammateCardSO card, TeammateCardDatabaseSO database, Canvas callerCanvas = null, Action onClosed = null)
+        public static void OpenCardViewer(CharacterData card, TeammateCardDatabaseSO database, Canvas callerCanvas = null, Action onClosed = null)
         {
             if (card == null || LoadPrefab() == null)
             {
@@ -162,7 +162,7 @@ namespace NTGH.UI
             RefreshGrid();
         }
 
-        private void SetupViewerOnly(TeammateCardSO card, TeammateCardDatabaseSO database, Action onClosed)
+        private void SetupViewerOnly(CharacterData card, TeammateCardDatabaseSO database, Action onClosed)
         {
             m_database = database;
             m_onClosed = onClosed;
@@ -228,12 +228,12 @@ namespace NTGH.UI
             if (m_scrollRect != null) m_scrollRect.verticalNormalizedPosition = 1f;
         }
 
-        private TeammateCardThemeSO ResolveTheme(TeammateCardSO card)
+        private TeammateCardThemeSO ResolveTheme(CharacterData card)
         {
             return card != null && m_database != null ? m_database.GetTheme(card.CardType) : null;
         }
 
-        private void ShowViewer(TeammateCardSO card)
+        private void ShowViewer(CharacterData card)
         {
             if (card == null || m_viewerRoot == null || m_isClosing) return;
 

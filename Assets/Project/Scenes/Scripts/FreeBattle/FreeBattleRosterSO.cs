@@ -52,13 +52,13 @@ namespace NTGH.FreeBattle
         }
 
         /// <summary>
-        /// The teammate card that is this character (linkedCard, or a card with the same display name),
+        /// The teammate card that is this character (itself, its linkedCard, or a card with the same display name),
         /// so one character never fights twice in a battle.
         /// </summary>
-        public static TeammateCardSO FindCardOf(CharacterData fighter, TeammateCardDatabaseSO database)
+        public static CharacterData FindCardOf(CharacterData fighter, TeammateCardDatabaseSO database)
         {
             if (fighter == null) return null;
-            if (fighter.linkedCard != null) return fighter.linkedCard;
+            if (fighter.Card != null) return fighter.Card;
             if (database == null || fighter.Character == null || string.IsNullOrEmpty(fighter.Character.Name)) return null;
 
             string name = fighter.Character.Name.Trim();

@@ -67,7 +67,7 @@ public class CharacterOnGame
                 var slotView = m_teammateSlots[i];
                 if (slotView == null) continue;
 
-                TeammateCardSO card = i < loadout.Teammates.Length ? loadout.Teammates[i] : null;
+                CharacterData card = i < loadout.Teammates.Length ? loadout.Teammates[i] : null;
                 slotView.Bind(card);
             }
         }

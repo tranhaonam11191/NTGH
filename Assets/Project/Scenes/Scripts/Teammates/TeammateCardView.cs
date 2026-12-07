@@ -46,7 +46,7 @@ namespace NTGH.Teammates
         private static readonly Color ColNewBadgeBg = new Color(0.96f, 0.22f, 0.28f, 1f);
         private static readonly Color ColNewBadgeText = new Color(1f, 0.96f, 0.72f, 1f);
 
-        public TeammateCardSO CurrentCard { get; private set; }
+        public CharacterData CurrentCard { get; private set; }
         public TeammateCardThemeSO CurrentTheme { get; private set; }
         /// <summary>The NEW badge while it is shown on this card, otherwise null.</summary>
         public RectTransform NewBadgeRect =>
@@ -118,7 +118,7 @@ namespace NTGH.Teammates
             CardDetailScreenController.Open(CurrentCard, CurrentTheme, GetComponentInParent<Canvas>());
         }
 
-        public void Bind(TeammateCardSO card, TeammateCardThemeSO theme = null, string emptyLabel = "TRỐNG")
+        public void Bind(CharacterData card, TeammateCardThemeSO theme = null, string emptyLabel = "TRỐNG")
         {
             KillHighlightTween(restoreVisuals: false);
             CacheBaseScale();
@@ -293,7 +293,7 @@ namespace NTGH.Teammates
             return type.IsHeal() ? "HỒI" : "THỦ";
         }
 
-        private void EvaluateFirstSeenBadge(TeammateCardSO card)
+        private void EvaluateFirstSeenBadge(CharacterData card)
         {
             if (!Application.isPlaying || card == null || string.IsNullOrEmpty(card.Id))
             {

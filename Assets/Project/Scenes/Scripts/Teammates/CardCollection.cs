@@ -11,10 +11,10 @@ namespace NTGH.Teammates
     {
         public readonly struct Entry
         {
-            public readonly TeammateCardSO Card;
+            public readonly CharacterData Card;
             public readonly bool IsCollected;
 
-            public Entry(TeammateCardSO card, bool isCollected)
+            public Entry(CharacterData card, bool isCollected)
             {
                 Card = card;
                 IsCollected = isCollected;
@@ -27,7 +27,7 @@ namespace NTGH.Teammates
             if (database == null || database.Cards == null) return entries;
 
             User.EnsureLoaded();
-            HashSet<TeammateCardSO> metCards = CollectCardsMetInStory();
+            HashSet<CharacterData> metCards = CollectCardsMetInStory();
 
             for (int i = 0; i < database.Cards.Count; i++)
             {
@@ -53,9 +53,9 @@ namespace NTGH.Teammates
         }
 
         /// <summary>Cards whose character appeared in a level the player has already beaten (main run included).</summary>
-        private static HashSet<TeammateCardSO> CollectCardsMetInStory()
+        private static HashSet<CharacterData> CollectCardsMetInStory()
         {
-            var result = new HashSet<TeammateCardSO>();
+            var result = new HashSet<CharacterData>();
             var soManager = SOManager.instance;
             if (soManager == null || soManager.ArcsData == null || User.data == null) return result;
 
@@ -79,10 +79,10 @@ namespace NTGH.Teammates
             return result;
         }
 
-        private static void AddCharacterCards(CharacterData character, HashSet<TeammateCardSO> result)
+        private static void AddCharacterCards(CharacterData character, HashSet<CharacterData> result)
         {
             if (character == null) return;
-            if (character.linkedCard != null) result.Add(character.linkedCard);
+            if (character.Card != null) result.Add(character.Card);
 
             if (character.equippedTeammates == null) return;
             for (int i = 0; i < character.equippedTeammates.Count; i++)

@@ -104,7 +104,7 @@ MonoBehaviour:
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards:
-      - {fileID: 11400000, guid: 2cc0f763af9ccf04b84202491aceea25, type: 2}
+      - {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
       videoClip: {fileID: 0}
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}

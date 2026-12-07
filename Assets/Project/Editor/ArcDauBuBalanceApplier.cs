@@ -13,13 +13,12 @@ namespace NTGH.EditorTools
     /// </summary>
     public static class ArcDauBuBalanceApplier
     {
-        const string CardsFolder = "Assets/Project/Data/Teammates/Cards/";
         const string CharFolder = "Assets/Project/Scenes/Data/Character/DauBu/";
         const string LevelFolder = "Assets/Project/Scenes/Data/DauBu/";
         const string WeaponCatalog = "Assets/Project/Data/ItemCatalogs/ItemCatalog_Weapon.asset";
         const string OutfitCatalog = "Assets/Project/Data/ItemCatalogs/ItemCatalog_Outfit.asset";
 
-        // card asset -> new effect value
+        // card name (CharacterData asset, legacy "Card_" prefix allowed) -> new effect value
         static readonly Dictionary<string, int> CardValues = new Dictionary<string, int>
         {
             { "Card_ADung", 3 }, { "Card_HanHan", 1 }, { "Card_TieuDienHo", 4 }, { "Card_DieuDuong", 5 },
@@ -87,7 +86,7 @@ namespace NTGH.EditorTools
         {
             foreach (var kv in CardValues)
             {
-                var card = AssetDatabase.LoadAssetAtPath<TeammateCardSO>(CardsFolder + kv.Key + ".asset");
+                var card = LoadCard(kv.Key);
                 if (card == null) { log.Add("MISSING card " + kv.Key); continue; }
 
                 var so = new SerializedObject(card);
@@ -149,6 +148,14 @@ namespace NTGH.EditorTools
                 {
                     AssetDatabase.CopyAsset(CharFolder + e.copyFrom + ".asset", path);
                     AssetDatabase.ImportAsset(path);
+                    // A variant is not a card itself: drop the copied card Id (it links to the source card instead).
+                    var copy = AssetDatabase.LoadAssetAtPath<CharacterData>(path);
+                    if (copy != null)
+                    {
+                        var copySo = new SerializedObject(copy);
+                        copySo.FindProperty("m_id").stringValue = string.Empty;
+                        copySo.ApplyModifiedPropertiesWithoutUndo();
+                    }
                     log.Add($"Created {e.asset} from {e.copyFrom}");
                 }
 
@@ -161,8 +168,9 @@ namespace NTGH.EditorTools
                 data.equippedWeaponId = e.weapon;
                 data.weaponBonusAttack = 0;
                 data.outfitBonusHealth = 0;
-                data.linkedCard = string.IsNullOrEmpty(e.linked) ? null : LoadCard(e.linked);
-                data.equippedTeammates = new List<TeammateCardSO>();
+                var linked = string.IsNullOrEmpty(e.linked) ? null : LoadCard(e.linked);
+                data.linkedCard = linked == data ? null : linked;
+                data.equippedTeammates = new List<CharacterData>();
                 foreach (var c in e.cards)
                 {
                     var card = LoadCard(c);
@@ -182,6 +190,10 @@ namespace NTGH.EditorTools
         }
 
         static CharacterData LoadChar(string name) => AssetDatabase.LoadAssetAtPath<CharacterData>(CharFolder + name + ".asset");
-        static TeammateCardSO LoadCard(string name) => AssetDatabase.LoadAssetAtPath<TeammateCardSO>(CardsFolder + name + ".asset");
+        static CharacterData LoadCard(string name)
+        {
+            var card = CharacterCardAssets.FindByName(name);
+            return card != null && card.IsTeammateCard ? card : null;
+        }
     }
 }

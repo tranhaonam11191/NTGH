@@ -264,7 +264,7 @@ public class HomeCharacterMode : MonoBehaviour
         if (SOManager.instance != null)
             SOManager.instance.PlayAudio("Click2");
 
-        var cardsById = new Dictionary<string, TeammateCardSO>();
+        var cardsById = new Dictionary<string, CharacterData>();
         List<SelectableItemEntry> entries = BuildCharacterEntries(cardsById);
 
         ItemSelectPopupController.Open(
@@ -273,7 +273,7 @@ public class HomeCharacterMode : MonoBehaviour
             onItemSelected: item =>
             {
                 if (item == null) return;
-                cardsById.TryGetValue(item.Id, out TeammateCardSO card);
+                cardsById.TryGetValue(item.Id, out CharacterData card);
                 HomeHero.SetCard(card); // Null = Đầu Bự. Raises HomeHero.Changed → hero view + buttons refresh.
             },
             isEquipped: item => item != null && IsEntryOnHome(item.Id, cardsById),
@@ -283,10 +283,10 @@ public class HomeCharacterMode : MonoBehaviour
             callerCanvas: m_canvas);
     }
 
-    private List<SelectableItemEntry> BuildCharacterEntries(Dictionary<string, TeammateCardSO> cardsById)
+    private List<SelectableItemEntry> BuildCharacterEntries(Dictionary<string, CharacterData> cardsById)
     {
         var entries = new List<SelectableItemEntry>();
-        TeammateCardSO mainCard = HomeHero.MainHeroCard;
+        CharacterData mainCard = HomeHero.MainHeroCard;
 
         entries.Add(BuildEntry(MainHeroEntryId, mainCard));
         cardsById[MainHeroEntryId] = null;
@@ -294,7 +294,7 @@ public class HomeCharacterMode : MonoBehaviour
         TeammateCardDatabaseSO db = SOManager.instance != null ? SOManager.instance.TeammateDatabase : null;
         if (db == null || db.Cards == null) return entries;
 
-        foreach (TeammateCardSO card in db.Cards)
+        foreach (CharacterData card in db.Cards)
         {
             if (card == null || card.IsMainHero || card == mainCard || string.IsNullOrEmpty(card.Id)) continue;
             if (!HomeHero.CanUse(card) || cardsById.ContainsKey(card.Id)) continue; // Owned + has full-body art.
@@ -306,7 +306,7 @@ public class HomeCharacterMode : MonoBehaviour
         return entries;
     }
 
-    private SelectableItemEntry BuildEntry(string id, TeammateCardSO card)
+    private SelectableItemEntry BuildEntry(string id, CharacterData card)
     {
         OutfitProgression progression = m_heroView != null ? m_heroView.GetProgression(card) : null;
         OutfitData outfit = null;
@@ -322,10 +322,10 @@ public class HomeCharacterMode : MonoBehaviour
         return new SelectableItemEntry(id, name, subtitle, art, CustomizeUnlockMethod.Free);
     }
 
-    private static bool IsEntryOnHome(string id, Dictionary<string, TeammateCardSO> cardsById)
+    private static bool IsEntryOnHome(string id, Dictionary<string, CharacterData> cardsById)
     {
         if (id == MainHeroEntryId) return HomeHero.IsMainHeroOnHome;
-        return cardsById.TryGetValue(id, out TeammateCardSO card) && HomeHero.IsOnHome(card);
+        return cardsById.TryGetValue(id, out CharacterData card) && HomeHero.IsOnHome(card);
     }
 
     private void HandleHeroChanged()
@@ -555,7 +555,7 @@ public class HomeCharacterMode : MonoBehaviour
     {
         if (m_characterButton == null) return;
 
-        TeammateCardSO card = HomeHero.CurrentCard;
+        CharacterData card = HomeHero.CurrentCard;
         Sprite avatar = card != null ? card.Avatar : null;
 
         bool hasIcon = m_characterIcon != null && avatar != null;

@@ -35,7 +35,7 @@ namespace NTGH.FreeBattle
         float m_downTime = -1f;
         bool m_longPressFired;
 
-        public void BindCard(TeammateCardSO card, TeammateCardThemeSO theme)
+        public void BindCard(CharacterData card, TeammateCardThemeSO theme)
         {
             if (m_cardView != null)
             {

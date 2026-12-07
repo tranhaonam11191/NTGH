@@ -15,12 +15,12 @@ namespace NTGH.Teammates
         [SerializeField] private TeammateCardThemeSO m_healTheme;
 
         [Header("All Teammate Cards")]
-        [SerializeField] private List<TeammateCardSO> m_cards = new List<TeammateCardSO>();
+        [SerializeField] private List<CharacterData> m_cards = new List<CharacterData>();
 
         public TeammateCardThemeSO AttackTheme => m_attackTheme;
         public TeammateCardThemeSO SupportTheme => m_supportTheme;
         public TeammateCardThemeSO HealTheme => m_healTheme;
-        public IReadOnlyList<TeammateCardSO> Cards => m_cards;
+        public IReadOnlyList<CharacterData> Cards => m_cards;
 
         public TeammateCardThemeSO GetTheme(TeammateCardType cardType)
         {
@@ -34,7 +34,7 @@ namespace NTGH.Teammates
             m_healTheme = healTheme;
         }
 
-        public TeammateCardSO GetCardById(string id)
+        public CharacterData GetCardById(string id)
         {
             if (string.IsNullOrEmpty(id) || m_cards == null) return null;
             for (int i = 0; i < m_cards.Count; i++)
@@ -49,7 +49,7 @@ namespace NTGH.Teammates
         }
 
         /// <summary>The main hero's card (Đầu Bự): owned from the start, never in the squad.</summary>
-        public TeammateCardSO MainHeroCard
+        public CharacterData MainHeroCard
         {
             get
             {
@@ -63,9 +63,9 @@ namespace NTGH.Teammates
         }
 
         /// <summary>Squad cards handed out by default (the main hero card is granted separately).</summary>
-        public List<TeammateCardSO> GetDefaultUnlockedCards()
+        public List<CharacterData> GetDefaultUnlockedCards()
         {
-            var result = new List<TeammateCardSO>();
+            var result = new List<CharacterData>();
             if (m_cards == null) return result;
             for (int i = 0; i < m_cards.Count; i++)
             {
@@ -80,11 +80,11 @@ namespace NTGH.Teammates
         public void Configure(
             TeammateCardThemeSO attackTheme,
             TeammateCardThemeSO supportTheme,
-            List<TeammateCardSO> cards)
+            List<CharacterData> cards)
         {
             m_attackTheme = attackTheme;
             m_supportTheme = supportTheme;
-            m_cards = cards ?? new List<TeammateCardSO>();
+            m_cards = cards ?? new List<CharacterData>();
         }
     }
 }

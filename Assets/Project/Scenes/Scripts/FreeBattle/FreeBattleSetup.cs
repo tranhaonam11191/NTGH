@@ -8,7 +8,7 @@ namespace NTGH.FreeBattle
     public class FreeBattleSide
     {
         public CharacterData Fighter;
-        public readonly TeammateCardSO[] Cards = new TeammateCardSO[TeammateCardDatabaseSO.MaxSquadSlots];
+        public readonly CharacterData[] Cards = new CharacterData[TeammateCardDatabaseSO.MaxSquadSlots];
 
         public int CardCount
         {
@@ -20,9 +20,9 @@ namespace NTGH.FreeBattle
             }
         }
 
-        public bool HasCard(TeammateCardSO card) => IndexOf(card) >= 0;
+        public bool HasCard(CharacterData card) => IndexOf(card) >= 0;
 
-        public int IndexOf(TeammateCardSO card)
+        public int IndexOf(CharacterData card)
         {
             for (int i = 0; i < Cards.Length; i++)
             {
@@ -31,7 +31,7 @@ namespace NTGH.FreeBattle
             return -1;
         }
 
-        public bool Add(TeammateCardSO card)
+        public bool Add(CharacterData card)
         {
             if (card == null || HasCard(card)) return false;
             for (int i = 0; i < Cards.Length; i++)
@@ -45,7 +45,7 @@ namespace NTGH.FreeBattle
             return false;
         }
 
-        public bool Remove(TeammateCardSO card)
+        public bool Remove(CharacterData card)
         {
             int index = IndexOf(card);
             if (index < 0) return false;
@@ -135,16 +135,16 @@ namespace NTGH.FreeBattle
 
         public FreeBattleSide GetSide(bool enemy) => enemy ? Enemy : Player;
 
-        public static bool SameCard(TeammateCardSO a, TeammateCardSO b)
+        public static bool SameCard(CharacterData a, CharacterData b)
         {
             if (a == null || b == null) return false;
             if (a == b) return true;
             return !string.IsNullOrEmpty(a.Id) && a.Id == b.Id;
         }
 
-        public TeammateCardSO CardOf(CharacterData fighter) => FreeBattleRosterSO.FindCardOf(fighter, m_database);
+        public CharacterData CardOf(CharacterData fighter) => FreeBattleRosterSO.FindCardOf(fighter, m_database);
 
-        public static bool IsOwned(TeammateCardSO card)
+        public static bool IsOwned(CharacterData card)
         {
             User.EnsureLoaded();
             return card != null && User.data != null && User.data.IsTeammateUnlocked(card.Id);
@@ -153,7 +153,7 @@ namespace NTGH.FreeBattle
         #region Usage
 
         /// <summary>Where this card's character already is, seen from the side being edited.</summary>
-        public Usage GetCardUsage(TeammateCardSO card, bool forEnemy)
+        public Usage GetCardUsage(CharacterData card, bool forEnemy)
         {
             if (card == null) return Usage.None;
             var self = GetSide(forEnemy);
@@ -188,7 +188,7 @@ namespace NTGH.FreeBattle
         #region Edits
 
         /// <summary>Adds a card to the first free slot. False when the tray is full or the card is not allowed.</summary>
-        public bool TryAddCard(TeammateCardSO card, bool forEnemy)
+        public bool TryAddCard(CharacterData card, bool forEnemy)
         {
             if (card == null) return false;
             if (!forEnemy && !IsOwned(card)) return false;
@@ -199,7 +199,7 @@ namespace NTGH.FreeBattle
         }
 
         /// <summary>Moves a card that sits on the other side over to this side.</summary>
-        public bool TryMoveCard(TeammateCardSO card, bool toEnemy)
+        public bool TryMoveCard(CharacterData card, bool toEnemy)
         {
             if (card == null || GetSide(toEnemy).CardCount >= TeammateCardDatabaseSO.MaxSquadSlots) return false;
             if (!toEnemy && !IsOwned(card)) return false;
@@ -207,7 +207,7 @@ namespace NTGH.FreeBattle
             return GetSide(toEnemy).Add(card);
         }
 
-        public bool RemoveCard(TeammateCardSO card, bool fromEnemy) => GetSide(fromEnemy).Remove(card);
+        public bool RemoveCard(CharacterData card, bool fromEnemy) => GetSide(fromEnemy).Remove(card);
 
         /// <summary>
         /// Sets a side's fighter. Picking the other side's fighter swaps the two fighters; the character's own card
@@ -289,7 +289,7 @@ namespace NTGH.FreeBattle
             }
             if (fighters.Count > 0) Enemy.Fighter = fighters[Random.Range(0, fighters.Count)];
 
-            var cards = new List<TeammateCardSO>();
+            var cards = new List<CharacterData>();
             if (m_database != null)
             {
                 for (int i = 0; i < m_database.Cards.Count; i++)
@@ -326,8 +326,8 @@ namespace NTGH.FreeBattle
                 if (Player.Fighter == Enemy.Fighter) Enemy.Fighter = null;
             }
 
-            var playerCards = (TeammateCardSO[])Player.Cards.Clone();
-            var enemyCards = (TeammateCardSO[])Enemy.Cards.Clone();
+            var playerCards = (CharacterData[])Player.Cards.Clone();
+            var enemyCards = (CharacterData[])Enemy.Cards.Clone();
             Player.ClearCards();
             Enemy.ClearCards();
             for (int i = 0; i < playerCards.Length; i++) TryAddCard(playerCards[i], false);
@@ -411,7 +411,7 @@ namespace NTGH.FreeBattle
             var enemy = Object.Instantiate(Enemy.Fighter);
             enemy.name = Enemy.Fighter.name;
             enemy.hideFlags = HideFlags.DontSave;
-            enemy.equippedTeammates = new List<TeammateCardSO>();
+            enemy.equippedTeammates = new List<CharacterData>();
             for (int i = 0; i < Enemy.Cards.Length; i++)
             {
                 if (Enemy.Cards[i] != null) enemy.equippedTeammates.Add(Enemy.Cards[i]);

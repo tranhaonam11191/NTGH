@@ -27,7 +27,7 @@ public class HomeHeroView : MonoBehaviour
     private Sequence m_swap;
     private Sprite m_shown;
 
-    private readonly Dictionary<TeammateCardSO, OutfitProgression> m_cardProgressions = new Dictionary<TeammateCardSO, OutfitProgression>();
+    private readonly Dictionary<CharacterData, OutfitProgression> m_cardProgressions = new Dictionary<CharacterData, OutfitProgression>();
 
     /// <summary>Đầu Bự's rank outfits (battle HP bonus).</summary>
     public OutfitProgression Progression { get; private set; }
@@ -46,7 +46,7 @@ public class HomeHeroView : MonoBehaviour
     }
 
     /// <summary>Outfits of the given card; Đầu Bự's for null or the main hero card; null for a card without outfits.</summary>
-    public OutfitProgression GetProgression(TeammateCardSO card)
+    public OutfitProgression GetProgression(CharacterData card)
     {
         if (card == null || card.IsMainHero) return Progression;
         if (m_cardProgressions.TryGetValue(card, out OutfitProgression progression)) return progression;
@@ -118,7 +118,7 @@ public class HomeHeroView : MonoBehaviour
     private Sprite ResolveSprite() => GetHomeSprite(HomeHero.CurrentCard);
 
     /// <summary>Full-body Home art of the card in the outfit it wears now; Đầu Bự's for null or the main hero.</summary>
-    public Sprite GetHomeSprite(TeammateCardSO card)
+    public Sprite GetHomeSprite(CharacterData card)
     {
         OutfitProgression progression = GetProgression(card) ?? Progression;
         int index = progression.CurrentOutfitIndex;

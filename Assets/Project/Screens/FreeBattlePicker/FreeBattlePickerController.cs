@@ -201,7 +201,7 @@ namespace NTGH.FreeBattle
             }
         }
 
-        bool PassesFilter(TeammateCardSO card)
+        bool PassesFilter(CharacterData card)
         {
             switch (m_filter)
             {
@@ -212,7 +212,7 @@ namespace NTGH.FreeBattle
             }
         }
 
-        void ApplyCardState(FreeBattlePickerItem item, TeammateCardSO card)
+        void ApplyCardState(FreeBattlePickerItem item, CharacterData card)
         {
             Color self = m_forEnemy ? Red : Jade;
             Color other = m_forEnemy ? Jade : Red;
@@ -276,7 +276,7 @@ namespace NTGH.FreeBattle
 
         #region Clicks
 
-        void OnCardClicked(TeammateCardSO card)
+        void OnCardClicked(CharacterData card)
         {
             PlayClick();
             var usage = m_setup.GetCardUsage(card, m_forEnemy);

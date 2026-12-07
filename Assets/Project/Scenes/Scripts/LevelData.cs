@@ -53,28 +53,28 @@ public class LevelData : ScriptableObject
     [Header("Player Support Override (Optional)")]
     [Tooltip("Bật để bỏ qua đội hình người chơi và dùng danh sách thẻ cố định bên dưới (để trống = không có support).")]
     public bool overridePlayerTeammates;
-    public List<NTGH.Teammates.TeammateCardSO> fixedPlayerTeammates = new List<NTGH.Teammates.TeammateCardSO>();
+    public List<CharacterData> fixedPlayerTeammates = new List<CharacterData>();
 
     [Tooltip("Thẻ người chơi không được mang vào màn này dù đã sở hữu (nhân vật vắng mặt theo cốt truyện). " +
              "Thẻ đang ở phe địch (thẻ hỗ trợ của địch hoặc linkedCard của boss) đã tự động bị khóa, không cần thêm vào đây.")]
-    public List<NTGH.Teammates.TeammateCardSO> lockedPlayerTeammates = new List<NTGH.Teammates.TeammateCardSO>();
+    public List<CharacterData> lockedPlayerTeammates = new List<CharacterData>();
 
     public enum TeammateLockReason { None, EnemySide, Absent, PlayerCharacter }
 
     /// <summary>
     /// Why the player cannot bring this card into the level: the character is the one the player controls
-    /// (defaultPlayer.linkedCard), is on the enemy side (enemy support card or the enemy boss itself), or absent per story. Cards are matched by Id,
+    /// (defaultPlayer.Card), is on the enemy side (enemy support card or the enemy boss itself), or absent per story. Cards are matched by Id,
     /// falling back to asset reference when Id is empty.
     /// </summary>
-    public TeammateLockReason GetPlayerTeammateLock(NTGH.Teammates.TeammateCardSO card)
+    public TeammateLockReason GetPlayerTeammateLock(CharacterData card)
     {
         if (card == null) return TeammateLockReason.None;
 
-        if (defaultPlayer != null && SameCard(defaultPlayer.linkedCard, card)) return TeammateLockReason.PlayerCharacter;
+        if (defaultPlayer != null && SameCard(defaultPlayer.Card, card)) return TeammateLockReason.PlayerCharacter;
 
         if (enemy != null)
         {
-            if (SameCard(enemy.linkedCard, card)) return TeammateLockReason.EnemySide;
+            if (SameCard(enemy.Card, card)) return TeammateLockReason.EnemySide;
             if (ContainsCard(enemy.equippedTeammates, card)) return TeammateLockReason.EnemySide;
         }
 
@@ -82,10 +82,10 @@ public class LevelData : ScriptableObject
         return TeammateLockReason.None;
     }
 
-    public bool IsPlayerTeammateLocked(NTGH.Teammates.TeammateCardSO card) =>
+    public bool IsPlayerTeammateLocked(CharacterData card) =>
         GetPlayerTeammateLock(card) != TeammateLockReason.None;
 
-    static bool ContainsCard(List<NTGH.Teammates.TeammateCardSO> list, NTGH.Teammates.TeammateCardSO card)
+    static bool ContainsCard(List<CharacterData> list, CharacterData card)
     {
         if (list == null) return false;
         for (int i = 0; i < list.Count; i++)
@@ -95,7 +95,7 @@ public class LevelData : ScriptableObject
         return false;
     }
 
-    static bool SameCard(NTGH.Teammates.TeammateCardSO a, NTGH.Teammates.TeammateCardSO b)
+    static bool SameCard(CharacterData a, CharacterData b)
     {
         if (a == null || b == null) return false;
         if (a == b) return true;

@@ -261,9 +261,9 @@ public class StoryController : MonoBehaviour, IKeyBack
         ShowConversation();
     }
 
-    List<TeammateCardSO> CollectUnownedRewardCards(ConversationData line)
+    List<CharacterData> CollectUnownedRewardCards(ConversationData line)
     {
-        var result = new List<TeammateCardSO>();
+        var result = new List<CharacterData>();
         if (line == null || !line.HasRewardCards) return result;
 
         User.EnsureLoaded();
@@ -283,7 +283,7 @@ public class StoryController : MonoBehaviour, IKeyBack
         return TeammateCompanionUnlock.ExpandWithCompanions(result, User.data);
     }
 
-    void ShowRewardsBatched(List<TeammateCardSO> cards, int startIndex, Action onAllDone)
+    void ShowRewardsBatched(List<CharacterData> cards, int startIndex, Action onAllDone)
     {
         if (cards == null || startIndex >= cards.Count)
         {
@@ -312,7 +312,7 @@ public class StoryController : MonoBehaviour, IKeyBack
             callerCanvas: GetComponentInParent<Canvas>());
     }
 
-    void UnlockRewardBatch(List<TeammateCardSO> batch)
+    void UnlockRewardBatch(List<CharacterData> batch)
     {
         if (batch == null || batch.Count == 0) return;
 

@@ -653,7 +653,7 @@ namespace NTGH.Editor
             }
 
             // The sheet is the source of truth for story locks, like conversations.
-            target.lockedPlayerTeammates = new List<TeammateCardSO>();
+            target.lockedPlayerTeammates = new List<CharacterData>();
             if (src.lockedCardIds != null)
             {
                 foreach (var cardId in src.lockedCardIds)
@@ -702,7 +702,7 @@ namespace NTGH.Editor
                             imgCharacter = resolver.FindSprite(lineJson.imageId),
                             isPlayer = lineJson.isPlayer,
                             enlargeImage = lineJson.enlargeImage,
-                            rewardTeammateCards = new List<TeammateCardSO>(),
+                            rewardTeammateCards = new List<CharacterData>(),
                             videoClip = resolver.FindVideoClip(lineJson.videoClipName)
                         };
 
@@ -805,7 +805,7 @@ namespace NTGH.Editor
                     foreach (var cid in lv.lockedCardIds)
                     {
                         if (!string.IsNullOrWhiteSpace(cid) && resolver.FindTeammateCard(cid) == null)
-                            warnings.Add($"{lv.levelId}: Không tìm thấy TeammateCardSO '{cid}' trong lockedCardIds.");
+                            warnings.Add($"{lv.levelId}: Không tìm thấy thẻ (CharacterData) '{cid}' trong lockedCardIds.");
                     }
                 }
 
@@ -837,7 +837,7 @@ namespace NTGH.Editor
                             foreach (var cid in ln.rewardCardIds)
                             {
                                 if (!string.IsNullOrWhiteSpace(cid) && resolver.FindTeammateCard(cid) == null)
-                                    warnings.Add($"{lv.levelId}/{conv.groupId}#{ln.lineOrder}: Không tìm thấy TeammateCardSO '{cid}'.");
+                                    warnings.Add($"{lv.levelId}/{conv.groupId}#{ln.lineOrder}: Không tìm thấy thẻ (CharacterData) '{cid}'.");
                             }
                         }
                     }
@@ -914,14 +914,14 @@ namespace NTGH.Editor
 
                 if (entry.equippedCardIds != null && (entry.equippedCardIds.Count > 0 || isNew))
                 {
-                    asset.equippedTeammates = new List<TeammateCardSO>();
+                    asset.equippedTeammates = new List<CharacterData>();
                     foreach (var cardId in entry.equippedCardIds)
                     {
                         if (string.IsNullOrWhiteSpace(cardId)) continue;
                         var card = resolver.FindTeammateCard(cardId);
                         if (card == null)
                         {
-                            Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy TeammateCardSO '{cardId}' để trang bị.");
+                            Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy thẻ (CharacterData) '{cardId}' để trang bị.");
                             continue;
                         }
                         if (!asset.equippedTeammates.Contains(card) && asset.equippedTeammates.Count < 4)
@@ -946,11 +946,12 @@ namespace NTGH.Editor
             var linked = resolver.FindTeammateCard(linkedId);
             if (linked == null)
             {
-                Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy TeammateCardSO '{linkedId}' cho linkedCard.");
+                Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy thẻ (CharacterData) '{linkedId}' cho linkedCard.");
                 return false;
             }
 
-            if (asset.linkedCard == linked) return false;
+            // The character carries this card itself: no link needed.
+            if (linked == asset || asset.linkedCard == linked) return false;
             Undo.RecordObject(asset, "Link CharacterData card from JSON");
             asset.linkedCard = linked;
             return true;
@@ -993,8 +994,8 @@ namespace NTGH.Editor
                 new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
             private readonly Dictionary<string, CharacterData> m_CharactersById =
                 new Dictionary<string, CharacterData>(StringComparer.OrdinalIgnoreCase);
-            private readonly Dictionary<string, TeammateCardSO> m_CardsById =
-                new Dictionary<string, TeammateCardSO>(StringComparer.OrdinalIgnoreCase);
+            private readonly Dictionary<string, CharacterData> m_CardsById =
+                new Dictionary<string, CharacterData>(StringComparer.OrdinalIgnoreCase);
             private readonly Dictionary<string, CreateItemReward> m_RewardsById =
                 new Dictionary<string, CreateItemReward>(StringComparer.OrdinalIgnoreCase);
 
@@ -1012,7 +1013,7 @@ namespace NTGH.Editor
                 }
 
                 IndexAssets("t:CharacterData", m_CharactersById, new[] { "Assets/Project" });
-                IndexAssets("t:TeammateCardSO", m_CardsById, new[] { "Assets/Project" });
+                IndexCards(m_CardsById, new[] { "Assets/Project" });
                 IndexAssets("t:CreateItemReward", m_RewardsById, new[] { "Assets/Project" });
                 IndexSprites(new[] { DefaultImageSearchFolder, "Assets/Project/Textures/UI", "Assets/Project/Sprites", "Assets/Project/Scenes/Sprites" });
             }
@@ -1026,11 +1027,20 @@ namespace NTGH.Editor
                     if (asset == null) continue;
                     string key = Path.GetFileNameWithoutExtension(path);
                     if (!map.ContainsKey(key)) map[key] = asset;
+                }
+            }
 
-                    if (asset is TeammateCardSO card && !string.IsNullOrWhiteSpace(card.Id) && !map.ContainsKey(card.Id))
-                    {
-                        map[card.Id] = asset;
-                    }
+            /// <summary>Indexes CharacterData assets that carry a teammate card, by asset name and by card Id.</summary>
+            private static void IndexCards(Dictionary<string, CharacterData> map, string[] folders)
+            {
+                foreach (string guid in AssetDatabase.FindAssets("t:CharacterData", folders))
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    var card = AssetDatabase.LoadAssetAtPath<CharacterData>(path);
+                    if (card == null || !card.IsTeammateCard) continue;
+                    string key = Path.GetFileNameWithoutExtension(path);
+                    if (!map.ContainsKey(key)) map[key] = card;
+                    if (!map.ContainsKey(card.Id)) map[card.Id] = card;
                 }
             }
 
@@ -1076,7 +1086,7 @@ namespace NTGH.Editor
                 m_CharactersById[id.Trim()] = asset;
             }
 
-            public TeammateCardSO FindTeammateCard(string id)
+            public CharacterData FindTeammateCard(string id)
             {
                 if (string.IsNullOrWhiteSpace(id)) return null;
                 string key = id.Trim();

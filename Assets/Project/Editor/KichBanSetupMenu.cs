@@ -10,7 +10,7 @@ namespace NTGH.Editor
     /// One-click setup for KichBan.txt Lv1-Lv6:
     ///  1. Story.prefab inline video overlay (StoryInlineVideoBuilder)
     ///  2. Import Tools/ArcSheet/Arc_DauBu_KichBan_Lv1-6.json (creates missing CharacterData, rebuilds Level01-06, ArcsData)
-    ///  3. Verify references (LevelData, CharacterData, VideoClip, Sprite, TeammateCardSO, ArcsData)
+    ///  3. Verify references (LevelData, CharacterData, VideoClip, Sprite, CharacterData, ArcsData)
     /// </summary>
     public static class KichBanSetupMenu
     {
@@ -65,7 +65,7 @@ namespace NTGH.Editor
                         {
                             foreach (var card in line.rewardTeammateCards)
                             {
-                                if (card == null) errors.Add($"{id}: TeammateCardSO null");
+                                if (card == null) errors.Add($"{id}: thẻ thưởng (CharacterData) null");
                                 else cards++;
                             }
                         }

@@ -24,7 +24,7 @@ public class ConversationData
 
     [Header("Free Card Reward (Optional)")]
     [Tooltip("Kéo 1-3 thẻ đồng đội tặng miễn phí khi thoại chạy đến dòng này.")]
-    public List<TeammateCardSO> rewardTeammateCards = new List<TeammateCardSO>();
+    public List<CharacterData> rewardTeammateCards = new List<CharacterData>();
 
     [Header("Inline Cutscene Video (Optional)")]
     [Tooltip("Phát video này trong screen Story trước khi hiện câu thoại của dòng (nếu có).")]

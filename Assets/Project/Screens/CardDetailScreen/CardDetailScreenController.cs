@@ -55,7 +55,7 @@ namespace NTGH.UI
         private bool m_isClosing;
 
         public static void Open(
-            TeammateCardSO card,
+            CharacterData card,
             TeammateCardThemeSO theme = null,
             Canvas callerCanvas = null,
             Action onClosed = null)
@@ -130,7 +130,7 @@ namespace NTGH.UI
             }
         }
 
-        public void Setup(TeammateCardSO card, TeammateCardThemeSO theme = null, Action onClosed = null)
+        public void Setup(CharacterData card, TeammateCardThemeSO theme = null, Action onClosed = null)
         {
             m_onClosed = onClosed;
             m_isClosing = false;
@@ -225,7 +225,7 @@ namespace NTGH.UI
             }
         }
 
-        private static string BuildSubtitle(TeammateCardSO card)
+        private static string BuildSubtitle(CharacterData card)
         {
             bool hasTitle = !string.IsNullOrWhiteSpace(card.Title);
             bool hasFaction = !string.IsNullOrWhiteSpace(card.Faction);
@@ -245,7 +245,7 @@ namespace NTGH.UI
             return string.Empty;
         }
 
-        private void BindOwnershipStatus(TeammateCardSO card)
+        private void BindOwnershipStatus(CharacterData card)
         {
             if (m_statusBadgeBg == null && m_txtStatusBadge == null) return;
 

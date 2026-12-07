@@ -10,7 +10,7 @@ public class ArcsData : ScriptableObject
     {
         public string name;
         [Tooltip("Nhân vật chính của arc, đứng ở Home khi người chơi chưa tự chọn. Để trống = Đầu Bự.")]
-        public NTGH.Teammates.TeammateCardSO heroCard;
+        public CharacterData heroCard;
         public List<LevelData> levels = new List<LevelData>();
     }
 

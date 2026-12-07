@@ -225,7 +225,7 @@ public partial class UserData
         }
 
         // The main hero's card (Đầu Bự) is owned from the very start, onboarding or not.
-        TeammateCardSO mainHero = database != null ? database.MainHeroCard : null;
+        CharacterData mainHero = database != null ? database.MainHeroCard : null;
         string mainHeroId = mainHero != null ? mainHero.Id : null;
         if (!string.IsNullOrEmpty(mainHeroId) && !unlocked_teammate_ids.Contains(mainHeroId))
         {

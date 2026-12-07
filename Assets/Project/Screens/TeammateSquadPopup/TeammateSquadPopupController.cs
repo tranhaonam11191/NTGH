@@ -180,7 +180,7 @@ namespace NTGH.UI
         /// Lock state of a card for the upcoming level (on the enemy side / absent per story).
         /// Ignored when the level forces a fixed support list, since the squad is not used then.
         /// </summary>
-        private LevelData.TeammateLockReason GetLevelLock(TeammateCardSO card)
+        private LevelData.TeammateLockReason GetLevelLock(CharacterData card)
         {
             if (m_level == null || card == null || m_level.overridePlayerTeammates)
             {
@@ -199,7 +199,7 @@ namespace NTGH.UI
             }
         }
 
-        private static string GetLockNotice(TeammateCardSO card, LevelData.TeammateLockReason reason)
+        private static string GetLockNotice(CharacterData card, LevelData.TeammateLockReason reason)
         {
             switch (reason)
             {
@@ -487,8 +487,8 @@ namespace NTGH.UI
             if (m_database == null || m_shopItemTemplate == null || m_gridContent == null) return;
 
             var cards = m_database.Cards;
-            var newCards = new List<TeammateCardSO>();
-            var otherCards = new List<TeammateCardSO>();
+            var newCards = new List<CharacterData>();
+            var otherCards = new List<CharacterData>();
 
             for (int i = 0; i < cards.Count; i++)
             {
@@ -535,7 +535,7 @@ namespace NTGH.UI
             return m_btnFilterHeal != null ? type == TeammateCardType.Defender : type.IsSupport();
         }
 
-        private void BindShopItem(GameObject itemGo, TeammateCardSO card)
+        private void BindShopItem(GameObject itemGo, CharacterData card)
         {
             var cardView = itemGo.GetComponentInChildren<TeammateCardView>(true);
             var levelLock = GetLevelLock(card);
@@ -671,7 +671,7 @@ namespace NTGH.UI
             }
         }
 
-        private void OnClickCardAction(TeammateCardSO card)
+        private void OnClickCardAction(CharacterData card)
         {
             if (card == null || User.data == null) return;
 
@@ -743,7 +743,7 @@ namespace NTGH.UI
         }
 
         /// <summary>True when equipping this attack card would exceed BattleBalance.MaxAttackCards.</summary>
-        private bool IsAttackCardLimitReached(TeammateCardSO card)
+        private bool IsAttackCardLimitReached(CharacterData card)
         {
             if (card == null || card.CardType != TeammateCardType.Attack || User.data == null || m_database == null) return false;
 

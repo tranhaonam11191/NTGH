@@ -20,7 +20,7 @@ namespace NTGH.Teammates
         public Sprite OutfitIcon { get; set; }
         public int OutfitBonusHealth { get; set; }
 
-        public TeammateCardSO[] Teammates { get; } = new TeammateCardSO[TeammateCardDatabaseSO.MaxSquadSlots];
+        public CharacterData[] Teammates { get; } = new CharacterData[TeammateCardDatabaseSO.MaxSquadSlots];
 
         /// <summary>Weapon + attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count).</summary>
         public int GetTotalAttackBonus()
@@ -89,7 +89,7 @@ namespace NTGH.Teammates
             return removed;
         }
 
-        static bool IsSameCard(TeammateCardSO a, TeammateCardSO b)
+        static bool IsSameCard(CharacterData a, CharacterData b)
         {
             if (a == null || b == null) return false;
             if (a == b) return true;
