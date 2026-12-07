@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629708ba56b37c34c872f190a889d769, type: 3}
+  m_Name: OutfitData_hat_tieu_lace_qipao
+  m_EditorClassIdentifier: Assembly-CSharp::OutfitData
+  m_outfitId: hat_tieu_lace_qipao
+  m_displayName: "S\u01b0\u1eddn X\xe1m Ren"
+  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_priceGold: 10000
+  m_unlockMethod: 2
+  m_adsRequired: 3
+  m_bonusHealth: 0
+  m_bonusDefence: 0
+  m_homeSprite: {fileID: 21300000, guid: 1125791425ac4bce839f23e31075a782, type: 3}
+  m_previewSprite: {fileID: 21300000, guid: 56f7e2f1ab2d4a7ab49dc3b48a419172, type: 3}

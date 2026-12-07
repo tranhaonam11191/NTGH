@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629708ba56b37c34c872f190a889d769, type: 3}
+  m_Name: OutfitData_han_han_lace_mini
+  m_EditorClassIdentifier: Assembly-CSharp::OutfitData
+  m_outfitId: han_han_lace_mini
+  m_displayName: "V\xe1y Ren \u0110\u1ecf"
+  m_rankTitle: "H\xe2n H\xe2n"
+  m_priceGold: 6500
+  m_unlockMethod: 2
+  m_adsRequired: 2
+  m_bonusHealth: 0
+  m_bonusDefence: 0
+  m_homeSprite: {fileID: 21300000, guid: c6ad81090bad48ef8fd921199eac8e61, type: 3}
+  m_previewSprite: {fileID: 21300000, guid: 884cb98e29b544e59a80a4abd60e6e7e, type: 3}

@@ -27,6 +27,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ec52e5252e5e987ec6bbe1964aa9e085, type: 2}
   - {fileID: 11400000, guid: 0ab2524c94d38ee5d777ebce85ef78f0, type: 2}
   - {fileID: 11400000, guid: f046cec3afe89c075ea3fae36a91978b, type: 2}
+  - {fileID: 11400000, guid: 5ef0bf724bf64cf0bde5e66d441c839e, type: 2}
+  - {fileID: 11400000, guid: 10cd0b2abe42496badfc0e361e7169db, type: 2}
+  - {fileID: 11400000, guid: d871a8bad0f34940bfa331c3f95d32a6, type: 2}
   m_effectValue: 1
   m_effectValueMax: 3
   m_healIntervalSeconds: 5
