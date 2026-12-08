@@ -26,7 +26,3 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
-  equippedTeammates:
-  - {fileID: 11400000, guid: b00a35d17840444099127f6cb4e0938d, type: 2}
-  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
-  - {fileID: 11400000, guid: bbbacba66f54cbe4890956b4bebc73e9, type: 2}

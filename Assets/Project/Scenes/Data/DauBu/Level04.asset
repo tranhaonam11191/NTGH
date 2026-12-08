@@ -18,6 +18,8 @@ MonoBehaviour:
   finalStandEnemyHealth: 0
   enemyAttackInterval: 15
   enemyAttackOnStart: 0
+  enemyTeammates:
+  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
   conversations:
   - trigger: 0
     healthThreshold: 0

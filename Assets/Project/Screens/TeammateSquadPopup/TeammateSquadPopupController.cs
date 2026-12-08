@@ -48,8 +48,8 @@ namespace NTGH.UI
         [SerializeField] private TextMeshProUGUI m_txtStartBattleLabel;
 
         // Button presets from docs/concepts/ui-redesign/concept.md.
-        private static readonly Color ColBtnBuyAmber = new Color(0.96f, 0.65f, 0.14f, 1f);     // #F5A623
         private static readonly Color ColBtnConfirmJade = new Color(0.10f, 0.72f, 0.56f, 1f);  // jade, darker than #2EE6B8 for white text
+        private static readonly Color ColBtnBuyAmber = new Color(0.96f, 0.65f, 0.14f, 1f);     // #F5A623
         private static readonly Color ColBtnNeutralSlate = new Color(0.20f, 0.24f, 0.30f, 1f);
         private static readonly Color ColBtnLocked = new Color(0.30f, 0.32f, 0.36f, 1f);
 
@@ -493,12 +493,13 @@ namespace NTGH.UI
             for (int i = 0; i < cards.Count; i++)
             {
                 var card = cards[i];
-                // The main hero (Đầu Bự) is the player, never a teammate.
-                if (card == null || card.IsMainHero) continue;
+                // The main hero is the player and enemy cards never join the squad.
+                if (card == null || !card.CanJoinSquad) continue;
 
                 bool unlocked = User.data != null && User.data.IsTeammateUnlocked(card.Id);
-                if (card.StoryOnly && !unlocked) continue;
-                // Card shop (buying new teammates) opens later than the squad itself.
+                // Story cards are never sold: hidden until the story grants them.
+                if (!unlocked && !card.IsShopCard) continue;
+                // Shop cards (gold / ads) open later than the squad itself.
                 if (!unlocked && (IsTutorial || !TeammateFeatureGate.IsShopUnlocked)) continue;
 
                 if (m_filterMode == FilterMode.Attack && card.CardType != TeammateCardType.Attack) continue;
@@ -575,7 +576,7 @@ namespace NTGH.UI
             {
                 if (!unlocked)
                 {
-                    actionLabel.text = card.PriceGold > 0 ? $"MUA {card.PriceGold:N0}$" : "NHẬN MIỄN PHÍ";
+                    actionLabel.text = GetShopActionLabel(card);
                 }
                 else if (equipped)
                 {
@@ -673,37 +674,11 @@ namespace NTGH.UI
 
         private void OnClickCardAction(CharacterData card)
         {
-            if (card == null || User.data == null) return;
+            if (card == null || User.data == null || !card.CanJoinSquad) return;
 
-            bool unlocked = User.data.IsTeammateUnlocked(card.Id);
-            if (!unlocked)
+            if (!User.data.IsTeammateUnlocked(card.Id))
             {
-                if (card.PriceGold > 0 && !User.data.TrySpendGold(card.PriceGold))
-                {
-                    int adReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
-                        NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault, 400);
-                    NotEnoughGoldPopupController.Open(
-                        card.PriceGold,
-                        adRewardGold: Mathf.Max(adReward, card.PriceGold),
-                        onRewardClaimed: RefreshAll,
-                        callerCanvas: GetComponentInParent<Canvas>());
-                    return;
-                }
-
-                var companionIds = TeammateCompanionUnlock.UnlockWithCompanions(User.data, card, markAsNew: false);
-                for (int i = 0; i < companionIds.Count; i++)
-                {
-                    // The bought card is equipped below; companions only get the NEW badge.
-                    if (companionIds[i] != card.Id) User.data.MarkTeammateAsNew(companionIds[i]);
-                }
-                if (!IsAttackCardLimitReached(card))
-                {
-                    User.data.TryEquipTeammate(card.Id);
-                }
-                User.Save();
-                SetNotice($"Đã chiêu mộ {card.DisplayName}!");
-                RefreshAll();
-                m_onChanged?.Invoke();
+                if (card.IsShopCard) TryUnlockShopCard(card);
                 return;
             }
 
@@ -741,6 +716,96 @@ namespace NTGH.UI
             UpdateTutorialNotice();
             m_onChanged?.Invoke();
         }
+
+        private static string GetShopActionLabel(CharacterData card)
+        {
+            switch (card.UnlockMethod)
+            {
+                case CustomizeUnlockMethod.WatchAd:
+                    return card.AdsRequired > 1 ? $"XEM QC {GetCardAdProgress(card)}/{card.AdsRequired}" : "XEM QC";
+                case CustomizeUnlockMethod.Free:
+                    return "NHẬN MIỄN PHÍ";
+                default:
+                    return card.PriceGold > 0 ? $"MUA {card.PriceGold:N0}$" : "NHẬN MIỄN PHÍ";
+            }
+        }
+
+        /// <summary>Shop cards only: pay gold, watch the ads (one plays at once, 2+ open AdUnlockPopup) or take it free.</summary>
+        private void TryUnlockShopCard(CharacterData card)
+        {
+            if (card.UnlockMethod == CustomizeUnlockMethod.WatchAd)
+            {
+                AdUnlockPopupController.WatchOrOpen(new AdUnlockRequest
+                {
+                    ItemName = card.DisplayName,
+                    Subtitle = card.GetEffectSummary(),
+                    Preview = card.Avatar,
+                    AdsRequired = card.AdsRequired,
+                    GetProgress = () => GetCardAdProgress(card),
+                    RecordWatch = () =>
+                    {
+                        User.EnsureLoaded();
+                        int watched = User.data.IncrementCustomizeAdProgress(GetCardAdProgressKey(card));
+                        bool unlockedNow = watched >= card.AdsRequired;
+                        if (unlockedNow) GrantShopCard(card);
+                        User.Save();
+                        return unlockedNow;
+                    },
+                    OnWatched = unlockedNow =>
+                    {
+                        if (this == null) return;
+                        SetNotice(unlockedNow
+                            ? $"Đã chiêu mộ {card.DisplayName}!"
+                            : $"Đã xem quảng cáo ({GetCardAdProgress(card)}/{card.AdsRequired})");
+                        RefreshAll();
+                        m_onChanged?.Invoke();
+                    }
+                }, GetComponentInParent<Canvas>(), SetNotice);
+                return;
+            }
+
+            int price = card.UnlockMethod == CustomizeUnlockMethod.Free ? 0 : card.PriceGold;
+            if (price > 0 && !User.data.TrySpendGold(price))
+            {
+                int adReward = NTGH.Economy.CurrencyConfig.GetRuleGold(
+                    NTGH.Economy.CurrencyConfig.RuleIds.AdFreeGoldDefault, 400);
+                NotEnoughGoldPopupController.Open(
+                    price,
+                    adRewardGold: Mathf.Max(adReward, price),
+                    onRewardClaimed: RefreshAll,
+                    callerCanvas: GetComponentInParent<Canvas>());
+                return;
+            }
+
+            GrantShopCard(card);
+            User.Save();
+            SetNotice($"Đã chiêu mộ {card.DisplayName}!");
+            RefreshAll();
+            m_onChanged?.Invoke();
+        }
+
+        /// <summary>Unlocks a shop card with its companions and equips it when the attack limit allows.</summary>
+        private void GrantShopCard(CharacterData card)
+        {
+            var companionIds = TeammateCompanionUnlock.UnlockWithCompanions(User.data, card, markAsNew: false);
+            for (int i = 0; i < companionIds.Count; i++)
+            {
+                // The card itself is equipped below; companions only get the NEW badge.
+                if (companionIds[i] != card.Id) User.data.MarkTeammateAsNew(companionIds[i]);
+            }
+            if (!IsAttackCardLimitReached(card))
+            {
+                User.data.TryEquipTeammate(card.Id);
+            }
+        }
+
+        private static int GetCardAdProgress(CharacterData card)
+        {
+            User.EnsureLoaded();
+            return User.data != null ? User.data.GetCustomizeAdProgress(GetCardAdProgressKey(card)) : 0;
+        }
+
+        private static string GetCardAdProgressKey(CharacterData card) => $"card_{card.Id}";
 
         /// <summary>True when equipping this attack card would exceed BattleBalance.MaxAttackCards.</summary>
         private bool IsAttackCardLimitReached(CharacterData card)

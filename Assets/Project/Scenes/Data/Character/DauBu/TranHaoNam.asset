@@ -26,7 +26,6 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
-  equippedTeammates: []
   m_id: tm_tran_hao_nam
   m_displayName: "Tr\u1EA7n H\u1EA1o Nam"
   m_cardType: 0
@@ -46,8 +45,6 @@ MonoBehaviour:
   m_effectValue: 2
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
-  m_priceGold: 0
   m_unlockedByDefault: 0
-  m_storyOnly: 1
   m_unlockWithCards:
   - {fileID: 11400000, guid: 57297d653d6d6aa42a4742c27f0a50c5, type: 2}

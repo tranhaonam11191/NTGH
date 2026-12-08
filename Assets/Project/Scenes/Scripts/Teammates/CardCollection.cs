@@ -4,7 +4,7 @@ namespace NTGH.Teammates
 {
     /// <summary>
     /// Bộ sưu tập thẻ nhân vật: một thẻ được tính là "đã xuất hiện" khi người chơi đã mở khóa nó,
-    /// hoặc nhân vật của thẻ (người chơi, kẻ địch, hay đồng đội kẻ địch mang theo) có mặt trong một màn đã qua.
+    /// hoặc nhân vật của thẻ (người chơi, kẻ địch, hay thẻ hỗ trợ của địch trong LevelData.enemyTeammates) có mặt trong một màn đã qua.
     /// Thứ tự hiển thị theo <see cref="TeammateCardDatabaseSO.Cards"/>.
     /// </summary>
     public static class CardCollection
@@ -73,21 +73,20 @@ namespace NTGH.Teammates
             {
                 var level = levels[i];
                 if (level == null) continue;
-                AddCharacterCards(level.defaultPlayer, result);
-                AddCharacterCards(level.enemy, result);
+                AddCharacterCards(level.defaultPlayer, null, result);
+                AddCharacterCards(level.enemy, level.enemyTeammates, result);
             }
             return result;
         }
 
-        private static void AddCharacterCards(CharacterData character, HashSet<CharacterData> result)
+        private static void AddCharacterCards(CharacterData character, List<CharacterData> supports, HashSet<CharacterData> result)
         {
-            if (character == null) return;
-            if (character.Card != null) result.Add(character.Card);
+            if (character != null && character.Card != null) result.Add(character.Card);
 
-            if (character.equippedTeammates == null) return;
-            for (int i = 0; i < character.equippedTeammates.Count; i++)
+            if (supports == null) return;
+            for (int i = 0; i < supports.Count; i++)
             {
-                var card = character.equippedTeammates[i];
+                var card = supports[i];
                 if (card != null) result.Add(card);
             }
         }

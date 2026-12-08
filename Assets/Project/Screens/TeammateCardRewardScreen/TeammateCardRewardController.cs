@@ -342,16 +342,26 @@ namespace NTGH.UI
             int count = Mathf.Min(cards.Count, MaxCardsPerReveal);
             if (m_tileTemplate == null) m_tileTemplate = CollectionScreenController.LoadTileTemplate();
 
+            bool allEnemyCards = count > 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (cards[i] == null || !cards[i].IsEnemyCard) allEnemyCards = false;
+            }
+
             if (m_txtTitle != null)
             {
-                m_txtTitle.text = count == 1 ? "CHIÊU MỘ ĐỒNG ĐỘI MỚI!" : "ĐỒNG ĐỘI MỚI GIA NHẬP!";
+                m_txtTitle.text = allEnemyCards
+                    ? "THẺ ĐỊCH MỚI!"
+                    : count == 1 ? "CHIÊU MỘ ĐỒNG ĐỘI MỚI!" : "ĐỒNG ĐỘI MỚI GIA NHẬP!";
             }
 
             if (m_txtSubtitle != null)
             {
-                string text = count == 1
-                    ? "Đã nhận miễn phí theo cốt truyện"
-                    : $"Đã nhận miễn phí {count} thẻ đồng đội";
+                string text = allEnemyCards
+                    ? "Đã nhận vào bộ sưu tập • thẻ địch không đưa vào đội hình được"
+                    : count == 1
+                        ? "Đã nhận miễn phí theo cốt truyện"
+                        : $"Đã nhận miễn phí {count} thẻ đồng đội";
                 if (remainingAfterThis > 0)
                 {
                     text += $" • còn {remainingAfterThis} thẻ ở lượt sau";

@@ -16,6 +16,30 @@ namespace NTGH.Teammates
         HealOverTime = 3
     }
 
+    /// <summary>
+    /// Which side a character card belongs to. Serialized as int: keep the numeric values stable.
+    /// Every card is collected the same way (story only); an enemy card can never join the player's squad.
+    /// </summary>
+    public enum TeammateCardRole
+    {
+        /// <summary>Đồng đội: nhận được thì đưa vào đội hình được.</summary>
+        Teammate = 0,
+        /// <summary>Thẻ địch: nhận vào bộ sưu tập nhưng không đưa vào đội hình được.</summary>
+        Enemy = 1
+    }
+
+    /// <summary>
+    /// How the player gets a card. Serialized as int: keep the numeric values stable.
+    /// Story cards come only from the story; Shop cards are opened with gold or ads and never appear in the story.
+    /// </summary>
+    public enum TeammateUnlockSource
+    {
+        /// <summary>Cốt truyện: thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu.</summary>
+        Story = 0,
+        /// <summary>Shop: mở bằng vàng hoặc quảng cáo trong ĐỘI HÌNH, không bao giờ xuất hiện trong cốt truyện.</summary>
+        Shop = 1
+    }
+
     public static class TeammateCardTypeExtensions
     {
         public static bool IsHeal(this TeammateCardType type) =>

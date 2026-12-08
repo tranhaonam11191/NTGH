@@ -18,6 +18,7 @@ MonoBehaviour:
   finalStandEnemyHealth: 0
   enemyAttackInterval: 15
   enemyAttackOnStart: 0
+  enemyTeammates: []
   conversations:
   - trigger: 0
     healthThreshold: 0

@@ -33,7 +33,7 @@ flowchart LR
     LD -->|"defaultPlayer / enemy"| CD["CharacterData.asset"]
     LD -->|"lines[].imgCharacter"| TEX
     LD -->|"lines[].rewardTeammateCards"| CD
-    CD -->|"equippedTeammates (tối đa 4)"| CARD
+    LD -->|"enemyTeammates (thẻ hỗ trợ của địch, tối đa 4)"| CD
 ```
 
 ---
@@ -66,6 +66,7 @@ flowchart LR
 | I | `textJsonName` | String | Tên file `TextAsset` cue phụ đề video nếu có |
 | J | `notes` | String | Ghi chú mục tiêu/bối cảnh (chỉ tham khảo) |
 | K | `lockedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ người chơi **không được mang vào màn này** vì nhân vật vắng mặt theo cốt truyện (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `LevelData.lockedPlayerTeammates` (ghi đè mỗi lần import). Thẻ đang ở phe địch tự động bị khóa, không cần ghi ở đây |
+| L | `enemyCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ hỗ trợ của **địch trong màn này**, tối đa 4 (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi đè `LevelData.enemyTeammates` mỗi lần import; ô trống = địch không có support. Sheet chưa có cột này thì importer giữ nguyên thẻ đang có trên LevelData. Thẻ người chơi chưa có sẽ hiện hiệu ứng mở thẻ mới và được nhận **ngay đầu trận**. Không đặt thẻ Shop ở đây (importer cảnh báo) |
 
 ### 3.3. Tab `Characters` — Danh sách nhân vật & thẻ đồng đội
 | Cột | Tên cột | Kiểu / Dropdown | Mô tả |
@@ -79,7 +80,7 @@ flowchart LR
 | I–J | `equippedWeaponId`, `equippedOutfitId` | String | Trang bị preset (chủ yếu cho Enemy) |
 | K | `rewardCardId` | String | Thẻ tương ứng: tên asset `CharacterData` có thẻ, `tm_*`, hoặc tên cũ `Card_*` (vd: `ThaiTu`, `tm_dieu_duong`, `Card_QuaDen`) |
 | L | `note` | String | Ghi chú phân loại |
-| M | `equippedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn)* Thẻ đồng đội trang bị cho nhân vật (tối đa 4, nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `CharacterData.equippedTeammates` |
+| M | ~~`equippedCardIds`~~ | — | **Bỏ (12/2026)**: thẻ hỗ trợ của địch giờ đặt theo từng màn ở cột `enemyCardIds` của tab `Levels`. Cột này còn trên Sheet thì exporter bỏ qua |
 | N | `linkedCardId` | String | *(Tùy chọn, tìm theo tên cột)* Thẻ đại diện cho **chính nhân vật này**. Để trống thì dùng `rewardCardId`. Importer ghi vào `CharacterData.linkedCard` (kể cả nhân vật đã có sẵn; để trống không xóa liên kết cũ). Khi nhân vật này là `enemyId` của một màn, người chơi không được mang thẻ này vào trận — một nhân vật không thể ở cả hai phe trong cùng một màn |
 
 ### 3.4. Tab `Dialogues` — Kịch bản thoại chi tiết
@@ -195,7 +196,8 @@ flowchart LR
 | | `isPlayer` | `bool` | Cờ phe mặc định |
 | **Battle Loadout** | `equippedWeaponId` / `weaponIcon` / `weaponBonusAttack` | `string` / `Sprite` / `int` | Vũ khí preset & sát thương cộng thêm (dùng cho Enemy) |
 | | `equippedOutfitId` / `outfitIcon` / `outfitBonusHealth` | `string` / `Sprite` / `int` | Trang phục preset & máu cộng thêm |
-| | `equippedTeammates` | `List<CharacterData>` | Tối đa 4 thẻ đồng đội trang bị cùng nhân vật |
+
+Thẻ hỗ trợ của địch không còn nằm trên `CharacterData` mà ở `LevelData.enemyTeammates` (mỗi màn một danh sách).
 
 ---
 
@@ -211,14 +213,16 @@ flowchart LR
 |---|---|---|---|
 | **Identity** | `m_id` | `string` | Mã thẻ duy nhất (lưu trong save user & tra cứu qua `TeammateCardDatabaseSO.GetCardById`) |
 | | `m_displayName` | `string` | Tên hiển thị trên thẻ |
+| | `m_role` | `TeammateCardRole` | `Teammate`: nhận được thì đưa vào đội hình được. `Enemy`: thẻ địch, nhận vào bộ sưu tập nhưng **không** đưa vào đội hình được (ẩn khỏi ĐỘI HÌNH, không dùng cho phe ta ở Đấu tự do) |
 | | `m_cardType` | `TeammateCardType` | `Attack` (cộng sát thương khi đánh) hoặc `Support` (giảm sát thương địch) |
 | | `m_description` | `string` | Mô tả ngắn |
 | **Detail Info** | `m_title`, `m_faction`, `m_detail`, `m_skillDetail` | `string` | Danh hiệu, phe phái, tiểu sử và chi tiết kỹ năng hiển thị trong popup xem chi tiết thẻ |
 | **Visual** | `m_avatar` | `Sprite` | Ảnh chân dung nhân vật (tách riêng với khung thẻ trong `TeammateCardThemeSO`) |
 | **Combat Effect** | `m_effectValue` | `int` (`>= 0`) | Giá trị hiệu ứng (`+X ST` với `Attack`, `-Y ST` với `Support`) |
-| **Shop / Unlock** | `m_priceGold` | `int` | Giá chiêu mộ bằng vàng |
-| | `m_unlockedByDefault` | `bool` | Mở khóa sẵn ngay khi tạo save mới |
-| | `m_storyOnly` | `bool` | Nếu `true`: ẩn khỏi shop khi chưa sở hữu, **chỉ nhận được qua `ConversationData.rewardTeammateCards`** |
+| **Unlock** | `m_unlockSource` | `TeammateUnlockSource` | `Story`: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu đầu trận), không bán. `Shop`: mở trong ĐỘI HÌNH (sau khi thắng Màn 5) bằng vàng hoặc quảng cáo, **không bao giờ được đặt vào cốt truyện** (LevelData và importer cảnh báo, runtime không tặng) |
+| | `m_unlockMethod` | `CustomizeUnlockMethod` | Thẻ Shop: `Gold`, `WatchAd` hoặc `Free` |
+| | `m_priceGold` / `m_adsRequired` | `int` | Thẻ Shop: giá vàng (CurrencyConfig ghi đè theo `m_id`) / số lần xem QC (2+ lần mở popup tiến độ) |
+| | `m_unlockedByDefault` | `bool` | Mở khóa sẵn sau phần onboarding đội hình |
 
 #### `TeammateCardDatabaseSO`
 - Quản lý danh sách toàn bộ `m_cards` (`List<CharacterData>`, chỉ các nhân vật có thẻ), `m_attackTheme`, `m_supportTheme` và giới hạn đội hình `MaxSquadSlots = 4`.
@@ -240,7 +244,7 @@ flowchart LR
 4. **Import vào Unity**:
    - Mở **NTGH → Arc → Import Arc from JSON** → chọn file `.json` → bấm **Preview & Validate JSON** → bấm **Import & Build Arc SO**.
    - Tool tự động:
-     - Tự tạo `CharacterData` còn thiếu từ tab `Characters` vào `Assets/Project/Scenes/Data/Character/<arcId>/` (kèm `equippedCardIds`).
+     - Tự tạo `CharacterData` còn thiếu từ tab `Characters` vào `Assets/Project/Scenes/Data/Character/<arcId>/` (thẻ hỗ trợ của địch lấy từ cột `enemyCardIds` của tab `Levels`).
      - Giải mã ảnh mới từ Base64 lưu vào `Assets/Project/Textures/LevelTextures/` và cấu hình `TextureImporterType.Sprite`.
      - Tạo/cập nhật toàn bộ `LevelData.asset` (giữ nguyên GUID & reference).
      - Cập nhật danh sách level vào `ArcsData.asset`.

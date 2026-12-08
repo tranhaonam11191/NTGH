@@ -25,7 +25,6 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
-  equippedTeammates: []
   m_id: tm_tieu_dien_ho
   m_displayName: "Ti\u1EBFu Di\u1EC7n H\u1ED5"
   m_cardType: 1
@@ -36,6 +35,4 @@ MonoBehaviour:
   m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, Ti\u1EBFu Di\u1EC7n H\u1ED5 gi\u1EA3m 4 s\xE1t th\u01B0\u01A1ng t\u1EEB m\u1ED7i \u0111\xF2n \u0111\xE1nh c\u1EE7a \u0111\u1ED1i th\u1EE7."
   m_avatar: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
   m_effectValue: 4
-  m_priceGold: 0
   m_unlockedByDefault: 0
-  m_storyOnly: 1

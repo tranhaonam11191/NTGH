@@ -260,20 +260,25 @@ namespace NTGH.UI
                 label = "ĐANG XUẤT TRẬN";
                 color = ColEquippedBadge;
             }
+            else if (unlocked && card.IsEnemyCard)
+            {
+                label = "THẺ ĐỊCH";
+                color = ColStoryBadge;
+            }
             else if (unlocked)
             {
                 label = "ĐÃ SỞ HỮU";
                 color = ColOwnedBadge;
             }
-            else if (card.StoryOnly)
-            {
-                label = "CỐT TRUYỆN";
-                color = ColStoryBadge;
-            }
-            else
+            else if (card.IsShopCard)
             {
                 label = "CHƯA MỞ KHÓA";
                 color = ColLockedBadge;
+            }
+            else
+            {
+                label = "CỐT TRUYỆN";
+                color = ColStoryBadge;
             }
 
             if (m_statusBadgeBg != null) m_statusBadgeBg.color = color;

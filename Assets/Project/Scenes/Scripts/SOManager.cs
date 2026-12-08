@@ -358,16 +358,14 @@ public class SOManager : MonoBehaviour
     /// <summary>
     /// A character can never fight twice in one level: cards that are the player's own character, on the enemy side
     /// (or absent per story) are dropped from this battle only. The saved squad is left untouched,
-    /// so the card returns automatically in later levels.
+    /// so the card returns automatically in later levels. Enemy cards never fight on the player's side.
     /// </summary>
     static void RemoveLockedTeammates(LevelData level, BattleLoadout loadout)
     {
-        if (level == null) return;
-
         for (int i = 0; i < loadout.Teammates.Length; i++)
         {
             var card = loadout.Teammates[i];
-            if (card != null && level.IsPlayerTeammateLocked(card))
+            if (card != null && (!card.CanJoinSquad || (level != null && level.IsPlayerTeammateLocked(card))))
             {
                 loadout.Teammates[i] = null;
             }
@@ -377,6 +375,15 @@ public class SOManager : MonoBehaviour
     public BattleLoadout BuildEnemyBattleLoadout(CharacterData enemyData)
     {
         return BattleLoadout.FromCharacterData(enemyData, m_weaponCatalog, m_outfitCatalog);
+    }
+
+    /// <summary>The enemy's loadout for a level: weapon/outfit from the enemy asset, support cards from LevelData.enemyTeammates.</summary>
+    public BattleLoadout BuildEnemyBattleLoadout(LevelData level)
+    {
+        if (level == null) return new BattleLoadout();
+        var loadout = BuildEnemyBattleLoadout(level.enemy);
+        loadout.SetTeammates(level.enemyTeammates);
+        return loadout;
     }
 
     public void AdvanceAfterWin(LevelData completed)

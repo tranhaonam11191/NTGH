@@ -648,7 +648,7 @@ public class HomeController : MonoBehaviour
             // Intro cards join the squad at once so they fight in the very next level.
             for (int i = 0; i < cards.Count; i++)
             {
-                User.data.TryEquipTeammate(cards[i].Id);
+                if (cards[i].CanJoinSquad) User.data.TryEquipTeammate(cards[i].Id);
             }
             User.data.EnsureTeammateDefaults(db);
             User.Save();

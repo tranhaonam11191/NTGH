@@ -40,7 +40,6 @@ namespace NTGH.Editor
             public string rewardCardId;
             // Card that represents this character itself (exporter falls back to rewardCardId).
             public string linkedCardId;
-            public List<string> equippedCardIds = new List<string>();
         }
 
         [Serializable]
@@ -66,6 +65,10 @@ namespace NTGH.Editor
             public string videoClipName;
             public string textJsonName;
             public List<string> lockedCardIds = new List<string>();
+            // Levels column enemyCardIds: the enemy's support cards in this level (empty = none).
+            // hasEnemyCardIds = the sheet has that column; old JSON without it keeps the cards already on LevelData.
+            public bool hasEnemyCardIds;
+            public List<string> enemyCardIds = new List<string>();
             public List<ConversationGroupJson> conversations = new List<ConversationGroupJson>();
         }
 
@@ -667,6 +670,22 @@ namespace NTGH.Editor
                 }
             }
 
+            // Enemy support cards for this level: the sheet is the source of truth (empty cell = no support).
+            if (src.hasEnemyCardIds)
+            {
+                target.enemyTeammates = new List<CharacterData>();
+                foreach (var cardId in src.enemyCardIds ?? new List<string>())
+                {
+                    if (string.IsNullOrWhiteSpace(cardId)) continue;
+                    var card = resolver.FindTeammateCard(cardId);
+                    if (card != null && !target.enemyTeammates.Contains(card) &&
+                        target.enemyTeammates.Count < NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots)
+                    {
+                        target.enemyTeammates.Add(card);
+                    }
+                }
+            }
+
             target.conversations = new List<LevelConversation>();
             if (src.conversations == null) return;
 
@@ -809,6 +828,21 @@ namespace NTGH.Editor
                     }
                 }
 
+                if (lv.enemyCardIds != null)
+                {
+                    foreach (var cid in lv.enemyCardIds)
+                    {
+                        if (string.IsNullOrWhiteSpace(cid)) continue;
+                        var card = resolver.FindTeammateCard(cid);
+                        if (card == null)
+                            warnings.Add($"{lv.levelId}: Không tìm thấy thẻ (CharacterData) '{cid}' trong enemyCardIds.");
+                        else if (card.IsShopCard)
+                            warnings.Add($"{lv.levelId}: '{cid}' là thẻ Shop (vàng/quảng cáo), không được nằm trong cốt truyện (enemyCardIds).");
+                    }
+                    if (lv.enemyCardIds.Count > NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots)
+                        warnings.Add($"{lv.levelId}: enemyCardIds có {lv.enemyCardIds.Count} thẻ, chỉ {NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots} thẻ đầu được dùng.");
+                }
+
                 if (lv.conversations == null) continue;
                 foreach (var conv in lv.conversations)
                 {
@@ -836,8 +870,12 @@ namespace NTGH.Editor
                         {
                             foreach (var cid in ln.rewardCardIds)
                             {
-                                if (!string.IsNullOrWhiteSpace(cid) && resolver.FindTeammateCard(cid) == null)
+                                if (string.IsNullOrWhiteSpace(cid)) continue;
+                                var card = resolver.FindTeammateCard(cid);
+                                if (card == null)
                                     warnings.Add($"{lv.levelId}/{conv.groupId}#{ln.lineOrder}: Không tìm thấy thẻ (CharacterData) '{cid}'.");
+                                else if (card.IsShopCard)
+                                    warnings.Add($"{lv.levelId}/{conv.groupId}#{ln.lineOrder}: '{cid}' là thẻ Shop (vàng/quảng cáo), không được tặng trong cốt truyện.");
                             }
                         }
                     }
@@ -911,23 +949,6 @@ namespace NTGH.Editor
                 asset.equippedWeaponId = entry.equippedWeaponId ?? string.Empty;
                 asset.equippedOutfitId = entry.equippedOutfitId ?? string.Empty;
                 ApplyLinkedCard(asset, entry, resolver, id);
-
-                if (entry.equippedCardIds != null && (entry.equippedCardIds.Count > 0 || isNew))
-                {
-                    asset.equippedTeammates = new List<CharacterData>();
-                    foreach (var cardId in entry.equippedCardIds)
-                    {
-                        if (string.IsNullOrWhiteSpace(cardId)) continue;
-                        var card = resolver.FindTeammateCard(cardId);
-                        if (card == null)
-                        {
-                            Debug.LogWarning($"[ArcJsonImporter] {id}: Không tìm thấy thẻ (CharacterData) '{cardId}' để trang bị.");
-                            continue;
-                        }
-                        if (!asset.equippedTeammates.Contains(card) && asset.equippedTeammates.Count < 4)
-                            asset.equippedTeammates.Add(card);
-                    }
-                }
 
                 EditorUtility.SetDirty(asset);
                 resolver.RegisterCharacter(id, asset);

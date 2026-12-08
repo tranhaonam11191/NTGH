@@ -621,7 +621,7 @@ public class GameController : MonoBehaviour
         if (!m_IsHeartFreeBattle)
             User.BeginBattleHeartReservationAndSave();
         m_PlayerLoadout = playerLoadout ?? (SOManager.instance != null ? SOManager.instance.BuildPlayerBattleLoadout() : new BattleLoadout());
-        m_EnemyLoadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(Data.enemy) : new BattleLoadout();
+        m_EnemyLoadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(Data) : new BattleLoadout();
 
         m_PlayerMaxHp = Mathf.Max(1, Data.defaultPlayer.Character.health + m_PlayerLoadout.OutfitBonusHealth);
         m_EnemyMaxHp = Mathf.Max(1, Data.enemy.Character.health + m_EnemyLoadout.OutfitBonusHealth);
@@ -651,7 +651,33 @@ public class GameController : MonoBehaviour
             ObjectPoolManager.Instance.Prewarm(m_effShield, 4);
         }
         if (!openingPlayed) QueueConversations(ConversationTrigger.Start);
+        QueueNewEnemyCardReveal();
         StartCoroutine(PrepareBoard());
+    }
+
+    /// <summary>
+    /// First meeting with an enemy support card (LevelData.enemyTeammates) at battle start: the player receives it with
+    /// the new card reveal. A reward-only story line does it, so StoryController grants the card and its companions.
+    /// Free battles never grant cards.
+    /// </summary>
+    void QueueNewEnemyCardReveal()
+    {
+        if (m_IsFreeBattle || Data == null || Data.enemyTeammates == null) return;
+        User.EnsureLoaded();
+        if (User.data == null) return;
+
+        var newCards = new List<CharacterData>();
+        for (int i = 0; i < Data.enemyTeammates.Count; i++)
+        {
+            var card = Data.enemyTeammates[i];
+            // Shop cards are never given by the story (LevelData.OnValidate warns when one is placed here).
+            if (card == null || !card.IsTeammateCard || card.IsShopCard || newCards.Contains(card)) continue;
+            if (User.data.IsTeammateUnlocked(card.Id)) continue;
+            newCards.Add(card);
+        }
+        if (newCards.Count == 0) return;
+
+        m_PendingLines.Add(new ConversationData { rewardTeammateCards = newCards });
     }
 
     IEnumerator PrepareBoard()

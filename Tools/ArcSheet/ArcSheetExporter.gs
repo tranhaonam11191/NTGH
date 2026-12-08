@@ -373,8 +373,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
   var charSheet = ss.getSheetByName('Characters');
   if (charSheet) {
     var charRows = charSheet.getDataRange().getValues();
-    // Optional column (by header name): equippedCardIds = comma separated card ids (CharacterData with a card) / characterIds
-    var equippedColIdx = findHeaderIndex(charRows[0], 'equippedcardids');
+    // Enemy support cards are set per level (Levels column enemyCardIds); a Characters equippedCardIds column is ignored.
     // Optional column (by header name): linkedCardId = the card that IS this character (empty -> rewardCardId).
     // A level whose enemy has a linked card blocks the player from bringing that card.
     var linkedColIdx = findHeaderIndex(charRows[0], 'linkedcardid');
@@ -396,8 +395,7 @@ function buildArcJsonFromSheet(embedDriveImages) {
         equippedWeaponId: str(charRows[cr][8]),
         equippedOutfitId: str(charRows[cr][9]),
         rewardCardId: str(charRows[cr][10]),
-        linkedCardId: linkedColIdx >= 0 ? str(charRows[cr][linkedColIdx]) : '',
-        equippedCardIds: equippedColIdx >= 0 ? splitList(charRows[cr][equippedColIdx]) : []
+        linkedCardId: linkedColIdx >= 0 ? str(charRows[cr][linkedColIdx]) : ''
       };
       characters.push(charObj);
       charById[cId] = charObj;
@@ -405,10 +403,6 @@ function buildArcJsonFromSheet(embedDriveImages) {
   }
 
   for (var ec = 0; ec < characters.length; ec++) {
-    var eq = characters[ec].equippedCardIds || [];
-    for (var ei = 0; ei < eq.length; ei++) {
-      eq[ei] = mapCharacterToCardId(charById, eq[ei]);
-    }
     characters[ec].linkedCardId = mapCharacterToCardId(charById, characters[ec].linkedCardId) || characters[ec].rewardCardId;
   }
 
@@ -421,6 +415,9 @@ function buildArcJsonFromSheet(embedDriveImages) {
   // Optional column (by header name): lockedCardIds = cards the player cannot bring into this level
   // (character absent per story). Cards on the enemy side are blocked automatically.
   var lockedColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'lockedcardids') : -1;
+  // Optional column (by header name): enemyCardIds = the enemy's support cards in this level (max 4, empty = none).
+  // Without the column, hasEnemyCardIds stays false and the importer keeps the cards already on LevelData.
+  var enemyCardsColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'enemycardids') : -1;
   var levels = [];
   var levelById = {};
   var defaultPlayerFallback = arcInfo.defaultPlayerId || '';
@@ -445,8 +442,15 @@ function buildArcJsonFromSheet(embedDriveImages) {
       lockedCardIds: lockedColIdx >= 0
         ? splitList(levelRows[l][lockedColIdx]).map(function (id) { return mapCharacterToCardId(charById, id); })
         : [],
+      hasEnemyCardIds: enemyCardsColIdx >= 0,
+      enemyCardIds: enemyCardsColIdx >= 0
+        ? splitList(levelRows[l][enemyCardsColIdx]).map(function (id) { return mapCharacterToCardId(charById, id); })
+        : [],
       conversations: []
     };
+    if (levelObj.enemyCardIds.length > 4) {
+      warnings.push('Levels dòng ' + (l + 1) + ': enemyCardIds có ' + levelObj.enemyCardIds.length + ' thẻ, chỉ 4 thẻ đầu được dùng.');
+    }
     levels.push(levelObj);
     levelById[levelId] = levelObj;
   }

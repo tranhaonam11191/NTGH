@@ -26,7 +26,6 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
-  equippedTeammates: []
   m_id: tm_hat_tieu
   m_displayName: "H\u1EA1t Ti\xEAu"
   m_cardType: 2
@@ -48,7 +47,5 @@ MonoBehaviour:
   m_effectValue: 1
   m_effectValueMax: 3
   m_healIntervalSeconds: 5
-  m_priceGold: 0
   m_unlockedByDefault: 0
-  m_storyOnly: 1
   m_unlockWithCards: []

@@ -273,6 +273,8 @@ public class StoryController : MonoBehaviour, IKeyBack
         {
             var card = line.rewardTeammateCards[i];
             if (card == null || string.IsNullOrEmpty(card.Id)) continue;
+            // Shop cards (gold / ads) are never given by the story; LevelData.OnValidate warns about them.
+            if (card.IsShopCard) continue;
             if (!seenIds.Add(card.Id)) continue;
             if (User.data != null && User.data.IsTeammateUnlocked(card.Id)) continue;
 

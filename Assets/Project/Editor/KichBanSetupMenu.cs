@@ -82,9 +82,17 @@ namespace NTGH.Editor
             if (quaDen == null) errors.Add("Thiếu CharacterData QuaDen");
             else
             {
-                var ids = quaDen.equippedTeammates.Where(c => c != null).Select(c => c.Id).ToList();
-                if (!ids.Contains("tm_tieu_dien_ho") || !ids.Contains("tm_a_dung"))
-                    errors.Add($"QuaDen.equippedTeammates thiếu Tiếu Diện Hổ/A Dũng (hiện: {string.Join(", ", ids)})");
+                // The enemy's support cards live on the level whose enemy is Quạ Đen.
+                var quaDenLevel = AssetDatabase.FindAssets("t:LevelData")
+                    .Select(g => AssetDatabase.LoadAssetAtPath<LevelData>(AssetDatabase.GUIDToAssetPath(g)))
+                    .FirstOrDefault(l => l != null && l.enemy == quaDen);
+                if (quaDenLevel == null) errors.Add("Không có LevelData nào dùng QuaDen làm địch");
+                else
+                {
+                    var ids = (quaDenLevel.enemyTeammates ?? new List<CharacterData>()).Where(c => c != null).Select(c => c.Id).ToList();
+                    if (!ids.Contains("tm_tieu_dien_ho") || !ids.Contains("tm_a_dung"))
+                        errors.Add($"{quaDenLevel.name}.enemyTeammates thiếu Tiếu Diện Hổ/A Dũng (hiện: {string.Join(", ", ids)})");
+                }
             }
 
             var db = AssetDatabase.LoadAssetAtPath<TeammateCardDatabaseSO>("Assets/Project/Data/Teammates/TeammateCardDatabase.asset");

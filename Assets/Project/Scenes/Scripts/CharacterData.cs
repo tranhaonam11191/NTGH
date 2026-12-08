@@ -24,12 +24,11 @@ public class CharacterData : ScriptableObject
     public Sprite outfitIcon;
     [Min(0)] public int outfitBonusHealth;
 
-    [Tooltip("Up to 4 teammate cards equipped by this character/enemy in battle.")]
-    public List<CharacterData> equippedTeammates = new List<CharacterData>();
-
     [Header("Teammate Card – Identity (để trống Id nếu nhân vật không có thẻ)")]
     [SerializeField] private string m_id;
     [SerializeField] private string m_displayName;
+    [Tooltip("Teammate: nhận được thì đưa vào đội hình được. Enemy: thẻ địch, nhận vào bộ sưu tập nhưng không đưa vào đội hình được.")]
+    [SerializeField] private TeammateCardRole m_role = TeammateCardRole.Teammate;
     [SerializeField] private TeammateCardType m_cardType = TeammateCardType.Attack;
     [SerializeField, TextArea(2, 3)] private string m_description;
 
@@ -58,11 +57,17 @@ public class CharacterData : ScriptableObject
     [Tooltip("HealOverTime: số giây giữa hai lần hồi máu.")]
     [SerializeField, Min(0.5f)] private float m_healIntervalSeconds = 5f;
 
-    [Header("Teammate Card – Shop / Unlock")]
+    [Header("Teammate Card – Unlock")]
+    [Tooltip("Story: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu). " +
+             "Shop: mở bằng vàng hoặc quảng cáo trong ĐỘI HÌNH, không bao giờ được đặt vào cốt truyện.")]
+    [SerializeField] private TeammateUnlockSource m_unlockSource = TeammateUnlockSource.Story;
+    [Tooltip("Chỉ dùng cho thẻ Shop: Gold = mua bằng vàng, WatchAd = xem quảng cáo, Free = nhận miễn phí.")]
+    [SerializeField] private CustomizeUnlockMethod m_unlockMethod = CustomizeUnlockMethod.Gold;
+    [Tooltip("Chỉ dùng cho thẻ Shop mở bằng vàng.")]
     [SerializeField, Min(0)] private int m_priceGold = 300;
+    [Tooltip("Chỉ dùng cho thẻ Shop mở bằng quảng cáo: số lần xem.")]
+    [SerializeField, Min(1)] private int m_adsRequired = 1;
     [SerializeField] private bool m_unlockedByDefault;
-    [Tooltip("Thẻ độc quyền cốt truyện: ẩn khỏi shop khi chưa mở khóa, chỉ nhận qua kịch bản thoại.")]
-    [SerializeField] private bool m_storyOnly;
     [Tooltip("Thẻ được mở khóa cùng lúc với thẻ này (cốt truyện, shop, và bù cho save cũ đã có thẻ này).")]
     [SerializeField] private List<CharacterData> m_unlockWithCards = new List<CharacterData>();
 
@@ -73,6 +78,11 @@ public class CharacterData : ScriptableObject
 
     public string Id => m_id;
     public string DisplayName => m_displayName;
+    public TeammateCardRole Role => m_role;
+    /// <summary>Enemy cards are collected but can never join the player's squad.</summary>
+    public bool IsEnemyCard => m_role == TeammateCardRole.Enemy;
+    /// <summary>True when the player may put this card in their squad once owned.</summary>
+    public bool CanJoinSquad => IsTeammateCard && !m_isMainHero && !IsEnemyCard;
     public TeammateCardType CardType => m_cardType;
     public string Description => m_description;
     public string Title => m_title;
@@ -90,9 +100,13 @@ public class CharacterData : ScriptableObject
     /// <summary>Upper bound of the HealOnMatch roll (never below <see cref="EffectValue"/>).</summary>
     public int EffectValueMax => Mathf.Max(EffectValue, m_effectValueMax);
     public float HealIntervalSeconds => Mathf.Max(0.5f, m_healIntervalSeconds);
+    public TeammateUnlockSource UnlockSource => m_unlockSource;
+    /// <summary>Opened with gold or ads in the squad popup; never part of the story.</summary>
+    public bool IsShopCard => IsTeammateCard && m_unlockSource == TeammateUnlockSource.Shop && !m_isMainHero && !m_unlockedByDefault;
+    public CustomizeUnlockMethod UnlockMethod => m_unlockMethod;
     public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
+    public int AdsRequired => Mathf.Max(1, m_adsRequired);
     public bool UnlockedByDefault => m_unlockedByDefault;
-    public bool StoryOnly => m_storyOnly;
     /// <summary>Companion cards unlocked together with this card. See <see cref="TeammateCompanionUnlock"/>.</summary>
     public IReadOnlyList<CharacterData> UnlockWithCards => m_unlockWithCards;
 
@@ -168,20 +182,42 @@ public class CharacterData : ScriptableObject
         {
             return "Nhân vật chính, có sẵn từ đầu game";
         }
+        if (IsEnemyCard)
+        {
+            return "Thẻ địch: nhận khi gặp lần đầu trong trận, không đưa vào đội hình được";
+        }
         if (m_unlockedByDefault)
         {
             return "Mở khóa mặc định ngay từ đầu";
         }
-        if (m_storyOnly)
+        if (IsShopCard)
         {
-            return "Thẻ độc quyền cốt truyện (nhận miễn phí khi tiến triển kịch bản)";
+            switch (m_unlockMethod)
+            {
+                case CustomizeUnlockMethod.WatchAd:
+                    return AdsRequired > 1
+                        ? $"Chiêu mộ tại màn hình Đội Hình bằng {AdsRequired} lần xem quảng cáo"
+                        : "Chiêu mộ tại màn hình Đội Hình bằng 1 lần xem quảng cáo";
+                case CustomizeUnlockMethod.Free:
+                    return "Chiêu mộ miễn phí tại màn hình Đội Hình";
+                default:
+                    return PriceGold > 0
+                        ? $"Chiêu mộ tại màn hình Đội Hình với giá {PriceGold:N0} $"
+                        : "Chiêu mộ miễn phí tại màn hình Đội Hình";
+            }
         }
-        if (PriceGold <= 0)
-        {
-            return "Chiêu mộ miễn phí tại màn hình Đội Hình";
-        }
-        return $"Chiêu mộ tại màn hình Đội Hình với giá {PriceGold:N0} $";
+        return "Nhận miễn phí khi tiến triển cốt truyện";
     }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (IsTeammateCard && IsEnemyCard && m_unlockSource == TeammateUnlockSource.Shop)
+        {
+            Debug.LogWarning($"[CharacterData] '{name}' là thẻ địch (Enemy) nhưng nguồn mở là Shop. Thẻ địch chỉ nhận qua cốt truyện, đổi nguồn mở về Story.", this);
+        }
+    }
+#endif
 
     public void ConfigureCard(
         string id,
@@ -189,7 +225,6 @@ public class CharacterData : ScriptableObject
         TeammateCardType cardType,
         Sprite avatar,
         int effectValue,
-        int priceGold,
         bool unlockedByDefault,
         string description,
         string title = null,
@@ -202,7 +237,6 @@ public class CharacterData : ScriptableObject
         m_cardType = cardType;
         m_avatar = avatar;
         m_effectValue = Mathf.Max(0, effectValue);
-        m_priceGold = Mathf.Max(0, priceGold);
         m_unlockedByDefault = unlockedByDefault;
         m_description = description;
         if (title != null) m_title = title;

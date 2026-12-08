@@ -170,18 +170,19 @@ namespace NTGH.EditorTools
                 data.outfitBonusHealth = 0;
                 var linked = string.IsNullOrEmpty(e.linked) ? null : LoadCard(e.linked);
                 data.linkedCard = linked == data ? null : linked;
-                data.equippedTeammates = new List<CharacterData>();
-                foreach (var c in e.cards)
-                {
-                    var card = LoadCard(c);
-                    if (card != null) data.equippedTeammates.Add(card);
-                    else log.Add("MISSING card " + c);
-                }
                 EditorUtility.SetDirty(data);
 
                 var level = AssetDatabase.LoadAssetAtPath<LevelData>($"{LevelFolder}Level{e.level:00}.asset");
                 if (level == null) { log.Add($"MISSING Level{e.level:00}"); continue; }
                 level.enemy = data;
+                // The enemy's support cards belong to the level, not to the enemy character.
+                level.enemyTeammates = new List<CharacterData>();
+                foreach (var c in e.cards)
+                {
+                    var card = LoadCard(c);
+                    if (card != null) level.enemyTeammates.Add(card);
+                    else log.Add("MISSING card " + c);
+                }
                 level.enemyAttackInterval = e.interval;
                 level.enemyAttackOnStart = e.attackOnStart;
                 EditorUtility.SetDirty(level);

@@ -26,10 +26,6 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
-  equippedTeammates:
-  - {fileID: 11400000, guid: d2d8c4afa8b5a5c4bbbb96b891e7f700, type: 2}
-  - {fileID: 11400000, guid: e1b9eeeb590f8db4c9c058e15064bd03, type: 2}
-  - {fileID: 11400000, guid: b00a35d17840444099127f6cb4e0938d, type: 2}
   m_id: tm_a_dung
   m_displayName: "A D\u0169ng"
   m_cardType: 1
@@ -40,6 +36,4 @@ MonoBehaviour:
   m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, A D\u0169ng ch\u1EE7 \u0111\u1ED9ng che ch\u1EAFn v\xE0 gi\u1EA3m 3 s\xE1t th\u01B0\u01A1ng t\u1EEB m\u1ED7i \u0111\xF2n \u0111\xE1nh c\u1EE7a \u0111\u1ED1i th\u1EE7."
   m_avatar: {fileID: 21300000, guid: 9364fa68948686243a4106d55c914ef1, type: 3}
   m_effectValue: 3
-  m_priceGold: 0
   m_unlockedByDefault: 1
-  m_storyOnly: 0

@@ -89,6 +89,16 @@ namespace NTGH.Teammates
             return removed;
         }
 
+        /// <summary>Fills the 4 slots from a card list (null or short list = empty slots) and drops duplicates.</summary>
+        public void SetTeammates(IReadOnlyList<CharacterData> cards)
+        {
+            for (int i = 0; i < Teammates.Length; i++)
+            {
+                Teammates[i] = cards != null && i < cards.Count ? cards[i] : null;
+            }
+            RemoveDuplicateTeammates();
+        }
+
         static bool IsSameCard(CharacterData a, CharacterData b)
         {
             if (a == null || b == null) return false;
@@ -147,8 +157,8 @@ namespace NTGH.Teammates
             {
                 for (int i = 0; i < TeammateCardDatabaseSO.MaxSquadSlots; i++)
                 {
-                    string cardId = userData.GetEquippedTeammateAt(i);
-                    loadout.Teammates[i] = teammateDatabase.GetCardById(cardId);
+                    var card = teammateDatabase.GetCardById(userData.GetEquippedTeammateAt(i));
+                    loadout.Teammates[i] = card != null && card.CanJoinSquad ? card : null;
                 }
             }
 
@@ -203,17 +213,7 @@ namespace NTGH.Teammates
                 loadout.OutfitBonusHealth = Mathf.Max(0, characterData.outfitBonusHealth);
             }
 
-            // Enemy Teammates (up to 4)
-            if (characterData.equippedTeammates != null)
-            {
-                int count = Mathf.Min(TeammateCardDatabaseSO.MaxSquadSlots, characterData.equippedTeammates.Count);
-                for (int i = 0; i < count; i++)
-                {
-                    loadout.Teammates[i] = characterData.equippedTeammates[i];
-                }
-            }
-
-            loadout.RemoveDuplicateTeammates();
+            // Support cards come from the level (LevelData.enemyTeammates), see SOManager.BuildEnemyBattleLoadout.
             return loadout;
         }
 

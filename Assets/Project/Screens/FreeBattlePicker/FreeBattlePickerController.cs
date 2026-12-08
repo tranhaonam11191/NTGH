@@ -172,9 +172,10 @@ namespace NTGH.FreeBattle
             {
                 var card = db.Cards[i];
                 if (card == null || !PassesFilter(card)) continue;
-                if (!m_forEnemy && !FreeBattleSetup.IsOwned(card))
+                if (!m_forEnemy && !FreeBattleSetup.CanUseForPlayer(card))
                 {
-                    hiddenUnowned++;
+                    // Enemy cards never join the player's team: not counted as "unowned".
+                    if (!card.IsEnemyCard) hiddenUnowned++;
                     continue;
                 }
 
@@ -195,8 +196,8 @@ namespace NTGH.FreeBattle
             if (m_txtFooter != null)
             {
                 if (m_forEnemy) m_txtFooter.text = "Đối thủ dùng được mọi thẻ";
-                else if (shown == 0 && hiddenUnowned > 0) m_txtFooter.text = "Chưa có thẻ nào · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color>";
-                else if (hiddenUnowned > 0) m_txtFooter.text = $"Còn {hiddenUnowned} thẻ chưa sở hữu · Chiêu mộ thêm ở <color=#FFD147>ĐỘI HÌNH</color>";
+                else if (shown == 0 && hiddenUnowned > 0) m_txtFooter.text = "Chưa có thẻ nào · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện";
+                else if (hiddenUnowned > 0) m_txtFooter.text = $"Còn {hiddenUnowned} thẻ chưa sở hữu · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện";
                 else m_txtFooter.text = string.Empty;
             }
         }

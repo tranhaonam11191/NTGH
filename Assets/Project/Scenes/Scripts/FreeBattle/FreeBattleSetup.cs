@@ -150,6 +150,9 @@ namespace NTGH.FreeBattle
             return card != null && User.data != null && User.data.IsTeammateUnlocked(card.Id);
         }
 
+        /// <summary>Player side: owned teammate cards only (enemy cards never join the player's team).</summary>
+        public static bool CanUseForPlayer(CharacterData card) => card != null && !card.IsEnemyCard && IsOwned(card);
+
         #region Usage
 
         /// <summary>Where this card's character already is, seen from the side being edited.</summary>
@@ -191,7 +194,7 @@ namespace NTGH.FreeBattle
         public bool TryAddCard(CharacterData card, bool forEnemy)
         {
             if (card == null) return false;
-            if (!forEnemy && !IsOwned(card)) return false;
+            if (!forEnemy && !CanUseForPlayer(card)) return false;
             var usage = GetCardUsage(card, forEnemy);
             if (usage == Usage.FighterThisSide || usage == Usage.FighterOtherSide || usage == Usage.CardThisSide) return false;
             if (usage == Usage.CardOtherSide) return false;
@@ -202,7 +205,7 @@ namespace NTGH.FreeBattle
         public bool TryMoveCard(CharacterData card, bool toEnemy)
         {
             if (card == null || GetSide(toEnemy).CardCount >= TeammateCardDatabaseSO.MaxSquadSlots) return false;
-            if (!toEnemy && !IsOwned(card)) return false;
+            if (!toEnemy && !CanUseForPlayer(card)) return false;
             if (!GetSide(!toEnemy).Remove(card)) return false;
             return GetSide(toEnemy).Add(card);
         }
@@ -383,15 +386,14 @@ namespace NTGH.FreeBattle
 
         public BattleLoadout BuildEnemyLoadout()
         {
-            var enemy = CreateEnemyData();
-            var loadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(enemy) : new BattleLoadout();
-            if (enemy != null) Object.Destroy(enemy);
+            var loadout = SOManager.instance != null ? SOManager.instance.BuildEnemyBattleLoadout(Enemy.Fighter) : new BattleLoadout();
+            loadout.SetTeammates(Enemy.Cards);
             return loadout;
         }
 
         /// <summary>
         /// A throwaway level for GameController: the two fighters, the enemy cards, no story.
-        /// The enemy CharacterData is a copy so the authored asset keeps its own cards.
+        /// The enemy CharacterData is a copy so the battle never touches the authored asset.
         /// </summary>
         public LevelData CreateBattleLevel()
         {
@@ -402,6 +404,11 @@ namespace NTGH.FreeBattle
             level.displayName = "ĐẤU TỰ DO";
             level.defaultPlayer = Player.Fighter;
             level.enemy = CreateEnemyData();
+            level.enemyTeammates = new List<CharacterData>();
+            for (int i = 0; i < Enemy.Cards.Length; i++)
+            {
+                if (Enemy.Cards[i] != null) level.enemyTeammates.Add(Enemy.Cards[i]);
+            }
             return level;
         }
 
@@ -411,11 +418,6 @@ namespace NTGH.FreeBattle
             var enemy = Object.Instantiate(Enemy.Fighter);
             enemy.name = Enemy.Fighter.name;
             enemy.hideFlags = HideFlags.DontSave;
-            enemy.equippedTeammates = new List<CharacterData>();
-            for (int i = 0; i < Enemy.Cards.Length; i++)
-            {
-                if (Enemy.Cards[i] != null) enemy.equippedTeammates.Add(Enemy.Cards[i]);
-            }
             return enemy;
         }
 

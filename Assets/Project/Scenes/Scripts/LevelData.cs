@@ -43,6 +43,11 @@ public class LevelData : ScriptableObject
 
     public float EnemyAttackInterval => enemyAttackInterval > 0f ? enemyAttackInterval : BattleBalance.DefaultEnemyAttackInterval;
 
+    [Header("Enemy Support")]
+    [Tooltip("Thẻ hỗ trợ của địch trong màn này (tối đa 4, để trống = địch không có support). " +
+             "Thẻ người chơi chưa có sẽ hiện hiệu ứng mở thẻ mới và được nhận ngay đầu trận.")]
+    public List<CharacterData> enemyTeammates = new List<CharacterData>();
+
     public List<LevelConversation> conversations = new List<LevelConversation>();
     public CreateItemReward itemReward;
 
@@ -72,11 +77,8 @@ public class LevelData : ScriptableObject
 
         if (defaultPlayer != null && SameCard(defaultPlayer.Card, card)) return TeammateLockReason.PlayerCharacter;
 
-        if (enemy != null)
-        {
-            if (SameCard(enemy.Card, card)) return TeammateLockReason.EnemySide;
-            if (ContainsCard(enemy.equippedTeammates, card)) return TeammateLockReason.EnemySide;
-        }
+        if (enemy != null && SameCard(enemy.Card, card)) return TeammateLockReason.EnemySide;
+        if (ContainsCard(enemyTeammates, card)) return TeammateLockReason.EnemySide;
 
         if (ContainsCard(lockedPlayerTeammates, card)) return TeammateLockReason.Absent;
         return TeammateLockReason.None;
@@ -125,10 +127,56 @@ public class LevelData : ScriptableObject
         defaultPlayer.Character.health > 0 && enemy != null && enemy.Character != null &&
         enemy.Character.health > 0;
 
+    /// <summary>
+    /// Shop cards (gold / ads) must never appear in the story. Lists every place in this level that breaks it:
+    /// the fighters themselves, the enemy support cards, the fixed player support and dialogue card rewards.
+    /// </summary>
+    public List<string> FindShopCardsInStory()
+    {
+        var issues = new List<string>();
+        if (defaultPlayer != null && defaultPlayer.Card != null && defaultPlayer.Card.IsShopCard)
+            issues.Add($"defaultPlayer = '{defaultPlayer.Card.DisplayName}'");
+        if (enemy != null && enemy.Card != null && enemy.Card.IsShopCard)
+            issues.Add($"enemy = '{enemy.Card.DisplayName}'");
+        AddShopCards(issues, "enemyTeammates", enemyTeammates);
+        AddShopCards(issues, "fixedPlayerTeammates", fixedPlayerTeammates);
+        if (conversations != null)
+        {
+            for (int i = 0; i < conversations.Count; i++)
+            {
+                var lines = conversations[i]?.lines;
+                if (lines == null) continue;
+                for (int j = 0; j < lines.Count; j++)
+                {
+                    AddShopCards(issues, $"conversations[{i}].lines[{j}] thẻ thưởng", lines[j]?.rewardTeammateCards);
+                }
+            }
+        }
+        return issues;
+    }
+
+    static void AddShopCards(List<string> issues, string where, List<CharacterData> cards)
+    {
+        if (cards == null) return;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            var card = cards[i] != null ? cards[i].Card : null;
+            if (card != null && card.IsShopCard) issues.Add($"{where} có '{card.DisplayName}'");
+        }
+    }
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
         ValidateTeammateSides();
+        var shopIssues = FindShopCardsInStory();
+        if (shopIssues.Count > 0)
+        {
+            Debug.LogWarning(
+                $"[LevelData] '{name}': thẻ Shop (mở bằng vàng/quảng cáo) không được nằm trong cốt truyện: {string.Join("; ", shopIssues)}. " +
+                "Đổi nguồn mở của thẻ về Story hoặc bỏ thẻ khỏi màn này.",
+                this);
+        }
         if (conversations == null) return;
 
         for (int i = 0; i < conversations.Count; i++)
@@ -153,6 +201,14 @@ public class LevelData : ScriptableObject
 
     private void ValidateTeammateSides()
     {
+        const int maxSlots = NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots;
+        if (enemyTeammates != null && enemyTeammates.Count > maxSlots)
+        {
+            Debug.LogWarning(
+                $"[LevelData] '{name}' enemyTeammates có {enemyTeammates.Count} thẻ, chỉ {maxSlots} thẻ đầu được dùng.",
+                this);
+        }
+
         if (!overridePlayerTeammates || fixedPlayerTeammates == null) return;
 
         for (int i = 0; i < fixedPlayerTeammates.Count; i++)

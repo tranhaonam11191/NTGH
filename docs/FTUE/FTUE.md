@@ -11,8 +11,9 @@ Tài liệu này mô tả luồng FTUE hiện tại của NTGH: game mở dần 
 | Màn 2 | Trận thường. Nếu thua và về Home: Home **ẩn** NHÀ CỬA, TRANG PHỤC, VŨ KHÍ, ĐỘI HÌNH. | |
 | Thắng Màn 2 | Mở **Đội hình**. Ép về Home: tặng thẻ Hàn Hàn, tutorial ĐỘI HÌNH. | Có |
 | Thắng Màn 3 | Mở **Nhà cửa**. Ép về Home: hiện nút NHÀ CỬA, tutorial NHÀ CỬA. (Trần Hạo Nam đến từ thoại Victory của Màn 3.) | Có |
+| Vào trận Màn 4 | Lần đầu gặp thẻ hỗ trợ của địch (Tiếu Diện Hổ): đầu trận hiện hiệu ứng mở thẻ mới và người chơi nhận thẻ. Mỗi thẻ trong `LevelData.enemyTeammates` mà người chơi chưa có đều làm vậy, ở mọi màn (trừ Đấu tự do). Thẻ `Enemy` chỉ vào bộ sưu tập, không vào đội hình. | |
 | Thắng Màn 4 | Mở **Trang phục**. Ép về Home: hiện nút TRANG PHỤC, tutorial TRANG PHỤC. Quảng cáo xen kẽ bắt đầu từ trận thắng này. | Có |
-| Thắng Màn 5 | Mở **Vũ khí** và **mua thẻ đồng đội**. Ép về Home: hiện nút VŨ KHÍ, tutorial VŨ KHÍ. Mở mua thẻ không có tutorial. Xong tutorial VŨ KHÍ thì mở **Đấu tự do**: hiện nút TỰ DO, tutorial TỰ DO. | Có |
+| Thắng Màn 5 | Mở **Vũ khí** và **mua thẻ đồng đội** (chỉ thẻ nguồn `Shop`, mở bằng vàng hoặc quảng cáo; thẻ `Story` không bán). Ép về Home: hiện nút VŨ KHÍ, tutorial VŨ KHÍ. Mở mua thẻ không có tutorial. Xong tutorial VŨ KHÍ thì mở **Đấu tự do**: hiện nút TỰ DO, tutorial TỰ DO. | Có |
 | Từ Màn 6 | Không còn FTUE. Next sang thẳng màn kế. | Không |
 
 "Thắng Màn N" nghĩa là bấm Next trên popup thắng. Nếu màn kế có story video chưa xem, video phát trước rồi mới vào Home.

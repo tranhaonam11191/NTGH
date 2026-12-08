@@ -224,6 +224,22 @@ public partial class UserData
             changed = true;
         }
 
+        // Enemy cards never sit in the squad (saves from before the card role existed may hold one).
+        if (database != null)
+        {
+            for (int i = 0; i < equipped_teammate_ids.Count; i++)
+            {
+                string id = equipped_teammate_ids[i];
+                if (string.IsNullOrEmpty(id)) continue;
+                var card = database.GetCardById(id);
+                if (card != null && !card.CanJoinSquad)
+                {
+                    equipped_teammate_ids[i] = string.Empty;
+                    changed = true;
+                }
+            }
+        }
+
         // The main hero's card (Đầu Bự) is owned from the very start, onboarding or not.
         CharacterData mainHero = database != null ? database.MainHeroCard : null;
         string mainHeroId = mainHero != null ? mainHero.Id : null;
@@ -248,7 +264,7 @@ public partial class UserData
                     unlocked_teammate_ids.Add(card.Id);
                     changed = true;
                 }
-                if (!hadAnyUnlocked && GetEquippedTeammateCount() < MaxTeammateSlots && !IsTeammateEquipped(card.Id))
+                if (!hadAnyUnlocked && card.CanJoinSquad && GetEquippedTeammateCount() < MaxTeammateSlots && !IsTeammateEquipped(card.Id))
                 {
                     TryEquipTeammate(card.Id);
                     changed = true;

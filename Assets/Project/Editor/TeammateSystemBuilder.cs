@@ -92,17 +92,9 @@ namespace NTGH.Editor
                 return;
             }
 
-            // 1. Mark Card_ThaiTu as storyOnly so it is hidden in Home Shop while locked
-            var soThaiTu = new SerializedObject(cardThaiTu);
-            var storyOnlyProp = soThaiTu.FindProperty("m_storyOnly");
-            if (storyOnlyProp != null)
-            {
-                storyOnlyProp.boolValue = true;
-                soThaiTu.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(cardThaiTu);
-            }
+            // 1. (Cards are no longer sold: every card is story-only, nothing to mark.)
 
-            // 2. Attach 2 cards (Thai Tu [StoryOnly] + Dieu Duong) to Level01 StoryIntro (Trigger = Start)
+            // 2. Attach 2 cards (Thai Tu + Dieu Duong) to Level01 StoryIntro (Trigger = Start)
             var startGroup = level01.conversations.Find(c => c != null && c.trigger == ConversationTrigger.Start && c.lines != null && c.lines.Count > 0);
             if (startGroup != null)
             {
@@ -125,7 +117,7 @@ namespace NTGH.Editor
             // 4. Reset teammate save & level index to 0 for immediate testing
             ResetTeammateSaveDataForTesting();
 
-            Debug.Log("[TeammateSystemBuilder] Setup Story Card Reward Test Data on Level01 (Intro: Thái Tử [StoryOnly] + Diệu Dương; Victory: Quạ Đen) & reset save data.");
+            Debug.Log("[TeammateSystemBuilder] Setup Story Card Reward Test Data on Level01 (Intro: Thái Tử + Diệu Dương; Victory: Quạ Đen) & reset save data.");
         }
 
         [MenuItem("NTGH/Teammates/Reset Teammate Save Data (Test)")]
@@ -274,7 +266,7 @@ namespace NTGH.Editor
                 "Card_TranHaoNam", "tm_tran_hao_nam", "Trần Hạo Nam",
                 TeammateCardType.Attack,
                 "Assets/Project/Textures/Characters/TranHaoNam.png",
-                effectValue: 2, priceGold: 0, unlockedByDefault: true,
+                effectValue: 2, unlockedByDefault: true,
                 description: "Đại ca Đồng La Loan. Tăng mạnh sát thương mỗi đòn tấn công.",
                 title: "Đại Ca Đồng La Loan",
                 faction: "Hồng Hưng",
@@ -285,14 +277,13 @@ namespace NTGH.Editor
                 "Card_HatTieu", "tm_hat_tieu", "Hạt Tiêu",
                 TeammateCardType.HealOnMatch,
                 "Assets/Project/Textures/LevelTextures/hat_tieu.png",
-                effectValue: 1, priceGold: 0, unlockedByDefault: false,
+                effectValue: 1, unlockedByDefault: false,
                 description: "Bạn gái Trần Hạo Nam — lanh lợi, trọng nghĩa, luôn tiếp sức kịp lúc cho anh em.",
                 title: "Bóng Hồng Đồng La Loan",
                 faction: "Hồng Hưng",
                 detail: "Tô A Tế — người thương luôn sát cánh bên Trần Hạo Nam giữa sóng gió Đồng La Loan. Nhanh trí và trọng tình nghĩa, cô từng cùng Hạo Nam âm thầm che chở Đầu Bự và kịp thời ra mặt cứu Hân Hân thoát vây. Không ồn ào phô trương, Hạt Tiêu là hậu phương vững chãi khiến anh em yên tâm dốc sức.",
                 skillDetail: "Khi xuất trận, mỗi lần bạn ăn ô Hạt Tiêu tiếp sức và hồi ngẫu nhiên 1-3 máu cho bạn.",
-                effectValueMax: 3,
-                storyOnly: true);
+                effectValueMax: 3);
 
             EnsureCompanionUnlock(cardTranHaoNam, cardHatTieu);
 
@@ -303,7 +294,7 @@ namespace NTGH.Editor
                     "Card_ADung", "tm_a_dung", "A Dũng",
                     TeammateCardType.Defender,
                     "Assets/Project/Textures/Characters/a_dung_l01_giao_bao.png",
-                    effectValue: 3, priceGold: 0, unlockedByDefault: true,
+                    effectValue: 3, unlockedByDefault: true,
                     description: "Huynh đệ trung thành, che chắn giảm sát thương địch gây ra.",
                     title: "Huynh Đệ Giao Báo",
                     faction: "Đồng La Loan",
@@ -313,7 +304,7 @@ namespace NTGH.Editor
                     "Card_DieuDuong", "tm_dieu_duong", "Diệu Dương",
                     TeammateCardType.Defender,
                     "Assets/Project/Textures/Characters/DieuDuong.png",
-                    effectValue: 5, priceGold: 350, unlockedByDefault: false,
+                    effectValue: 5, unlockedByDefault: false,
                     description: "Mưu sĩ lạnh lùng, giảm mạnh sát thương từ đòn đánh đối thủ.",
                     title: "Mưu Sĩ Lạnh Lùng",
                     faction: "Đông Anh",
@@ -323,7 +314,7 @@ namespace NTGH.Editor
                     "Card_ThaiTu", "tm_thai_tu", "Thái Tử",
                     TeammateCardType.Attack,
                     "Assets/Project/Textures/Characters/ThaiTu.png",
-                    effectValue: 3, priceGold: 400, unlockedByDefault: false,
+                    effectValue: 3, unlockedByDefault: false,
                     description: "Chiến thần Hồng Hưng. Cộng thêm sát thương bùng nổ khi ra đòn.",
                     title: "Chiến Thần Hồng Hưng",
                     faction: "Hồng Hưng",
@@ -333,7 +324,7 @@ namespace NTGH.Editor
                     "Card_QuaDen", "tm_qua_den", "Quạ Đen",
                     TeammateCardType.Attack,
                     "Assets/Project/Textures/Characters/QuaDen.png",
-                    effectValue: 3, priceGold: 800, unlockedByDefault: false,
+                    effectValue: 3, unlockedByDefault: false,
                     description: "Mãnh tướng Đông Anh. Sát thương tấn công cực đại.",
                     title: "Mãnh Tướng Đông Anh",
                     faction: "Đông Anh",
@@ -367,34 +358,24 @@ namespace NTGH.Editor
             TeammateCardType cardType,
             string avatarPath,
             int effectValue,
-            int priceGold,
             bool unlockedByDefault,
             string description,
             string title = null,
             string faction = null,
             string detail = null,
             string skillDetail = null,
-            int effectValueMax = 0,
-            bool? storyOnly = null)
+            int effectValueMax = 0)
         {
             EnsureSpriteImport(avatarPath);
             var card = NTGH.EditorTools.CharacterCardAssets.GetOrCreate(assetName, id, displayName);
             var avatar = AssetDatabase.LoadAssetAtPath<Sprite>(avatarPath);
-            card.ConfigureCard(id, displayName, cardType, avatar, effectValue, priceGold, unlockedByDefault, description, title, faction, detail, skillDetail);
+            card.ConfigureCard(id, displayName, cardType, avatar, effectValue, unlockedByDefault, description, title, faction, detail, skillDetail);
 
-            if (effectValueMax > 0 || storyOnly.HasValue)
+            if (effectValueMax > 0)
             {
                 var so = new SerializedObject(card);
-                if (effectValueMax > 0)
-                {
-                    var maxProp = so.FindProperty("m_effectValueMax");
-                    if (maxProp != null) maxProp.intValue = effectValueMax;
-                }
-                if (storyOnly.HasValue)
-                {
-                    var storyProp = so.FindProperty("m_storyOnly");
-                    if (storyProp != null) storyProp.boolValue = storyOnly.Value;
-                }
+                var maxProp = so.FindProperty("m_effectValueMax");
+                if (maxProp != null) maxProp.intValue = effectValueMax;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
@@ -431,42 +412,25 @@ namespace NTGH.Editor
             var dieuDuong = database.GetCardById("tm_dieu_duong");
             var thaiTu = database.GetCardById("tm_thai_tu");
 
-            var enemyTargets = new HashSet<CharacterData>();
-
-            // Collect every enemy referenced by any LevelData asset
+            // Enemy support cards live on each level (LevelData.enemyTeammates): fill only the empty ones.
             var levelGuids = AssetDatabase.FindAssets("t:LevelData", new[] { "Assets/Project/Scenes/Data" });
             foreach (string guid in levelGuids)
             {
                 var level = AssetDatabase.LoadAssetAtPath<LevelData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (level != null && level.enemy != null)
-                {
-                    enemyTargets.Add(level.enemy);
-                }
-            }
+                if (level == null || level.enemy == null) continue;
+                if (level.enemyTeammates != null && level.enemyTeammates.Count > 0) continue;
 
-            // Also include any non-player CharacterData
-            var charGuids = AssetDatabase.FindAssets("t:CharacterData", new[] { "Assets/Project/Scenes/Data" });
-            foreach (string guid in charGuids)
-            {
-                var cd = AssetDatabase.LoadAssetAtPath<CharacterData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (cd != null && cd.Character != null && !cd.Character.isPlayer)
+                if (string.IsNullOrEmpty(level.enemy.equippedWeaponId))
                 {
-                    enemyTargets.Add(cd);
+                    level.enemy.equippedWeaponId = "Katana";
+                    level.enemy.equippedOutfitId = "outfit_lv2_hongcon";
+                    EditorUtility.SetDirty(level.enemy);
                 }
-            }
-
-            foreach (var cd in enemyTargets)
-            {
-                if (cd.equippedTeammates == null || cd.equippedTeammates.Count == 0)
-                {
-                    cd.equippedWeaponId = "Katana";
-                    cd.equippedOutfitId = "outfit_lv2_hongcon";
-                    cd.equippedTeammates = new List<CharacterData>();
-                    if (quaDen != null) cd.equippedTeammates.Add(quaDen);
-                    if (dieuDuong != null) cd.equippedTeammates.Add(dieuDuong);
-                    if (thaiTu != null) cd.equippedTeammates.Add(thaiTu);
-                    EditorUtility.SetDirty(cd);
-                }
+                level.enemyTeammates = new List<CharacterData>();
+                if (quaDen != null) level.enemyTeammates.Add(quaDen);
+                if (dieuDuong != null) level.enemyTeammates.Add(dieuDuong);
+                if (thaiTu != null) level.enemyTeammates.Add(thaiTu);
+                EditorUtility.SetDirty(level);
             }
         }
 

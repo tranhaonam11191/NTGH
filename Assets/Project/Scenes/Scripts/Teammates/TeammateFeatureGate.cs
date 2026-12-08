@@ -5,7 +5,8 @@ namespace NTGH.Teammates
     /// - Squad (ĐỘI HÌNH) is hidden until the player beats level <see cref="SquadUnlockAfterLevelNumber"/>.
     ///   Winning that level always returns to Home (SOManager.ContinueAfterWin), where the intro cards are granted
     ///   and auto-equipped, followed by the squad tutorial.
-    /// - Buying / unlocking new cards in the squad popup stays hidden until <see cref="ShopUnlockAfterLevelNumber"/>.
+    /// - Shop cards (CharacterData.UnlockSource = Shop, opened with gold or ads) stay hidden in the squad popup until
+    ///   <see cref="ShopUnlockAfterLevelNumber"/>. Story cards are never sold.
     /// Levels before the squad unlock use the fixed support list authored on LevelData.
     /// </summary>
     public static class TeammateFeatureGate

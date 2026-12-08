@@ -71,25 +71,47 @@ namespace NTGH.Editor
                 }
             }
 
-            // 2. Teammate Cards
+            // 2. Shop teammate cards (story cards are never sold)
             string[] cardGuids = AssetDatabase.FindAssets("t:CharacterData");
             foreach (string guid in cardGuids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 CharacterData card = AssetDatabase.LoadAssetAtPath<CharacterData>(path);
-                if (card == null || !card.IsTeammateCard) continue;
+                if (card == null || !card.IsShopCard) continue;
+                if (!CurrencyConfig.TryGetItem(card.Id, out CurrencyItemEntry entry)) continue;
 
-                if (CurrencyConfig.TryGetItem(card.Id, out CurrencyItemEntry entry))
+                SerializedObject so = new SerializedObject(card);
+                bool changed = false;
+
+                SerializedProperty priceProp = so.FindProperty("m_priceGold");
+                if (priceProp != null && priceProp.intValue != entry.priceGold)
                 {
-                    SerializedObject so = new SerializedObject(card);
-                    SerializedProperty prop = so.FindProperty("m_priceGold");
-                    if (prop != null && prop.intValue != entry.priceGold)
+                    priceProp.intValue = entry.priceGold;
+                    changed = true;
+                }
+
+                SerializedProperty adsProp = so.FindProperty("m_adsRequired");
+                if (adsProp != null && adsProp.intValue != Mathf.Max(1, entry.adsRequired))
+                {
+                    adsProp.intValue = Mathf.Max(1, entry.adsRequired);
+                    changed = true;
+                }
+
+                if (System.Enum.TryParse(entry.unlockMethod, true, out CustomizeUnlockMethod method))
+                {
+                    SerializedProperty methodProp = so.FindProperty("m_unlockMethod");
+                    if (methodProp != null && methodProp.enumValueIndex != (int)method)
                     {
-                        prop.intValue = entry.priceGold;
-                        so.ApplyModifiedPropertiesWithoutUndo();
-                        EditorUtility.SetDirty(card);
-                        updatedAssets++;
+                        methodProp.enumValueIndex = (int)method;
+                        changed = true;
                     }
+                }
+
+                if (changed)
+                {
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(card);
+                    updatedAssets++;
                 }
             }
 
