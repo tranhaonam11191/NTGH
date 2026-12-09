@@ -1,6 +1,8 @@
 Kịch bản
 
 Level 1
+Player: Đầu Bự - Support A Dũng
+Enemy: Tường Chảy
 Vảo game:
 Tại 1 sạp báo nhỏ ven đường
 A Dũng: Hôm nay ngày đầu đi luyện quyền, mệt muốn xỉu, đại sư huynh khen tao, nói sẽ chừa cơ hội cho tao lên võ đài
@@ -122,16 +124,252 @@ Trần Hạo Nam: Bọn mày, thg nào là đại ca, đứng lên nói chuyện
 Bọn yy bắt thằng Phúc, Hồng Hưng bon tao đến đòi người, tiền đây
 Tiếu Diện Hổ: Tiền thì đã đủ số nhưng mày đến quá thời hạn 2 tiếng, muốn lấy người thì thêm 20.000 ra
 Trần Hạo Nam: Huynh đệ, đều ra chơi, đừng nên giở trò ch
-Quạ Đen: Tao chơi mày không được à, thawngf Phúc trong tay tao, tao muốn chơi gì mà éo được
+Quạ Đen: Tao chơi mày không được à, thằng Phúc trong tay tao, tao muốn chơi gì mà éo được
 
 note: Quạ Đen, có thẻ support Tiếu Diện Hổ và A Dũng
 
-//note: tạm thời dừng ở lv6
-lv7: mở thẻ Thái Tử Ca
-sự kiện sang Ma Cao        
-đánh võ đài chapter 165, 187
-Cường Lông Vàng dại diện Thái Tử quyền quán bị phục kích
-Đầu Bự đấu thay
+lv7: Đông Anh vs Hồng Hưng
+bối cảnh tại 1 quán trà
+A Dũng: Bọn Hồng Hưng, nhất định em phải chơi chết chúng nó
+Quạ Đen: Bình tĩnh, uống trà hạ hỏa đi
+A Dũng: Xcmn, bọn đầu tôm Hồng Hưng, chả ra thá gì, chả có thằng nào ra dáng đại ca
 
-lv7 luyện tập cùng Thái Tử
+mở thẻ: Thái Tử
+
+Player: Thái Tử, thẻ support: Lập Hoa 
+Enemy: Quạ Đen thẻ support: Tiếu Diện Hổ, A Dũng
+
+Thái Tử: Coi thường cả Hồng Hưng, mày cũng bản lĩnh đấy
+Quạ Đen: Đen thật, gặp ngay Thái Tử, còn có thằng nào kia
+
+mở thẻ: Lập Hoa Chánh Nhân
+Lập Hoa: Thì ra là Quạ Đen Đông Anh, vẫn mồm thối như ngày nào
+
+Thái Tử đánh trúng đòn đầu tiên: Đối thủ của THái Tử tao vẫn còn chưa xuất hiện
+Quạ Đen đánh trúng: xcmm coi thường tao
+
+Kết trận: 
+A DŨng: Thái Tử mà ngon sao , đại ca tao Quạ Đen không dễ chọc vào đâu
+Thái Tử: Tên tuổi QUạ Đen cũng khét đấy, mà không biết dậy bọn đệ
+Quạ Đen: Trẻ con không hiểu chuyện, các vị đại ca đừng trách
+Lập Hoa: Có sai thì nhận sai
+Quạ Đen: Lập Hoa không phải việc của mày
+Thái Tử: Xcmm Quạ Đen, mày tưởng mày là ai, đây là Chiêm Sa Chủy, tao có thể xúc mày bất cứ lúc nào đấy thằng chó
+Quạ Đen: Vậy giờ mày muốn gì
+Thái Tử: Tao rộng lượng, bảo đàn em mày rót trả nhận sai là được
+A Dũng: ...
+Quạ Đen: Gr Hết thằng Nam đến thằng Thái Tử, bọn Hồng Hưng chúng mày sẽ biết tay ta
+
+đoạn phim: Cảnh trong phòng họp xã đoàn Đông Anh
+
+Mở thẻ: Long đầu Đông Anh: Lạc Đà
+Tiếu Diện Hổ: Lão đại cho gọi bọn em?
+Lạc Đà: "Thời hạn" đó sắp đếnLạc Đà: Hắn đã gặp tao
+Lạc Đà: Hắn muốn thống nhất hắc đạo HongKong trước năm 97, gã đó không ưa bọn Hồng Hưng, vì thế đã quyết định hợp tác với chúng ta
+Tiếu Diện Hổ: Ể, lần này chơi lớn thật
+Tiếu Diện Hổ: Quạ Đen, mày muốn ra tay từ đâu
+QUạ Đen: Khà khà, tao đã có kế hoạch
+
+Level 8: Lễ Thiên Hậu
+
+Đồn Môn - Hồng Kong
+Mở thẻ Hàn Tân
+Hàn Tân: Nam Ca, Đại Phi Ca Các vị đại ca nể mặt ghé nơi quê mùa này
+Mở thẻ Đại Phi
+Trần Hạo Nam: Hẹn với Tân Ca, ai dám tới trễ
+Hàn Tân: Hôm nay là lễ thiên hậu, các vị đại ca chơi cho đã đi, haha
+Đại Phi: khà khà, có sàn đấu giá, Đại Phi Ca tao thích nhất trò này
+MC: Cổ vật may mắn năm nay, Đại Phi Ca trả 18000, có ai trả hơn không
+Đại Phi: Mọi người nể mặt rồi, khà khà
+Mở thẻ Khủng Long: Anh Hàn Tân
+Khủng Long, 28.000, xcmn có chút tiền định khè ai
+Hạo Nam: Là Khủng Long, nó vẫn thù chúng ta chuyện cũ
+
+...Chợt có 1 lưỡi dao trong đám đông nhắm vào Đại Phi Ca
+Đầu Bự: Đại Phi Ca
+Hạo Nam: Khủng Long, là mày giở trò phải không
+Hàn Tân: Mọi người bình tĩnh
+...1 đám người cầm dao ở đâu xông vào đánh người bừa bãi
+Hạo Nam: Bình tĩnh cái mẹ gì nữa, người của máy chém trọng thương Đại Phi Ca rồi
+
+Player: Trần Hạo Nam: Support Đầu Bự
+Enemy: Khủng Long, support Hàn Tân
+
+Hạo Nam ánhđối thủ còn 50% máu: anh em mày được lắm, chơi cả người nhà
+Hàn Tân: đánh Hạo Nam 30% máu: Gây chuyện trong địa bàn của tao, xem mặt mũi tao để đâu?
+
+Kết game:
+Trong góc tối
+A Lạc Đông Anh: khà khà Đúng như Quạ Đen ca dự tính, bọn nó nội đấu loạn lên rồi
+
+Level 9: Đồn Môn báo thù
+KHủng Long dẫn người với địa bản của Hạo Nam
+Khủng Long: Thằng chó Trần Hạo Nam
+Đầu Bự: Khủng Long ca, người 1 nhà, về đi đừng gây chuyện
+
+Player: Đầu Bự
+enenmy: Khủng Long
+
+
+Level 10:
+QUán bar Hàn Tân
+THái Tử: Đầu Bự, Đại Thiên Nhị, theo tao đi hỏi tội Tân Thiếu
+Mở thẻ Thập Tam Muội
+Thập Tam Muội: Đây không phải Chiêm Sa Chủy
+
+Player Đầu Bự, support Thái Tử, Đại Thiên Nhị
+enenmy: Thập Tam Muội, support Khủng Long, Hàn Tân
+
+level 11:
+Đoạn phim: TRong phòng nhỏ: KHủng Long, tình hình không ổn, anh đi lánh nạn ít bữa, để em xử lý
+Khủng Long: cũng là tại ai xung động, nhưng hôm đó chém Đại PHi không phải người của anh, em cũng biết mà
+Hàn Tân: Đêm nay a bắt tàu trốn đi Đại Lục, còn lại để em điều tra
+---
+Sáng hôm sau:
+Chu San Báo đưa tin: Đại ca giang hồ Khủng Long bị sát hại ở bến tàu, nghi ngờ là nội chiến bang hội
+Hàn Tân: Anh....
+Hàn Tân: Chẳng nhẽ do bọn Hạo Nam hại anh tao
+Hàn Tân: Dù có phải san bằng Đồng La Loan, tao cũng phải trả thù cho đại ca
+
+Player Đầu Bự: SUpport: Hạo Nam, Thái Tử, Đại Phi, Đại Thiên Nhị
+Enemy: Hàn Tân, SUpport Thập Tam Muội
+
+level 12
+QUạ Đen: Bọn Hồng Hưng nát như tương rồi, giờ là lúc tao ra tay
+Tiếu Diện Hổ: Mày định làm gì
+Quạ Đen: Tao đã gọi sát thủ đại lục số má lẫy lừng lo vụ này
+Tiếu Diện Hổ: Lẽ nào... là thằng đó
+
+Mở thẻ: Nghiêm Phong
+Nghiêm Phong: Chưa có mục tiêu nào thoát khỏi tay tao
+Tiếu Diện Hổ: Hay lắm, nói mày nghe, đàn em tao bắt được Hạt Tiêu và Hân Hân
+Tiếu Diện Hổ: Đêm nay dụ chúng nó vào bẫy, hốt 1 mẻ
+
+Player Đầu Bự: SUpport: Hạo Nam, Đại Thiên Nhị
+Enemy: Quạ Đen, Support: Tiếu Diện Hổ, Nghiêm phong, A Dũng
+
+Cuối level: 
+Hàn Tân: ...
+Hạo Nam: Hàn Tân, mày cũng ở đây, mày cùng bọn với chúng nó 
+Quạ Đen: Hàn Tân, là tao đang giúp mày báo thù, Khủng Long - nó cũng là bạn tao, bị người ta bắn chết oan uổng quá
+Hàn Tân: Xcmm, báo chỉ nói anh tao bị sát hại, sao mày biết nó bị bắn.
+Quạ Đen: ...
+Hàn Tân: Tao tìm được mấy thằng chém Đại Phi hôm đó rồi, tất cả do mày đứng sau
+
+level 13: 
+Đoạn phim: Bóng đen long đầu Hồng Hưng, phá chúng ta đến mức này, Lão Lạc Đà này, già còn hiếu chiến
+A nam, Hàn Tân, Thái Tử Tưởng Thiên SInh tao toàn lực ủng hộ bọn mày, quét địa bàn Đông Anh báo thù
+THái Tử: A Nam, để Đầu Bự đi cùng tao
+Thái Tử: Đầu Bự mày đi theo tao học mấy chiêu
+Đầu Bự: Được Thái Tử Ca chỉ bảo thì còn gì bằng
+
+Player : Đầu Bự, support Thái Tử
+EnemyL A DŨng, support Quạ Đen
+
+kết màn:
+A DŨng: Đầu Bự, mày được lắm
+
+
+level 14: 
+Đoạn Phim: Tưởng Thiên Sinh: ...
+Lạc Đà: Lão Tưởng, 2 ngày trước bên 0 ký gọi cho tao, nói rất lo lắng về hiểu nhầm giữa 2 bang hộ chúng ta
+Tưởng Thiên Sinh: vậy ý ông sao
+
+đối thoại:
+Thái Tử: ông Tưởng gọi cho tao, nói bên Đông Anh gọi điện đàm phán
+Thái Tử: Chúng muốn mở võ đài công khai, giải quyết ân oán 2 bên 1 lần
+Đầu Bự: Bên đó ai sẽ ra đánh
+Thái Tử: Là thằng bạn mày, A DŨng đấy
+Đầu Bự: Là nó.
+Thái Tử: Đến quyến quán, tao huấn luyện cho mày, mày sẽ đại diện cho Hồng Hưng chúng ta
+Đầu Bự: ...
+
+Player : Đầu Bự
+Enemy: Thái Tử
+
+level 15: Đầu Bự vs A Dũng (Chung kết võ đài - Kết Arc)
+
+Bối cảnh: Võ đài công khai giữa Hồng Hưng và Đông Anh, khán giả chật kín, tiếng reo hò dậy sóng.
+
+Đoạn phim (Mở màn):
+- Hai bên bước lên võ đài. Trần Hạo Nam và Thái Tử đi cùng Đầu Bự; Quạ Đen và Tiếu Diện Hổ đi cùng A Dũng.
+- Hân Hân đứng dưới đài nhìn Đầu Bự đầy lo lắng.
+- Trong góc khuất bên ngoài khán đài, Quạ Đen ghé tai nói nhỏ với Nghiêm Phong rồi nhếch mép cười. Nghiêm Phong gật đầu, lặng lẽ rời khỏi nhà thi đấu.
+
+Đối thoại (Trước trận):
+MC: Trận đấu giải quyết ân oán giữa hai đại xã đoàn chính thức bắt đầu! Đại diện Hồng Hưng - Đầu Bự! Đại diện Đông Anh - A Dũng!
+A Dũng: Nhìn xem ai đang đứng đối diện tao kìa. Thằng bán báo quèn ngày nào, giờ cũng đòi đứng chung võ đài với tao à?
+Đầu Bự: A Dũng, trước đây chúng ta từng là anh em. Tao từng khuyên mày đừng lún sâu vào Hắc Hổ quyền quán.
+A Dũng: Im mồm! Đừng có lên mặt dạy đời tao! Mày theo Hồng Hưng, cướp Hân Hân của tao, còn định giành luôn vinh quang của tao sao?
+Đầu Bự: Hân Hân bỏ mày là vì mày tự biến mình thành thứ súc sinh.
+A Dũng: Xcmn! Hôm nay tao sẽ cho cả giang hồ thấy, thằng nào mới xứng làm đệ nhất quyền thủ!
+Thái Tử: (Từ dưới đài) Đầu Bự, giữ cái đầu lạnh! Đừng để nó kích động, cứ đánh đúng những gì tao dạy!
+Quạ Đen: (Cười khẩy) A Dũng, đánh chết nó cho tao! Đừng làm mất mặt Đông Anh!
+Đầu Bự: Lên đi, A Dũng. Hôm nay giữa tao và mày, ân oán đoạn tuyệt!
+
+Player: Đầu Bự
+Enemy: A Dũng
+
+--- Các đoạn thoại giữa game ---
+
+Enemy mất máu lần đầu:
+A Dũng: Khá lắm, mấy chiêu này là Thái Tử dạy mày à?
+Đầu Bự: Còn nhiều thứ mày chưa nếm thử đâu!
+
+Player mất máu lần đầu:
+A Dũng: Haha! Đứng còn không vững mà đòi đại diện Hồng Hưng!
+Đầu Bự: Khụ... Mày đánh cũng có lực đấy, nhưng chừng này chưa hạ được tao đâu!
+
+Enemy còn 70% máu (Đầu Bự áp đảo, đánh chấn thương vai A Dũng):
+Đầu Bự: Vai mày lệch rồi đấy! Bỏ cuộc đi A Dũng, đánh tiếp mày sẽ phế luôn cánh tay đấy!
+A Dũng: (Ôm vai, mắt long sòng sọc) Bỏ cuộc? Mày biết nếu tao thua thì Quạ Đen sẽ làm gì tao không?! Tao thà chết trên đài chứ không thua mày!
+Quạ Đen: (Hét lớn từ dưới đài) Đồ vô dụng! Đứng dậy đánh tiếp cho tao!
+
+Enemy còn 35% máu (Bước ngoặt - Nghiêm Phong phóng hỏa đốt nhà Đầu Bự):
+(Cắt cảnh ngắn / Màn hình lớn tại võ đài bất ngờ chuyển sang bản tin khẩn)
+Tiếu Diện Hổ: (Cười hiểm độc dưới đài) Đến giờ diễn rồi đấy, Quạ Đen ca.
+Nghiêm Phong: (Cảnh cắt tại khu Bắc Giác - khóa trái cửa căn hộ, đổ xăng và bật quẹt ném vào) Chưa có mục tiêu nào thoát khỏi tay tao. Cháy đi!
+Bản tin trên màn hình lớn: "Tin khẩn! Một vụ hỏa hoạn dữ dội vừa bùng phát tại khu Bắc Giác, căn hộ nhà anh Dương Thiêm (Đầu Bự) bị khóa trái cửa từ bên ngoài, nghi có người già mắc kẹt bên trong!"
+Đầu Bự: (Khựng người, mặt cắt không còn giọt máu) Cái gì...?! Nhà tao?! Bà ngoại!!
+Hân Hân: (Hét lên dưới đài) Đầu Bự! Coi chừng!!
+A Dũng: (Lợi dụng lúc Đầu Bự phân tâm, lao tới tung liên hoàn đấm vào mặt) Cơ hội của tao đây rồi!! Đi chết đi Đầu Bự!!
+(Note gameplay: Sau đoạn thoại này, Đầu Bự bị hiệu ứng choáng/giảm thủ hoặc A Dũng tăng mạnh sát thương để dẫn vào kịch bản thua trận)
+
+Player còn 25% máu (Đầu Bự gục xuống rồi gượng dậy):
+Đầu Bự: Bà ngoại... không thể nào... là bọn Đông Anh...
+Trần Hạo Nam: (Đập mạnh xuống sàn đài, gào lớn) Đầu Bự!! Tỉnh lại đi!! Mày phải sống bước xuống khỏi cái đài này, mới có thể trả thù cho bà ngoại mày được!!
+Đầu Bự: (Nghiến răng, nước mắt hòa cùng máu) Bọn chó Đông Anh... A Dũng!! Tao giết mày!!
+
+--- Phần kết (Kết trận & Kết Arc) ---
+
+Đoạn phim (Kết thúc trận đấu):
+- Cả hai đều kiệt sức, mặt Đầu Bự bầm dập máu me do lãnh trọn loạt đòn khi phân tâm. A Dũng dù gãy một tay nhưng vẫn điên cuồng dồn ép.
+- Dưới đài, Trần Hạo Nam rút chiếc khăn trắng trong tay, sắc mặt nặng trĩu.
+Thái Tử: (Giữ tay Hạo Nam) A Nam, mày định làm gì? Không được ném khăn! Danh dự Hồng Hưng...
+Hân Hân: (Chạy tới nắm tay Hạo Nam, bật khóc) Nam ca! Xin anh cứu Đầu Bự đi! Đánh nữa anh ấy chết mất!
+Trần Hạo Nam: (Gạt tay Thái Tử, ánh mắt kiên quyết) Cái cúp này không đáng giá bằng mạng anh em tao!
+- Hạo Nam ném chiếc khăn trắng lên sàn đấu. Tấm khăn bay ngang qua tầm mắt khiến Đầu Bự lỡ nhịp đúng một tích tắc.
+- A Dũng gầm lên, dồn toàn lực tung cú đấm cuối cùng hạ gục Đầu Bự xuống sàn!
+Trọng tài: Trận đấu kết thúc! Người chiến thắng: A Dũng - Đông Anh!
+
+Đối thoại (Sau trận):
+A Dũng: (Thở dốc, giơ nắm đấm dính máu lên trời) Tao thắng rồi!! Cuối cùng tao cũng thắng mày rồi, Đầu Bự!!
+Quạ Đen: (Cười ngạo nghễ bước lên đài) Khà khà! Hồng Hưng bọn mày cũng chỉ có thế thôi sao?
+Tiếu Diện Hổ: (Nhìn Đầu Bự nằm bất động, nhếch mép) Tội nghiệp thật, vừa thua trận lại vừa mất nhà.
+
+Đoạn phim (Hậu trường / Mở sang Arc mới):
+- Chuyển cảnh: Trong con hẻm tối, Nghiêm Phong đứng rít điếu thuốc nhìn ánh lửa xa xa, cúp điện thoại rồi cười lạnh: "Xong việc rồi, Quạ Đen ca."
+- Chuyển cảnh: Tại bệnh viện / hành lang nhà xác, Đầu Bự quấn băng trắng, quỳ sụp xuống đất gào khóc nức nở. Hân Hân ôm lấy anh khóc theo.
+Đầu Bự: Bà ngoại ơi... con bất hiếu... là tại con...
+Trần Hạo Nam: (Đặt tay lên vai Đầu Bự, giọng trầm đặc sát khí) Đầu Bự, lau nước mắt đi.
+Trần Hạo Nam: Quạ Đen, Tiếu Diện Hổ, và cả thằng chó Nghiêm Phong... Món nợ máu này, Hồng Hưng chúng ta nhất định sẽ bắt Đông Anh trả gấp mười lần!
+Đầu Bự: (Siết chặt nắm đấm, ngước mắt lên đầy căm hận) Nam ca... em sẽ không bỏ qua cho bất kỳ thằng nào trong bọn chúng!
+
+(HẾT ARC 1)
+
+
+
+
+
+
 
