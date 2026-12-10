@@ -51,7 +51,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA1i Phi: Kh\xE0 kh\xE0, c\xF3 s\xE0n \u0111\u1EA5u gi\xE1, \u0110\u1EA1i Phi ca tao th\xEDch nh\u1EA5t tr\xF2 n\xE0y!"
-      imgCharacter: {fileID: 21300000, guid: 9a4f7c2e8b1d4e63a5c0f3e2d8b76149, type: 3}
+      imgCharacter: {fileID: 0}
       isPlayer: 1
       enlargeImage: 1
       rewardTeammateCards:
@@ -64,7 +64,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA1i Phi: M\u1ECDi ng\u01B0\u1EDDi n\u1EC3 m\u1EB7t r\u1ED3i, kh\xE0 kh\xE0."
-      imgCharacter: {fileID: 21300000, guid: 9a4f7c2e8b1d4e63a5c0f3e2d8b76149, type: 3}
+      imgCharacter: {fileID: 0}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []

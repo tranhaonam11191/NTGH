@@ -19,7 +19,7 @@ MonoBehaviour:
     health: 130
     defence: 0
     isPlayer: 0
-  linkedCard: {fileID: 0}
+  linkedCard: {fileID: 11400000, guid: ed1f5c959ddd40046ab7254e3506ce34, type: 2}
   equippedWeaponId: Katana
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0

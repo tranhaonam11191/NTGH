@@ -51,7 +51,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: Em \u0111\xE3 ngh\u0129 k\u1EF9, anh h\xE3y cho em theo anh."
-      imgCharacter: {fileID: 21300000, guid: 1a6a8cf25540ad14fa02f47d62444058, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []

@@ -33,7 +33,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A D\u0169ng: B\u1ECDn H\u1ED3ng H\u01B0ng, nh\u1EA5t \u0111\u1ECBnh em ph\u1EA3i ch\u01A1i ch\u1EBFt ch\xFAng n\xF3!"
-      imgCharacter: {fileID: 21300000, guid: bcd187ef4ad8d9946827c9b10da944bf, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []

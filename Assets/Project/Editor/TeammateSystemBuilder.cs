@@ -409,8 +409,8 @@ namespace NTGH.Editor
         {
             if (database == null) return;
             var quaDen = database.GetCardById("tm_qua_den");
-            var dieuDuong = database.GetCardById("tm_dieu_duong");
-            var thaiTu = database.GetCardById("tm_thai_tu");
+            var aLac = database.GetCardById("tm_a_lac");
+            var tuongChay = database.GetCardById("tm_tuong_chay");
 
             // Enemy support cards live on each level (LevelData.enemyTeammates): fill only the empty ones.
             var levelGuids = AssetDatabase.FindAssets("t:LevelData", new[] { "Assets/Project/Scenes/Data" });
@@ -428,8 +428,8 @@ namespace NTGH.Editor
                 }
                 level.enemyTeammates = new List<CharacterData>();
                 if (quaDen != null) level.enemyTeammates.Add(quaDen);
-                if (dieuDuong != null) level.enemyTeammates.Add(dieuDuong);
-                if (thaiTu != null) level.enemyTeammates.Add(thaiTu);
+                if (aLac != null) level.enemyTeammates.Add(aLac);
+                if (tuongChay != null) level.enemyTeammates.Add(tuongChay);
                 EditorUtility.SetDirty(level);
             }
         }

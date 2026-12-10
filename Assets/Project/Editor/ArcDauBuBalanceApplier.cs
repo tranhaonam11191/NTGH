@@ -61,12 +61,12 @@ namespace NTGH.EditorTools
             new EnemyStat { level = 1, asset = "TuongChay", weapon = "", atk = 6, hp = 70, cards = new string[0], interval = 16.7f, attackOnStart = true },
             new EnemyStat { level = 2, asset = "TuongChay_L2", copyFrom = "TuongChay", weapon = "Katana", atk = 9, hp = 130, cards = new string[0], interval = 16.7f },
             new EnemyStat { level = 3, asset = "TranHaoNam", weapon = "Katana", linked = "Card_TranHaoNam", atk = 12, hp = 140, cards = new string[0], interval = 15f },
-            new EnemyStat { level = 4, asset = "ALac", weapon = "Katana", atk = 17, hp = 150, cards = new[] { "Card_TieuDienHo" }, interval = 15f },
-            new EnemyStat { level = 5, asset = "ADung_L5_Boss", copyFrom = "ADung", weapon = "Katana", linked = "Card_ADung", atk = 17, hp = 310, cards = new[] { "Card_ThaiTu", "Card_TieuDienHo" }, interval = 14f, attackOnStart = true },
-            new EnemyStat { level = 6, asset = "QuaDen", weapon = "Katana", linked = "Card_QuaDen", atk = 25, hp = 155, cards = new[] { "Card_TieuDienHo", "Card_ADung" }, interval = 15f },
-            new EnemyStat { level = 7, asset = "CuuCa", weapon = "Katana", atk = 26, hp = 215, cards = new[] { "Card_ThaiTu", "Card_TieuDienHo" }, interval = 13f },
-            new EnemyStat { level = 8, asset = "ALac_L8", copyFrom = "ALac", weapon = "Katana", atk = 23, hp = 160, cards = new[] { "Card_ThaiTu", "Card_TieuDienHo", "Card_ADung" }, interval = 12f },
-            new EnemyStat { level = 9, asset = "SatThu", weapon = "Katana", atk = 20, hp = 300, cards = new[] { "Card_ThaiTu", "Card_TieuDienHo", "Card_HanHan" }, interval = 20f, attackOnStart = true },
+            new EnemyStat { level = 4, asset = "ALac", weapon = "Katana", linked = "Card_ALac", atk = 17, hp = 150, cards = new[] { "Card_TieuDienHo", "Card_TuongChay" }, interval = 15f },
+            new EnemyStat { level = 5, asset = "ADung_L5_Boss", copyFrom = "ADung", weapon = "Katana", linked = "Card_ADung", atk = 17, hp = 310, cards = new[] { "Card_ALac", "Card_TieuDienHo" }, interval = 14f, attackOnStart = true },
+            new EnemyStat { level = 6, asset = "QuaDen", weapon = "Katana", linked = "Card_QuaDen", atk = 25, hp = 155, cards = new[] { "Card_TieuDienHo", "Card_ADung", "Card_TuongChay" }, interval = 15f },
+            new EnemyStat { level = 7, asset = "CuuCa", weapon = "Katana", atk = 26, hp = 215, cards = new[] { "Card_ALac", "Card_TieuDienHo" }, interval = 13f },
+            new EnemyStat { level = 8, asset = "ALac_L8", copyFrom = "ALac", weapon = "Katana", linked = "Card_ALac", atk = 23, hp = 160, cards = new[] { "Card_TuongChay", "Card_TieuDienHo", "Card_ADung" }, interval = 12f },
+            new EnemyStat { level = 9, asset = "SatThu", weapon = "Katana", atk = 20, hp = 300, cards = new[] { "Card_ALac", "Card_TieuDienHo", "Card_TuongChay" }, interval = 20f, attackOnStart = true },
         };
 
         [MenuItem("NTGH/Balance/Apply Arc Dau Bu Balance")]

@@ -56,19 +56,19 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE0n T\xE2n: Anh...."
-      imgCharacter: {fileID: 21300000, guid: 27c570115d1303043af72fc3a95558a4, type: 3}
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE0n T\xE2n: Ch\u1EB3ng nh\u1EBD do b\u1ECDn H\u1EA1o Nam h\u1EA1i anh tao?!"
-      imgCharacter: {fileID: 21300000, guid: 27c570115d1303043af72fc3a95558a4, type: 3}
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE0n T\xE2n: D\xF9 c\xF3 ph\u1EA3i san b\u1EB1ng \u0110\u1ED3ng La Loan, tao c\u0169ng ph\u1EA3i tr\u1EA3 th\xF9 cho \u0111\u1EA1i ca!!"
-      imgCharacter: {fileID: 21300000, guid: 27c570115d1303043af72fc3a95558a4, type: 3}
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []

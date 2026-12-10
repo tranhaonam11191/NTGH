@@ -44,7 +44,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "Th\xE1i T\u1EED: A Nam, \u0111\u1EC3 \u0110\u1EA7u B\u1EF1 \u0111i c\xF9ng tao."
-      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
