@@ -93,7 +93,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   itemReward: {fileID: 0}
-  videoClip: {fileID: 32900000, guid: 35b8fbfc4475fdb4cb237d1cf59fba9f, type: 3}
+  videoClip: {fileID: 0}
   textJson: {fileID: 0}
   overridePlayerTeammates: 0
   fixedPlayerTeammates: []

@@ -666,14 +666,22 @@ namespace NTGH.Editor
             target.finalStandEnemyHealth = Mathf.Clamp01(src.finalStandEnemyHealth);
             target.itemReward = resolver.FindItemReward(src.itemRewardId);
 
-            if (!string.IsNullOrWhiteSpace(src.videoClipName))
+            if (!string.IsNullOrWhiteSpace(src.videoClipName) && !HasInlineVideoClip(src, src.videoClipName))
             {
                 target.videoClip = resolver.FindVideoClip(src.videoClipName);
+            }
+            else
+            {
+                target.videoClip = null;
             }
 
             if (!string.IsNullOrWhiteSpace(src.textJsonName))
             {
                 target.textJson = resolver.FindTextAsset(src.textJsonName);
+            }
+            else
+            {
+                target.textJson = null;
             }
 
             // The sheet is the source of truth for story locks, like conversations.
@@ -765,6 +773,25 @@ namespace NTGH.Editor
 
                 target.conversations.Add(conv);
             }
+        }
+
+        private static bool HasInlineVideoClip(LevelJson src, string clipName)
+        {
+            if (src == null || src.conversations == null || string.IsNullOrWhiteSpace(clipName))
+                return false;
+
+            string trimmed = clipName.Trim();
+            foreach (var conv in src.conversations)
+            {
+                if (conv == null || conv.lines == null) continue;
+                foreach (var line in conv.lines)
+                {
+                    if (line == null || string.IsNullOrWhiteSpace(line.videoClipName)) continue;
+                    if (string.Equals(line.videoClipName.Trim(), trimmed, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+            return false;
         }
 
         private static void UpdateArcsDataAsset(string arcsDataPath, string arcName, List<LevelData> levels)
