@@ -364,6 +364,11 @@ namespace NTGH.UI
             if (m_btnStartBattle != null)
             {
                 m_btnStartBattle.gameObject.SetActive(m_isPreBattle);
+                if (m_isPreBattle)
+                {
+                    var startBg = m_btnStartBattle.targetGraphic as Image ?? m_btnStartBattle.GetComponent<Image>();
+                    UIKitSkinSO.ApplyButtonSkin(startBg, NeonButtonPreset.CtaRed);
+                }
             }
 
             if (m_txtStartBattleLabel != null)

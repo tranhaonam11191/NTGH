@@ -402,14 +402,19 @@ namespace NTGH.Editor
                 return;
             }
 
-            if (image.sprite.name != "ui_neon_panel_fill") return;
+            bool isPanelFill = image.sprite.name == "ui_neon_panel_fill";
+            bool isKitButton = image.sprite.name.StartsWith("btn_") && !image.sprite.name.StartsWith("btn_circle");
+            if (!isPanelFill && !isKitButton) return;
             // Cards and list rows can be Buttons too; only real buttons get a kit sprite.
             if (!button.name.StartsWith("Btn") && !button.name.Contains("Button")) return;
+
+            NeonButtonPreset? namedPreset = PresetFromName(button.name);
+            if (isKitButton && !namedPreset.HasValue) return;
 
             Color accent = Color.gray;
             var border = FindChildImage(button.transform, "ui_neon_border_outer");
             if (border != null) accent = border.color;
-            NeonButtonPreset preset = PresetFromName(button.name) ?? UIKitSkinSO.GuessPreset(accent);
+            NeonButtonPreset preset = namedPreset ?? UIKitSkinSO.GuessPreset(accent);
             if (preset == NeonButtonPreset.None) return;
             if (!UIKitSkinSO.ApplyButtonSkin(image, preset)) return;
 
