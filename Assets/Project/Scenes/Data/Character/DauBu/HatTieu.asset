@@ -28,6 +28,7 @@ MonoBehaviour:
   outfitBonusHealth: 0
   m_id: tm_hat_tieu
   m_displayName: "H\u1EA1t Ti\xEAu"
+  m_role: 0
   m_cardType: 2
   m_description: "B\u1EA1n g\xE1i Tr\u1EA7n H\u1EA1o Nam \u2014 lanh l\u1EE3i, tr\u1ECDng ngh\u0129a, lu\xF4n ti\u1EBFp s\u1EE9c k\u1ECBp l\xFAc cho anh em."
   m_title: "B\xF3ng H\u1ED3ng \u0110\u1ED3ng La Loan"
@@ -47,5 +48,9 @@ MonoBehaviour:
   m_effectValue: 1
   m_effectValueMax: 3
   m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 300
+  m_adsRequired: 1
   m_unlockedByDefault: 0
   m_unlockWithCards: []

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Arcs:
   - name: "\u0110\u1EA7u B\u1EF1 \u2014 C\xE1i gi\xE1 c\u1EE7a t\xECnh ngh\u0129a"
+    heroCard: {fileID: 0}
     levels:
     - {fileID: 11400000, guid: fc1a80d39d8b48c593b3184ba86e0e6e, type: 2}
     - {fileID: 11400000, guid: ddbea0376db745fa93f7b177756c5548, type: 2}
@@ -21,3 +22,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a566c79d94504504b838d0db3ea4e15f, type: 2}
     - {fileID: 11400000, guid: 7f2f3fdd86a94e6d8ee363e4319597e4, type: 2}
     - {fileID: 11400000, guid: 1c2d33a8296e41b48358ac7570726870, type: 2}
+    - {fileID: 11400000, guid: c30f41de7eec4433a4f746ea46fc229e, type: 2}
+    - {fileID: 11400000, guid: cf1f7df59758471db75fa36fce1770b1, type: 2}
+    - {fileID: 11400000, guid: 998f20078b454784a8b3c9101731de29, type: 2}
+    - {fileID: 11400000, guid: c7ad3f0c8935bb44aa98a1421a6b50a3, type: 2}
+    - {fileID: 11400000, guid: 5c35cea578eb54445979febaddd991e7, type: 2}
+    - {fileID: 11400000, guid: e9c6126ccc45cd747acf417dba3d693a, type: 2}
+    - {fileID: 11400000, guid: b7e41245d5ea4db4da62238fdf4848b6, type: 2}
+    - {fileID: 11400000, guid: c6e76c67657f4cd4da29f7a91bddff00, type: 2}
+    - {fileID: 11400000, guid: 259b627cb17d943448c8bd88798a281d, type: 2}

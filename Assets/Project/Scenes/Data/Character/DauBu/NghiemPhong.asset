@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5994f5c32990a84fb86ef4817e165e0, type: 3}
+  m_Name: NghiemPhong
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  Character:
+    Name: "Nghi\xEAm Phong"
+    avatar: {fileID: 21300000, guid: 6d62693f833119d4a88c3da04de57ea7, type: 3}
+    attack: 22
+    health: 180
+    defence: 6
+    isPlayer: 0
+  linkedCard: {fileID: 0}
+  equippedWeaponId: Katana
+  weaponIcon: {fileID: 0}
+  weaponBonusAttack: 0
+  equippedOutfitId: 
+  outfitIcon: {fileID: 0}
+  outfitBonusHealth: 0
+  m_id: tm_nghiem_phong
+  m_displayName: "Nghi\xEAm Phong"
+  m_role: 1
+  m_cardType: 0
+  m_description: "S\xE1t th\u1EE7 kh\xE9t ti\u1EBFng l\u1EA1nh l\xF9ng t\xE0n \u0111\u1ED9c. S\xE1t th\u01B0\u01A1ng ch\xED m\u1EA1ng c\u1EF1c l\u1EDBn."
+  m_title: "S\xE1t Th\u1EE7 \u0110\u1EA1i L\u1EE5c"
+  m_faction: "\u0110\xF4ng Anh"
+  m_detail: "Nghi\xEAm Phong \u2014 s\xE1t th\u1EE7 \u0110\u1EA1i L\u1EE5c \u0111\u01B0\u1EE3c Qu\u1EA1 \u0110en thu\xEA ra tay v\u1EDBi H\u1ED3ng H\u01B0ng. Ch\u01B0a t\u1EEBng \u0111\u1EC3 m\u1EE5c ti\xEAu n\xE0o tho\xE1t kh\u1ECFi tay h\u1EAFn."
+  m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, c\u1ED9ng th\xEAm +4 C\xF4ng cho m\u1ED7i \u0111\xF2n t\u1EA5n c\xF4ng."
+  m_avatar: {fileID: 21300000, guid: 6d62693f833119d4a88c3da04de57ea7, type: 3}
+  m_isMainHero: 0
+  m_outfits: []
+  m_effectValue: 4
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 850
+  m_adsRequired: 1
+  m_unlockedByDefault: 0
+  m_unlockWithCards: []

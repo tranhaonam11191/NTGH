@@ -15,9 +15,9 @@ MonoBehaviour:
   Character:
     Name: "Di\u1EC7u D\u01B0\u01A1ng"
     avatar: {fileID: 21300000, guid: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f, type: 3}
-    attack: 8
+    attack: 10
     health: 100
-    defence: 2
+    defence: 5
     isPlayer: 0
   linkedCard: {fileID: 0}
   equippedWeaponId: 
@@ -28,6 +28,7 @@ MonoBehaviour:
   outfitBonusHealth: 0
   m_id: tm_dieu_duong
   m_displayName: "Di\u1EC7u D\u01B0\u01A1ng"
+  m_role: 0
   m_cardType: 1
   m_description: "M\u01B0u s\u0129 l\u1EA1nh l\xF9ng, gi\u1EA3m m\u1EA1nh s\xE1t th\u01B0\u01A1ng t\u1EEB \u0111\xF2n \u0111\xE1nh \u0111\u1ED1i th\u1EE7."
   m_title: "M\u01B0u S\u0129 L\u1EA1nh L\xF9ng"
@@ -35,9 +36,14 @@ MonoBehaviour:
   m_detail: "K\u1EBB n\u1EAFm gi\u1EEF nhi\u1EC1u m\u01B0u l\u01B0\u1EE3c th\xE2m s\xE2u c\u1EE7a \u0110\xF4ng Anh. Di\u1EC7u D\u01B0\u01A1ng gi\u1ECFi \u0111\u1ECDc v\u1ECB th\u1EBF tr\u1EADn, h\xF3a gi\u1EA3i th\u1EBF c\xF4ng c\u1EE7a \u0111\u1ECBch v\xE0 duy tr\xEC l\u1EE3i th\u1EBF b\u1EC1n b\u1EC9 cho c\u1EA3 \u0111\u1ED9i h\xECnh."
   m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, Di\u1EC7u D\u01B0\u01A1ng h\xF3a gi\u1EA3i th\u1EBF c\xF4ng v\xE0 gi\u1EA3m 5 s\xE1t th\u01B0\u01A1ng t\u1EEB m\u1ED7i \u0111\xF2n t\u1EA5n c\xF4ng c\u1EE7a k\u1EBB \u0111\u1ECBch."
   m_avatar: {fileID: 21300000, guid: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f, type: 3}
+  m_isMainHero: 0
+  m_outfits: []
   m_effectValue: 5
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
   m_unlockSource: 1
   m_unlockMethod: 1
   m_priceGold: 350
   m_adsRequired: 1
   m_unlockedByDefault: 0
+  m_unlockWithCards: []

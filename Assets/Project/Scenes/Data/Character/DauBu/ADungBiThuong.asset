@@ -19,9 +19,31 @@ MonoBehaviour:
     health: 48
     defence: 5
     isPlayer: 0
+  linkedCard: {fileID: 0}
   equippedWeaponId: Katana
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  m_id: 
+  m_displayName: 
+  m_role: 0
+  m_cardType: 0
+  m_description: 
+  m_title: 
+  m_faction: 
+  m_detail: 
+  m_skillDetail: 
+  m_avatar: {fileID: 0}
+  m_isMainHero: 0
+  m_outfits: []
+  m_effectValue: 10
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 300
+  m_adsRequired: 1
+  m_unlockedByDefault: 0
+  m_unlockWithCards: []

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5994f5c32990a84fb86ef4817e165e0, type: 3}
+  m_Name: ThapTamMuoi
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  Character:
+    Name: "Th\u1EADp Tam Mu\u1ED9i"
+    avatar: {fileID: 21300000, guid: 6a2753f7164b21344b715c2a31d8985d, type: 3}
+    attack: 19
+    health: 185
+    defence: 7
+    isPlayer: 0
+  linkedCard: {fileID: 0}
+  equippedWeaponId: Katana
+  weaponIcon: {fileID: 0}
+  weaponBonusAttack: 0
+  equippedOutfitId: outfit_lv2_hongcon
+  outfitIcon: {fileID: 0}
+  outfitBonusHealth: 0
+  m_id: tm_thap_tam_muoi
+  m_displayName: "Th\u1EADp Tam Mu\u1ED9i"
+  m_role: 0
+  m_cardType: 2
+  m_description: "N\u1EEF \u0111\u1EA1i ca c\xE1 t\xEDnh c\u1EE7a H\u1ED3ng H\u01B0ng. H\u1ED3i m\xE1u m\u1ED7i khi gh\xE9p \xF4."
+  m_title: "Ch\u01B0\u1EDFng \u0110\xE0 Nh\xE2n B\xE1t Lan"
+  m_faction: "H\u1ED3ng H\u01B0ng"
+  m_detail: "Th\u1EADp Tam Mu\u1ED9i \u2014 n\u1EEF Ch\u01B0\u1EDFng \u0110\xE0 Nh\xE2n b\u1EA3n l\u0129nh t\u1EA1i V\u01B0\u1EE3ng Gi\xE1c / B\xE1t Lan, v\u1EEBa quy\u1EBFt li\u1EC7t v\u1EEBa kh\xE9o l\xE9o h\u1ED7 tr\u1EE3 \u0111\u1ED3ng \u0111\u1ED9i trong giao tranh."
+  m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, h\u1ED3i ng\u1EABu nhi\xEAn 2\u20134 m\xE1u m\u1ED7i l\u1EA7n ng\u01B0\u1EDDi ch\u01A1i gh\xE9p \xF4 th\xE0nh c\xF4ng."
+  m_avatar: {fileID: 21300000, guid: 6a2753f7164b21344b715c2a31d8985d, type: 3}
+  m_isMainHero: 0
+  m_outfits: []
+  m_effectValue: 2
+  m_effectValueMax: 4
+  m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 600
+  m_adsRequired: 1
+  m_unlockedByDefault: 0
+  m_unlockWithCards: []

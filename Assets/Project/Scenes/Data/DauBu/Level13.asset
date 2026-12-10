@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
+  m_Name: Level13
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  displayName: "H\u1ED3ng H\u01B0ng ph\u1EA3n c\xF4ng"
+  defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
+  enemy: {fileID: 11400000, guid: d45d1b4fce14de34c8308f899565823b, type: 2}
+  finalStandEnemyHealth: 0
+  enemyAttackInterval: 0
+  enemyAttackOnStart: 0
+  enemyTeammates:
+  - {fileID: 11400000, guid: d2d8c4afa8b5a5c4bbbb96b891e7f700, type: 2}
+  conversations:
+  - trigger: 0
+    healthThreshold: 0
+    delaySeconds: 0
+    lines:
+    - content: 
+      imgCharacter: {fileID: 0}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 32900000, guid: 0423d3cf5b5c37b47b8df35003f4ad97, type: 3}
+    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: Ph\xE1 ch\xFAng ta \u0111\u1EBFn m\u1EE9c n\xE0y... L\xE3o L\u1EA1c \u0110\xE0 n\xE0y, gi\xE0 c\xF2n hi\u1EBFu chi\u1EBFn."
+      imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
+      isPlayer: 1
+      enlargeImage: 1
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: A Nam, H\xE0n T\xE2n, Th\xE1i T\u1EED \u2014 T\u01B0\u1EDFng Thi\xEAn Sinh tao to\xE0n l\u1EF1c \u1EE7ng h\u1ED9 b\u1ECDn m\xE0y, qu\xE9t \u0111\u1ECBa b\xE0n \u0110\xF4ng Anh b\xE1o th\xF9!"
+      imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: A Nam, \u0111\u1EC3 \u0110\u1EA7u B\u1EF1 \u0111i c\xF9ng tao."
+      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: \u0110\u1EA7u B\u1EF1, m\xE0y \u0111i theo tao h\u1ECDc m\u1EA5y chi\xEAu."
+      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: \u0110\u01B0\u1EE3c Th\xE1i T\u1EED ca ch\u1EC9 b\u1EA3o th\xEC c\xF2n g\xEC b\u1EB1ng!"
+      imgCharacter: {fileID: 21300000, guid: 1a6a8cf25540ad14fa02f47d62444058, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  - trigger: 5
+    healthThreshold: 0
+    delaySeconds: 0
+    lines:
+    - content: "A D\u0169ng: \u0110\u1EA7u B\u1EF1, m\xE0y \u0111\u01B0\u1EE3c l\u1EAFm!"
+      imgCharacter: {fileID: 21300000, guid: 346ead0fe9a464a4983c52de28b80153, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  itemReward: {fileID: 0}
+  videoClip: {fileID: 32900000, guid: 0423d3cf5b5c37b47b8df35003f4ad97, type: 3}
+  textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

@@ -76,10 +76,17 @@ MonoBehaviour:
       imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
       isPlayer: 0
       enlargeImage: 1
+      rewardTeammateCards:
+      - {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
+      videoClip: {fileID: 0}
+    - content: "Tr\u1EA7n H\u1EA1o Nam: M\u1EA5y n\u0103m nay m\xE0y c\u1EF1c kh\u1ED5 r\u1ED3i. Sao l\u1EA1i tr\xE1nh m\u1EB7t tao, m\xE0y c\xF2n tr\xE1ch tao \xE0?"
+      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      isPlayer: 0
+      enlargeImage: 1
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: Em qu\xEAn s\u1EA1ch r\u1ED3i."
-      imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
@@ -95,20 +102,20 @@ MonoBehaviour:
     delaySeconds: 0
     lines:
     - content: "\u0110\u1EA7u B\u1EF1: Sai. Em n\u1EE3 x\xE3 h\u1ED9i, nh\u01B0ng bao n\u0103m trong nh\xE0 \u0111\xE1, em tr\u1EA3 n\u1EE3 s\u1EA1ch r\u1ED3i. Gi\u1EEFa ch\xFAng ta kh\xF4ng ai n\u1EE3 ai."
-      imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: \u0110\xE0n em c\u1EE7a anh l\xE0 Qu\u1EF7 T\u1EED Thi\xEAm \u0111\xE3 ch\u1EBFt trong t\xF9, gi\u1EDD ch\u1EC9 c\xF2n \u0110\u1EA7u B\u1EF1."
-      imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards:
-      - {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}
+      - {fileID: 11400000, guid: 57297d653d6d6aa42a4742c27f0a50c5, type: 2}
       videoClip: {fileID: 0}
   itemReward: {fileID: 0}
-  videoClip: {fileID: 0}
+  videoClip: {fileID: 32900000, guid: 62b1faceba1ef2f49bbac357d6250a26, type: 3}
   textJson: {fileID: 0}
   overridePlayerTeammates: 0
   fixedPlayerTeammates: []

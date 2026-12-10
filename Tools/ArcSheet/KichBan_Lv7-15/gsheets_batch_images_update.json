@@ -1,0 +1,358 @@
+[
+  {
+    "op": "write",
+    "range": "Catalog_Images!A55:E55",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_trang",
+        "=IF(C55=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C55&\"&sz=w256\"))",
+        "1mCCC2mDzxiIsxc7oQnmSptlOweeqXFFc",
+        "Đầu Bự",
+        "Áo trắng tức giận chiến đấu (Lv1, Lv4)"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A56:E56",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai",
+        "=IF(C56=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C56&\"&sz=w256\"))",
+        "1jHxexVOGY5i8gA7k3Wt8abVyBVglbXPg",
+        "Đầu Bự",
+        "Găng boxing căng thẳng võ đài (Lv14, Lv15)"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A57:E57",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean",
+        "=IF(C57=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C57&\"&sz=w256\"))",
+        "1gFwdG1-DnLBssUY-Dr5CQIVAjzQUvVvZ",
+        "Đầu Bự",
+        "Áo gile jean tức giận chiến đấu (Lv6-Lv13)"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A58:E58",
+    "data": [
+      [
+        "khung_long",
+        "=IF(C58=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C58&\"&sz=w256\"))",
+        "1IshQIS1CjM_dXLL4wgKkC14wV8SZp70J",
+        "Khủng Long",
+        "Anh Hàn Tân — KichBan Lv8-11"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A59:E59",
+    "data": [
+      [
+        "lac_da_long_dau",
+        "=IF(C59=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C59&\"&sz=w256\"))",
+        "1yJksPlP8m7LhRa3Kyn2c5xTyPqWdTzdj",
+        "Lạc Đà",
+        "Long đầu Đông Anh (gù lưng) — KichBan Lv7, Lv14"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A60:E60",
+    "data": [
+      [
+        "lap_hoa_chanh_nhan",
+        "=IF(C60=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C60&\"&sz=w256\"))",
+        "1HLcYC6B-qNH3kdhhJGooqoJ5H7Q5Ij_c",
+        "Lập Hoa Chánh Nhân",
+        "Song Hoa Hồng Côn Hòa Ký — KichBan Lv7"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A61:E61",
+    "data": [
+      [
+        "thap_tam_muoi",
+        "=IF(C61=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C61&\"&sz=w256\"))",
+        "1umoY9vPIC74_WZx9orcQEdwl06sa5uxr",
+        "Thập Tam Muội",
+        "Chưởng đà nhân Bát Lan — KichBan Lv10-11"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Catalog_Images!A62:E62",
+    "data": [
+      [
+        "tuong_thien_sinh",
+        "=IF(C62=\"\",\"\",IMAGE(\"https://drive.google.com/thumbnail?id=\"&C62&\"&sz=w256\"))",
+        "1sCPMxx-Ge_-HQIXUZLgqdDw8UXQACvaU",
+        "Tưởng Thiên Sinh",
+        "Long đầu Hồng Hưng — KichBan Lv13-14"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!C2",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_trang"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!L22",
+    "data": [
+      [
+        "Song Hoa Hồng Côn Hòa Ký — Support Lv7, mở thẻ Lv7"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!L23",
+    "data": [
+      [
+        "Long đầu Đông Anh — mở thẻ Lv7, xuất hiện Lv14"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!L26",
+    "data": [
+      [
+        "Anh Hàn Tân — mở thẻ Lv8, Enemy Lv8 & Lv9"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!L27",
+    "data": [
+      [
+        "Chưởng đà nhân Bát Lan — mở thẻ Lv10, Enemy Lv10"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Characters!L29",
+    "data": [
+      [
+        "Long đầu Hồng Hưng — xuất hiện Lv13, Lv14"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H15",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_trang"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H17",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_trang"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H51",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_trang"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H84",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H127",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!O137",
+    "data": [
+      [
+        "Khủng Long"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H138",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!O144",
+    "data": [
+      [
+        "Khủng Long"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!O164",
+    "data": [
+      [
+        "Tưởng Thiên Sinh"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H168",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!O170",
+    "data": [
+      [
+        "Đoạn phim đàm phán giữa hai Long đầu"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!O171",
+    "data": [
+      [
+        "Lạc Đà"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H177",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H179",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H183",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H185",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H189",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H191",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H193",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H194",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H206",
+    "data": [
+      [
+        "dau_bu_tuc_gian_vo_dai"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "Dialogues!H223",
+    "data": [
+      [
+        "dau_bu_tuc_gian_ao_jean"
+      ]
+    ]
+  }
+]

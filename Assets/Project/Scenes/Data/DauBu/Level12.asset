@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
+  m_Name: Level12
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  displayName: "B\u1EABy s\xE1t th\u1EE7 Nghi\xEAm Phong"
+  defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
+  enemy: {fileID: 11400000, guid: d2d8c4afa8b5a5c4bbbb96b891e7f700, type: 2}
+  finalStandEnemyHealth: 0
+  enemyAttackInterval: 0
+  enemyAttackOnStart: 0
+  enemyTeammates:
+  - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
+  - {fileID: 11400000, guid: 18ed498ef36d0ad438e5e2e1db18c51f, type: 2}
+  - {fileID: 11400000, guid: a6f021a60c6c44f8b9af617bdd7622e5, type: 2}
+  conversations:
+  - trigger: 0
+    healthThreshold: 0
+    delaySeconds: 0
+    lines:
+    - content: "Qu\u1EA1 \u0110en: B\u1ECDn H\u1ED3ng H\u01B0ng n\xE1t nh\u01B0 t\u01B0\u01A1ng r\u1ED3i, gi\u1EDD l\xE0 l\xFAc tao ra tay."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Ti\u1EBFu Di\u1EC7n H\u1ED5: M\xE0y \u0111\u1ECBnh l\xE0m g\xEC?"
+      imgCharacter: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: Tao \u0111\xE3 g\u1ECDi s\xE1t th\u1EE7 \u0110\u1EA1i L\u1EE5c s\u1ED1 m\xE1 l\u1EABy l\u1EEBng lo v\u1EE5 n\xE0y."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Ti\u1EBFu Di\u1EC7n H\u1ED5: L\u1EBD n\xE0o... l\xE0 th\u1EB1ng \u0111\xF3?"
+      imgCharacter: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Nghi\xEAm Phong: Ch\u01B0a c\xF3 m\u1EE5c ti\xEAu n\xE0o tho\xE1t kh\u1ECFi tay tao."
+      imgCharacter: {fileID: 21300000, guid: 6d62693f833119d4a88c3da04de57ea7, type: 3}
+      isPlayer: 0
+      enlargeImage: 1
+      rewardTeammateCards:
+      - {fileID: 11400000, guid: 18ed498ef36d0ad438e5e2e1db18c51f, type: 2}
+      videoClip: {fileID: 0}
+    - content: "Ti\u1EBFu Di\u1EC7n H\u1ED5: Hay l\u1EAFm. N\xF3i m\xE0y nghe, \u0111\xE0n em tao b\u1EAFt \u0111\u01B0\u1EE3c H\u1EA1t Ti\xEAu v\xE0 H\xE2n H\xE2n."
+      imgCharacter: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Ti\u1EBFu Di\u1EC7n H\u1ED5: \u0110\xEAm nay d\u1EE5 ch\xFAng n\xF3 v\xE0o b\u1EABy, h\u1ED1t m\u1ED9t m\u1EBB!"
+      imgCharacter: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  - trigger: 5
+    healthThreshold: 0
+    delaySeconds: 0
+    lines:
+    - content: "H\xE0n T\xE2n: ..."
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Tr\u1EA7n H\u1EA1o Nam: H\xE0n T\xE2n, m\xE0y c\u0169ng \u1EDF \u0111\xE2y?! M\xE0y c\xF9ng b\u1ECDn v\u1EDBi ch\xFAng n\xF3 sao?"
+      imgCharacter: {fileID: 21300000, guid: 2bd3f7c7f7e2143449ad785331e6809c, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: H\xE0n T\xE2n, l\xE0 tao \u0111ang gi\xFAp m\xE0y b\xE1o th\xF9! Kh\u1EE7ng Long \u2014 n\xF3 c\u0169ng l\xE0 b\u1EA1n tao, b\u1ECB ng\u01B0\u1EDDi ta b\u1EAFn ch\u1EBFt oan u\u1ED5ng qu\xE1."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\xE0n T\xE2n: Xcmn! B\xE1o ch\u1EC9 n\xF3i anh tao b\u1ECB s\xE1t h\u1EA1i, sao m\xE0y bi\u1EBFt n\xF3 b\u1ECB b\u1EAFn?!"
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Qu\u1EA1 \u0110en: ..."
+      imgCharacter: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "H\xE0n T\xE2n: Tao t\xECm \u0111\u01B0\u1EE3c m\u1EA5y th\u1EB1ng ch\xE9m \u0110\u1EA1i Phi h\xF4m \u0111\xF3 r\u1ED3i. T\u1EA5t c\u1EA3 do m\xE0y \u0111\u1EE9ng sau!"
+      imgCharacter: {fileID: 21300000, guid: d346eb31ae9bfed4b8087173bc0ec659, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5994f5c32990a84fb86ef4817e165e0, type: 3}
+  m_Name: LapHoa
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  Character:
+    Name: "L\u1EADp Hoa Ch\xE1nh Nh\xE2n"
+    avatar: {fileID: 21300000, guid: 703e66cdeb9cf3e47a4d0bbecb081290, type: 3}
+    attack: 14
+    health: 145
+    defence: 8
+    isPlayer: 1
+  linkedCard: {fileID: 0}
+  equippedWeaponId: 
+  weaponIcon: {fileID: 0}
+  weaponBonusAttack: 0
+  equippedOutfitId: 
+  outfitIcon: {fileID: 0}
+  outfitBonusHealth: 0
+  m_id: tm_lap_hoa
+  m_displayName: "L\u1EADp Hoa Ch\xE1nh Nh\xE2n"
+  m_role: 0
+  m_cardType: 0
+  m_description: "Cao th\u1EE7 H\xF2a K\xFD phong th\xE1i l\u1EA1nh l\xF9ng. T\u0103ng m\u1EA1nh s\xE1t th\u01B0\u01A1ng t\u1EA5n c\xF4ng."
+  m_title: "Song Hoa H\u1ED3ng C\xF4n"
+  m_faction: "H\xF2a K\xFD"
+  m_detail: "L\u1EADp Hoa Ch\xE1nh Nh\xE2n \u2014 Song Hoa H\u1ED3ng C\xF4n n\u1ED5i danh giang h\u1ED3 Hong Kong v\xE0 Nh\u1EADt B\u1EA3n. \u0110i\u1EC1m t\u0129nh, tr\u1ECDng ngh\u0129a kh\xED, m\u1ED9t khi ra tay lu\xF4n d\u1EE9t kho\xE1t v\xE0 chu\u1EA9n x\xE1c."
+  m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, c\u1ED9ng th\xEAm +3 C\xF4ng tr\u1EF1c ti\u1EBFp cho m\u1ED7i \u0111\xF2n t\u1EA5n c\xF4ng."
+  m_avatar: {fileID: 21300000, guid: 703e66cdeb9cf3e47a4d0bbecb081290, type: 3}
+  m_isMainHero: 0
+  m_outfits: []
+  m_effectValue: 3
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 600
+  m_adsRequired: 1
+  m_unlockedByDefault: 0
+  m_unlockWithCards: []

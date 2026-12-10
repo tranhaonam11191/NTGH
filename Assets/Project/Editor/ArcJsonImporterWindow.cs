@@ -140,6 +140,27 @@ namespace NTGH.Editor
             }
         }
 
+        /// <summary>Batchmode entry point: -executeMethod NTGH.Editor.ArcJsonImporterWindow.ImportLiveExportBatch</summary>
+        public static void ImportLiveExportBatch()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { DefaultImageSearchFolder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer != null && importer.textureType != TextureImporterType.Sprite)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    importer.mipmapEnabled = false;
+                    importer.SaveAndReimport();
+                }
+            }
+            ImportFromFile(DefaultJsonPath, updateExistingCharacters: true);
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("NTGH/Arc/Verify Round-Trip Import (Live Export JSON)")]
         public static void VerifyRoundTripImport()
         {

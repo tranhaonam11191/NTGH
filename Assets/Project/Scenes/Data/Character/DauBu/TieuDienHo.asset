@@ -19,6 +19,7 @@ MonoBehaviour:
     health: 120
     defence: 5
     isPlayer: 0
+  linkedCard: {fileID: 0}
   equippedWeaponId: 
   weaponIcon: {fileID: 0}
   weaponBonusAttack: 0
@@ -27,6 +28,7 @@ MonoBehaviour:
   outfitBonusHealth: 0
   m_id: tm_tieu_dien_ho
   m_displayName: "Ti\u1EBFu Di\u1EC7n H\u1ED5"
+  m_role: 0
   m_cardType: 1
   m_description: "Ch\u1EE7 H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n, che ch\u1EAFn cho \u0111\xE0n em \u0110\xF4ng Anh."
   m_title: "Ch\u1EE7 H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n"
@@ -34,5 +36,14 @@ MonoBehaviour:
   m_detail: "Ti\u1EBFu Di\u1EC7n H\u1ED5 c\u01B0\u1EDDi n\xF3i nh\u1ECF nh\u1EB9 nh\u01B0ng t\xEDnh to\xE1n t\u1EEBng \u0111\u1ED3ng. H\u1EAFc H\u1ED5 Quy\u1EC1n Qu\xE1n l\xE0 n\u01A1i h\u1EAFn l\xF4i k\xE9o thanh ni\xEAn v\xE0o \u0110\xF4ng Anh."
   m_skillDetail: "Khi xu\u1EA5t tr\u1EADn, Ti\u1EBFu Di\u1EC7n H\u1ED5 gi\u1EA3m 4 s\xE1t th\u01B0\u01A1ng t\u1EEB m\u1ED7i \u0111\xF2n \u0111\xE1nh c\u1EE7a \u0111\u1ED1i th\u1EE7."
   m_avatar: {fileID: 21300000, guid: de19fc4497441e243975269b2dca556b, type: 3}
+  m_isMainHero: 0
+  m_outfits: []
   m_effectValue: 4
+  m_effectValueMax: 0
+  m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 300
+  m_adsRequired: 1
   m_unlockedByDefault: 0
+  m_unlockWithCards: []

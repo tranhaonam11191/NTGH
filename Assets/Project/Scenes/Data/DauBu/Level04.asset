@@ -28,16 +28,19 @@ MonoBehaviour:
     - content: "A Ph\xFAc: Em \xE0, anh n\u1EE3 ng\u01B0\u1EDDi ta 80 ng\xE0n, gi\u1EDD ch\xFAng d\u1ECDa \u0111\u1ED1t nh\xE0 n\u1EBFu kh\xF4ng tr\u1EA3 \u0111\u1EE7 ti\u1EC1n."
       imgCharacter: {fileID: 21300000, guid: d28a2aa1898654f48a6cbfe7a07b52a3, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "\u0110\u1EA7u B\u1EF1: B\u1ECDn ch\xF3, thi\u1EBFu ti\u1EC1n th\xF4i, c\xF3 c\u1EA7n \u0111\u1ED1t nh\xE0 kh\xF4ng!"
-      imgCharacter: {fileID: 21300000, guid: 1cf0daee054ac654baf34f09e2597105, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 885c8bea793373241bec2af18c752b1e, type: 3}
       isPlayer: 1
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A L\u1EA1c: Anh m\xE0y thua ti\u1EC1n c\u01B0\u1EE3c \u0111\u1EA5u quy\u1EC1n chui \u0111\u1EA5y, tao ph\u1EA3i cho n\xF3 m\u1ED9t b\xE0i h\u1ECDc."
       imgCharacter: {fileID: 21300000, guid: 08aef3051f5cb4149bf543f5eac6e62e, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   - trigger: 5
@@ -47,16 +50,19 @@ MonoBehaviour:
     - content: "H\xE2n H\xE2n: D\u0169ng ca, \u0110\u1EA7u B\u1EF1 c\u1EA7n ti\u1EC1n, anh cho anh \u1EA5y m\u01B0\u1EE3n 80.000 \u0111i."
       imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "A D\u0169ng: Ch\u1EC9 c\u1EA7n em t\u1ED1t v\u1EDBi anh, mu\u1ED1n g\xEC c\u0169ng \u0111\u01B0\u1EE3c."
       imgCharacter: {fileID: 21300000, guid: 09ea906cf3b3eab479aa801ac95e719c, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "H\xE2n H\xE2n: ..."
       imgCharacter: {fileID: 21300000, guid: a4e8a4e4034243638a1d882142a25e0a, type: 3}
       isPlayer: 0
+      enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
   itemReward: {fileID: 0}

@@ -1,0 +1,50 @@
+[
+  {
+    "imageId": "dau_bu_tuc_gian_ao_trang",
+    "driveFileId": "1mCCC2mDzxiIsxc7oQnmSptlOweeqXFFc",
+    "characterName": "Đầu Bự",
+    "note": "Áo trắng tức giận chiến đấu (Lv1, Lv4)"
+  },
+  {
+    "imageId": "dau_bu_tuc_gian_vo_dai",
+    "driveFileId": "1jHxexVOGY5i8gA7k3Wt8abVyBVglbXPg",
+    "characterName": "Đầu Bự",
+    "note": "Găng boxing căng thẳng võ đài (Lv14, Lv15)"
+  },
+  {
+    "imageId": "dau_bu_tuc_gian_ao_jean",
+    "driveFileId": "1gFwdG1-DnLBssUY-Dr5CQIVAjzQUvVvZ",
+    "characterName": "Đầu Bự",
+    "note": "Áo gile jean tức giận chiến đấu (Lv6-Lv13)"
+  },
+  {
+    "imageId": "khung_long",
+    "driveFileId": "1IshQIS1CjM_dXLL4wgKkC14wV8SZp70J",
+    "characterName": "Khủng Long",
+    "note": "Anh Hàn Tân — KichBan Lv8-11"
+  },
+  {
+    "imageId": "lac_da_long_dau",
+    "driveFileId": "1yJksPlP8m7LhRa3Kyn2c5xTyPqWdTzdj",
+    "characterName": "Lạc Đà",
+    "note": "Long đầu Đông Anh (gù lưng) — KichBan Lv7, Lv14"
+  },
+  {
+    "imageId": "lap_hoa_chanh_nhan",
+    "driveFileId": "1HLcYC6B-qNH3kdhhJGooqoJ5H7Q5Ij_c",
+    "characterName": "Lập Hoa Chánh Nhân",
+    "note": "Song Hoa Hồng Côn Hòa Ký — KichBan Lv7"
+  },
+  {
+    "imageId": "thap_tam_muoi",
+    "driveFileId": "1umoY9vPIC74_WZx9orcQEdwl06sa5uxr",
+    "characterName": "Thập Tam Muội",
+    "note": "Chưởng đà nhân Bát Lan — KichBan Lv10-11"
+  },
+  {
+    "imageId": "tuong_thien_sinh",
+    "driveFileId": "1sCPMxx-Ge_-HQIXUZLgqdDw8UXQACvaU",
+    "characterName": "Tưởng Thiên Sinh",
+    "note": "Long đầu Hồng Hưng — KichBan Lv13-14"
+  }
+]

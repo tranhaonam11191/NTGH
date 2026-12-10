@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6efd2714193bde54e9b3a329c46d7f6d, type: 3}
+  m_Name: Level14
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  displayName: "Tr\u01B0\u1EDBc gi\u1EDD th\u01B0\u1EE3ng \u0111\xE0i"
+  defaultPlayer: {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
+  enemy: {fileID: 11400000, guid: 3bae2bc733f3cd444abc76529b098561, type: 2}
+  finalStandEnemyHealth: 0
+  enemyAttackInterval: 0
+  enemyAttackOnStart: 0
+  enemyTeammates: []
+  conversations:
+  - trigger: 0
+    healthThreshold: 0
+    delaySeconds: 0
+    lines:
+    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: ..."
+      imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "L\u1EA1c \u0110\xE0: L\xE3o T\u01B0\u1EDFng, hai ng\xE0y tr\u01B0\u1EDBc b\xEAn O K\xFD g\u1ECDi cho tao, n\xF3i r\u1EA5t lo l\u1EAFng v\u1EC1 hi\u1EC3u nh\u1EA7m gi\u1EEFa hai bang h\u1ED9i ch\xFAng ta."
+      imgCharacter: {fileID: 21300000, guid: fc074d7b5660b1e488ab8b23afbd12d2, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: V\u1EADy \xFD \xF4ng sao?"
+      imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: \xD4ng T\u01B0\u1EDFng g\u1ECDi cho tao, n\xF3i b\xEAn \u0110\xF4ng Anh g\u1ECDi \u0111i\u1EC7n \u0111\xE0m ph\xE1n."
+      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: Ch\xFAng mu\u1ED1n m\u1EDF v\xF5 \u0111\xE0i c\xF4ng khai, gi\u1EA3i quy\u1EBFt \xE2n o\xE1n hai b\xEAn m\u1ED9t l\u1EA7n."
+      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: B\xEAn \u0111\xF3 ai s\u1EBD ra \u0111\xE1nh?"
+      imgCharacter: {fileID: 21300000, guid: 3fd8f7e0fc499db4fa32379f59ab916d, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: L\xE0 th\u1EB1ng b\u1EA1n m\xE0y \u2014 A D\u0169ng \u0111\u1EA5y."
+      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: L\xE0 n\xF3..."
+      imgCharacter: {fileID: 21300000, guid: bfa0c1646166dcf448b4f9e57d723509, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "Th\xE1i T\u1EED: \u0110\u1EBFn quy\u1EC1n qu\xE1n, tao hu\u1EA5n luy\u1EC7n cho m\xE0y. M\xE0y s\u1EBD \u0111\u1EA1i di\u1EC7n cho H\u1ED3ng H\u01B0ng ch\xFAng ta!"
+      imgCharacter: {fileID: 21300000, guid: 4ce0187b139b83b4a943464e550a00f2, type: 3}
+      isPlayer: 0
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+    - content: "\u0110\u1EA7u B\u1EF1: ..."
+      imgCharacter: {fileID: 21300000, guid: bfa0c1646166dcf448b4f9e57d723509, type: 3}
+      isPlayer: 1
+      enlargeImage: 0
+      rewardTeammateCards: []
+      videoClip: {fileID: 0}
+  itemReward: {fileID: 0}
+  videoClip: {fileID: 0}
+  textJson: {fileID: 0}
+  overridePlayerTeammates: 0
+  fixedPlayerTeammates: []
+  lockedPlayerTeammates: []

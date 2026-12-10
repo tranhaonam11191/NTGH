@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Character:
     Name: "\u0110\u1EA7u B\u1EF1"
-    avatar: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
+    avatar: {fileID: 21300000, guid: 885c8bea793373241bec2af18c752b1e, type: 3}
     attack: 7
     health: 100
     defence: 2
@@ -28,12 +28,13 @@ MonoBehaviour:
   outfitBonusHealth: 0
   m_id: tm_dau_bu
   m_displayName: "\u0110\u1EA7u B\u1EF1"
+  m_role: 0
   m_cardType: 0
-  m_description: "Nh\u00e2n v\u1eadt ch\u00ednh. \u0110\u1ee9ng \u1edf Home v\u1edbi trang ph\u1ee5c theo c\u1ea5p."
-  m_title: "C\u1eadu B\u00e9 B\u00e1n B\u00e1o"
+  m_description: "Nh\xE2n v\u1EADt ch\xEDnh. \u0110\u1EE9ng \u1EDF Home v\u1EDBi trang ph\u1EE5c theo c\u1EA5p."
+  m_title: "C\u1EADu B\xE9 B\xE1n B\xE1o"
   m_faction: "\u0110\u1ED3ng La Loan"
-  m_detail: "\u0110\u1EA7u B\u1EF1 \u2014 nh\u00e2n v\u1eadt ch\u00ednh c\u1ee7a arc 1. M\u1eb7c trang ph\u1ee5c c\u00e0ng cao c\u1ea5p th\u00ec c\u00e0ng tr\u00e2u m\u00e1u trong tr\u1eadn."
-  m_skillDetail: "Nh\u00e2n v\u1eadt ch\u00ednh, kh\u00f4ng x\u1ebfp v\u00e0o \u0111\u1ed9i h\u00ecnh. Trang ph\u1ee5c \u0110\u1ea7u B\u1ef1 c\u1ed9ng m\u00e1u t\u1ed1i \u0111a trong tr\u1eadn."
+  m_detail: "\u0110\u1EA7u B\u1EF1 \u2014 nh\xE2n v\u1EADt ch\xEDnh c\u1EE7a arc 1. M\u1EB7c trang ph\u1EE5c c\xE0ng cao c\u1EA5p th\xEC c\xE0ng tr\xE2u m\xE1u trong tr\u1EADn."
+  m_skillDetail: "Nh\xE2n v\u1EADt ch\xEDnh, kh\xF4ng x\u1EBFp v\xE0o \u0111\u1ED9i h\xECnh. Trang ph\u1EE5c \u0110\u1EA7u B\u1EF1 c\u1ED9ng m\xE1u t\u1ED1i \u0111a trong tr\u1EADn."
   m_avatar: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
   m_isMainHero: 1
   m_outfits:
@@ -45,5 +46,9 @@ MonoBehaviour:
   m_effectValue: 0
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_unlockSource: 0
+  m_unlockMethod: 1
+  m_priceGold: 300
+  m_adsRequired: 1
   m_unlockedByDefault: 1
   m_unlockWithCards: []
