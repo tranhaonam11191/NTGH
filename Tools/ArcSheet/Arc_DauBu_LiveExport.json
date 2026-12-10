@@ -1836,7 +1836,7 @@
             {
               "lineOrder": 5,
               "isPlayer": true,
-              "imageId": "dau_bu_tuc_gian_ao_jean",
+              "imageId": "dau_bu_l02_cuu_anh",
               "speaker": "Đầu Bự",
               "content": "Đầu Bự: Em đã nghĩ kỹ, anh hãy cho em theo anh.",
               "videoClipName": "",
@@ -1943,7 +1943,7 @@
             {
               "lineOrder": 2,
               "isPlayer": false,
-              "imageId": "a_dung_l02_dong_anh",
+              "imageId": "a_dung_l04_hop_bao",
               "speaker": "A Dũng",
               "content": "A Dũng: Bọn Hồng Hưng, nhất định em phải chơi chết chúng nó!",
               "videoClipName": "",
@@ -2658,7 +2658,7 @@
             {
               "lineOrder": 6,
               "isPlayer": false,
-              "imageId": "han_tan_l09_bi_thuong",
+              "imageId": "han_tan_l09_chot_chan",
               "speaker": "Hàn Tân",
               "content": "Hàn Tân: Anh....",
               "videoClipName": "",
@@ -2668,7 +2668,7 @@
             {
               "lineOrder": 7,
               "isPlayer": false,
-              "imageId": "han_tan_l09_bi_thuong",
+              "imageId": "han_tan_l09_chot_chan",
               "speaker": "Hàn Tân",
               "content": "Hàn Tân: Chẳng nhẽ do bọn Hạo Nam hại anh tao?!",
               "videoClipName": "",
@@ -2678,7 +2678,7 @@
             {
               "lineOrder": 8,
               "isPlayer": false,
-              "imageId": "han_tan_l09_bi_thuong",
+              "imageId": "han_tan_l09_chot_chan",
               "speaker": "Hàn Tân",
               "content": "Hàn Tân: Dù có phải san bằng Đồng La Loan, tao cũng phải trả thù cho đại ca!!",
               "videoClipName": "",
@@ -2912,7 +2912,7 @@
             {
               "lineOrder": 4,
               "isPlayer": true,
-              "imageId": "ThaiTu",
+              "imageId": "thai_tu_huan_luyen",
               "speaker": "Thái Tử",
               "content": "Thái Tử: A Nam, để Đầu Bự đi cùng tao.",
               "videoClipName": "",
@@ -3014,7 +3014,7 @@
             {
               "lineOrder": 4,
               "isPlayer": false,
-              "imageId": "ThaiTu",
+              "imageId": "thai_tu_huan_luyen",
               "speaker": "Thái Tử",
               "content": "Thái Tử: Ông Tưởng gọi cho tao, nói bên Đông Anh gọi điện đàm phán.",
               "videoClipName": "",
@@ -3024,7 +3024,7 @@
             {
               "lineOrder": 5,
               "isPlayer": false,
-              "imageId": "ThaiTu",
+              "imageId": "thai_tu_huan_luyen",
               "speaker": "Thái Tử",
               "content": "Thái Tử: Chúng muốn mở võ đài công khai, giải quyết ân oán hai bên một lần.",
               "videoClipName": "",
@@ -3034,7 +3034,7 @@
             {
               "lineOrder": 6,
               "isPlayer": true,
-              "imageId": "dau_bu_l03_vong_loai",
+              "imageId": "dau_bu_l05_chung_ket",
               "speaker": "Đầu Bự",
               "content": "Đầu Bự: Bên đó ai sẽ ra đánh?",
               "videoClipName": "",
@@ -3044,7 +3044,7 @@
             {
               "lineOrder": 7,
               "isPlayer": false,
-              "imageId": "ThaiTu",
+              "imageId": "thai_tu_huan_luyen",
               "speaker": "Thái Tử",
               "content": "Thái Tử: Là thằng bạn mày — A Dũng đấy.",
               "videoClipName": "",
@@ -3586,7 +3586,7 @@
             {
               "lineOrder": 16,
               "isPlayer": true,
-              "imageId": "dau_bu_tuc_gian_ao_jean",
+              "imageId": "dau_bu_l09_mua_chien",
               "speaker": "Đầu Bự",
               "content": "Đầu Bự: Nam ca... em sẽ không bỏ qua cho bất kỳ thằng nào trong bọn chúng!",
               "videoClipName": "",
