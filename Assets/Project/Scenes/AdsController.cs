@@ -33,6 +33,17 @@ public class AdsController : MonoBehaviour
     private string adBanner;
     private string adInterstitial;
 
+    [Header("Test Ad Unit IDs (Editor / TEST)")]
+    [SerializeField] private string adRewardTestAndroid = TestRewardAndroid;
+    [SerializeField] private string adRewardTestIOS = TestRewardIOS;
+    [SerializeField] private string adOpenAppTestAndroid = TestOpenAppAndroid;
+    [SerializeField] private string adOpenAppTestIOS = TestOpenAppIOS;
+    [SerializeField] private string adBannerTestAndroid = TestBannerAndroid;
+    [SerializeField] private string adBannerTestIOS = TestBannerIOS;
+    [SerializeField] private string adInterstitialTestAndroid = TestInterstitialAndroid;
+    [SerializeField] private string adInterstitialTestIOS = TestInterstitialIOS;
+
+    [Header("Production Ad Unit IDs (Build)")]
     [SerializeField] private string adRewardAndroid;
     [SerializeField] private string adRewardIOS;
     [SerializeField] private string adOpenAppAndroid;
@@ -171,23 +182,35 @@ public class AdsController : MonoBehaviour
 
     private void ResolveAdUnitIds()
     {
-#if TEST || UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || TEST
         bool useTestIds = true;
 #else
         bool useTestIds = false;
 #endif
 
 #if UNITY_IOS
-        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardIOS) ? TestRewardIOS : adRewardIOS;
-        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppIOS) ? TestOpenAppIOS : adOpenAppIOS;
-        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerIOS) ? TestBannerIOS : adBannerIOS;
-        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialIOS) ? TestInterstitialIOS : adInterstitialIOS;
+        string testReward = string.IsNullOrWhiteSpace(adRewardTestIOS) ? TestRewardIOS : adRewardTestIOS;
+        string testOpenApp = string.IsNullOrWhiteSpace(adOpenAppTestIOS) ? TestOpenAppIOS : adOpenAppTestIOS;
+        string testBanner = string.IsNullOrWhiteSpace(adBannerTestIOS) ? TestBannerIOS : adBannerTestIOS;
+        string testInterstitial = string.IsNullOrWhiteSpace(adInterstitialTestIOS) ? TestInterstitialIOS : adInterstitialTestIOS;
+
+        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardIOS) ? testReward : adRewardIOS;
+        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppIOS) ? testOpenApp : adOpenAppIOS;
+        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerIOS) ? testBanner : adBannerIOS;
+        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialIOS) ? testInterstitial : adInterstitialIOS;
 #else
-        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardAndroid) ? TestRewardAndroid : adRewardAndroid;
-        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppAndroid) ? TestOpenAppAndroid : adOpenAppAndroid;
-        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerAndroid) ? TestBannerAndroid : adBannerAndroid;
-        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialAndroid) ? TestInterstitialAndroid : adInterstitialAndroid;
+        string testReward = string.IsNullOrWhiteSpace(adRewardTestAndroid) ? TestRewardAndroid : adRewardTestAndroid;
+        string testOpenApp = string.IsNullOrWhiteSpace(adOpenAppTestAndroid) ? TestOpenAppAndroid : adOpenAppTestAndroid;
+        string testBanner = string.IsNullOrWhiteSpace(adBannerTestAndroid) ? TestBannerAndroid : adBannerTestAndroid;
+        string testInterstitial = string.IsNullOrWhiteSpace(adInterstitialTestAndroid) ? TestInterstitialAndroid : adInterstitialTestAndroid;
+
+        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardAndroid) ? testReward : adRewardAndroid;
+        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppAndroid) ? testOpenApp : adOpenAppAndroid;
+        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerAndroid) ? testBanner : adBannerAndroid;
+        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialAndroid) ? testInterstitial : adInterstitialAndroid;
 #endif
+
+        Debug.Log($"[AdsController] Resolved Ad Unit IDs (testMode={useTestIds}, reward={adReward}, banner={adBanner}, interstitial={adInterstitial})");
     }
 
     private void AdoptAdUnitIdsFrom(AdsController source)
@@ -195,6 +218,15 @@ public class AdsController : MonoBehaviour
         if (source == null) return;
 
         bool changed = false;
+        changed |= AdoptId(ref adRewardTestAndroid, source.adRewardTestAndroid);
+        changed |= AdoptId(ref adRewardTestIOS, source.adRewardTestIOS);
+        changed |= AdoptId(ref adOpenAppTestAndroid, source.adOpenAppTestAndroid);
+        changed |= AdoptId(ref adOpenAppTestIOS, source.adOpenAppTestIOS);
+        changed |= AdoptId(ref adBannerTestAndroid, source.adBannerTestAndroid);
+        changed |= AdoptId(ref adBannerTestIOS, source.adBannerTestIOS);
+        changed |= AdoptId(ref adInterstitialTestAndroid, source.adInterstitialTestAndroid);
+        changed |= AdoptId(ref adInterstitialTestIOS, source.adInterstitialTestIOS);
+
         changed |= AdoptId(ref adRewardAndroid, source.adRewardAndroid);
         changed |= AdoptId(ref adRewardIOS, source.adRewardIOS);
         changed |= AdoptId(ref adOpenAppAndroid, source.adOpenAppAndroid);

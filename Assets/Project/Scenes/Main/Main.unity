@@ -270,6 +270,8 @@ MonoBehaviour:
   adOpenAppIOS: 
   adBannerAndroid: ca-app-pub-1979903278715936/7044139783
   adBannerIOS: 
+  adInterstitialAndroid: 
+  adInterstitialIOS: 
 --- !u!4 &369808341
 Transform:
   m_ObjectHideFlags: 0

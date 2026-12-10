@@ -137,7 +137,7 @@ namespace NTGH.UI
                 return;
             }
 
-            AdsController.instance.UserChoseToWatchAd(() =>
+            AdsController.EnsureInstance().ShowRewardedAd(() =>
             {
                 bool unlockedNow = request.RecordWatch != null && request.RecordWatch();
                 request.OnWatched?.Invoke(unlockedNow);
@@ -214,8 +214,16 @@ namespace NTGH.UI
 
             m_waitingForAd = true;
             RefreshWatchButton();
-            AdsController.instance.UserChoseToWatchAd(HandleAdRewarded);
-            // A closed or failed ad never calls back: the button is re-enabled when the popup regains focus.
+            AdsController.EnsureInstance().ShowRewardedAd(HandleAdRewarded, HandleAdClosedOrFailed);
+        }
+
+        private void HandleAdClosedOrFailed()
+        {
+            if (this == null)
+                return;
+
+            m_waitingForAd = false;
+            RefreshWatchButton();
         }
 
         private void OnApplicationFocus(bool hasFocus)
