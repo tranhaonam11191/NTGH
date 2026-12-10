@@ -62,7 +62,7 @@ public class AdsController : MonoBehaviour
 
     private Action m_rewardCallback;
     private Action m_rewardClosedOrFailedCallback;
-    private bool m_rewardEarned;
+    private volatile bool m_rewardEarned;
 
     private Action m_interstitialClosedCallback;
 
@@ -485,9 +485,12 @@ public class AdsController : MonoBehaviour
 
     public void HandleUserEarnedReward(object sender, Reward args)
     {
+        // Mark immediately before queueing: GoogleMobileAds' Editor DummyAd fires OnAdClosed
+        // right before OnUserEarnedReward in the same click handler, so HandleRewardedAdClosed
+        // runs first in the main-thread queue and must see m_rewardEarned == true.
+        m_rewardEarned = true;
         EnqueueMainThread(() =>
         {
-            m_rewardEarned = true;
             var cb = m_rewardCallback;
             m_rewardCallback = null;
             cb?.Invoke();
