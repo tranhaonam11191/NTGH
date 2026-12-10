@@ -6,7 +6,7 @@ Tài liệu này mô tả luồng FTUE hiện tại của NTGH: game mở dần 
 
 | Mốc | Người chơi thấy gì | Về Home? |
 |---|---|---|
-| Mở game lần đầu | Video intro, rồi vào thẳng trận Màn 1 (bỏ qua Home). | Không |
+| Mở game lần đầu | Video intro, thoại mở đầu Màn 1 trên nền `StoryIntro`, rồi vào thẳng trận Màn 1 (bỏ qua Home). | Không |
 | Màn 1 (trận FTUE) | Không có nút Settings, thua không có nút về Home, không tốn tim, không đồng đội. | Không, Next sang thẳng Màn 2 |
 | Màn 2 | Trận thường. Nếu thua và về Home: Home **ẩn** NHÀ CỬA, TRANG PHỤC, VŨ KHÍ, ĐỘI HÌNH. | |
 | Thắng Màn 2 | Mở **Đội hình**. Ép về Home: tặng thẻ Hàn Hàn, tutorial ĐỘI HÌNH. | Có |
@@ -23,7 +23,7 @@ Tài liệu này mô tả luồng FTUE hiện tại của NTGH: game mở dần 
 ### 1. Vào game lần đầu: thẳng vào Màn 1
 `Intro` → `Main` (`MainController` phát video intro) → `SOManager.LoadHome()`. Hàm này lần lượt:
 1. phát story video của màn hiện tại nếu chưa xem;
-2. nếu chưa qua Màn 1 (`!HasCompletedLevel1()`) thì gọi `EnterLevel1FTUE()`: vào thẳng trận Màn 1 với `openingPlayed: false`, thoại Start của Màn 1 chạy đè lên màn trận;
+2. nếu chưa qua Màn 1 (`!HasCompletedLevel1()`) thì gọi `EnterLevel1FTUE()`: bỏ qua Home, phát thoại Start của Màn 1 trên nền scene `StoryIntro` (dùng chung `PlayCurrentLevel()`), hết thoại mới tải scene trận. Nếu thoại đã xem thì vào trận luôn;
 3. ngược lại mới tải scene Home.
 
 Vì vậy trước khi thắng Màn 1, người chơi không bao giờ thấy Home.
@@ -125,7 +125,7 @@ Các cờ mở khóa được lưu riêng: `level` chỉ có thể mở thêm, k
 
 ## Cách kiểm tra
 1. **AllTool > ClearPlayerPrefs**, rồi Play từ `Assets/Project/Scenes/Intro.unity`.
-2. Sau video intro, game vào thẳng Màn 1: không có nút Settings; thua chỉ có Chơi lại.
+2. Sau video intro, thoại mở đầu chạy trên nền StoryIntro, rồi game vào trận Màn 1: không có nút Settings; thua chỉ có Chơi lại.
 3. Thắng Màn 1, Next sang Màn 2. Thua Màn 2 rồi về Home: không có ĐỘI HÌNH, NHÀ CỬA, TRANG PHỤC, VŨ KHÍ.
 4. Thắng Màn 2: về Home, nhận thẻ Hàn Hàn, tutorial ĐỘI HÌNH.
 5. Thắng Màn 3: về Home, nút NHÀ CỬA hiện và được khoanh; bấm vào thì vào house mode.

@@ -238,19 +238,19 @@ public class SOManager : MonoBehaviour
         return result;
     }
 
-    void LoadBattle(LevelData level, bool openingPlayed = true)
+    void LoadBattle(LevelData level)
     {
         var playerLoadout = BuildPlayerBattleLoadout(level);
         Core.Load<GameController>(GameController.SCENE_NAME, onSceneLoaded: game =>
         {
             m_Loading = false;
-            game.Setup(level, openingPlayed: openingPlayed, playerLoadout: playerLoadout);
+            game.Setup(level, openingPlayed: true, playerLoadout: playerLoadout);
         });
     }
 
     /// <summary>
-    /// FTUE entry: before Level 1 has been cleared, bypass Home and enter Level 1 battle directly,
-    /// allowing Level 1's opening Start conversation to play over the battle screen if unwatched.
+    /// FTUE entry: before Level 1 has been cleared, bypass Home: Level 1's unwatched Start
+    /// conversation plays over the StoryIntro background, then the battle loads.
     /// </summary>
     public void EnterLevel1FTUE()
     {
@@ -259,17 +259,7 @@ public class SOManager : MonoBehaviour
         User.EnsureLoaded();
         // FTUE only runs while Level 1 is not cleared, so the save already points at index 0.
         m_LevelIndex = 0;
-
-        var level = CurrentLevelData;
-        if (level == null || !level.HasCombatants)
-        {
-            Debug.LogError("Assign a level with two characters and positive HP in ArcsData.", this);
-            return;
-        }
-
-        m_Loading = true;
-        Core.Init();
-        LoadBattle(level, openingPlayed: false);
+        PlayCurrentLevel();
     }
 
     /// <summary>
