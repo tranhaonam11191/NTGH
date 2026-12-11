@@ -19,7 +19,7 @@ MonoBehaviour:
   enemyAttackInterval: 14
   enemyAttackOnStart: 1
   enemyTeammates:
-  - {fileID: 11400000, guid: b00a35d17840444099127f6cb4e0938d, type: 2}
+  - {fileID: 11400000, guid: a63f1f66235d4a688592dbee9411af23, type: 2}
   - {fileID: 11400000, guid: 9998a01a998a38b43a08ca3df1bbdbcb, type: 2}
   conversations:
   - trigger: 0
