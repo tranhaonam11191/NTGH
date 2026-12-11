@@ -152,6 +152,16 @@ namespace NTGH.Editor
                         }
                     }
 
+                    if (!string.IsNullOrEmpty(entry.subtitle))
+                    {
+                        SerializedProperty rankProp = so.FindProperty("m_rankTitle");
+                        if (rankProp != null && rankProp.stringValue != entry.subtitle)
+                        {
+                            rankProp.stringValue = entry.subtitle;
+                            changed = true;
+                        }
+                    }
+
                     if (changed)
                     {
                         so.ApplyModifiedPropertiesWithoutUndo();

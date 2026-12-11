@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hat_tieu_lace_qipao
   m_displayName: "S\u01b0\u1eddn X\xe1m Ren"
-  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_rankTitle: "C\u1ED5 \u0111i\u1EC3n"
   m_priceGold: 10000
   m_unlockMethod: 2
   m_adsRequired: 3

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: han_han_lace_glam
   m_displayName: "D\u1ea1 H\u1ed9i Ren"
-  m_rankTitle: "H\xe2n H\xe2n"
+  m_rankTitle: "Sang tr\u1ECDng"
   m_priceGold: 10000
   m_unlockMethod: 2
   m_adsRequired: 3

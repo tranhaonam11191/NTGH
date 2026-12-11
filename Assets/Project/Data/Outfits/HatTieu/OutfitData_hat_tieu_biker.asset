@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hat_tieu_biker
   m_displayName: "Biker"
-  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_rankTitle: "C\xE1 t\xEDnh"
   m_priceGold: 1500
   m_unlockMethod: 2
   m_adsRequired: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hao_nam_trenchcoat
   m_displayName: "M\u0103ng T\xf4"
-  m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
+  m_rankTitle: "Phong tr\u1EA7n"
   m_priceGold: 5000
   m_unlockMethod: 2
   m_adsRequired: 3

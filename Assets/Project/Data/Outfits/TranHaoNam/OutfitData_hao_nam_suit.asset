@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hao_nam_suit
   m_displayName: "Vest \u0110en"
-  m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
+  m_rankTitle: "L\u1ECBch l\xE3m"
   m_priceGold: 2000
   m_unlockMethod: 2
   m_adsRequired: 1

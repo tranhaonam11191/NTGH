@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hat_tieu_punk_fishnet
   m_displayName: "V\xe1y Da L\u01b0\u1edbi"
-  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_rankTitle: "N\u1ED5i lo\u1EA1n"
   m_priceGold: 6500
   m_unlockMethod: 2
   m_adsRequired: 2

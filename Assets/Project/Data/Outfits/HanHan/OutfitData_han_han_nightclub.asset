@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: han_han_nightclub
   m_displayName: "\u0110\u1ea7m \u0110\u1ecf"
-  m_rankTitle: "H\xe2n H\xe2n"
+  m_rankTitle: "Quy\u1EBFn r\u0169"
   m_priceGold: 1500
   m_unlockMethod: 2
   m_adsRequired: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: han_han_streetwear
   m_displayName: "Streetwear"
-  m_rankTitle: "H\xe2n H\xe2n"
+  m_rankTitle: "N\u0103ng \u0111\u1ED9ng"
   m_priceGold: 3000
   m_unlockMethod: 2
   m_adsRequired: 1

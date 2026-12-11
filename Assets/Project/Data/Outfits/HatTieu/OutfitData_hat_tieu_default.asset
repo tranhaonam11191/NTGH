@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hat_tieu_default
   m_displayName: "Th\u01b0\u1eddng Ng\xe0y"
-  m_rankTitle: "H\u1ea1t Ti\xeau"
+  m_rankTitle: "\u0110\u01B0\u1EDDng ph\u1ED1"
   m_priceGold: 0
   m_unlockMethod: 0
   m_adsRequired: 1

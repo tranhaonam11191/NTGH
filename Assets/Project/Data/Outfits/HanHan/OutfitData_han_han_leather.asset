@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: han_han_leather
   m_displayName: "\u0110\u1ea7m Da"
-  m_rankTitle: "H\xe2n H\xe2n"
+  m_rankTitle: "C\xE1 t\xEDnh"
   m_priceGold: 5000
   m_unlockMethod: 2
   m_adsRequired: 1

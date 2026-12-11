@@ -198,7 +198,8 @@
       "pack3Gold": 0,
       "adsRequired": 1,
       "effectOrStats": "",
-      "notes": "Tứ Cửu (Mặc định)"
+      "notes": "Tứ Cửu (Mặc định)",
+      "subtitle": "Tứ Cửu"
     },
     {
       "id": "outfit_lv2_hongcon",
@@ -209,7 +210,8 @@
       "pack3Gold": 0,
       "adsRequired": 1,
       "effectOrStats": "",
-      "notes": "Hồng Côn"
+      "notes": "Hồng Côn",
+      "subtitle": "Hồng Côn"
     },
     {
       "id": "outfit_lv3_songhoa",
@@ -220,7 +222,8 @@
       "pack3Gold": 0,
       "adsRequired": 1,
       "effectOrStats": "",
-      "notes": "Song Hoa Hồng Côn"
+      "notes": "Song Hoa Hồng Côn",
+      "subtitle": "Song Hoa Hồng Côn"
     },
     {
       "id": "outfit_lv4_nhilo",
@@ -231,7 +234,8 @@
       "pack3Gold": 0,
       "adsRequired": 2,
       "effectOrStats": "",
-      "notes": "Nhị Lộ Nguyên Soái"
+      "notes": "Nhị Lộ Nguyên Soái",
+      "subtitle": "Nhị Lộ Nguyên Soái"
     },
     {
       "id": "outfit_lv5_longdau",
@@ -242,7 +246,8 @@
       "pack3Gold": 0,
       "adsRequired": 3,
       "effectOrStats": "",
-      "notes": "Long Đầu"
+      "notes": "Long Đầu",
+      "subtitle": "Long Đầu"
     },
     {
       "id": "house_Awning_1",
@@ -342,6 +347,234 @@
       "adsRequired": 3,
       "effectOrStats": "Wall Lv 3",
       "notes": "Khang trang"
+    },
+    {
+      "id": "hao_nam_default",
+      "category": "outfit",
+      "displayName": "Thường Ngày",
+      "subtitle": "Đường phố",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Trần Hạo Nam (Mặc định)"
+    },
+    {
+      "id": "hao_nam_street",
+      "category": "outfit",
+      "displayName": "Sơ Mi Hoa",
+      "subtitle": "Cổ điển",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Trần Hạo Nam"
+    },
+    {
+      "id": "hao_nam_suit",
+      "category": "outfit",
+      "displayName": "Vest Đen",
+      "subtitle": "Lịch lãm",
+      "unlockMethod": "WatchAd",
+      "priceGold": 2000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Trần Hạo Nam"
+    },
+    {
+      "id": "hao_nam_biker",
+      "category": "outfit",
+      "displayName": "Biker",
+      "subtitle": "Bụi bặm",
+      "unlockMethod": "WatchAd",
+      "priceGold": 3500,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Trần Hạo Nam"
+    },
+    {
+      "id": "hao_nam_trenchcoat",
+      "category": "outfit",
+      "displayName": "Măng Tô",
+      "subtitle": "Phong trần",
+      "unlockMethod": "WatchAd",
+      "priceGold": 5000,
+      "pack3Gold": 0,
+      "adsRequired": 3,
+      "effectOrStats": "",
+      "notes": "Trần Hạo Nam"
+    },
+    {
+      "id": "han_han_default",
+      "category": "outfit",
+      "displayName": "Thường Ngày",
+      "subtitle": "Đường phố",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hân Hân (Mặc định)"
+    },
+    {
+      "id": "han_han_nightclub",
+      "category": "outfit",
+      "displayName": "Đầm Đỏ",
+      "subtitle": "Quyến rũ",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1500,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "han_han_streetwear",
+      "category": "outfit",
+      "displayName": "Streetwear",
+      "subtitle": "Năng động",
+      "unlockMethod": "WatchAd",
+      "priceGold": 3000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "han_han_leather",
+      "category": "outfit",
+      "displayName": "Đầm Da",
+      "subtitle": "Cá tính",
+      "unlockMethod": "WatchAd",
+      "priceGold": 5000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "han_han_lace_mini",
+      "category": "outfit",
+      "displayName": "Váy Ren Đỏ",
+      "subtitle": "Gợi cảm",
+      "unlockMethod": "WatchAd",
+      "priceGold": 6500,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "han_han_denim_fishnet",
+      "category": "outfit",
+      "displayName": "Short Lưới",
+      "subtitle": "Phá cách",
+      "unlockMethod": "WatchAd",
+      "priceGold": 8000,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "han_han_lace_glam",
+      "category": "outfit",
+      "displayName": "Dạ Hội Ren",
+      "subtitle": "Sang trọng",
+      "unlockMethod": "WatchAd",
+      "priceGold": 10000,
+      "pack3Gold": 0,
+      "adsRequired": 3,
+      "effectOrStats": "",
+      "notes": "Hân Hân"
+    },
+    {
+      "id": "hat_tieu_default",
+      "category": "outfit",
+      "displayName": "Thường Ngày",
+      "subtitle": "Đường phố",
+      "unlockMethod": "Free",
+      "priceGold": 0,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu (Mặc định)"
+    },
+    {
+      "id": "hat_tieu_biker",
+      "category": "outfit",
+      "displayName": "Biker",
+      "subtitle": "Cá tính",
+      "unlockMethod": "WatchAd",
+      "priceGold": 1500,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
+    },
+    {
+      "id": "hat_tieu_party",
+      "category": "outfit",
+      "displayName": "Dạ Tiệc",
+      "subtitle": "Sang trọng",
+      "unlockMethod": "WatchAd",
+      "priceGold": 3000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
+    },
+    {
+      "id": "hat_tieu_sporty",
+      "category": "outfit",
+      "displayName": "Năng Động",
+      "subtitle": "Thể thao",
+      "unlockMethod": "WatchAd",
+      "priceGold": 5000,
+      "pack3Gold": 0,
+      "adsRequired": 1,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
+    },
+    {
+      "id": "hat_tieu_punk_fishnet",
+      "category": "outfit",
+      "displayName": "Váy Da Lưới",
+      "subtitle": "Nổi loạn",
+      "unlockMethod": "WatchAd",
+      "priceGold": 6500,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
+    },
+    {
+      "id": "hat_tieu_lace_shorts",
+      "category": "outfit",
+      "displayName": "Short Ren Đỏ",
+      "subtitle": "Gợi cảm",
+      "unlockMethod": "WatchAd",
+      "priceGold": 8000,
+      "pack3Gold": 0,
+      "adsRequired": 2,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
+    },
+    {
+      "id": "hat_tieu_lace_qipao",
+      "category": "outfit",
+      "displayName": "Sườn Xám Ren",
+      "subtitle": "Cổ điển",
+      "unlockMethod": "WatchAd",
+      "priceGold": 10000,
+      "pack3Gold": 0,
+      "adsRequired": 3,
+      "effectOrStats": "",
+      "notes": "Hạt Tiêu"
     }
   ]
 }

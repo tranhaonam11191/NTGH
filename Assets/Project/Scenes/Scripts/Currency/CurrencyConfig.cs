@@ -23,6 +23,7 @@ namespace NTGH.Economy
         public string id;
         public string category;
         public string displayName;
+        public string subtitle;
         public string unlockMethod;
         public int priceGold;
         public int pack3Gold;

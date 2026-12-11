@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutfitData
   m_outfitId: hao_nam_street
   m_displayName: "S\u01a1 Mi Hoa"
-  m_rankTitle: "Tr\u1ea7n H\u1ea1o Nam"
+  m_rankTitle: "C\u1ED5 \u0111i\u1EC3n"
   m_priceGold: 1000
   m_unlockMethod: 2
   m_adsRequired: 1
