@@ -58,6 +58,18 @@ namespace NTGH.Teammates
             set => m_openDetailOnClick = value;
         }
 
+        /// <summary>
+        /// Lets taps through to the button or tile behind the card. Needed when a parent handles the click:
+        /// this view is an IPointerClickHandler itself, so it would swallow the tap even with
+        /// <see cref="OpenDetailOnClick"/> off.
+        /// </summary>
+        public void PassClicksToParent()
+        {
+            var group = GetComponent<CanvasGroup>();
+            if (group == null) group = gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+        }
+
         private Color m_baseBgColor = ColEmptyBg;
         private Color m_baseBorderColor = ColEmptyBorder;
         private Color m_baseBadgeColor = ColEmptyBorder;

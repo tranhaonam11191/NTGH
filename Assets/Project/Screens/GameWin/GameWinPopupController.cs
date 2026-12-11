@@ -44,7 +44,8 @@ namespace NTGH.UI
             Action onNext,
             Canvas callerCanvas = null,
             string nextLabel = null,
-            System.Collections.Generic.IList<PopupExtraAction> extraActions = null)
+            System.Collections.Generic.IList<PopupExtraAction> extraActions = null,
+            PopupProgress progress = null)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
 
@@ -56,7 +57,7 @@ namespace NTGH.UI
                 onScreenLoad: popup =>
                 {
                     popup.Setup(rewardGold, onNext);
-                    popup.SetActions(nextLabel, extraActions);
+                    popup.SetActions(nextLabel, extraActions, progress);
                 },
                 hasShield: true,
                 shieldAlpha: 0.78f,
@@ -135,7 +136,7 @@ namespace NTGH.UI
         }
 
         /// <summary>Relabels the main button and adds the optional second row (rebuilt on every open).</summary>
-        public void SetActions(string nextLabel, System.Collections.Generic.IList<PopupExtraAction> extraActions)
+        public void SetActions(string nextLabel, System.Collections.Generic.IList<PopupExtraAction> extraActions, PopupProgress progress = null)
         {
             var nextStyle = m_nextButton != null ? m_nextButton.GetComponent<NeonButtonStyle>() : null;
             var nextText = nextStyle != null ? nextStyle.LabelText : (m_nextButton != null ? m_nextButton.GetComponentInChildren<TextMeshProUGUI>(true) : null);
@@ -146,7 +147,7 @@ namespace NTGH.UI
             }
 
             PopupExtraActionRow.Clear(m_nextButton, ref m_extraRowHeight);
-            m_extraRowHeight = PopupExtraActionRow.Build(m_nextButton, extraActions, OnClickExtra);
+            m_extraRowHeight = PopupExtraActionRow.Build(m_nextButton, extraActions, OnClickExtra, progress);
         }
 
         private void OnClickExtra(PopupExtraAction action)

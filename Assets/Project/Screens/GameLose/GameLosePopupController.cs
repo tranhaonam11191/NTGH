@@ -41,7 +41,8 @@ namespace NTGH.UI
             Action onHome,
             Canvas callerCanvas = null,
             bool allowHome = true,
-            System.Collections.Generic.IList<PopupExtraAction> extraActions = null)
+            System.Collections.Generic.IList<PopupExtraAction> extraActions = null,
+            PopupProgress progress = null)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
 
@@ -53,7 +54,7 @@ namespace NTGH.UI
                 onScreenLoad: popup =>
                 {
                     popup.Setup(goldLost, onRetry, onHome, allowHome);
-                    popup.SetExtraActions(extraActions);
+                    popup.SetExtraActions(extraActions, progress);
                 },
                 hasShield: true,
                 shieldAlpha: 0.78f,
@@ -107,10 +108,10 @@ namespace NTGH.UI
         }
 
         /// <summary>Adds the optional row under ĐẤU LẠI (rebuilt on every open).</summary>
-        public void SetExtraActions(System.Collections.Generic.IList<PopupExtraAction> extraActions)
+        public void SetExtraActions(System.Collections.Generic.IList<PopupExtraAction> extraActions, PopupProgress progress = null)
         {
             PopupExtraActionRow.Clear(m_retryButton, ref m_extraRowHeight);
-            m_extraRowHeight = PopupExtraActionRow.Build(m_retryButton, extraActions, OnClickExtra);
+            m_extraRowHeight = PopupExtraActionRow.Build(m_retryButton, extraActions, OnClickExtra, progress);
         }
 
         private void OnClickExtra(PopupExtraAction action)

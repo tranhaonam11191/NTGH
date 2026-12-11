@@ -50,7 +50,6 @@ namespace NTGH.FreeBattle
             int index = IndexOf(card);
             if (index < 0) return false;
             Cards[index] = null;
-            Compact();
             return true;
         }
 
@@ -58,25 +57,11 @@ namespace NTGH.FreeBattle
         {
             if (index < 0 || index >= Cards.Length) return;
             Cards[index] = null;
-            Compact();
         }
 
         public void ClearCards()
         {
             for (int i = 0; i < Cards.Length; i++) Cards[i] = null;
-        }
-
-        /// <summary>Keeps the filled slots first so the tray reads left to right.</summary>
-        void Compact()
-        {
-            int write = 0;
-            for (int read = 0; read < Cards.Length; read++)
-            {
-                if (Cards[read] == null) continue;
-                Cards[write] = Cards[read];
-                if (write != read) Cards[read] = null;
-                write++;
-            }
         }
     }
 
@@ -201,16 +186,36 @@ namespace NTGH.FreeBattle
             return GetSide(forEnemy).Add(card);
         }
 
-        /// <summary>Moves a card that sits on the other side over to this side.</summary>
-        public bool TryMoveCard(CharacterData card, bool toEnemy)
+        /// <summary>
+        /// Puts a card in one slot, replacing what is there (null empties the slot). A card already in another
+        /// slot of this side swaps places; a card on the other side moves over. False when the card is not allowed.
+        /// </summary>
+        public bool SetCardAt(CharacterData card, bool forEnemy, int slot)
         {
-            if (card == null || GetSide(toEnemy).CardCount >= TeammateCardDatabaseSO.MaxSquadSlots) return false;
-            if (!toEnemy && !CanUseForPlayer(card)) return false;
-            if (!GetSide(!toEnemy).Remove(card)) return false;
-            return GetSide(toEnemy).Add(card);
-        }
+            var cards = GetSide(forEnemy).Cards;
+            if (slot < 0 || slot >= cards.Length) return false;
+            if (card == null)
+            {
+                cards[slot] = null;
+                return true;
+            }
 
-        public bool RemoveCard(CharacterData card, bool fromEnemy) => GetSide(fromEnemy).Remove(card);
+            if (!forEnemy && !CanUseForPlayer(card)) return false;
+            switch (GetCardUsage(card, forEnemy))
+            {
+                case Usage.FighterThisSide:
+                case Usage.FighterOtherSide:
+                    return false;
+                case Usage.CardThisSide:
+                    cards[GetSide(forEnemy).IndexOf(card)] = cards[slot];
+                    break;
+                case Usage.CardOtherSide:
+                    GetSide(!forEnemy).Remove(card);
+                    break;
+            }
+            cards[slot] = card;
+            return true;
+        }
 
         /// <summary>
         /// Sets a side's fighter. Picking the other side's fighter swaps the two fighters; the character's own card
@@ -333,8 +338,14 @@ namespace NTGH.FreeBattle
             var enemyCards = (CharacterData[])Enemy.Cards.Clone();
             Player.ClearCards();
             Enemy.ClearCards();
-            for (int i = 0; i < playerCards.Length; i++) TryAddCard(playerCards[i], false);
-            for (int i = 0; i < enemyCards.Length; i++) TryAddCard(enemyCards[i], true);
+            for (int i = 0; i < playerCards.Length; i++) RestoreCard(playerCards[i], false, i);
+            for (int i = 0; i < enemyCards.Length; i++) RestoreCard(enemyCards[i], true, i);
+        }
+
+        /// <summary>Puts a card back in its own slot, only when nothing in the battle uses it yet.</summary>
+        void RestoreCard(CharacterData card, bool forEnemy, int slot)
+        {
+            if (card != null && GetCardUsage(card, forEnemy) == Usage.None) SetCardAt(card, forEnemy, slot);
         }
 
         #endregion
@@ -445,7 +456,7 @@ namespace NTGH.FreeBattle
         void FillCards(FreeBattleSide side, List<string> ids)
         {
             if (ids == null || m_database == null) return;
-            for (int i = 0; i < ids.Count; i++) side.Add(m_database.GetCardById(ids[i]));
+            for (int i = 0; i < ids.Count && i < side.Cards.Length; i++) side.Cards[i] = m_database.GetCardById(ids[i]);
         }
 
         public void Save()
@@ -466,7 +477,8 @@ namespace NTGH.FreeBattle
             ids.Clear();
             for (int i = 0; i < side.Cards.Length; i++)
             {
-                if (side.Cards[i] != null) ids.Add(side.Cards[i].Id);
+                // Empty slots are kept as "" so every card comes back in the slot it was picked for.
+                ids.Add(side.Cards[i] != null ? side.Cards[i].Id : string.Empty);
             }
         }
 

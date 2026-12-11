@@ -22,6 +22,7 @@ namespace NTGH.FreeBattle
         [SerializeField] private Button m_btnBack;
         [SerializeField] private HeartDisplayView m_heartDisplay;
         [SerializeField] private CurrencyDisplayView m_currencyDisplay;
+        [SerializeField] private FreeBattleLevelView m_levelView;
 
         [Header("Sides")]
         [SerializeField] private FreeBattleSidePanel m_enemyPanel;
@@ -84,7 +85,7 @@ namespace NTGH.FreeBattle
                 var slot = slots[i];
                 if (slot == null) continue;
                 int index = i;
-                if (slot.SlotButton != null) slot.SlotButton.onClick.AddListener(() => OpenCardPicker(enemy));
+                if (slot.SlotButton != null) slot.SlotButton.onClick.AddListener(() => OpenCardPicker(enemy, index));
                 if (slot.RemoveButton != null) slot.RemoveButton.onClick.AddListener(() => OnClickRemove(enemy, index));
             }
         }
@@ -112,6 +113,7 @@ namespace NTGH.FreeBattle
             if (m_playerPanel != null) m_playerPanel.Refresh(m_setup);
             if (m_heartDisplay != null) m_heartDisplay.RefreshFromUserData();
             if (m_currencyDisplay != null) m_currencyDisplay.RefreshFromUserData();
+            if (m_levelView != null) m_levelView.Refresh();
 
             bool ready = m_setup.IsReady;
             if (m_startStyle != null) m_startStyle.SetPreset(ready ? NeonButtonPreset.CtaRed : NeonButtonPreset.NeutralSlate);
@@ -170,10 +172,10 @@ namespace NTGH.FreeBattle
             Refresh();
         }
 
-        void OpenCardPicker(bool enemy)
+        void OpenCardPicker(bool enemy, int slot)
         {
             PlayClick();
-            FreeBattlePickerController.OpenCards(m_setup, enemy, this, OnPickerChanged);
+            FreeBattlePickerController.OpenCards(m_setup, enemy, slot, this, OnPickerChanged);
         }
 
         void OpenFighterPicker(bool enemy)

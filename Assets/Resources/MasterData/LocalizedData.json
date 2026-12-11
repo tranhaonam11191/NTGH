@@ -36,5 +36,9 @@
   {"id":"BUTTON_WATCH_AD_PROGRESS_FORMAT","vietnamese":"XEM QC ({0}/{1})","english":"WATCH AD ({0}/{1})","chinese":"看广告 ({0}/{1})","thai":"ดูโฆษณา ({0}/{1})","indonesian":"TONTON IKLAN ({0}/{1})"},
   {"id":"BUTTON_AD_LOADING","vietnamese":"ĐANG TẢI QC...","english":"LOADING AD...","chinese":"广告加载中...","thai":"กำลังโหลดโฆษณา...","indonesian":"MEMUAT IKLAN..."},
   {"id":"BUTTON_AD_UNAVAILABLE","vietnamese":"Quảng cáo hiện không khả dụng","english":"Ads currently unavailable","chinese":"广告暂不可用","thai":"โฆษณาไม่พร้อมใช้งานในขณะนี้","indonesian":"Iklan saat ini tidak tersedia"},
-  {"id":"LABEL_AD_PROGRESS_FORMAT","vietnamese":"QC {0}/{1}","english":"AD {0}/{1}","chinese":"广告 {0}/{1}","thai":"โฆษณา {0}/{1}","indonesian":"IKLAN {0}/{1}"}
+  {"id":"LABEL_AD_PROGRESS_FORMAT","vietnamese":"QC {0}/{1}","english":"AD {0}/{1}","chinese":"广告 {0}/{1}","thai":"โฆษณา {0}/{1}","indonesian":"IKLAN {0}/{1}"},
+  {"id":"FREE_BATTLE_NO_CARD","vietnamese":"KHÔNG CHỌN","english":"NONE","chinese":"不选择","thai":"ไม่เลือก","indonesian":"TIDAK ADA"},
+  {"id":"FREE_BATTLE_LEVEL_FORMAT","vietnamese":"LV {0}","english":"LV {0}","chinese":"LV {0}","thai":"LV {0}","indonesian":"LV {0}"},
+  {"id":"FREE_BATTLE_EXP_GAIN_FORMAT","vietnamese":"+{0} EXP","english":"+{0} EXP","chinese":"+{0} EXP","thai":"+{0} EXP","indonesian":"+{0} EXP"},
+  {"id":"FREE_BATTLE_LEVEL_UP_FORMAT","vietnamese":"LÊN CẤP {0}!","english":"LEVEL UP {0}!","chinese":"升至{0}级!","thai":"เลเวลอัป {0}!","indonesian":"NAIK LEVEL {0}!"}
 ]

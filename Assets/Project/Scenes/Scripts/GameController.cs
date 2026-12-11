@@ -781,6 +781,9 @@ public class GameController : MonoBehaviour
                 m_winRewardGold);
             // Interstitials are paced: one every 2-3 eligible wins (see UserData_Ads).
             User.EnsureLoaded();
+            PopupProgress freeBattleProgress = m_IsFreeBattle
+                ? NTGH.FreeBattle.FreeBattleLevel.ToProgress(NTGH.FreeBattle.FreeBattleLevel.AddBattleExp(true))
+                : null;
             bool shouldShowInterstitial = User.data != null && User.data.RegisterWinForInterstitial(m_BattleLevelNumber);
             User.Save();
             // Every win continues to the next level (pending story video first, Coming Soon after the last level).
@@ -812,7 +815,8 @@ public class GameController : MonoBehaviour
                 },
                 callerCanvas: battleCanvas,
                 nextLabel: m_IsFreeBattle ? "ĐẤU LẠI" : null,
-                extraActions: m_IsFreeBattle ? BuildFreeBattleResultActions(includeHome: true) : null);
+                extraActions: m_IsFreeBattle ? BuildFreeBattleResultActions(includeHome: true) : null,
+                progress: freeBattleProgress);
 
             if (Data != null && Data.itemReward != null &&
                 AdsController.instance != null && AdsController.instance.checkReward())
@@ -867,6 +871,9 @@ public class GameController : MonoBehaviour
     {
         int deducted = 0;
         User.EnsureLoaded();
+        PopupProgress freeBattleProgress = m_IsFreeBattle
+            ? NTGH.FreeBattle.FreeBattleLevel.ToProgress(NTGH.FreeBattle.FreeBattleLevel.AddBattleExp(false))
+            : null;
         if (User.data != null)
         {
             if (goldPenalty > 0)
@@ -896,7 +903,8 @@ public class GameController : MonoBehaviour
                 onHome: NTGH.FreeBattle.FreeBattleSession.GoHome,
                 callerCanvas: battleCanvas,
                 allowHome: true,
-                extraActions: BuildFreeBattleResultActions(includeHome: false));
+                extraActions: BuildFreeBattleResultActions(includeHome: false),
+                progress: freeBattleProgress);
             return;
         }
 

@@ -20,6 +20,7 @@ namespace NTGH.FreeBattle
             if (m_cardView != null)
             {
                 m_cardView.OpenDetailOnClick = false;
+                m_cardView.PassClicksToParent();
                 var theme = card != null && database != null ? database.GetTheme(card.CardType) : null;
                 m_cardView.Bind(card, theme, "THÊM THẺ");
             }

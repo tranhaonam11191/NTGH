@@ -40,8 +40,18 @@ namespace NTGH.FreeBattle
             if (m_cardView != null)
             {
                 m_cardView.OpenDetailOnClick = false;
+                m_cardView.PassClicksToParent();
                 m_cardView.Bind(card, theme);
             }
+        }
+
+        /// <summary>The "no card" tile that empties the slot.</summary>
+        public void BindNone(string label)
+        {
+            if (m_cardView == null) return;
+            m_cardView.OpenDetailOnClick = false;
+            m_cardView.PassClicksToParent();
+            m_cardView.Bind(null, null, label);
         }
 
         public void BindFighter(CharacterData fighter)

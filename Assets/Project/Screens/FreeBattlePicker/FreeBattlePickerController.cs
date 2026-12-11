@@ -53,20 +53,22 @@ namespace NTGH.FreeBattle
         Action m_onChanged;
         Mode m_mode;
         bool m_forEnemy;
+        int m_slot;
         Filter m_filter;
         bool m_closing;
 
-        public static void OpenCards(FreeBattleSetup setup, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        /// <summary>Picks the card of one slot (0-3); the first tile empties it.</summary>
+        public static void OpenCards(FreeBattleSetup setup, bool forEnemy, int slot, FreeBattleSetupController owner, Action onChanged)
         {
-            Open(setup, Mode.Cards, forEnemy, owner, onChanged);
+            Open(setup, Mode.Cards, forEnemy, slot, owner, onChanged);
         }
 
         public static void OpenFighters(FreeBattleSetup setup, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
         {
-            Open(setup, Mode.Fighters, forEnemy, owner, onChanged);
+            Open(setup, Mode.Fighters, forEnemy, 0, owner, onChanged);
         }
 
-        static void Open(FreeBattleSetup setup, Mode mode, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        static void Open(FreeBattleSetup setup, Mode mode, bool forEnemy, int slot, FreeBattleSetupController owner, Action onChanged)
         {
             if (setup == null) return;
             Core.Add<FreeBattlePickerController>(
@@ -74,7 +76,7 @@ namespace NTGH.FreeBattle
                 showAnimation: "ScaleShow",
                 hideAnimation: "ScaleHide",
                 useExistingScreen: true,
-                onScreenLoad: picker => picker.Setup(setup, mode, forEnemy, owner, onChanged),
+                onScreenLoad: picker => picker.Setup(setup, mode, forEnemy, slot, owner, onChanged),
                 hasShield: true,
                 shieldAlpha: 0.75f,
                 hideTopScreen: false);
@@ -93,11 +95,12 @@ namespace NTGH.FreeBattle
             if (m_fighterTemplate != null) m_fighterTemplate.gameObject.SetActive(false);
         }
 
-        void Setup(FreeBattleSetup setup, Mode mode, bool forEnemy, FreeBattleSetupController owner, Action onChanged)
+        void Setup(FreeBattleSetup setup, Mode mode, bool forEnemy, int slot, FreeBattleSetupController owner, Action onChanged)
         {
             m_setup = setup;
             m_mode = mode;
             m_forEnemy = forEnemy;
+            m_slot = slot;
             m_owner = owner;
             m_onChanged = onChanged;
             m_filter = Filter.All;
@@ -166,6 +169,13 @@ namespace NTGH.FreeBattle
             var db = m_setup.Database;
             if (db == null || m_cardTemplate == null) return;
 
+            var none = Spawn(m_cardTemplate);
+            none.BindNone(string.Empty);
+            none.SetSelected(SlotCard == null, m_forEnemy ? Red : Jade);
+            none.SetDimmed(Localizes.GetString(LocalizedKey.FREE_BATTLE_NO_CARD));
+            none.SetTag(null, Slate);
+            none.Clicked += () => PickCard(null);
+
             int hiddenUnowned = 0;
             int shown = 0;
             for (int i = 0; i < db.Cards.Count; i++)
@@ -220,11 +230,12 @@ namespace NTGH.FreeBattle
             string otherLabel = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
             var usage = m_setup.GetCardUsage(card, m_forEnemy);
 
-            item.SetSelected(usage == FreeBattleSetup.Usage.CardThisSide, self);
+            bool inThisSlot = usage == FreeBattleSetup.Usage.CardThisSide && FreeBattleSetup.SameCard(SlotCard, card);
+            item.SetSelected(inThisSlot, self);
             item.SetDimmed(usage == FreeBattleSetup.Usage.FighterThisSide || usage == FreeBattleSetup.Usage.FighterOtherSide ? "ĐANG LÀ ĐẤU THỦ" : null);
             switch (usage)
             {
-                case FreeBattleSetup.Usage.CardThisSide: item.SetTag("ĐANG CHỌN", self); break;
+                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(inThisSlot ? "ĐANG CHỌN" : "#" + (m_setup.GetSide(m_forEnemy).IndexOf(card) + 1), self); break;
                 case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(otherLabel, other); break;
                 default: item.SetTag(null, Slate); break;
             }
@@ -283,48 +294,40 @@ namespace NTGH.FreeBattle
             var usage = m_setup.GetCardUsage(card, m_forEnemy);
             switch (usage)
             {
-                case FreeBattleSetup.Usage.CardThisSide:
-                    m_setup.RemoveCard(card, m_forEnemy);
-                    Changed();
-                    return;
-
                 case FreeBattleSetup.Usage.FighterThisSide:
                 case FreeBattleSetup.Usage.FighterOtherSide:
                     Toast("Nhân vật này đang là đấu thủ trong trận");
                     return;
 
                 case FreeBattleSetup.Usage.CardOtherSide:
-                    if (IsFull())
-                    {
-                        Toast("Đã đủ 4 thẻ, gỡ bớt 1 thẻ trước");
-                        return;
-                    }
                     string from = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
                     string to = m_forEnemy ? "ĐỐI THỦ" : "PHE TA";
                     NeonDialogPopupController.ShowConfirm(
                         "Chuyển bên",
                         $"Chuyển {card.DisplayName} từ {from} sang {to}?",
-                        onYes: () =>
-                        {
-                            if (m_setup.TryMoveCard(card, m_forEnemy)) Changed();
-                        },
+                        onYes: () => PickCard(card),
                         yesLabel: "CHUYỂN SANG",
                         noLabel: "HỦY",
                         callerCanvas: GetComponentInParent<Canvas>());
                     return;
 
                 default:
-                    if (IsFull())
-                    {
-                        Toast("Đã đủ 4 thẻ, gỡ bớt 1 thẻ trước");
-                        return;
-                    }
-                    if (m_setup.TryAddCard(card, m_forEnemy)) Changed();
+                    PickCard(card);
                     return;
             }
         }
 
-        bool IsFull() => m_setup.GetSide(m_forEnemy).CardCount >= TeammateCardDatabaseSO.MaxSquadSlots;
+        CharacterData SlotCard => m_setup.GetSide(m_forEnemy).Cards[m_slot];
+
+        /// <summary>Puts the card in the slot (null empties it) and closes the picker.</summary>
+        void PickCard(CharacterData card)
+        {
+            if (m_closing) return;
+            if (card == null) PlayClick();
+            m_setup.SetCardAt(card, m_forEnemy, m_slot);
+            m_onChanged?.Invoke();
+            Close();
+        }
 
         void OnFighterClicked(CharacterData fighter)
         {
@@ -368,12 +371,6 @@ namespace NTGH.FreeBattle
             m_setup.SetFighter(fighter, m_forEnemy);
             m_onChanged?.Invoke();
             Close();
-        }
-
-        void Changed()
-        {
-            m_onChanged?.Invoke();
-            Rebuild();
         }
 
         void Toast(string message)
