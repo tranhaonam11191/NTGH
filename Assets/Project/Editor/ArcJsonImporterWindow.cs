@@ -40,6 +40,29 @@ namespace NTGH.Editor
             public string rewardCardId;
             // Card that represents this character itself (exporter falls back to rewardCardId).
             public string linkedCardId;
+            public bool hasAttackInterval;
+            public float attackInterval;
+            public bool hasCardFields;
+            public string cardId;
+            public string cardDisplayName;
+            public string cardRole;
+            public string cardType;
+            public int cardEffectValue;
+            public int cardEffectValueMax;
+            public float cardHealIntervalSeconds = 5f;
+            public int cardDefense;
+            public string cardUnlockSource;
+            public string cardUnlockMethod;
+            public int cardPriceGold = 300;
+            public int cardAdsRequired = 1;
+            public bool cardUnlockedByDefault;
+            public bool cardIsMainHero;
+            public List<string> cardUnlockWithIds = new List<string>();
+            public string cardTitle;
+            public string cardFaction;
+            public string cardDescription;
+            public string cardDetail;
+            public string cardSkillDetail;
         }
 
         [Serializable]
@@ -996,11 +1019,116 @@ namespace NTGH.Editor
                 asset.Character.isPlayer = entry.isPlayer;
                 asset.equippedWeaponId = entry.equippedWeaponId ?? string.Empty;
                 asset.equippedOutfitId = entry.equippedOutfitId ?? string.Empty;
+                if (entry.hasAttackInterval)
+                {
+                    asset.attackInterval = Mathf.Max(0f, entry.attackInterval);
+                }
+                if (entry.hasCardFields)
+                {
+                    ApplyCardFields(asset, entry);
+                }
                 ApplyLinkedCard(asset, entry, resolver, id);
 
                 EditorUtility.SetDirty(asset);
                 resolver.RegisterCharacter(id, asset);
             }
+
+            // Second pass for m_unlockWithCards so forward character references resolve cleanly.
+            foreach (var entry in data.characters)
+            {
+                if (entry == null || !entry.hasCardFields || string.IsNullOrWhiteSpace(entry.cardId) || string.IsNullOrWhiteSpace(entry.characterId))
+                    continue;
+                var asset = resolver.FindCharacter(entry.characterId.Trim());
+                if (asset == null) continue;
+                if (!updateExisting && asset.UnlockWithCards != null && asset.UnlockWithCards.Count > 0)
+                    continue;
+
+                var so = new SerializedObject(asset);
+                var prop = so.FindProperty("m_unlockWithCards");
+                if (prop != null && entry.cardUnlockWithIds != null)
+                {
+                    var resolved = new List<CharacterData>();
+                    foreach (var refId in entry.cardUnlockWithIds)
+                    {
+                        if (string.IsNullOrWhiteSpace(refId)) continue;
+                        var target = resolver.FindCharacter(refId) ?? resolver.FindTeammateCard(refId);
+                        if (target != null && target != asset && !resolved.Contains(target))
+                            resolved.Add(target);
+                    }
+                    prop.arraySize = resolved.Count;
+                    for (int i = 0; i < resolved.Count; i++)
+                        prop.GetArrayElementAtIndex(i).objectReferenceValue = resolved[i];
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(asset);
+                }
+            }
+        }
+
+        private static void ApplyCardFields(CharacterData asset, CharacterEntryJson entry)
+        {
+            if (asset == null || entry == null || string.IsNullOrWhiteSpace(entry.cardId)) return;
+
+            var so = new SerializedObject(asset);
+            SetStringProp(so, "m_id", entry.cardId.Trim());
+            SetStringProp(so, "m_displayName", string.IsNullOrWhiteSpace(entry.cardDisplayName) ? entry.name : entry.cardDisplayName);
+
+            if (Enum.TryParse(entry.cardRole, true, out TeammateCardRole role))
+                SetEnumProp(so, "m_role", (int)role);
+            if (Enum.TryParse(entry.cardType, true, out TeammateCardType cardType))
+                SetEnumProp(so, "m_cardType", (int)cardType);
+
+            SetIntProp(so, "m_effectValue", Mathf.Max(0, entry.cardEffectValue));
+            SetIntProp(so, "m_effectValueMax", Mathf.Max(0, entry.cardEffectValueMax));
+            SetFloatProp(so, "m_healIntervalSeconds", Mathf.Max(0.5f, entry.cardHealIntervalSeconds > 0f ? entry.cardHealIntervalSeconds : 5f));
+            SetIntProp(so, "m_cardDefense", Mathf.Max(0, entry.cardDefense));
+
+            if (Enum.TryParse(entry.cardUnlockSource, true, out TeammateUnlockSource unlockSource))
+                SetEnumProp(so, "m_unlockSource", (int)unlockSource);
+            if (Enum.TryParse(entry.cardUnlockMethod, true, out CustomizeUnlockMethod unlockMethod))
+                SetEnumProp(so, "m_unlockMethod", (int)unlockMethod);
+
+            SetIntProp(so, "m_priceGold", Mathf.Max(0, entry.cardPriceGold));
+            SetIntProp(so, "m_adsRequired", Mathf.Max(1, entry.cardAdsRequired));
+            SetBoolProp(so, "m_unlockedByDefault", entry.cardUnlockedByDefault);
+            SetBoolProp(so, "m_isMainHero", entry.cardIsMainHero);
+
+            SetStringProp(so, "m_title", entry.cardTitle ?? string.Empty);
+            SetStringProp(so, "m_faction", entry.cardFaction ?? string.Empty);
+            SetStringProp(so, "m_description", entry.cardDescription ?? string.Empty);
+            SetStringProp(so, "m_detail", entry.cardDetail ?? string.Empty);
+            SetStringProp(so, "m_skillDetail", entry.cardSkillDetail ?? string.Empty);
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetStringProp(SerializedObject so, string name, string value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.stringValue = value ?? string.Empty;
+        }
+
+        private static void SetIntProp(SerializedObject so, string name, int value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.intValue = value;
+        }
+
+        private static void SetFloatProp(SerializedObject so, string name, float value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.floatValue = value;
+        }
+
+        private static void SetBoolProp(SerializedObject so, string name, bool value)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.boolValue = value;
+        }
+
+        private static void SetEnumProp(SerializedObject so, string name, int enumValue)
+        {
+            var p = so.FindProperty(name);
+            if (p != null) p.enumValueIndex = enumValue;
         }
 
         /// <summary>

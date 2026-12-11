@@ -367,16 +367,38 @@ function buildArcJsonFromSheet(embedDriveImages) {
     warnings.push('Không tìm thấy sheet "Catalog_Images".');
   }
 
-  // 2b. Characters (optional sheet: A:characterId | B:name | C:imageId | D:imagePreview | E:health | F:attack | G:defence | H:isPlayer | I:equippedWeaponId | J:equippedOutfitId | K:rewardCardId | L:note)
+  // 2b. Characters (optional sheet: A:characterId | B:name | C:imageId | D:imagePreview | E:health | F:attack | G:defence | H:isPlayer | I:equippedWeaponId | J:equippedOutfitId | K:rewardCardId | L:note | M:equippedCardIds(ignored) | N:linkedCardId | O:attackInterval | P..AI:card*)
   var characters = [];
   var charById = {};
   var charSheet = ss.getSheetByName('Characters');
   if (charSheet) {
     var charRows = charSheet.getDataRange().getValues();
+    var hdr = charRows.length > 0 ? charRows[0] : [];
     // Enemy support cards are set per level (Levels column enemyCardIds); a Characters equippedCardIds column is ignored.
-    // Optional column (by header name): linkedCardId = the card that IS this character (empty -> rewardCardId).
-    // A level whose enemy has a linked card blocks the player from bringing that card.
-    var linkedColIdx = findHeaderIndex(charRows[0], 'linkedcardid');
+    // Optional columns (looked up by header name):
+    var linkedColIdx = findHeaderIndex(hdr, 'linkedcardid');
+    var atkIntColIdx = findHeaderIndex(hdr, 'attackinterval');
+    var cardIdColIdx = findHeaderIndex(hdr, 'cardid');
+    var cardDisplayNameColIdx = findHeaderIndex(hdr, 'carddisplayname');
+    var cardRoleColIdx = findHeaderIndex(hdr, 'cardrole');
+    var cardTypeColIdx = findHeaderIndex(hdr, 'cardtype');
+    var cardEffColIdx = findHeaderIndex(hdr, 'cardeffectvalue');
+    var cardEffMaxColIdx = findHeaderIndex(hdr, 'cardeffectvaluemax');
+    var cardHealIntColIdx = findHeaderIndex(hdr, 'cardhealintervalseconds');
+    var cardDefColIdx = findHeaderIndex(hdr, 'carddefense');
+    var cardUnlockSrcColIdx = findHeaderIndex(hdr, 'cardunlocksource');
+    var cardUnlockMthColIdx = findHeaderIndex(hdr, 'cardunlockmethod');
+    var cardPriceColIdx = findHeaderIndex(hdr, 'cardpricegold');
+    var cardAdsColIdx = findHeaderIndex(hdr, 'cardadsrequired');
+    var cardDefUnlockColIdx = findHeaderIndex(hdr, 'cardunlockedbydefault');
+    var cardMainHeroColIdx = findHeaderIndex(hdr, 'cardismainhero');
+    var cardUnlockWithColIdx = findHeaderIndex(hdr, 'cardunlockwithids');
+    var cardTitleColIdx = findHeaderIndex(hdr, 'cardtitle');
+    var cardFactionColIdx = findHeaderIndex(hdr, 'cardfaction');
+    var cardDescColIdx = findHeaderIndex(hdr, 'carddescription');
+    var cardDetailColIdx = findHeaderIndex(hdr, 'carddetail');
+    var cardSkillDetailColIdx = findHeaderIndex(hdr, 'cardskilldetail');
+
     for (var cr = 1; cr < charRows.length; cr++) {
       var cId = str(charRows[cr][0]);
       if (!cId) continue;
@@ -384,18 +406,43 @@ function buildArcJsonFromSheet(embedDriveImages) {
         warnings.push('Characters dòng ' + (cr + 1) + ': Trùng characterId "' + cId + '".');
         continue;
       }
+      var cRow = charRows[cr];
+      var cardIdVal = cardIdColIdx >= 0 ? str(cRow[cardIdColIdx]) : '';
       var charObj = {
         characterId: cId,
-        name: str(charRows[cr][1]) || cId,
-        imageId: str(charRows[cr][2]),
-        health: toInt(charRows[cr][4], 100),
-        attack: toInt(charRows[cr][5], 5),
-        defence: toInt(charRows[cr][6], 5),
-        isPlayer: toBool(charRows[cr][7]),
-        equippedWeaponId: str(charRows[cr][8]),
-        equippedOutfitId: str(charRows[cr][9]),
-        rewardCardId: str(charRows[cr][10]),
-        linkedCardId: linkedColIdx >= 0 ? str(charRows[cr][linkedColIdx]) : ''
+        name: str(cRow[1]) || cId,
+        imageId: str(cRow[2]),
+        health: toInt(cRow[4], 100),
+        attack: toInt(cRow[5], 5),
+        defence: toInt(cRow[6], 5),
+        isPlayer: toBool(cRow[7]),
+        equippedWeaponId: str(cRow[8]),
+        equippedOutfitId: str(cRow[9]),
+        rewardCardId: str(cRow[10]),
+        linkedCardId: linkedColIdx >= 0 ? str(cRow[linkedColIdx]) : '',
+        hasAttackInterval: atkIntColIdx >= 0,
+        attackInterval: atkIntColIdx >= 0 ? Math.max(0, toFloat(cRow[atkIntColIdx], 0)) : 0,
+        hasCardFields: cardIdColIdx >= 0,
+        cardId: cardIdVal,
+        cardDisplayName: cardDisplayNameColIdx >= 0 ? str(cRow[cardDisplayNameColIdx]) : '',
+        cardRole: cardRoleColIdx >= 0 ? str(cRow[cardRoleColIdx]) : '',
+        cardType: cardTypeColIdx >= 0 ? str(cRow[cardTypeColIdx]) : '',
+        cardEffectValue: cardEffColIdx >= 0 ? toInt(cRow[cardEffColIdx], 0) : 0,
+        cardEffectValueMax: cardEffMaxColIdx >= 0 ? toInt(cRow[cardEffMaxColIdx], 0) : 0,
+        cardHealIntervalSeconds: cardHealIntColIdx >= 0 ? toFloat(cRow[cardHealIntColIdx], 5) : 5,
+        cardDefense: cardDefColIdx >= 0 ? toInt(cRow[cardDefColIdx], 0) : 0,
+        cardUnlockSource: cardUnlockSrcColIdx >= 0 ? str(cRow[cardUnlockSrcColIdx]) : '',
+        cardUnlockMethod: cardUnlockMthColIdx >= 0 ? str(cRow[cardUnlockMthColIdx]) : '',
+        cardPriceGold: cardPriceColIdx >= 0 ? toInt(cRow[cardPriceColIdx], 300) : 300,
+        cardAdsRequired: cardAdsColIdx >= 0 ? toInt(cRow[cardAdsColIdx], 1) : 1,
+        cardUnlockedByDefault: cardDefUnlockColIdx >= 0 ? toBool(cRow[cardDefUnlockColIdx]) : false,
+        cardIsMainHero: cardMainHeroColIdx >= 0 ? toBool(cRow[cardMainHeroColIdx]) : false,
+        cardUnlockWithIds: cardUnlockWithColIdx >= 0 ? splitList(cRow[cardUnlockWithColIdx]) : [],
+        cardTitle: cardTitleColIdx >= 0 ? str(cRow[cardTitleColIdx]) : '',
+        cardFaction: cardFactionColIdx >= 0 ? str(cRow[cardFactionColIdx]) : '',
+        cardDescription: cardDescColIdx >= 0 ? str(cRow[cardDescColIdx]) : '',
+        cardDetail: cardDetailColIdx >= 0 ? str(cRow[cardDetailColIdx]) : '',
+        cardSkillDetail: cardSkillDetailColIdx >= 0 ? str(cRow[cardSkillDetailColIdx]) : ''
       };
       characters.push(charObj);
       charById[cId] = charObj;

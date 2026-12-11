@@ -86,7 +86,7 @@ def map_char_to_card(char_by_id, raw_id):
 def main():
     arc_rows = read_range("ArcInfo!A1:B20")
     cat_rows = read_range("Catalog_Images!A1:E200")
-    char_rows = read_range("Characters!A1:N200")
+    char_rows = read_range("Characters!A1:AI200")
     level_rows = read_range("Levels!A1:R50")
     dlg_rows = read_range("Dialogues!A1:T500")
 
@@ -110,7 +110,30 @@ def main():
 
     characters = []
     char_by_id = {}
-    linked_idx = find_header(char_rows[0], "linkedcardid") if char_rows else -1
+    ch_hdr = char_rows[0] if char_rows else []
+    linked_idx = find_header(ch_hdr, "linkedcardid")
+    atk_int_idx = find_header(ch_hdr, "attackinterval")
+    card_id_idx = find_header(ch_hdr, "cardid")
+    card_display_name_idx = find_header(ch_hdr, "carddisplayname")
+    card_role_idx = find_header(ch_hdr, "cardrole")
+    card_type_idx = find_header(ch_hdr, "cardtype")
+    card_eff_idx = find_header(ch_hdr, "cardeffectvalue")
+    card_eff_max_idx = find_header(ch_hdr, "cardeffectvaluemax")
+    card_heal_int_idx = find_header(ch_hdr, "cardhealintervalseconds")
+    card_def_idx = find_header(ch_hdr, "carddefense")
+    card_unlock_src_idx = find_header(ch_hdr, "cardunlocksource")
+    card_unlock_mth_idx = find_header(ch_hdr, "cardunlockmethod")
+    card_price_idx = find_header(ch_hdr, "cardpricegold")
+    card_ads_idx = find_header(ch_hdr, "cardadsrequired")
+    card_def_unlock_idx = find_header(ch_hdr, "cardunlockedbydefault")
+    card_main_hero_idx = find_header(ch_hdr, "cardismainhero")
+    card_unlock_with_idx = find_header(ch_hdr, "cardunlockwithids")
+    card_title_idx = find_header(ch_hdr, "cardtitle")
+    card_faction_idx = find_header(ch_hdr, "cardfaction")
+    card_desc_idx = find_header(ch_hdr, "carddescription")
+    card_detail_idx = find_header(ch_hdr, "carddetail")
+    card_skill_detail_idx = find_header(ch_hdr, "cardskilldetail")
+
     for r in char_rows[1:]:
         cid = s(cell(r, 0))
         if not cid or cid in char_by_id:
@@ -126,7 +149,30 @@ def main():
             "equippedWeaponId": s(cell(r, 8)),
             "equippedOutfitId": s(cell(r, 9)),
             "rewardCardId": s(cell(r, 10)),
-            "linkedCardId": s(cell(r, linked_idx)) if linked_idx >= 0 else ""
+            "linkedCardId": s(cell(r, linked_idx)) if linked_idx >= 0 else "",
+            "hasAttackInterval": atk_int_idx >= 0,
+            "attackInterval": max(0.0, to_float(cell(r, atk_int_idx), 0.0)) if atk_int_idx >= 0 else 0.0,
+            "hasCardFields": card_id_idx >= 0,
+            "cardId": s(cell(r, card_id_idx)) if card_id_idx >= 0 else "",
+            "cardDisplayName": s(cell(r, card_display_name_idx)) if card_display_name_idx >= 0 else "",
+            "cardRole": s(cell(r, card_role_idx)) if card_role_idx >= 0 else "",
+            "cardType": s(cell(r, card_type_idx)) if card_type_idx >= 0 else "",
+            "cardEffectValue": to_int(cell(r, card_eff_idx), 0) if card_eff_idx >= 0 else 0,
+            "cardEffectValueMax": to_int(cell(r, card_eff_max_idx), 0) if card_eff_max_idx >= 0 else 0,
+            "cardHealIntervalSeconds": to_float(cell(r, card_heal_int_idx), 5.0) if card_heal_int_idx >= 0 else 5.0,
+            "cardDefense": to_int(cell(r, card_def_idx), 0) if card_def_idx >= 0 else 0,
+            "cardUnlockSource": s(cell(r, card_unlock_src_idx)) if card_unlock_src_idx >= 0 else "",
+            "cardUnlockMethod": s(cell(r, card_unlock_mth_idx)) if card_unlock_mth_idx >= 0 else "",
+            "cardPriceGold": to_int(cell(r, card_price_idx), 300) if card_price_idx >= 0 else 300,
+            "cardAdsRequired": to_int(cell(r, card_ads_idx), 1) if card_ads_idx >= 0 else 1,
+            "cardUnlockedByDefault": to_bool(cell(r, card_def_unlock_idx)) if card_def_unlock_idx >= 0 else False,
+            "cardIsMainHero": to_bool(cell(r, card_main_hero_idx)) if card_main_hero_idx >= 0 else False,
+            "cardUnlockWithIds": split_list(cell(r, card_unlock_with_idx)) if card_unlock_with_idx >= 0 else [],
+            "cardTitle": s(cell(r, card_title_idx)) if card_title_idx >= 0 else "",
+            "cardFaction": s(cell(r, card_faction_idx)) if card_faction_idx >= 0 else "",
+            "cardDescription": s(cell(r, card_desc_idx)) if card_desc_idx >= 0 else "",
+            "cardDetail": s(cell(r, card_detail_idx)) if card_detail_idx >= 0 else "",
+            "cardSkillDetail": s(cell(r, card_skill_detail_idx)) if card_skill_detail_idx >= 0 else "",
         }
         characters.append(c_obj)
         char_by_id[cid] = c_obj

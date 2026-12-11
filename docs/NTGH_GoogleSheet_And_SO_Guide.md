@@ -82,6 +82,18 @@ flowchart LR
 | L | `note` | String | Ghi chú phân loại |
 | M | ~~`equippedCardIds`~~ | — | **Bỏ (12/2026)**: thẻ hỗ trợ của địch giờ đặt theo từng màn ở cột `enemyCardIds` của tab `Levels`. Cột này còn trên Sheet thì exporter bỏ qua |
 | N | `linkedCardId` | String | *(Tùy chọn, tìm theo tên cột)* Thẻ đại diện cho **chính nhân vật này**. Để trống thì dùng `rewardCardId`. Importer ghi vào `CharacterData.linkedCard` (kể cả nhân vật đã có sẵn; để trống không xóa liên kết cũ). Khi nhân vật này là `enemyId` của một màn, người chơi không được mang thẻ này vào trận — một nhân vật không thể ở cả hai phe trong cùng một màn |
+| O | `attackInterval` | Float (`>= 0`) | Thời gian hồi chiêu (giây) giữa 2 đòn khi nhân vật này là địch (`0` = theo màn). Map vào `CharacterData.attackInterval` |
+| P | `cardId` | String | Mã thẻ đồng đội (`m_id`, vd `tm_qua_den`). Để trống nếu nhân vật không có thẻ riêng |
+| Q | `cardDisplayName` | String | Tên hiển thị trên thẻ (`m_displayName`) |
+| R | `cardRole` | Dropdown (`Teammate` / `Enemy`) | Vai trò thẻ (`m_role`): `Teammate` đưa vào đội hình được, `Enemy` chỉ sưu tập |
+| S | `cardType` | Dropdown (`Attack` / `Defender` / `HealOnMatch` / `HealOverTime`) | Loại hiệu ứng thẻ (`m_cardType`) |
+| T–V | `cardEffectValue`, `cardEffectValueMax`, `cardHealIntervalSeconds` | Int / Int / Float | Giá trị hiệu ứng chính, cận trên hồi máu (`HealOnMatch`), và chu kỳ giây (`HealOverTime`) |
+| W | `cardDefense` | Int (`>= 0`) | Thủ cộng thêm của thẻ (`m_cardDefense`), giảm thêm sát thương mỗi đòn nhận vào (cộng dồn với hiệu ứng `Defender`) |
+| X–Y | `cardUnlockSource`, `cardUnlockMethod` | Dropdown (`Story`/`Shop`), (`Free`/`Gold`/`WatchAd`) | Nguồn mở khóa thẻ và hình thức mua/nhận nếu là thẻ `Shop` |
+| Z–AA | `cardPriceGold`, `cardAdsRequired` | Int | Giá vàng (`m_priceGold`) và số lượt xem quảng cáo (`m_adsRequired`) cho thẻ `Shop` |
+| AB–AC | `cardUnlockedByDefault`, `cardIsMainHero` | Dropdown (`TRUE` / `FALSE`) | Mở mặc định từ đầu (`m_unlockedByDefault`) và cờ nhân vật chính (`m_isMainHero`) |
+| AD | `cardUnlockWithIds` | String (phân tách bằng dấu phẩy) | Danh sách `characterId` thẻ mở khóa cùng lúc (`m_unlockWithCards`, vd `HatTieu`) |
+| AE–AI | `cardTitle`, `cardFaction`, `cardDescription`, `cardDetail`, `cardSkillDetail` | String | Danh hiệu, bang phái, mô tả ngắn, tiểu sử chi tiết và mô tả kỹ năng của thẻ |
 
 ### 3.4. Tab `Dialogues` — Kịch bản thoại chi tiết
 | Cột | Tên cột | Kiểu / Dropdown | Mô tả |
