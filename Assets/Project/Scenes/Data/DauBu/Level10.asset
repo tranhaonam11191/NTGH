@@ -33,7 +33,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "Th\xE1i T\u1EED: \u0110\u1EA7u B\u1EF1, \u0110\u1EA1i Thi\xEAn Nh\u1ECB, theo tao \u0111i h\u1ECFi t\u1ED9i T\xE2n Thi\u1EBFu!"
-      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []

@@ -67,7 +67,7 @@ MonoBehaviour:
       rewardTeammateCards: []
       videoClip: {fileID: 0}
     - content: "Th\xE1i T\u1EED: \u0110\u1EA7u B\u1EF1, gi\u1EEF c\xE1i \u0111\u1EA7u l\u1EA1nh! \u0110\u1EEBng \u0111\u1EC3 n\xF3 k\xEDch \u0111\u1ED9ng, c\u1EE9 \u0111\xE1nh \u0111\xFAng nh\u1EEFng g\xEC tao d\u1EA1y!"
-      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
@@ -217,7 +217,7 @@ MonoBehaviour:
     delaySeconds: 0
     lines:
     - content: "Th\xE1i T\u1EED: A Nam, m\xE0y \u0111\u1ECBnh l\xE0m g\xEC? Kh\xF4ng \u0111\u01B0\u1EE3c n\xE9m kh\u0103n! Danh d\u1EF1 H\u1ED3ng H\u01B0ng..."
-      imgCharacter: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
+      imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []

@@ -1212,7 +1212,14 @@ namespace NTGH.Editor
                 IndexAssets("t:CharacterData", m_CharactersById, new[] { "Assets/Project" });
                 IndexCards(m_CardsById, new[] { "Assets/Project" });
                 IndexAssets("t:CreateItemReward", m_RewardsById, new[] { "Assets/Project" });
-                IndexSprites(new[] { DefaultImageSearchFolder, "Assets/Project/Textures/UI", "Assets/Project/Sprites", "Assets/Project/Scenes/Sprites" });
+                IndexSprites(new[]
+                {
+                    DefaultImageSearchFolder,
+                    "Assets/Project/Textures/Characters",
+                    "Assets/Project/Textures/UI",
+                    "Assets/Project/Sprites",
+                    "Assets/Project/Scenes/Sprites"
+                });
             }
 
             private static void IndexAssets<T>(string filter, Dictionary<string, T> map, string[] folders) where T : UnityEngine.Object
@@ -1243,17 +1250,21 @@ namespace NTGH.Editor
 
             private void IndexSprites(string[] folders)
             {
-                var validFolders = folders.Where(AssetDatabase.IsValidFolder).ToArray();
-                if (validFolders.Length == 0) return;
+                if (folders == null) return;
 
-                foreach (string guid in AssetDatabase.FindAssets("t:Sprite", validFolders))
+                foreach (string folder in folders)
                 {
-                    string path = AssetDatabase.GUIDToAssetPath(guid);
-                    string key = Path.GetFileNameWithoutExtension(path);
-                    if (m_SpritesById.ContainsKey(key)) continue;
+                    if (!AssetDatabase.IsValidFolder(folder)) continue;
 
-                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-                    if (sprite != null) m_SpritesById[key] = sprite;
+                    foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { folder }))
+                    {
+                        string path = AssetDatabase.GUIDToAssetPath(guid);
+                        string key = Path.GetFileNameWithoutExtension(path);
+                        if (m_SpritesById.ContainsKey(key)) continue;
+
+                        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                        if (sprite != null) m_SpritesById[key] = sprite;
+                    }
                 }
             }
 
