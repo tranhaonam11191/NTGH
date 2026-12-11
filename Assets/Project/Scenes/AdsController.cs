@@ -70,9 +70,12 @@ public class AdsController : MonoBehaviour
     // unloaded for the whole session, so every "watch ad" button fell back to a simulated reward.
     private const float MaxRetryDelaySeconds = 60f;
     private bool m_rewardLoading;
+    // Bumped on every load so a result arriving for a superseded request is discarded.
+    private int m_rewardLoadId;
     private int m_rewardRetryAttempt;
     private Coroutine m_rewardRetryRoutine;
     private bool m_interstitialLoading;
+    private int m_interstitialLoadId;
     private int m_interstitialRetryAttempt;
     private Coroutine m_interstitialRetryRoutine;
 
@@ -306,12 +309,12 @@ public class AdsController : MonoBehaviour
         {
             m_bannerLoaded = false;
             bannerView = new BannerView(adBanner, AdSize.Banner, AdPosition.Bottom);
-            bannerView.OnAdLoaded += HandleOnAdLoaded;
-            bannerView.OnAdFailedToLoad += HandleOnAdFailedToLoad;
-            bannerView.OnAdOpening += HandleOnAdOpened;
-            bannerView.OnAdClosed += HandleOnAdClosed;
+            bannerView.OnBannerAdLoaded += HandleOnAdLoaded;
+            bannerView.OnBannerAdLoadFailed += HandleOnAdFailedToLoad;
+            bannerView.OnAdFullScreenContentOpened += HandleOnAdOpened;
+            bannerView.OnAdFullScreenContentClosed += HandleOnAdClosed;
 
-            AdRequest request = new AdRequest.Builder().Build();
+            AdRequest request = new AdRequest();
             bannerView.LoadAd(request);
             return;
         }
@@ -337,16 +340,16 @@ public class AdsController : MonoBehaviour
         m_bannerLoaded = false;
         if (bannerView != null)
         {
-            bannerView.OnAdLoaded -= HandleOnAdLoaded;
-            bannerView.OnAdFailedToLoad -= HandleOnAdFailedToLoad;
-            bannerView.OnAdOpening -= HandleOnAdOpened;
-            bannerView.OnAdClosed -= HandleOnAdClosed;
+            bannerView.OnBannerAdLoaded -= HandleOnAdLoaded;
+            bannerView.OnBannerAdLoadFailed -= HandleOnAdFailedToLoad;
+            bannerView.OnAdFullScreenContentOpened -= HandleOnAdOpened;
+            bannerView.OnAdFullScreenContentClosed -= HandleOnAdClosed;
             bannerView.Destroy();
             bannerView = null;
         }
     }
 
-    public void HandleOnAdLoaded(object sender, EventArgs args)
+    public void HandleOnAdLoaded()
     {
         EnqueueMainThread(() =>
         {
@@ -360,21 +363,21 @@ public class AdsController : MonoBehaviour
         });
     }
 
-    public void HandleOnAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
+    public void HandleOnAdFailedToLoad(LoadAdError error)
     {
         EnqueueMainThread(() =>
         {
             m_bannerLoaded = false;
-            Debug.LogWarning("[AdsController] Banner failed to load: " + args.LoadAdError?.GetMessage());
+            Debug.LogWarning("[AdsController] Banner failed to load: " + error?.GetMessage());
         });
     }
 
-    public void HandleOnAdOpened(object sender, EventArgs args)
+    public void HandleOnAdOpened()
     {
         Debug.Log("[AdsController] Banner opened");
     }
 
-    public void HandleOnAdClosed(object sender, EventArgs args)
+    public void HandleOnAdClosed()
     {
         Debug.Log("[AdsController] Banner closed");
     }
@@ -389,16 +392,9 @@ public class AdsController : MonoBehaviour
         StopRetry(ref m_rewardRetryRoutine);
         m_rewardLoading = true;
 
-        rewardedAd = new RewardedAd(adReward);
-        rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
-        rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
-        rewardedAd.OnAdOpening += HandleRewardedAdOpening;
-        rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
-        rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
-        rewardedAd.OnAdClosed += HandleRewardedAdClosed;
-
-        AdRequest request = new AdRequest.Builder().Build();
-        rewardedAd.LoadAd(request);
+        int loadId = ++m_rewardLoadId;
+        RewardedAd.Load(adReward, new AdRequest(), (ad, error) =>
+            EnqueueMainThread(() => HandleRewardedAdLoadResult(loadId, ad, error)));
         NotifyRewardedAvailability();
     }
 
@@ -414,49 +410,50 @@ public class AdsController : MonoBehaviour
     {
         if (rewardedAd == null) return;
 
-        rewardedAd.OnAdLoaded -= HandleRewardedAdLoaded;
-        rewardedAd.OnAdFailedToLoad -= HandleRewardedAdFailedToLoad;
-        rewardedAd.OnAdOpening -= HandleRewardedAdOpening;
-        rewardedAd.OnAdFailedToShow -= HandleRewardedAdFailedToShow;
-        rewardedAd.OnUserEarnedReward -= HandleUserEarnedReward;
-        rewardedAd.OnAdClosed -= HandleRewardedAdClosed;
+        rewardedAd.OnAdFullScreenContentOpened -= HandleRewardedAdOpening;
+        rewardedAd.OnAdFullScreenContentFailed -= HandleRewardedAdFailedToShow;
+        rewardedAd.OnAdFullScreenContentClosed -= HandleRewardedAdClosed;
+        rewardedAd.Destroy();
         rewardedAd = null;
     }
 
-    public void HandleRewardedAdLoaded(object sender, EventArgs args)
+    private void HandleRewardedAdLoadResult(int loadId, RewardedAd ad, LoadAdError error)
     {
-        EnqueueMainThread(() =>
+        if (loadId != m_rewardLoadId)
         {
-            m_rewardLoading = false;
-            m_rewardRetryAttempt = 0;
-            Debug.Log("[AdsController] Rewarded ad loaded");
-            NotifyRewardedAvailability();
-        });
-    }
+            ad?.Destroy();
+            return;
+        }
 
-    public void HandleRewardedAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
-    {
-        string message = args?.LoadAdError?.GetMessage();
-        EnqueueMainThread(() =>
+        m_rewardLoading = false;
+        if (error != null || ad == null)
         {
-            m_rewardLoading = false;
             float delay = NextRetryDelay(ref m_rewardRetryAttempt);
-            Debug.LogWarning($"[AdsController] Rewarded ad failed to load: {message}. Retrying in {delay:0}s.");
+            Debug.LogWarning($"[AdsController] Rewarded ad failed to load: {error?.GetMessage()}. Retrying in {delay:0}s.");
             StopRetry(ref m_rewardRetryRoutine);
             m_rewardRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadRewardedAd));
-        });
+            return;
+        }
+
+        rewardedAd = ad;
+        rewardedAd.OnAdFullScreenContentOpened += HandleRewardedAdOpening;
+        rewardedAd.OnAdFullScreenContentFailed += HandleRewardedAdFailedToShow;
+        rewardedAd.OnAdFullScreenContentClosed += HandleRewardedAdClosed;
+        m_rewardRetryAttempt = 0;
+        Debug.Log("[AdsController] Rewarded ad loaded");
+        NotifyRewardedAvailability();
     }
 
-    public void HandleRewardedAdOpening(object sender, EventArgs args)
+    public void HandleRewardedAdOpening()
     {
         Debug.Log("[AdsController] Rewarded ad opening");
     }
 
-    public void HandleRewardedAdFailedToShow(object sender, AdErrorEventArgs args)
+    public void HandleRewardedAdFailedToShow(AdError error)
     {
         EnqueueMainThread(() =>
         {
-            Debug.LogWarning("[AdsController] Rewarded ad failed to show: " + args.Message);
+            Debug.LogWarning("[AdsController] Rewarded ad failed to show: " + error?.GetMessage());
             var closedCb = m_rewardClosedOrFailedCallback;
             m_rewardCallback = null;
             m_rewardClosedOrFailedCallback = null;
@@ -466,7 +463,7 @@ public class AdsController : MonoBehaviour
         });
     }
 
-    public void HandleRewardedAdClosed(object sender, EventArgs args)
+    public void HandleRewardedAdClosed()
     {
         EnqueueMainThread(() =>
         {
@@ -483,9 +480,9 @@ public class AdsController : MonoBehaviour
         });
     }
 
-    public void HandleUserEarnedReward(object sender, Reward args)
+    public void HandleUserEarnedReward(Reward reward)
     {
-        // Mark immediately before queueing: GoogleMobileAds' Editor DummyAd fires OnAdClosed
+        // Mark immediately before queueing: GoogleMobileAds' Editor placeholder ad can fire closed
         // right before OnUserEarnedReward in the same click handler, so HandleRewardedAdClosed
         // runs first in the main-thread queue and must see m_rewardEarned == true.
         m_rewardEarned = true;
@@ -497,7 +494,7 @@ public class AdsController : MonoBehaviour
         });
     }
 
-    public bool checkReward() => rewardedAd != null && rewardedAd.IsLoaded();
+    public bool checkReward() => rewardedAd != null && rewardedAd.CanShowAd();
 
     public void UserChoseToWatchAd(callback onRewarded)
     {
@@ -506,12 +503,12 @@ public class AdsController : MonoBehaviour
 
     public bool ShowRewardedAd(Action onRewarded, Action onClosedOrFailed = null)
     {
-        if (rewardedAd != null && rewardedAd.IsLoaded())
+        if (rewardedAd != null && rewardedAd.CanShowAd())
         {
             m_rewardEarned = false;
             m_rewardCallback = onRewarded;
             m_rewardClosedOrFailedCallback = onClosedOrFailed;
-            ShowAdOnTop(rewardedAd.Show);
+            ShowAdOnTop(() => rewardedAd.Show(HandleUserEarnedReward));
             return true;
         }
 
@@ -535,31 +532,23 @@ public class AdsController : MonoBehaviour
         StopRetry(ref m_interstitialRetryRoutine);
         m_interstitialLoading = true;
 
-        interstitialAd = new InterstitialAd(adInterstitial);
-        interstitialAd.OnAdLoaded += HandleInterstitialLoaded;
-        interstitialAd.OnAdFailedToLoad += HandleInterstitialFailedToLoad;
-        interstitialAd.OnAdOpening += HandleInterstitialOpening;
-        interstitialAd.OnAdFailedToShow += HandleInterstitialFailedToShow;
-        interstitialAd.OnAdClosed += HandleInterstitialClosed;
-
-        AdRequest request = new AdRequest.Builder().Build();
-        interstitialAd.LoadAd(request);
+        int loadId = ++m_interstitialLoadId;
+        InterstitialAd.Load(adInterstitial, new AdRequest(), (ad, error) =>
+            EnqueueMainThread(() => HandleInterstitialLoadResult(loadId, ad, error)));
     }
 
     private void DestroyInterstitial()
     {
         if (interstitialAd == null) return;
 
-        interstitialAd.OnAdLoaded -= HandleInterstitialLoaded;
-        interstitialAd.OnAdFailedToLoad -= HandleInterstitialFailedToLoad;
-        interstitialAd.OnAdOpening -= HandleInterstitialOpening;
-        interstitialAd.OnAdFailedToShow -= HandleInterstitialFailedToShow;
-        interstitialAd.OnAdClosed -= HandleInterstitialClosed;
+        interstitialAd.OnAdFullScreenContentOpened -= HandleInterstitialOpening;
+        interstitialAd.OnAdFullScreenContentFailed -= HandleInterstitialFailedToShow;
+        interstitialAd.OnAdFullScreenContentClosed -= HandleInterstitialClosed;
         interstitialAd.Destroy();
         interstitialAd = null;
     }
 
-    public bool IsInterstitialReady() => interstitialAd != null && interstitialAd.IsLoaded();
+    public bool IsInterstitialReady() => interstitialAd != null && interstitialAd.CanShowAd();
 
     public void ShowInterstitial(Action onComplete = null)
     {
@@ -578,39 +567,42 @@ public class AdsController : MonoBehaviour
         onComplete?.Invoke();
     }
 
-    private void HandleInterstitialLoaded(object sender, EventArgs args)
+    private void HandleInterstitialLoadResult(int loadId, InterstitialAd ad, LoadAdError error)
     {
-        EnqueueMainThread(() =>
+        if (loadId != m_interstitialLoadId)
         {
-            m_interstitialLoading = false;
-            m_interstitialRetryAttempt = 0;
-            Debug.Log("[AdsController] Interstitial ad loaded");
-        });
-    }
+            ad?.Destroy();
+            return;
+        }
 
-    private void HandleInterstitialFailedToLoad(object sender, AdFailedToLoadEventArgs args)
-    {
-        string message = args?.LoadAdError?.GetMessage();
-        EnqueueMainThread(() =>
+        m_interstitialLoading = false;
+        if (error != null || ad == null)
         {
-            m_interstitialLoading = false;
             float delay = NextRetryDelay(ref m_interstitialRetryAttempt);
-            Debug.LogWarning($"[AdsController] Interstitial ad failed to load: {message}. Retrying in {delay:0}s.");
+            Debug.LogWarning($"[AdsController] Interstitial ad failed to load: {error?.GetMessage()}. Retrying in {delay:0}s.");
             StopRetry(ref m_interstitialRetryRoutine);
             m_interstitialRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadInterstitial));
-        });
+            return;
+        }
+
+        interstitialAd = ad;
+        interstitialAd.OnAdFullScreenContentOpened += HandleInterstitialOpening;
+        interstitialAd.OnAdFullScreenContentFailed += HandleInterstitialFailedToShow;
+        interstitialAd.OnAdFullScreenContentClosed += HandleInterstitialClosed;
+        m_interstitialRetryAttempt = 0;
+        Debug.Log("[AdsController] Interstitial ad loaded");
     }
 
-    private void HandleInterstitialOpening(object sender, EventArgs args)
+    private void HandleInterstitialOpening()
     {
         Debug.Log("[AdsController] Interstitial ad opening");
     }
 
-    private void HandleInterstitialFailedToShow(object sender, AdErrorEventArgs args)
+    private void HandleInterstitialFailedToShow(AdError error)
     {
         EnqueueMainThread(() =>
         {
-            Debug.LogWarning("[AdsController] Interstitial ad failed to show: " + args.Message);
+            Debug.LogWarning("[AdsController] Interstitial ad failed to show: " + error?.GetMessage());
             var cb = m_interstitialClosedCallback;
             m_interstitialClosedCallback = null;
             CreateAndLoadInterstitial();
@@ -618,7 +610,7 @@ public class AdsController : MonoBehaviour
         });
     }
 
-    private void HandleInterstitialClosed(object sender, EventArgs args)
+    private void HandleInterstitialClosed()
     {
         EnqueueMainThread(() =>
         {

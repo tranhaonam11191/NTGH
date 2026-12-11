@@ -1,6 +1,6 @@
 <dependencies>
   <packages>
-    <package>com.google.android.gms:play-services-ads:20.2.0</package>
+    <package>com.google.android.gms:play-services-ads:25.5.0</package>
   </packages>
   <files />
   <settings>

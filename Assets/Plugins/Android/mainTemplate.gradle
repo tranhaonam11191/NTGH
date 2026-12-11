@@ -5,10 +5,14 @@ apply from: '../shared/common.gradle'
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    // Google Mobile Ads SDK (from Assets/GoogleMobileAds/Editor/GoogleMobileAdsDependencies.xml)
-    implementation 'com.google.android.gms:play-services-ads:20.2.0'
-    // play-services-ads 20.2.0 pulls work-runtime 2.1.0, which crashes on targetSdk 31+
-    // (PendingIntent without FLAG_IMMUTABLE in ForceStopRunnable). Force a fixed version.
+    // Google Mobile Ads + UMP (keep in sync with Assets/GoogleMobileAds/Editor/*Dependencies.xml;
+    // External Dependency Manager does not write to this template)
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-process:2.6.2'
+    implementation 'androidx.fragment:fragment:1.7.1'
+    // work-runtime below 2.7 crashes on targetSdk 31+ (PendingIntent without FLAG_IMMUTABLE).
     implementation 'androidx.work:work-runtime:2.8.1'
 **DEPS**}
 
