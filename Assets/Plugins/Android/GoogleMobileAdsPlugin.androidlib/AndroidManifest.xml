@@ -3,5 +3,6 @@
   <application>
     <uses-library android:required="false" android:name="org.apache.http.legacy" />
     <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1979903278715936~7362390909" />
+    <meta-data android:name="com.google.unity.ads.UNITY_VERSION" android:value="6000.6.1f1" />
   </application>
 </manifest>
