@@ -1070,7 +1070,7 @@ public class GameController : MonoBehaviour
                     mainDamage, ConversationTrigger.PlayerHealth);
             });
 
-            PulseAttackCards(Enemy);
+            LaunchAttackCards(Enemy, Player);
             HealOnMatch(m_EnemyLoadout, Enemy, ref m_EnemyHp, m_EnemyMaxHp);
         }
 
@@ -1505,7 +1505,7 @@ public class GameController : MonoBehaviour
             Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
         });
 
-        PulseAttackCards(Player);
+        LaunchAttackCards(Player, Enemy);
     }
 
     private bool HasSupportCard(CharacterOnGame target)
@@ -1515,17 +1515,27 @@ public class GameController : MonoBehaviour
         return target.HasEquippedCardType(TeammateCardType.Defender);
     }
 
-    /// <summary>Attack cards are folded into Công; they only pulse to show they contributed.</summary>
-    private static void PulseAttackCards(CharacterOnGame attacker)
+    /// <summary>
+    /// Attack cards are folded into Công: each one pulses and throws a sword at the target, landing together with
+    /// the main hit. Visual only, the damage is dealt by the main hit.
+    /// </summary>
+    private void LaunchAttackCards(CharacterOnGame attacker, CharacterOnGame target)
     {
         if (attacker == null || attacker.m_teammateSlots == null) return;
 
+        bool canFly = m_effAttack != null && target != null && target.m_imgAvatar != null;
+        float effectZ = canFly ? m_effAttack.transform.position.z : 0f;
+        Vector3 targetWorld = canFly ? GetAvatarWorldPosition(target, effectZ) : Vector3.zero;
         for (int i = 0; i < attacker.m_teammateSlots.Length; i++)
         {
             var slot = attacker.m_teammateSlots[i];
             if (slot != null && slot.CurrentCard != null && slot.CurrentCard.CardType == TeammateCardType.Attack)
             {
                 slot.PlayAttackPulse();
+                if (canFly && slot.isActiveAndEnabled)
+                {
+                    FlySword(GetRectWorldPosition(slot.transform as RectTransform, effectZ), targetWorld, null);
+                }
             }
         }
     }
@@ -1632,17 +1642,28 @@ public class GameController : MonoBehaviour
         Vector3 startWorld = new Vector3(startPosition.x, startPosition.y, effectZ);
         Vector3 targetWorld = GetAvatarWorldPosition(target, effectZ);
 
+        bool launched = FlySword(startWorld, targetWorld, () =>
+        {
+            if (endGame) return;
+            onHit?.Invoke();
+            if (layer != null) ShowMatchDamage(layer, targetLocal, damageAmount);
+        });
+        if (!launched)
+        {
+            onHit?.Invoke();
+            if (layer != null) ShowMatchDamage(layer, targetLocal, damageAmount);
+        }
+    }
+
+    /// <summary>Throws one pooled sword effect from start to target. Returns false when no effect could be spawned.</summary>
+    private bool FlySword(Vector3 startWorld, Vector3 targetWorld, Action onArrive)
+    {
         Vector2 dir = new Vector2(targetWorld.x - startWorld.x, targetWorld.y - startWorld.y);
         // BuffAttack_01 sword texture points straight up (+Y); Billboard startRotation is clockwise in radians.
         float swordRotationRad = dir.sqrMagnitude > 0.0001f ? Mathf.Atan2(dir.x, dir.y) : 0f;
 
         ParticleSystem effect = ObjectPoolManager.Instance.Rent(m_effAttack, startWorld, m_effAttack.transform.rotation);
-        if (effect == null)
-        {
-            onHit?.Invoke();
-            if (layer != null) ShowMatchDamage(layer, targetLocal, damageAmount);
-            return;
-        }
+        if (effect == null) return false;
 
         effect.name = "MatchAttackEffect";
         effect.transform.DOKill();
@@ -1674,13 +1695,9 @@ public class GameController : MonoBehaviour
             .AppendInterval(0.25f)
             .Append(effect.transform.DOMove(windUpWorld, 0.18f).SetEase(Ease.OutCubic))
             .Append(effect.transform.DOMove(targetWorld, 0.28f).SetEase(Ease.InCubic))
-            .AppendCallback(() =>
-            {
-                if (endGame) return;
-                onHit?.Invoke();
-                if (layer != null) ShowMatchDamage(layer, targetLocal, damageAmount);
-            })
+            .AppendCallback(() => onArrive?.Invoke())
             .Append(effect.transform.DOMove(recoilWorld, 0.12f).SetEase(Ease.OutBack));
+        return true;
     }
 
     private void ShowMatchDamage(RectTransform layer, Vector2 target, int amount)
