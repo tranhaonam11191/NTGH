@@ -42,6 +42,8 @@ namespace NTGH.UI
         [SerializeField] private Image m_viewerFrame;
         [SerializeField] private Image m_viewerPortrait;
         [SerializeField] private AspectRatioFitter m_viewerPortraitFitter;
+        [SerializeField] private Image m_viewerBorder;
+        [SerializeField] private Image m_viewerNameplate;
         [SerializeField] private TextMeshProUGUI m_viewerName;
         [SerializeField] private Button m_btnViewerInfo;
         [SerializeField] private Button m_btnViewerClose;
@@ -212,6 +214,7 @@ namespace NTGH.UI
                 {
                     tile = Instantiate(m_tileTemplate, m_gridContent);
                     tile.name = $"Tile_{i + 1}";
+                    tile.HideNameplate();
                     m_tiles.Add(tile);
                 }
 
@@ -246,6 +249,9 @@ namespace NTGH.UI
                 m_viewerFrame.color = theme.BackgroundTint;
             }
 
+            ApplyViewerSprite(m_viewerBorder, theme != null ? theme.CardBorderSprite : null);
+            ApplyViewerSprite(m_viewerNameplate, theme != null ? theme.NameplateSprite : null);
+
             if (m_viewerPortrait != null)
             {
                 m_viewerPortrait.enabled = card.Avatar != null;
@@ -277,6 +283,15 @@ namespace NTGH.UI
             {
                 m_viewerTween.Join(m_viewerCard.DOScale(1f, ViewerShowDuration).SetEase(Ease.OutBack));
             }
+        }
+
+        private static void ApplyViewerSprite(Image image, Sprite sprite)
+        {
+            if (image == null) return;
+            image.enabled = sprite != null;
+            if (sprite == null) return;
+            image.sprite = sprite;
+            image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
         }
 
         private void HideViewer()

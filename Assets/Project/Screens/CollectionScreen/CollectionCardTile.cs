@@ -140,6 +140,21 @@ namespace NTGH.UI
             if (m_button != null) m_button.interactable = m_isCollected;
         }
 
+        /// <summary>
+        /// Removes the name strip and lets the art fill the card down to the frame. The collection grid uses this;
+        /// other screens that copy the tile (card reward) keep the strip.
+        /// </summary>
+        public void HideNameplate()
+        {
+            if (m_nameplate != null) m_nameplate.gameObject.SetActive(false);
+
+            var portraitArea = m_portrait != null ? m_portrait.rectTransform.parent as RectTransform : null;
+            if (portraitArea == null || portraitArea == transform) return;
+            Vector2 anchorMin = portraitArea.anchorMin;
+            anchorMin.y = 1f - portraitArea.anchorMax.y;
+            portraitArea.anchorMin = anchorMin;
+        }
+
         private static Color GetFallbackTypeColor(CharacterData card)
         {
             if (card == null || card.CardType == TeammateCardType.Attack) return ColAttackBorder;
