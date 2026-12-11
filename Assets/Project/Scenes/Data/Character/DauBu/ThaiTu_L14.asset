@@ -15,7 +15,7 @@ MonoBehaviour:
   Character:
     Name: "Th\xE1i T\u1EED"
     avatar: {fileID: 21300000, guid: 25f6a682119e743bcb508a565f064205, type: 3}
-    attack: 24
+    attack: 26
     health: 240
     defence: 10
     isPlayer: 0
@@ -26,6 +26,7 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 11
   m_id: 
   m_displayName: 
   m_role: 0

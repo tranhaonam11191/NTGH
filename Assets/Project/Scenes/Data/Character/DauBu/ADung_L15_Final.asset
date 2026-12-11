@@ -15,7 +15,7 @@ MonoBehaviour:
   Character:
     Name: "A D\u0169ng"
     avatar: {fileID: 21300000, guid: 346ead0fe9a464a4983c52de28b80153, type: 3}
-    attack: 26
+    attack: 30
     health: 320
     defence: 8
     isPlayer: 0
@@ -26,6 +26,7 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 10
   m_id: 
   m_displayName: 
   m_role: 0

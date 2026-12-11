@@ -24,6 +24,11 @@ public class CharacterData : ScriptableObject
     public Sprite outfitIcon;
     [Min(0)] public int outfitBonusHealth;
 
+    [Header("Battle Pacing (Enemy)")]
+    [Tooltip("Thời gian hồi chiêu: số giây giữa 2 đòn khi nhân vật này là địch. 0 = theo màn. " +
+             "Nếu màn cũng đặt chu kỳ riêng thì lấy số nhanh hơn.")]
+    [Min(0f)] public float attackInterval;
+
     [Header("Teammate Card – Identity (để trống Id nếu nhân vật không có thẻ)")]
     [SerializeField] private string m_id;
     [SerializeField] private string m_displayName;
@@ -56,6 +61,9 @@ public class CharacterData : ScriptableObject
     [SerializeField, Min(0)] private int m_effectValueMax;
     [Tooltip("HealOverTime: số giây giữa hai lần hồi máu.")]
     [SerializeField, Min(0.5f)] private float m_healIntervalSeconds = 5f;
+
+    [Tooltip("Thủ của thẻ: khi ra trận, giảm thêm X sát thương mỗi đòn nhận vào (mọi loại thẻ, cộng dồn với hiệu ứng Defender).")]
+    [SerializeField, Min(0)] private int m_cardDefense;
 
     [Header("Teammate Card – Unlock")]
     [Tooltip("Story: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu). " +
@@ -100,6 +108,10 @@ public class CharacterData : ScriptableObject
     /// <summary>Upper bound of the HealOnMatch roll (never below <see cref="EffectValue"/>).</summary>
     public int EffectValueMax => Mathf.Max(EffectValue, m_effectValueMax);
     public float HealIntervalSeconds => Mathf.Max(0.5f, m_healIntervalSeconds);
+    /// <summary>Passive Thủ every card brings to its side, whatever its type.</summary>
+    public int CardDefense => Mathf.Max(0, m_cardDefense);
+    /// <summary>Damage this card blocks per hit: <see cref="CardDefense"/> plus the Defender effect.</summary>
+    public int DamageReduction => CardDefense + (m_cardType == TeammateCardType.Defender ? EffectValue : 0);
     public TeammateUnlockSource UnlockSource => m_unlockSource;
     /// <summary>Opened with gold or ads in the squad popup; never part of the story.</summary>
     public bool IsShopCard => IsTeammateCard && m_unlockSource == TeammateUnlockSource.Shop && !m_isMainHero && !m_unlockedByDefault;
@@ -119,18 +131,27 @@ public class CharacterData : ScriptableObject
             case TeammateCardType.Attack: return $"+{EffectValue} Công";
             case TeammateCardType.HealOnMatch: return $"+{HealRangeText} Máu/lượt";
             case TeammateCardType.HealOverTime: return $"+{EffectValue} Máu/{HealIntervalSeconds:0.#}s";
-            default: return $"+{EffectValue} Thủ";
+            default: return $"+{DamageReduction} Thủ";
         }
     }
 
+    /// <summary>Extra Thủ shown next to the main effect (Defender cards already fold it into theirs).</summary>
+    bool ShowsCardDefense => CardDefense > 0 && m_cardType != TeammateCardType.Defender;
+
     public string GetEffectSummary()
+    {
+        string summary = GetMainEffectSummary();
+        return ShowsCardDefense ? $"{summary}, +{CardDefense} Thủ" : summary;
+    }
+
+    string GetMainEffectSummary()
     {
         switch (m_cardType)
         {
             case TeammateCardType.Attack: return $"Tăng +{EffectValue} Công";
             case TeammateCardType.HealOnMatch: return $"Hồi {HealRangeText} máu mỗi lần ăn ô";
             case TeammateCardType.HealOverTime: return $"Hồi {EffectValue} máu mỗi {HealIntervalSeconds:0.#} giây";
-            default: return $"Giảm {EffectValue} sát thương mỗi đòn địch";
+            default: return $"Giảm {DamageReduction} sát thương mỗi đòn địch";
         }
     }
 
@@ -157,6 +178,12 @@ public class CharacterData : ScriptableObject
     }
 
     public string GetSkillDetailText()
+    {
+        string skill = GetMainSkillDetailText();
+        return CardDefense > 0 ? $"{skill} Thủ của thẻ: giảm thêm {CardDefense} sát thương mỗi đòn nhận vào." : skill;
+    }
+
+    string GetMainSkillDetailText()
     {
         if (!string.IsNullOrWhiteSpace(m_skillDetail))
         {

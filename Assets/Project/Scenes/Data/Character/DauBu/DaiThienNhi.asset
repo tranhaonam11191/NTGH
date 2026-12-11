@@ -41,6 +41,7 @@ MonoBehaviour:
   m_effectValue: 2
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_cardDefense: 1
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 300

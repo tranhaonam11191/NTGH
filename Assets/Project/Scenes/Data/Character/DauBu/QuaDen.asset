@@ -15,7 +15,7 @@ MonoBehaviour:
   Character:
     Name: "Qu\u1EA1 \u0110en"
     avatar: {fileID: 21300000, guid: e9f7f72d4ab68134faf49fe3a80f16a8, type: 3}
-    attack: 25
+    attack: 28
     health: 155
     defence: 0
     isPlayer: 0
@@ -26,6 +26,7 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 12
   m_id: tm_qua_den
   m_displayName: "Qu\u1EA1 \u0110en"
   m_role: 0
@@ -41,6 +42,7 @@ MonoBehaviour:
   m_effectValue: 3
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_cardDefense: 1
   m_unlockSource: 1
   m_unlockMethod: 1
   m_priceGold: 800

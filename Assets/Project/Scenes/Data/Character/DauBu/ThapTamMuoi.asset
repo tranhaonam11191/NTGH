@@ -26,6 +26,7 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 13
   m_id: tm_thap_tam_muoi
   m_displayName: "Th\u1EADp Tam Mu\u1ED9i"
   m_role: 0
@@ -41,6 +42,7 @@ MonoBehaviour:
   m_effectValue: 2
   m_effectValueMax: 4
   m_healIntervalSeconds: 5
+  m_cardDefense: 1
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 600

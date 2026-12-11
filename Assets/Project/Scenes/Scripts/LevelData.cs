@@ -36,12 +36,20 @@ public class LevelData : ScriptableObject
     public float finalStandEnemyHealth;
 
     [Header("Enemy Attack Pacing")]
-    [Min(0f), Tooltip("Số giây giữa 2 đòn đánh của địch. 0 = mặc định (~16.7s).")]
+    [Min(0f), Tooltip("Số giây giữa 2 đòn đánh của địch. 0 = mặc định (~16.7s). Nếu địch có hồi chiêu riêng (CharacterData.attackInterval) thì lấy số nhanh hơn.")]
     public float enemyAttackInterval;
     [Tooltip("Địch ra đòn ngay khi trận bắt đầu (thanh tấn công bắt đầu rỗng).")]
     public bool enemyAttackOnStart;
 
-    public float EnemyAttackInterval => enemyAttackInterval > 0f ? enemyAttackInterval : BattleBalance.DefaultEnemyAttackInterval;
+    /// <summary>Seconds between enemy hits: the faster of the level's pace and the enemy character's own cooldown.</summary>
+    public float EnemyAttackInterval
+    {
+        get
+        {
+            float interval = enemyAttackInterval > 0f ? enemyAttackInterval : BattleBalance.DefaultEnemyAttackInterval;
+            return enemy != null && enemy.attackInterval > 0f ? Mathf.Min(interval, enemy.attackInterval) : interval;
+        }
+    }
 
     [Header("Enemy Support")]
     [Tooltip("Thẻ hỗ trợ của địch trong màn này (tối đa 4, để trống = địch không có support). " +

@@ -45,7 +45,7 @@ namespace NTGH.Teammates
             return Mathf.Max(0, character != null ? character.attack : 0) + GetTotalAttackBonus();
         }
 
-        /// <summary>Thủ: character defence + defender cards.</summary>
+        /// <summary>Thủ: character defence + every card's own Thủ + defender cards.</summary>
         public int GetDefense(Character character)
         {
             return Mathf.Max(0, character != null ? character.defence : 0) + GetTotalDamageReduction();
@@ -57,10 +57,7 @@ namespace NTGH.Teammates
             for (int i = 0; i < Teammates.Length; i++)
             {
                 var card = Teammates[i];
-                if (card != null && card.CardType == TeammateCardType.Defender)
-                {
-                    reduction += card.EffectValue;
-                }
+                if (card != null) reduction += card.DamageReduction;
             }
             return reduction;
         }

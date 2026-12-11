@@ -1511,10 +1511,8 @@ public class GameController : MonoBehaviour
     private bool HasSupportCard(CharacterOnGame target)
     {
         if (target == null) return false;
-        if (target.HasEquippedCardType(TeammateCardType.Defender)) return true;
-
-        BattleLoadout loadout = target == Player ? m_PlayerLoadout : m_EnemyLoadout;
-        return loadout != null && loadout.GetTotalDamageReduction() > 0;
+        // Only Defender cards show the shield; the Thủ of other cards (CardDefense) reduces damage silently.
+        return target.HasEquippedCardType(TeammateCardType.Defender);
     }
 
     /// <summary>Attack cards are folded into Công; they only pulse to show they contributed.</summary>
