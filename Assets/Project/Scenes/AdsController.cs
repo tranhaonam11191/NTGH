@@ -19,6 +19,13 @@ public class AdsController : MonoBehaviour
     /// </summary>
     public static bool IsRewardedLoading => instance != null && instance.m_rewardLoading && instance.m_rewardRetryAttempt == 0;
 
+    /// <summary>
+    /// AdMob error code of the last failed rewarded load (0 internal, 1 invalid request, 2 network, 3 no fill),
+    /// or null when no load has failed since the last success. Shown on the "ads unavailable" cover so a store
+    /// build can be diagnosed without logcat.
+    /// </summary>
+    public static int? LastRewardedErrorCode { get; private set; }
+
     private bool m_lastRewardedReady;
     private bool m_lastRewardedLoading;
 
@@ -447,6 +454,7 @@ public class AdsController : MonoBehaviour
         m_rewardLoading = false;
         if (error != null || ad == null)
         {
+            LastRewardedErrorCode = error?.GetCode();
             float delay = NextRetryDelay(ref m_rewardRetryAttempt);
             Debug.LogWarning($"[AdsController] Rewarded ad failed to load (code {error?.GetCode()}): {error?.GetMessage()}. Retrying in {delay:0}s.");
             StopRetry(ref m_rewardRetryRoutine);
@@ -460,6 +468,7 @@ public class AdsController : MonoBehaviour
         rewardedAd.OnAdFullScreenContentFailed += HandleRewardedAdFailedToShow;
         rewardedAd.OnAdFullScreenContentClosed += HandleRewardedAdClosed;
         m_rewardRetryAttempt = 0;
+        LastRewardedErrorCode = null;
         Debug.Log("[AdsController] Rewarded ad loaded");
         NotifyRewardedAvailability();
     }
@@ -528,7 +537,7 @@ public class AdsController : MonoBehaviour
             m_rewardEarned = false;
             m_rewardCallback = onRewarded;
             m_rewardClosedOrFailedCallback = onClosedOrFailed;
-            ShowAdOnTop(() => rewardedAd.Show(HandleUserEarnedReward));
+            ShowAdOnTop(() => rewardedAd.Show(HandleUserEarnedReward), rewarded: true);
             return true;
         }
 
@@ -673,7 +682,7 @@ public class AdsController : MonoBehaviour
         action?.Invoke();
     }
 
-    private void ShowAdOnTop(Action show)
+    private void ShowAdOnTop(Action show, bool rewarded = false)
     {
 #if UNITY_EDITOR
         // The Editor shows GoogleMobileAds' dummy ad prefab as a Canvas with sortingOrder 0,
@@ -685,11 +694,52 @@ public class AdsController : MonoBehaviour
             if (canvas == null || before.Contains(canvas) || !canvas.isRootCanvas) continue;
             canvas.overrideSorting = true;
             canvas.sortingOrder = short.MaxValue;
+            if (rewarded) RelabelPlaceholderAsRewarded(canvas);
         }
 #else
         show();
 #endif
     }
+
+#if UNITY_EDITOR
+    /// <summary>
+    /// GoogleMobileAds' Editor placeholder uses one picture for every full-screen format, and it reads
+    /// "interstitial test ad". Cover that line so a rewarded ad does not look like the wrong format.
+    /// </summary>
+    private static void RelabelPlaceholderAsRewarded(Canvas placeholder)
+    {
+        foreach (var image in placeholder.GetComponentsInChildren<UnityEngine.UI.Image>(true))
+        {
+            if (image.name != "Ad") continue;
+
+            var cover = new GameObject("RewardedLabel", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            var coverRt = (RectTransform)cover.transform;
+            coverRt.SetParent(image.transform, false);
+            // The caption's place in the 768x1024 picture.
+            coverRt.anchorMin = new Vector2(0.1f, 0.23f);
+            coverRt.anchorMax = new Vector2(0.9f, 0.345f);
+            coverRt.offsetMin = Vector2.zero;
+            coverRt.offsetMax = Vector2.zero;
+            cover.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
+
+            var label = new GameObject("Text", typeof(RectTransform));
+            var labelRt = (RectTransform)label.transform;
+            labelRt.SetParent(coverRt, false);
+            labelRt.anchorMin = Vector2.zero;
+            labelRt.anchorMax = Vector2.one;
+            labelRt.offsetMin = Vector2.zero;
+            labelRt.offsetMax = Vector2.zero;
+            var text = label.AddComponent<TMPro.TextMeshProUGUI>();
+            text.text = "This is a rewarded test ad\nfrom Google AdMob.";
+            text.color = new Color(0.13f, 0.13f, 0.14f);
+            text.alignment = TMPro.TextAlignmentOptions.Center;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 10f;
+            text.fontSizeMax = 72f;
+            text.raycastTarget = false;
+        }
+    }
+#endif
 
     #endregion
 }

@@ -51,7 +51,9 @@ namespace NTGH.UI
                 m_cover.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
             }
 
-            m_text.text = Localizes.GetString(LocalizedKey.BUTTON_AD_UNAVAILABLE);
+            string message = Localizes.GetString(LocalizedKey.BUTTON_AD_UNAVAILABLE);
+            int? errorCode = AdsController.LastRewardedErrorCode;
+            m_text.text = errorCode.HasValue ? $"{message} ({errorCode.Value})" : message;
             m_cover.transform.SetAsLastSibling();
             m_cover.gameObject.SetActive(true);
         }
