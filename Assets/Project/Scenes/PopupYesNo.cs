@@ -28,6 +28,7 @@ public class PopupYesNo : PopupBase
         m_btnMoney.interactable = price <= User.data.gold;
 
         m_btnAds.interactable = AdsController.EnsureInstance().checkReward();
+        NTGH.UI.RewardedAdButtonState.Apply(m_btnAds, !m_btnAds.interactable);
     }
 
     public void OnClickBuyItemByMoney()

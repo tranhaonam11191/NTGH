@@ -35,5 +35,6 @@
   {"id":"TEXT_AD_NOT_READY","vietnamese":"Quảng cáo chưa sẵn sàng, thử lại sau!","english":"Ad not ready, try again later!","chinese":"广告尚未就绪，请稍后再试！","thai":"โฆษณายังไม่พร้อม ลองใหม่ภายหลัง!","indonesian":"Iklan belum siap, coba lagi nanti!"},
   {"id":"BUTTON_WATCH_AD_PROGRESS_FORMAT","vietnamese":"XEM QC ({0}/{1})","english":"WATCH AD ({0}/{1})","chinese":"看广告 ({0}/{1})","thai":"ดูโฆษณา ({0}/{1})","indonesian":"TONTON IKLAN ({0}/{1})"},
   {"id":"BUTTON_AD_LOADING","vietnamese":"ĐANG TẢI QC...","english":"LOADING AD...","chinese":"广告加载中...","thai":"กำลังโหลดโฆษณา...","indonesian":"MEMUAT IKLAN..."},
+  {"id":"BUTTON_AD_UNAVAILABLE","vietnamese":"Quảng cáo hiện không khả dụng","english":"Ads currently unavailable","chinese":"广告暂不可用","thai":"โฆษณาไม่พร้อมใช้งานในขณะนี้","indonesian":"Iklan saat ini tidak tersedia"},
   {"id":"LABEL_AD_PROGRESS_FORMAT","vietnamese":"QC {0}/{1}","english":"AD {0}/{1}","chinese":"广告 {0}/{1}","thai":"โฆษณา {0}/{1}","indonesian":"IKLAN {0}/{1}"}
 ]

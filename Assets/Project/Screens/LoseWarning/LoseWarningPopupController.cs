@@ -86,6 +86,7 @@ namespace NTGH.UI
             // Always shown; disabled while no rewarded ad is loaded.
             m_reviveByAdButton.gameObject.SetActive(true);
             m_reviveByAdButton.interactable = !m_isResolved && AdsController.IsRewardedReady;
+            RewardedAdButtonState.Apply(m_reviveByAdButton, !AdsController.IsRewardedReady);
         }
 
         private void OnDestroy()

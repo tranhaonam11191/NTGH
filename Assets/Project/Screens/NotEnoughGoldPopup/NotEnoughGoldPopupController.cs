@@ -147,7 +147,10 @@ namespace NTGH.UI
         {
             // Disabled while no rewarded ad is loaded; re-enabled by AdsController.RewardedAvailabilityChanged.
             if (m_watchAdButton != null)
+            {
                 m_watchAdButton.interactable = !m_rewardClaimed && AdsController.IsRewardedReady;
+                RewardedAdButtonState.Apply(m_watchAdButton, !m_rewardClaimed && !AdsController.IsRewardedReady);
+            }
         }
 
         private void OnClickWatchAd()

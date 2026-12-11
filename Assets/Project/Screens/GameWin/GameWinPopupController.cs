@@ -89,6 +89,7 @@ namespace NTGH.UI
             m_watchAdX2Button.gameObject.SetActive(m_baseRewardGold > 0 && !m_hasDoubled);
             // Visible but disabled while no rewarded ad is loaded.
             m_watchAdX2Button.interactable = !m_isResolved && AdsController.IsRewardedReady;
+            RewardedAdButtonState.Apply(m_watchAdX2Button, !AdsController.IsRewardedReady);
         }
 
         private void OnDestroy()

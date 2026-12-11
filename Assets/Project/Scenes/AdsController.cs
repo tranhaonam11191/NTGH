@@ -7,13 +7,20 @@ public class AdsController : MonoBehaviour
 {
     public static AdsController instance;
 
-    /// <summary>Raised on the main thread whenever a rewarded ad becomes ready or stops being ready.</summary>
+    /// <summary>Raised on the main thread whenever IsRewardedReady or IsRewardedLoading changes.</summary>
     public static event Action RewardedAvailabilityChanged;
 
     /// <summary>True when a rewarded ad is loaded and can be shown right now.</summary>
     public static bool IsRewardedReady => instance != null && instance.checkReward();
 
+    /// <summary>
+    /// True while a rewarded ad is loading for the first time or right after one was shown.
+    /// False during the background retries that follow a failed load, so buttons do not flicker.
+    /// </summary>
+    public static bool IsRewardedLoading => instance != null && instance.m_rewardLoading && instance.m_rewardRetryAttempt == 0;
+
     private bool m_lastRewardedReady;
+    private bool m_lastRewardedLoading;
 
     private const string TestBannerAndroid = "ca-app-pub-3940256099942544/6300978111";
     private const string TestBannerIOS = "ca-app-pub-3940256099942544/2934735716";
@@ -197,22 +204,23 @@ public class AdsController : MonoBehaviour
         string testBanner = string.IsNullOrWhiteSpace(adBannerTestIOS) ? TestBannerIOS : adBannerTestIOS;
         string testInterstitial = string.IsNullOrWhiteSpace(adInterstitialTestIOS) ? TestInterstitialIOS : adInterstitialTestIOS;
 
-        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardIOS) ? testReward : adRewardIOS;
-        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppIOS) ? testOpenApp : adOpenAppIOS;
-        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerIOS) ? testBanner : adBannerIOS;
-        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialIOS) ? testInterstitial : adInterstitialIOS;
+        adReward = useTestIds ? testReward : adRewardIOS;
+        adOpenApp = useTestIds ? testOpenApp : adOpenAppIOS;
+        adBanner = useTestIds ? testBanner : adBannerIOS;
+        adInterstitial = useTestIds ? testInterstitial : adInterstitialIOS;
 #else
         string testReward = string.IsNullOrWhiteSpace(adRewardTestAndroid) ? TestRewardAndroid : adRewardTestAndroid;
         string testOpenApp = string.IsNullOrWhiteSpace(adOpenAppTestAndroid) ? TestOpenAppAndroid : adOpenAppTestAndroid;
         string testBanner = string.IsNullOrWhiteSpace(adBannerTestAndroid) ? TestBannerAndroid : adBannerTestAndroid;
         string testInterstitial = string.IsNullOrWhiteSpace(adInterstitialTestAndroid) ? TestInterstitialAndroid : adInterstitialTestAndroid;
 
-        adReward = useTestIds || string.IsNullOrWhiteSpace(adRewardAndroid) ? testReward : adRewardAndroid;
-        adOpenApp = useTestIds || string.IsNullOrWhiteSpace(adOpenAppAndroid) ? testOpenApp : adOpenAppAndroid;
-        adBanner = useTestIds || string.IsNullOrWhiteSpace(adBannerAndroid) ? testBanner : adBannerAndroid;
-        adInterstitial = useTestIds || string.IsNullOrWhiteSpace(adInterstitialAndroid) ? testInterstitial : adInterstitialAndroid;
+        adReward = useTestIds ? testReward : adRewardAndroid;
+        adOpenApp = useTestIds ? testOpenApp : adOpenAppAndroid;
+        adBanner = useTestIds ? testBanner : adBannerAndroid;
+        adInterstitial = useTestIds ? testInterstitial : adInterstitialAndroid;
 #endif
 
+        // A release build never falls back to Google's test ads: a format without a production ID stays off.
         Debug.Log($"[AdsController] Resolved Ad Unit IDs (testMode={useTestIds}, reward={adReward}, banner={adBanner}, interstitial={adInterstitial})");
     }
 
@@ -307,6 +315,8 @@ public class AdsController : MonoBehaviour
 
         if (bannerView == null)
         {
+            if (string.IsNullOrWhiteSpace(adBanner)) return;
+
             m_bannerLoaded = false;
             bannerView = new BannerView(adBanner, AdSize.Banner, AdPosition.Bottom);
             bannerView.OnBannerAdLoaded += HandleOnAdLoaded;
@@ -390,6 +400,13 @@ public class AdsController : MonoBehaviour
     {
         DestroyRewardedAd();
         StopRetry(ref m_rewardRetryRoutine);
+        if (string.IsNullOrWhiteSpace(adReward))
+        {
+            Debug.LogWarning("[AdsController] No production rewarded ad unit ID: rewarded ads are off.");
+            NotifyRewardedAvailability();
+            return;
+        }
+
         m_rewardLoading = true;
 
         int loadId = ++m_rewardLoadId;
@@ -401,8 +418,10 @@ public class AdsController : MonoBehaviour
     private void NotifyRewardedAvailability()
     {
         bool ready = checkReward();
-        if (ready == m_lastRewardedReady) return;
+        bool loading = IsRewardedLoading;
+        if (ready == m_lastRewardedReady && loading == m_lastRewardedLoading) return;
         m_lastRewardedReady = ready;
+        m_lastRewardedLoading = loading;
         RewardedAvailabilityChanged?.Invoke();
     }
 
@@ -429,9 +448,10 @@ public class AdsController : MonoBehaviour
         if (error != null || ad == null)
         {
             float delay = NextRetryDelay(ref m_rewardRetryAttempt);
-            Debug.LogWarning($"[AdsController] Rewarded ad failed to load: {error?.GetMessage()}. Retrying in {delay:0}s.");
+            Debug.LogWarning($"[AdsController] Rewarded ad failed to load (code {error?.GetCode()}): {error?.GetMessage()}. Retrying in {delay:0}s.");
             StopRetry(ref m_rewardRetryRoutine);
             m_rewardRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadRewardedAd));
+            NotifyRewardedAvailability();
             return;
         }
 
@@ -530,6 +550,12 @@ public class AdsController : MonoBehaviour
     {
         DestroyInterstitial();
         StopRetry(ref m_interstitialRetryRoutine);
+        if (string.IsNullOrWhiteSpace(adInterstitial))
+        {
+            Debug.LogWarning("[AdsController] No production interstitial ad unit ID: interstitials are off.");
+            return;
+        }
+
         m_interstitialLoading = true;
 
         int loadId = ++m_interstitialLoadId;
@@ -579,7 +605,7 @@ public class AdsController : MonoBehaviour
         if (error != null || ad == null)
         {
             float delay = NextRetryDelay(ref m_interstitialRetryAttempt);
-            Debug.LogWarning($"[AdsController] Interstitial ad failed to load: {error?.GetMessage()}. Retrying in {delay:0}s.");
+            Debug.LogWarning($"[AdsController] Interstitial ad failed to load (code {error?.GetCode()}): {error?.GetMessage()}. Retrying in {delay:0}s.");
             StopRetry(ref m_interstitialRetryRoutine);
             m_interstitialRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadInterstitial));
             return;

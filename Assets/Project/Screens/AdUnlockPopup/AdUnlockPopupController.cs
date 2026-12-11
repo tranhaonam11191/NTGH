@@ -315,18 +315,20 @@ namespace NTGH.UI
                 return;
 
             bool ready = AdsController.IsRewardedReady;
+            bool loading = m_waitingForAd || (!ready && AdsController.IsRewardedLoading);
             int total = m_slots.Count;
             int watched = m_unlocked ? total : CurrentProgress();
 
             if (m_unlocked)
                 m_watchLabel.text = Localizes.GetString(LocalizedKey.TEXT_AD_UNLOCK_DONE);
-            else if (!ready || m_waitingForAd)
+            else if (loading)
                 m_watchLabel.text = Localizes.GetString(LocalizedKey.BUTTON_AD_LOADING);
             else
                 m_watchLabel.text = Localizes.Format(LocalizedKey.BUTTON_WATCH_AD_PROGRESS_FORMAT, watched + 1, total);
 
             bool interactable = !m_unlocked && !m_waitingForAd && ready;
             m_watchButton.interactable = interactable;
+            RewardedAdButtonState.Apply(m_watchButton, !m_unlocked && !loading && !ready);
             NeonButtonPreset preset = m_unlocked ? NeonButtonPreset.ConfirmJade : NeonButtonPreset.AdViolet;
             if (!UIKitSkinSO.ApplyButtonSkin(m_watchButtonImage, preset))
                 m_watchButtonImage.color = m_unlocked ? new Color(0.07f, 0.30f, 0.22f, 1f) : new Color(0.36f, 0.08f, 0.26f, 1f);

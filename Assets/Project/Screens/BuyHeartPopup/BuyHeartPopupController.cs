@@ -248,6 +248,7 @@ namespace NTGH.UI
             {
                 // Disabled while no rewarded ad is loaded; RefreshUI ticks every second, so it re-enables on load.
                 m_watchAdButton.interactable = !isFull && AdsController.IsRewardedReady;
+                RewardedAdButtonState.Apply(m_watchAdButton, !isFull && !AdsController.IsRewardedReady);
             }
         }
 

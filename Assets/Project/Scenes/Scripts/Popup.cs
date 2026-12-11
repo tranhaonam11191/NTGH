@@ -75,6 +75,7 @@ public class Popup : PopupBase
     public void Setup(PopupData data)
     {        
         m_btnAds.GetComponent<Button>().interactable = AdsController.instance != null && AdsController.instance.checkReward();
+        NTGH.UI.RewardedAdButtonState.Apply(m_btnAds.GetComponent<Button>(), !AdsController.IsRewardedReady);
         
             Data = data;
 

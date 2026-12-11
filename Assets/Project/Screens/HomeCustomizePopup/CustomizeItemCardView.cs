@@ -283,6 +283,9 @@ namespace NTGH.UI
             }
 
             UpdateAdPips(model);
+            RewardedAdButtonState.Apply(
+                m_actionButton,
+                model.State == CustomizeItemVisualState.LockedWatchAd && !model.AdAvailable);
         }
 
         // Multi-ad items (2-3 rewarded ads): one small slot per ad over the bottom of the preview,
