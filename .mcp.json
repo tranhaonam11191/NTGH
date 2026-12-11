@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "blender": {
+      "type": "stdio",
+      "command": "C:\\Users\\letua\\.local\\bin\\uv.exe",
+      "args": [
+        "--directory",
+        "D:\\BlenderProject\\BlenderProject1\\.blender-mcp-official",
+        "run",
+        "--frozen",
+        "blender-mcp"
+      ],
+      "env": {}
+    }
+  }
+}
