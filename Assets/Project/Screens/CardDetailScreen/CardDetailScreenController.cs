@@ -53,6 +53,7 @@ namespace NTGH.UI
 
         private Action m_onClosed;
         private bool m_isClosing;
+        private CardDetailYuGiOhSkin m_ygoSkin;
 
         public static void Open(
             CharacterData card,
@@ -114,6 +115,21 @@ namespace NTGH.UI
             {
                 m_homeHeroPanel = CardHomeHeroPanel.Create(
                     m_txtUnlockInfo.transform.parent as RectTransform, m_btnConfirmClose);
+            }
+
+            RectTransform panelRt = transform.Find("Panel") as RectTransform;
+            if (panelRt != null)
+            {
+                m_ygoSkin = new CardDetailYuGiOhSkin(panelRt);
+                m_ygoSkin.BuildIfNeeded(
+                    m_txtHeaderTitle,
+                    m_btnClose,
+                    m_cardView,
+                    m_txtCardName,
+                    m_txtTitleAndFaction,
+                    m_statusBadgeBg,
+                    m_scrollRect,
+                    m_btnConfirmClose);
             }
         }
 
@@ -216,6 +232,11 @@ namespace NTGH.UI
             if (m_homeHeroPanel != null)
             {
                 m_homeHeroPanel.Bind(card);
+            }
+
+            if (m_ygoSkin != null)
+            {
+                m_ygoSkin.ApplyTheme(card, theme, m_txtTitleAndFaction);
             }
 
             if (m_scrollRect != null)
