@@ -738,6 +738,8 @@ namespace NTGH.Editor
                 }
             }
 
+            // Keep translation keys of lines whose Vietnamese text did not change (see ConversationKeyMap).
+            var previousKeys = ConversationKeyMap.Collect(target.conversations);
             target.conversations = new List<LevelConversation>();
             if (src.conversations == null) return;
 
@@ -767,9 +769,15 @@ namespace NTGH.Editor
                     foreach (var lineJson in convJson.lines.OrderBy(l => l.lineOrder))
                     {
                         if (lineJson == null) continue;
+                        string speaker = lineJson.speaker ?? string.Empty;
+                        string content = lineJson.content ?? string.Empty;
+                        ConversationData.SplitSpeaker(ref speaker, ref content);
+
                         var lineData = new ConversationData
                         {
-                            content = lineJson.content ?? string.Empty,
+                            key = previousKeys.Take(speaker, content),
+                            speaker = speaker,
+                            content = content,
                             imgCharacter = resolver.FindSprite(lineJson.imageId),
                             isPlayer = lineJson.isPlayer,
                             enlargeImage = lineJson.enlargeImage,

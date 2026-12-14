@@ -342,7 +342,7 @@ namespace NTGH.FreeBattle
                 case FreeBattleSetup.Usage.FighterOtherSide:
                     NeonDialogPopupController.ShowConfirm(
                         "Đổi đấu thủ",
-                        $"{fighter.Character.Name} đang là đấu thủ bên kia. Đổi chỗ hai đấu thủ?",
+                        $"{fighter.Character.DisplayName} đang là đấu thủ bên kia. Đổi chỗ hai đấu thủ?",
                         onYes: () => PickFighter(fighter),
                         yesLabel: "ĐỔI CHỖ",
                         noLabel: "HỦY",
@@ -353,7 +353,7 @@ namespace NTGH.FreeBattle
                 case FreeBattleSetup.Usage.CardOtherSide:
                     NeonDialogPopupController.ShowConfirm(
                         "Chọn đấu thủ",
-                        $"Dùng {fighter.Character.Name} làm đấu thủ? Thẻ đồng đội của nhân vật này sẽ tự gỡ khỏi khay.",
+                        $"Dùng {fighter.Character.DisplayName} làm đấu thủ? Thẻ đồng đội của nhân vật này sẽ tự gỡ khỏi khay.",
                         onYes: () => PickFighter(fighter),
                         yesLabel: "ĐỒNG Ý",
                         noLabel: "HỦY",

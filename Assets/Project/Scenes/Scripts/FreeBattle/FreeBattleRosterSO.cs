@@ -66,7 +66,7 @@ namespace NTGH.FreeBattle
             for (int i = 0; i < cards.Count; i++)
             {
                 var card = cards[i];
-                if (card != null && string.Equals(card.DisplayName?.Trim(), name, System.StringComparison.OrdinalIgnoreCase))
+                if (card != null && string.Equals(card.SourceDisplayName?.Trim(), name, System.StringComparison.OrdinalIgnoreCase))
                 {
                     return card;
                 }

@@ -94,7 +94,7 @@ public class StoryVideoController : MonoBehaviour
             return;
         }
 
-        Setup(level.videoClip, level.textJson, level.GetStoryVideoKey());
+        Setup(level.GetStoryVideoClip(), level.textJson, level.GetStoryVideoKey());
     }
 
     public void Setup(VideoClip clip, TextAsset textJson, string videoKey)
@@ -269,9 +269,10 @@ public class StoryVideoController : MonoBehaviour
             return;
         }
 
+        string text = LocalizedContent.Get(cue.id, cue.text);
         string formatted = string.IsNullOrWhiteSpace(cue.speaker)
-            ? cue.text
-            : $"<color=#F0C97A><b>{cue.speaker}</b></color>\n{cue.text}";
+            ? text
+            : $"<color=#F0C97A><b>{LocalizedContent.Name(cue.speaker)}</b></color>\n{text}";
 
         if (target.text != formatted)
         {

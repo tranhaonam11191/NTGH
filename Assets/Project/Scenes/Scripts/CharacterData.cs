@@ -85,18 +85,34 @@ public class CharacterData : ScriptableObject
     public CharacterData Card => IsTeammateCard ? this : (linkedCard != null && linkedCard.IsTeammateCard ? linkedCard : null);
 
     public string Id => m_id;
-    public string DisplayName => m_displayName;
+    /// <summary>Card name in the current language (Names table). Use <see cref="SourceDisplayName"/> to match or save data.</summary>
+    public string DisplayName => LocalizedContent.Name(m_displayName);
+    /// <summary>Vietnamese card name as authored: the stable value for lookups, never shown as is.</summary>
+    public string SourceDisplayName => m_displayName;
     public TeammateCardRole Role => m_role;
     /// <summary>Enemy cards are collected but can never join the player's squad.</summary>
     public bool IsEnemyCard => m_role == TeammateCardRole.Enemy;
     /// <summary>True when the player may put this card in their squad once owned.</summary>
     public bool CanJoinSquad => IsTeammateCard && !m_isMainHero && !IsEnemyCard;
     public TeammateCardType CardType => m_cardType;
-    public string Description => m_description;
-    public string Title => m_title;
-    public string Faction => m_faction;
-    public string Detail => m_detail;
-    public string SkillDetail => m_skillDetail;
+    public string Description => LocalizedField(FieldDescription, m_description);
+    public string Title => LocalizedField(FieldTitle, m_title);
+    public string Faction => LocalizedField(FieldFaction, m_faction);
+    public string Detail => LocalizedField(FieldDetail, m_detail);
+    public string SkillDetail => LocalizedField(FieldSkillDetail, m_skillDetail);
+
+    // Characters table keys: CHAR_<Id or asset name>_<field>. Exported by NTGH > Localization > Content.
+    public const string FieldDescription = "DESC";
+    public const string FieldTitle = "TITLE";
+    public const string FieldFaction = "FACTION";
+    public const string FieldDetail = "DETAIL";
+    public const string FieldSkillDetail = "SKILL";
+
+    /// <summary>Key prefix source: the card Id, or the asset name for characters without a card.</summary>
+    public string ContentId => string.IsNullOrEmpty(m_id) ? name : m_id;
+
+    string LocalizedField(string field, string source) =>
+        LocalizedContent.Get(LocalizedContent.CharacterKey(ContentId, field), source);
     public Sprite Avatar => m_avatar;
     public bool IsMainHero => m_isMainHero;
     public IReadOnlyList<OutfitData> Outfits => m_outfits;
@@ -128,10 +144,10 @@ public class CharacterData : ScriptableObject
     {
         switch (m_cardType)
         {
-            case TeammateCardType.Attack: return $"+{EffectValue} Công";
-            case TeammateCardType.HealOnMatch: return $"+{HealRangeText} Máu/lượt";
-            case TeammateCardType.HealOverTime: return $"+{EffectValue} Máu/{HealIntervalSeconds:0.#}s";
-            default: return $"+{DamageReduction} Thủ";
+            case TeammateCardType.Attack: return ContentTexts.CardStatAttack.Format(EffectValue);
+            case TeammateCardType.HealOnMatch: return ContentTexts.CardStatHealOnMatch.Format(HealRangeText);
+            case TeammateCardType.HealOverTime: return ContentTexts.CardStatHealOverTime.Format(EffectValue, HealIntervalSeconds);
+            default: return ContentTexts.CardStatDefense.Format(DamageReduction);
         }
     }
 
@@ -141,17 +157,17 @@ public class CharacterData : ScriptableObject
     public string GetEffectSummary()
     {
         string summary = GetMainEffectSummary();
-        return ShowsCardDefense ? $"{summary}, +{CardDefense} Thủ" : summary;
+        return ShowsCardDefense ? ContentTexts.CardEffectWithDefense.Format(summary, CardDefense) : summary;
     }
 
     string GetMainEffectSummary()
     {
         switch (m_cardType)
         {
-            case TeammateCardType.Attack: return $"Tăng +{EffectValue} Công";
-            case TeammateCardType.HealOnMatch: return $"Hồi {HealRangeText} máu mỗi lần ăn ô";
-            case TeammateCardType.HealOverTime: return $"Hồi {EffectValue} máu mỗi {HealIntervalSeconds:0.#} giây";
-            default: return $"Giảm {DamageReduction} sát thương mỗi đòn địch";
+            case TeammateCardType.Attack: return ContentTexts.CardEffectAttack.Format(EffectValue);
+            case TeammateCardType.HealOnMatch: return ContentTexts.CardEffectHealOnMatch.Format(HealRangeText);
+            case TeammateCardType.HealOverTime: return ContentTexts.CardEffectHealOverTime.Format(EffectValue, HealIntervalSeconds);
+            default: return ContentTexts.CardEffectDefense.Format(DamageReduction);
         }
     }
 
@@ -159,10 +175,10 @@ public class CharacterData : ScriptableObject
     {
         switch (m_cardType)
         {
-            case TeammateCardType.Attack: return "TẤN CÔNG";
+            case TeammateCardType.Attack: return ContentTexts.CardTypeAttack.Get();
             case TeammateCardType.HealOnMatch:
-            case TeammateCardType.HealOverTime: return "HỒI MÁU";
-            default: return "PHÒNG THỦ";
+            case TeammateCardType.HealOverTime: return ContentTexts.CardTypeHeal.Get();
+            default: return ContentTexts.CardTypeDefense.Get();
         }
     }
 
@@ -170,36 +186,36 @@ public class CharacterData : ScriptableObject
     {
         if (!string.IsNullOrWhiteSpace(m_detail))
         {
-            return m_detail;
+            return Detail;
         }
         return !string.IsNullOrWhiteSpace(m_description)
-            ? m_description
-            : "Chưa có thông tin chi tiết về đồng đội này.";
+            ? Description
+            : ContentTexts.CardDetailMissing.Get();
     }
 
     public string GetSkillDetailText()
     {
         string skill = GetMainSkillDetailText();
-        return CardDefense > 0 ? $"{skill} Thủ của thẻ: giảm thêm {CardDefense} sát thương mỗi đòn nhận vào." : skill;
+        return CardDefense > 0 ? ContentTexts.CardSkillWithDefense.Format(skill, CardDefense) : skill;
     }
 
     string GetMainSkillDetailText()
     {
         if (!string.IsNullOrWhiteSpace(m_skillDetail))
         {
-            return m_skillDetail;
+            return SkillDetail;
         }
 
         switch (m_cardType)
         {
             case TeammateCardType.Attack:
-                return $"Khi ra trận, bạn được cộng thêm +{EffectValue} Công. Mỗi lần ăn 3 ô gây sát thương bằng Công (ăn 4 ô ×1.5, ăn 5 ô ×2).";
+                return ContentTexts.CardSkillAttack.Format(EffectValue);
             case TeammateCardType.HealOnMatch:
-                return $"Khi ra trận, mỗi lần bạn ăn ô sẽ được hồi ngẫu nhiên {HealRangeText} máu.";
+                return ContentTexts.CardSkillHealOnMatch.Format(HealRangeText);
             case TeammateCardType.HealOverTime:
-                return $"Khi ra trận, cứ mỗi {HealIntervalSeconds:0.#} giây bạn được hồi {EffectValue} máu.";
+                return ContentTexts.CardSkillHealOverTime.Format(EffectValue, HealIntervalSeconds);
             default:
-                return $"Khi ra trận ở hàng thủ, tự động che chắn và giảm {EffectValue} sát thương từ mỗi đòn tấn công của kẻ địch.";
+                return ContentTexts.CardSkillDefense.Format(EffectValue);
         }
     }
 
@@ -207,33 +223,31 @@ public class CharacterData : ScriptableObject
     {
         if (m_isMainHero)
         {
-            return "Nhân vật chính, có sẵn từ đầu game";
+            return ContentTexts.CardUnlockMainHero.Get();
         }
         if (IsEnemyCard)
         {
-            return "Thẻ địch: nhận khi gặp lần đầu trong trận, không đưa vào đội hình được";
+            return ContentTexts.CardUnlockEnemy.Get();
         }
         if (m_unlockedByDefault)
         {
-            return "Mở khóa mặc định ngay từ đầu";
+            return ContentTexts.CardUnlockDefault.Get();
         }
         if (IsShopCard)
         {
             switch (m_unlockMethod)
             {
                 case CustomizeUnlockMethod.WatchAd:
-                    return AdsRequired > 1
-                        ? $"Chiêu mộ tại màn hình Đội Hình bằng {AdsRequired} lần xem quảng cáo"
-                        : "Chiêu mộ tại màn hình Đội Hình bằng 1 lần xem quảng cáo";
+                    return ContentTexts.CardUnlockAds.Format(AdsRequired);
                 case CustomizeUnlockMethod.Free:
-                    return "Chiêu mộ miễn phí tại màn hình Đội Hình";
+                    return ContentTexts.CardUnlockFree.Get();
                 default:
                     return PriceGold > 0
-                        ? $"Chiêu mộ tại màn hình Đội Hình với giá {PriceGold:N0} $"
-                        : "Chiêu mộ miễn phí tại màn hình Đội Hình";
+                        ? ContentTexts.CardUnlockGold.Format(PriceGold)
+                        : ContentTexts.CardUnlockFree.Get();
             }
         }
-        return "Nhận miễn phí khi tiến triển cốt truyện";
+        return ContentTexts.CardUnlockStory.Get();
     }
 
 #if UNITY_EDITOR

@@ -150,7 +150,7 @@ namespace NTGH.UI
                 if (count == 1)
                 {
                     BoosterConfig single = m_configs[0];
-                    m_descriptionText.text = $"{single.description}\n<color=#29EBE0>Tặng +{Mathf.Max(0, single.initialFreeCount)} lượt dùng miễn phí!</color>";
+                    m_descriptionText.text = $"{single.Description}\n<color=#29EBE0>Tặng +{Mathf.Max(0, single.initialFreeCount)} lượt dùng miễn phí!</color>";
                 }
                 else
                 {
@@ -201,7 +201,7 @@ namespace NTGH.UI
                     TextMeshProUGUI nameTmp = nameTr.GetComponent<TextMeshProUGUI>();
                     if (nameTmp != null)
                     {
-                        nameTmp.text = cfg.displayName;
+                        nameTmp.text = cfg.DisplayName;
                     }
                 }
 

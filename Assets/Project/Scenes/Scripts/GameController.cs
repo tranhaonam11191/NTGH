@@ -638,8 +638,8 @@ public class GameController : MonoBehaviour
         moving = false;
 
         m_StageTitle.text = m_IsFreeBattle
-            ? $"{Data.displayName}\n{Data.defaultPlayer.Character.Name} vs {Data.enemy.Character.Name}"
-            : $"STAGE {SOManager.instance.CurrentLevelNumber}\n{Data.displayName}";
+            ? ContentTexts.BattleVersus.Format(Data.DisplayName, Data.defaultPlayer.Character.DisplayName, Data.enemy.Character.DisplayName)
+            : $"STAGE {SOManager.instance.CurrentLevelNumber}\n{Data.DisplayName}";
         SetupCharacter();
         SetupWeapon();
         if (m_effAttack != null)

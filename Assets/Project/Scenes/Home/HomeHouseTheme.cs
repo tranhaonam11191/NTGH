@@ -73,7 +73,11 @@ public sealed class HomeHouseTheme : MonoBehaviour
         Restore(Part.Wall);
     }
 
-    public static string GetPartDisplayName(Part part) => part switch
+    public static string GetPartDisplayName(Part part) =>
+        LocalizedContent.Get(LocalizedContent.ItemKey("house_" + part, "NAME"), GetSourcePartDisplayName(part));
+
+    /// <summary>Vietnamese part name (source of the Items content table).</summary>
+    public static string GetSourcePartDisplayName(Part part) => part switch
     {
         Part.Awning => "Mái Hiên",
         Part.Door => "Cửa Cuốn",
@@ -81,9 +85,13 @@ public sealed class HomeHouseTheme : MonoBehaviour
         _ => part.ToString()
     };
 
-    public static HouseItemSpec GetItemSpec(Part part, Level level)
+    /// <summary>
+    /// Item spec with Vietnamese name and tier label as authored: the source of the Items content table
+    /// (keys <c>ITEM_HOUSE_&lt;PART&gt;_&lt;LEVEL&gt;_NAME</c> / <c>_TIER</c>). Price and unlock are not resolved here.
+    /// </summary>
+    public static HouseItemSpec GetSourceItemSpec(Part part, Level level)
     {
-        HouseItemSpec fallback = (part, level) switch
+        return (part, level) switch
         {
             (Part.Awning, Level.Dilapidated) => new HouseItemSpec(part, level, "Mái Bạt Rách", "Cấp 1 • Cũ Nát", CustomizeUnlockMethod.Free, 0, 1),
             // Every upgrade is unlocked by rewarded ads; the final tier takes 2-3 ads.
@@ -99,13 +107,19 @@ public sealed class HomeHouseTheme : MonoBehaviour
             (Part.Wall, Level.Renovated) => new HouseItemSpec(part, level, "Tường Gạch Men Mới", "Cấp 3 • Khang Trang", CustomizeUnlockMethod.WatchAd, 1400, 3),
             _ => new HouseItemSpec(part, level, $"{part} {(int)level}", $"Cấp {(int)level}", CustomizeUnlockMethod.Free, 0, 1)
         };
+    }
 
-        string itemId = $"house_{part}_{(int)level}";
+    public static string GetItemId(Part part, Level level) => $"house_{part}_{(int)level}";
+
+    public static HouseItemSpec GetItemSpec(Part part, Level level)
+    {
+        HouseItemSpec fallback = GetSourceItemSpec(part, level);
+        string itemId = GetItemId(part, level);
         return new HouseItemSpec(
             part,
             level,
-            fallback.DisplayName,
-            fallback.TierLabel,
+            LocalizedContent.Get(LocalizedContent.ItemKey(itemId, "NAME"), fallback.DisplayName),
+            LocalizedContent.Get(LocalizedContent.ItemKey(itemId, "TIER"), fallback.TierLabel),
             NTGH.Economy.CurrencyConfig.GetUnlockMethod(itemId, fallback.UnlockMethod),
             NTGH.Economy.CurrencyConfig.GetItemPrice(itemId, fallback.PriceGold),
             NTGH.Economy.CurrencyConfig.GetAdsRequired(itemId, fallback.AdsRequired));

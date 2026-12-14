@@ -21,9 +21,12 @@ namespace NTGH.UI
 
         public string Id => m_id;
         public int StatValue => m_statValue;
-        public string DisplayName => m_displayName;
-        public string Subtitle => m_subtitle;
-        public string GroupLabel => m_groupLabel;
+        // Shown text in the current language (Items table: ITEM_<id>_NAME / _SUB / _GROUP).
+        public string DisplayName => LocalizedContent.Get(LocalizedContent.ItemKey(m_id, "NAME"), m_displayName);
+        public string Subtitle => LocalizedContent.Get(LocalizedContent.ItemKey(m_id, "SUB"), m_subtitle);
+        public string GroupLabel => LocalizedContent.Get(LocalizedContent.ItemKey(m_id, "GROUP"), m_groupLabel);
+        /// <summary>Vietnamese subtitle as authored, for parsing stats out of it.</summary>
+        public string SourceSubtitle => m_subtitle;
         public Sprite PreviewSprite => m_previewSprite;
         public CustomizeUnlockMethod UnlockMethod => NTGH.Economy.CurrencyConfig.GetUnlockMethod(m_id, m_unlockMethod);
         public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_id, Mathf.Max(0, m_priceGold));
@@ -66,9 +69,9 @@ namespace NTGH.UI
         [Header("Items")]
         [SerializeField] private List<SelectableItemEntry> m_items = new List<SelectableItemEntry>();
 
-        public string DefaultLabel => m_defaultLabel;
-        public string EquipActionLabel => m_equipActionLabel;
-        public string EquippedStatusLabel => m_equippedStatusLabel;
+        public string DefaultLabel => LocalizedContent.Get(LocalizedContent.CatalogKey(name, "DEFAULT"), m_defaultLabel);
+        public string EquipActionLabel => LocalizedContent.Get(LocalizedContent.CatalogKey(name, "EQUIP"), m_equipActionLabel);
+        public string EquippedStatusLabel => LocalizedContent.Get(LocalizedContent.CatalogKey(name, "EQUIPPED"), m_equippedStatusLabel);
         public IReadOnlyList<SelectableItemEntry> Items => m_items;
 
         public void Configure(

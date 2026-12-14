@@ -16,7 +16,11 @@ public class ContentStory
 [Serializable]
 public class Character
 {
+    [Tooltip("Tên tiếng Việt (dùng để tra cứu). Hiển thị bằng DisplayName, dịch qua bảng Names.")]
     public string Name;
+
+    /// <summary>Name in the current language.</summary>
+    public string DisplayName => LocalizedContent.Name(Name);
 
     public Sprite avatar;
 
@@ -85,7 +89,7 @@ public class Conversation : MonoBehaviour
 
         ApplyCenteredLayout(enlarged);
 
-        StartTyping(_conversationData.content);
+        StartTyping(_conversationData.GetDisplayText());
     }
 
     // Enlarged portraits sit in the middle of the row with the text centered under them.

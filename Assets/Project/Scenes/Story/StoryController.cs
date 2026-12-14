@@ -109,7 +109,7 @@ public class StoryController : MonoBehaviour, IKeyBack
             m_InlineVideo = StoryInlineVideoView.Build(transform);
         }
 
-        m_InlineVideo.Play(conversationData.videoClip, () =>
+        m_InlineVideo.Play(conversationData.GetVideoClip(), () =>
         {
             m_PlayingVideo = false;
             if (m_Closing) return;

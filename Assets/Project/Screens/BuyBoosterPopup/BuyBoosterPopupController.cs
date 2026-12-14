@@ -195,10 +195,10 @@ namespace NTGH.UI
                 m_boosterIconImage.sprite = m_config.icon;
 
             if (m_boosterNameText != null)
-                m_boosterNameText.text = m_config.displayName;
+                m_boosterNameText.text = m_config.DisplayName;
 
             if (m_boosterDescText != null)
-                m_boosterDescText.text = m_config.description;
+                m_boosterDescText.text = m_config.Description;
 
             if (m_ownedCountText != null)
                 m_ownedCountText.text = $"Đang có: <color=#29EBE0>{owned}</color>";
@@ -254,7 +254,7 @@ namespace NTGH.UI
                 GameController.instance?.GetGameCurrencyDisplay()?.RefreshFromUserData();
                 m_onPurchased?.Invoke();
                 RefreshUI();
-                ShowToast($"+{packSize} {m_config.displayName}!");
+                ShowToast($"+{packSize} {m_config.DisplayName}!");
 
                 m_autoCloseTween?.Kill();
                 m_autoCloseTween = DOVirtual.DelayedCall(0.55f, Close).SetUpdate(true);

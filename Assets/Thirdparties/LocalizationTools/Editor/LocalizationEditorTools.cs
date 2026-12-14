@@ -121,7 +121,7 @@ public static class LocalizationEditorTools
         ValidateKeys();
     }
 
-    static List<List<string>> ParseCsv(string text)
+    internal static List<List<string>> ParseCsv(string text)
     {
         var rows = new List<List<string>>();
         var row = new List<string>();

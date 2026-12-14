@@ -98,4 +98,6 @@ Hàng đầu của Sheet là tên cột JSON (`id`, `vietnamese`, `english`, `ch
 ## Phạm vi hiện tại
 
 Đã chuyển: Settings popup (tiêu đề, ÂM THANH / NHẠC NỀN, BẬT / TẮT, nút và hộp thoại thoát game).
-Chưa chuyển: các màn hình khác, hội thoại cốt truyện, `LevelData`, tên thẻ/vật phẩm. Khi sửa một màn, chuyển chữ cứng của màn đó sang key theo các bước trên.
+Chưa chuyển: các màn hình khác. Khi sửa một màn, chuyển chữ cứng của màn đó sang key theo các bước trên.
+
+Dữ liệu game (hội thoại, tên và thẻ nhân vật, phụ đề và video, tên màn, vật phẩm, trang phục, booster) dùng bảng riêng: xem [Content.md](Content.md).

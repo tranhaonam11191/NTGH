@@ -15,6 +15,11 @@ namespace NTGH.Boosters
         public string targetingHint = "Chọn 1 ô bất kỳ để phá hủy";
         public Sprite icon;
 
+        // Shown text in the current language (Items table: BOOSTER_<id>_NAME / _DESC / _HINT).
+        public string DisplayName => LocalizedContent.Get(LocalizedContent.BoosterKey(id, "NAME"), displayName);
+        public string Description => LocalizedContent.Get(LocalizedContent.BoosterKey(id, "DESC"), description);
+        public string TargetingHint => LocalizedContent.Get(LocalizedContent.BoosterKey(id, "HINT"), targetingHint);
+
         [Header("Unlock & Starter")]
         [Min(1)] public int unlockLevel = 1;
         [Min(0)] public int initialFreeCount = 2;

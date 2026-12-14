@@ -23,8 +23,9 @@ public class OutfitData : ScriptableObject
     [SerializeField] private Sprite m_previewSprite;
 
     public string OutfitId => m_outfitId;
-    public string DisplayName => m_displayName;
-    public string RankTitle => m_rankTitle;
+    // Items table: OUTFIT_<id>_NAME / _RANK.
+    public string DisplayName => LocalizedContent.Get(LocalizedContent.OutfitKey(m_outfitId, "NAME"), m_displayName);
+    public string RankTitle => LocalizedContent.Get(LocalizedContent.OutfitKey(m_outfitId, "RANK"), m_rankTitle);
     public int PriceGold => NTGH.Economy.CurrencyConfig.GetItemPrice(m_outfitId, Mathf.Max(0, m_priceGold));
     public CustomizeUnlockMethod UnlockMethod => NTGH.Economy.CurrencyConfig.GetUnlockMethod(m_outfitId, m_unlockMethod);
     public int AdsRequired => NTGH.Economy.CurrencyConfig.GetAdsRequired(m_outfitId, Mathf.Max(1, m_adsRequired));

@@ -81,7 +81,7 @@ namespace NTGH.FreeBattle
                 if (has) m_imgFighter.sprite = fighter.Character.avatar;
             }
             if (m_fighterEmpty != null) m_fighterEmpty.SetActive(!has);
-            SetText(m_txtFighterName, has ? fighter.Character.Name.ToUpperInvariant() : (m_isEnemy ? "CHƯA CHỌN ĐỐI THỦ" : "CHỌN ĐẤU THỦ"));
+            SetText(m_txtFighterName, has ? fighter.Character.DisplayName.ToUpperInvariant() : (m_isEnemy ? "CHƯA CHỌN ĐỐI THỦ" : "CHỌN ĐẤU THỦ"));
             SetText(m_txtFighterBase, has
                 ? $"Gốc: {fighter.Character.health} Máu · {fighter.Character.attack} Công"
                 : "Chạm ô chân dung để chọn");

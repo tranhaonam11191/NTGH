@@ -125,7 +125,7 @@ public class HomeController : MonoBehaviour
 
         var level = SOManager.instance.CurrentLevelData;
         string title = level != null && !string.IsNullOrEmpty(level.displayName)
-            ? level.displayName.ToUpperInvariant()
+            ? level.DisplayName.ToUpperInvariant()
             : string.Empty;
         m_stageRibbonText.text = string.IsNullOrEmpty(title)
             ? $"MÀN {SOManager.instance.CurrentLevelNumber}"

@@ -243,7 +243,7 @@ namespace NTGH.Teammates
         private static int ResolveOutfitBonusHealth(SelectableItemEntry entry)
         {
             if (entry == null) return 0;
-            return entry.StatValue > 0 ? entry.StatValue : ResolveOutfitBonusHealth(entry.Id, entry.Subtitle);
+            return entry.StatValue > 0 ? entry.StatValue : ResolveOutfitBonusHealth(entry.Id, entry.SourceSubtitle);
         }
 
         private static int ResolveOutfitBonusHealth(string outfitId, string subtitle)

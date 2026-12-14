@@ -385,7 +385,7 @@ namespace NTGH.Boosters
                 {
                     BoosterConfig cfg = m_database != null ? m_database.GetConfig(activeMode.Value) : null;
                     m_targetingHintText.text = cfg != null && !string.IsNullOrEmpty(cfg.targetingHint)
-                        ? cfg.targetingHint
+                        ? cfg.TargetingHint
                         : "Chọn mục tiêu trên bàn cờ";
                 }
             }

@@ -29,7 +29,11 @@ public class LevelConversation
 [CreateAssetMenu(fileName = "Level", menuName = "NTGH/Level Data")]
 public class LevelData : ScriptableObject
 {
+    [Tooltip("Tên màn tiếng Việt. Dịch qua bảng Items (LEVEL_<asset>_NAME); hiển thị bằng DisplayName.")]
     public string displayName;
+
+    /// <summary>Level name in the current language.</summary>
+    public string DisplayName => LocalizedContent.Get(LocalizedContent.LevelNameKey(name), displayName);
     public CharacterData defaultPlayer;
     public CharacterData enemy;
     [Range(0f, 1f), Tooltip("At this fraction of enemy HP, survive the next enemy hit to win. Zero disables this objective.")]
@@ -61,7 +65,13 @@ public class LevelData : ScriptableObject
 
     [Header("Story Video (Optional)")]
     public VideoClip videoClip;
+    [Tooltip("Phụ đề của video (StoryVideoCuesData). Mỗi cue có id để dịch qua bảng VideoSubs.")]
     public TextAsset textJson;
+    [Tooltip("Bản video riêng cho từng ngôn ngữ (chỉ khi video có chữ in sẵn). Thiếu ngôn ngữ nào thì phát videoClip.")]
+    public List<LocalizedVideoClip> videoClipVariants = new List<LocalizedVideoClip>();
+
+    /// <summary>Story video to play in the current language. Watched-state keys keep using <see cref="videoClip"/>.</summary>
+    public VideoClip GetStoryVideoClip() => LocalizedContent.PickClip(videoClip, videoClipVariants);
 
     [Header("Player Support Override (Optional)")]
     [Tooltip("Bật để bỏ qua đội hình người chơi và dùng danh sách thẻ cố định bên dưới (để trống = không có support).")]

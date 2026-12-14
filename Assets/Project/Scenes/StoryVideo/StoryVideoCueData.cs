@@ -5,6 +5,8 @@ using UnityEngine;
 [Serializable]
 public class StoryVideoCue
 {
+    [Tooltip("Key trong bảng VideoSubs (VIDEO_<file>_<số>), gán bằng NTGH > Localization > Content > Assign Keys.")]
+    public string id;
     public string kind;
     public string speaker;
     public string text;

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,8 @@ public class MainController : MonoBehaviour
     [SerializeField] RawImage m_RawImage;
     [SerializeField] Image m_Background;
     [SerializeField] GameObject m_BackgroundDonDestroy;
+    [Tooltip("Bản video intro riêng cho từng ngôn ngữ (chỉ khi video có chữ in sẵn). Thiếu ngôn ngữ nào thì phát clip đang gán trên VideoPlayer.")]
+    [SerializeField] List<LocalizedVideoClip> m_localizedClips = new List<LocalizedVideoClip>();
 
     void Awake()
     {
@@ -23,6 +26,14 @@ public class MainController : MonoBehaviour
         if (m_videoPlayer == null)
         {
             yield break;
+        }
+
+        VideoClip localizedClip = LocalizedContent.PickClip(m_videoPlayer.clip, m_localizedClips);
+        if (localizedClip != null && localizedClip != m_videoPlayer.clip)
+        {
+            m_videoPlayer.Stop();
+            m_videoPlayer.source = VideoSource.VideoClip;
+            m_videoPlayer.clip = localizedClip;
         }
 
         if (!m_videoPlayer.isPrepared)
