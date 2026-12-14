@@ -1,10 +1,10 @@
 ﻿id,context,status,vietnamese,english,chinese,thai,indonesian
-VIDEO_NTGH_FULL_INTRO_CUES_001,NTGH_Full_Intro_Cues · 0.4-3.6s · bottom · B Ca,NEW,"Nam à, tao đã thu xếp xong, 2 ngày nữa mày sẽ được thả.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_002,NTGH_Full_Intro_Cues · 3.7-6.8s · bottom · A Nam,NEW,"Thật à đại ca, còn thằng Quỷ thì sao?",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_003,NTGH_Full_Intro_Cues · 6.9-10.2s · bottom · B Ca,NEW,"Thằng Quỷ bị bán đứng rồi, đành để nó 1 mình chịu tội.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_004,NTGH_Full_Intro_Cues · 10.5-13.5s · top · lời dẫn,NEW,NHÀ GIAM HONG KONG,,,,
-VIDEO_NTGH_FULL_INTRO_CUES_005,NTGH_Full_Intro_Cues · 13.7-16.4s · bottom · A Nam,NEW,"Sir à, cho tôi vào thăm Dương Thiêm.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_006,NTGH_Full_Intro_Cues · 16.5-19.3s · bottom · Cảnh sát,NEW,"Mày không có trong danh sách thăm nuôi, đi về đi.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_007,NTGH_Full_Intro_Cues · 20.0-25.2s · bottom · Đàn em,NEW,"Nam ca, bọn em có đến nhà thằng Quỷ, nhưng cả nhà nó đã dọn đi, không biết đi đâu.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_008,NTGH_Full_Intro_Cues · 26.5-30.1s · bottom · A Nam,NEW,"Haizz, thằng Quỷ, là tao không phải với mày.",,,,
-VIDEO_NTGH_FULL_INTRO_CUES_009,NTGH_Full_Intro_Cues · 32.3-34.4s · center · lời dẫn,NEW,Vài năm sau,,,,
+VIDEO_NTGH_FULL_INTRO_CUES_001,NTGH_Full_Intro_Cues · 0.4-3.6s · bottom · B Ca,,"Nam à, tao đã thu xếp xong, 2 ngày nữa mày sẽ được thả.","Nam, I've sorted it out—you walk free in two days.",阿南，我都安排好了，再过两天你就能出狱。,อาหนาน กูจัดการให้หมดแล้ว อีกสองวันมึงก็ได้ออกคุก,"Nam, udah gue beresin—dua hari lagi lo bebas."
+VIDEO_NTGH_FULL_INTRO_CUES_002,NTGH_Full_Intro_Cues · 3.7-6.8s · bottom · A Nam,,"Thật à đại ca, còn thằng Quỷ thì sao?","For real, Boss? What about Ghost Boy?",真的吗老大？那鬼仔怎么办？,จริงเหรอเฮีย แล้วไอ้ผีล่ะ?,"Serius, Bos? Terus Ghost Boy gimana?"
+VIDEO_NTGH_FULL_INTRO_CUES_003,NTGH_Full_Intro_Cues · 6.9-10.2s · bottom · B Ca,,"Thằng Quỷ bị bán đứng rồi, đành để nó 1 mình chịu tội.",Ghost Boy got ratted out. He'll have to take the fall alone.,鬼仔被人出卖了，只能让他一个人扛下所有罪名。,ไอ้ผีมันโดนหักหลัง คงต้องปล่อยให้มันรับผิดคนเดียว,Ghost Boy dijebak. Mau gak mau dia harus tanggung sendiri.
+VIDEO_NTGH_FULL_INTRO_CUES_004,NTGH_Full_Intro_Cues · 10.5-13.5s · top · lời dẫn,,NHÀ GIAM HONG KONG,HONG KONG PRISON,香港监狱,เรือนจำฮ่องกง,PENJARA HONG KONG
+VIDEO_NTGH_FULL_INTRO_CUES_005,NTGH_Full_Intro_Cues · 13.7-16.4s · bottom · A Nam,,"Sir à, cho tôi vào thăm Dương Thiêm.","Officer, let me visit Yeung Tim.",阿Sir，让我进去探望杨添。,ผู้คุม ขอผมเข้าเยี่ยมหยางเทียนหน่อย,"Pak, izinkan saya besuk Yeung Tim."
+VIDEO_NTGH_FULL_INTRO_CUES_006,NTGH_Full_Intro_Cues · 16.5-19.3s · bottom · Cảnh sát,,"Mày không có trong danh sách thăm nuôi, đi về đi.",You're not on the visitor list. Beat it.,你不在探监名单上，滚回去吧。,แกไม่อยู่ในรายชื่อเข้าเยี่ยม กลับไปซะ,Lo gak ada di daftar besuk. Pergi sana.
+VIDEO_NTGH_FULL_INTRO_CUES_007,NTGH_Full_Intro_Cues · 20.0-25.2s · bottom · Đàn em,,"Nam ca, bọn em có đến nhà thằng Quỷ, nhưng cả nhà nó đã dọn đi, không biết đi đâu.","Brother Nam, we checked Ghost Boy's place, but his whole family moved out—no clue where.",南哥，我们去过鬼仔家了，可他全家都搬走了，不知道去了哪。,เฮียหนาน พวกผมไปดูบ้านไอ้ผีมาแล้ว แต่ทั้งบ้านย้ายหนีไปหมด ไม่รู้ไปไหน,"Bang Nam, kami udah cek rumah Ghost Boy, tapi sekeluarga udah pindah, gak tahu ke mana."
+VIDEO_NTGH_FULL_INTRO_CUES_008,NTGH_Full_Intro_Cues · 26.5-30.1s · bottom · A Nam,,"Haizz, thằng Quỷ, là tao không phải với mày.","Damn it, Ghost Boy... I failed you.",唉，鬼仔，是我对不起你。,เฮ้อ ไอ้ผี กูผิดต่อมึงจริง ๆ,"Sial, Ghost Boy... gue yang salah sama lo."
+VIDEO_NTGH_FULL_INTRO_CUES_009,NTGH_Full_Intro_Cues · 32.3-34.4s · center · lời dẫn,,Vài năm sau,A few years later,几年后,หลายปีต่อมา,Beberapa tahun kemudian

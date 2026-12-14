@@ -175,11 +175,22 @@ public static class LocalizedContentEditorTools
     {
         var entries = new List<Entry>();
         var names = new Dictionary<string, Entry>();
+        var byId = new Dictionary<string, Entry>();
 
         void Add(string table, string id, string source, string context)
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrWhiteSpace(source)) return;
-            entries.Add(new Entry { Table = table, Id = id, Source = source.Trim(), Context = context });
+            source = source.Trim();
+            // The same text can come from two places (a house item is in ItemCatalog_House and HomeHouseTheme): one row.
+            if (byId.TryGetValue(id, out var existing))
+            {
+                if (existing.Source == source) existing.Context += "; " + context;
+                else Debug.LogWarning($"[LocalizedContent] {id} has two sources: '{existing.Source}' ({existing.Context}) and '{source}' ({context}). Kept the first.");
+                return;
+            }
+            var entry = new Entry { Table = table, Id = id, Source = source, Context = context };
+            byId.Add(id, entry);
+            entries.Add(entry);
         }
 
         void AddName(string name, string context)

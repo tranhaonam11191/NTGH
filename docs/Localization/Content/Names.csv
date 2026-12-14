@@ -1,31 +1,31 @@
 ﻿id,context,status,vietnamese,english,chinese,thai,indonesian
-NAME_A_DUNG,card ADung; battle ADung; battle ADung_L5_Boss; battle ADung_L13; battle ADung_L15_Final; battle ADungBiThuong; thoại Level01; thoại Level02; thoại Level03; thoại Level04,NEW,A Dũng,,,,
-NAME_A_LAC,card ALac; battle ALac; battle ALac_L8; thoại Level04; thoại Level08,NEW,A Lạc,,,,
-NAME_CUU_CA,battle CuuCa,NEW,Cửu Ca,,,,
-NAME_DAI_PHI,card DaiPhi; battle DaiPhi; thoại Level08,NEW,Đại Phi,,,,
-NAME_DAI_THIEN_NHI,card DaiThienNhi; battle DaiThienNhi; thoại Level05,NEW,Đại Thiên Nhị,,,,
-NAME_DAU_BU,card DauBu; battle DauBu; thoại Level01; thoại Level03; thoại Level04; thoại Level05; thoại Level06; thoại Level08; thoại Level09; thoại Level13; thoại Level14; thoại Level15,NEW,Đầu Bự,,,,
-NAME_DIEU_DUONG,card DieuDuong; battle DieuDuong,NEW,Diệu Dương,,,,
-NAME_HAN_HAN,card HanHan; battle HanHan; thoại Level03; thoại Level04; thoại Level05; thoại Level15,NEW,Hân Hân,,,,
-NAME_HAN_TAN,card HanTan; battle HanTan; thoại Level08; thoại Level11; thoại Level12,NEW,Hàn Tân,,,,
-NAME_HAT_TIEU,card HatTieu; battle HatTieu,NEW,Hạt Tiêu,,,,
-NAME_KHUNG_LONG,card KhungLong; battle KhungLong; thoại Level08; thoại Level09; thoại Level11,NEW,Khủng Long,,,,
-NAME_LAC_DA,card LacDa; battle LacDa; thoại Level07; thoại Level14,NEW,Lạc Đà,,,,
-NAME_LANG_KHANH,battle LangKhanh,NEW,Lang Khánh,,,,
-NAME_LAP_HOA_CHANH_NHAN,card LapHoa; battle LapHoa; thoại Level07,NEW,Lập Hoa Chánh Nhân,,,,
-NAME_NGHIEM_PHONG,card NghiemPhong; battle NghiemPhong; thoại Level12; thoại Level15,NEW,Nghiêm Phong,,,,
-NAME_QUA_DEN,card QuaDen; battle QuaDen; thoại Level02; thoại Level05; thoại Level06; thoại Level07; thoại Level12; thoại Level15,NEW,Quạ Đen,,,,
-NAME_SAT_THU,battle SatThu,NEW,Sát thủ,,,,
-NAME_TEN_DAU_XOAN,battle TenDauXoan,NEW,Tên đầu xoăn,,,,
-NAME_THAI_TU,battle ThaiTu_L14; card ThaiTu; thoại Level07; thoại Level10; thoại Level13; thoại Level14; thoại Level15,NEW,Thái Tử,,,,
-NAME_THAP_TAM_MUOI,card ThapTamMuoi; battle ThapTamMuoi; thoại Level10,NEW,Thập Tam Muội,,,,
-NAME_TIEU_DIEN_HO,card TieuDienHo; battle TieuDienHo; thoại Level06; thoại Level07; thoại Level12; thoại Level15,NEW,Tiếu Diện Hổ,,,,
-NAME_TRAN_HAO_NAM,card TranHaoNam; battle TranHaoNam; thoại Level03; thoại Level06; thoại Level08; thoại Level12; thoại Level15,NEW,Trần Hạo Nam,,,,
-NAME_TUONG_CHAY,card TuongChay; battle TuongChay; battle TuongChay_L2; thoại Level01; thoại Level02,NEW,Tường Chảy,,,,
-NAME_TUONG_THIEN_SINH,card TuongThienSinh; battle TuongThienSinh; thoại Level13; thoại Level14,NEW,Tưởng Thiên Sinh,,,,
-NAME_A_PHUC,thoại Level04,NEW,A Phúc,,,,
-NAME_MC,thoại Level08; thoại Level15,NEW,MC,,,,
-NAME_B_CA,video NTGH_Full_Intro_Cues,NEW,B Ca,,,,
-NAME_A_NAM,video NTGH_Full_Intro_Cues,NEW,A Nam,,,,
-NAME_CANH_SAT,video NTGH_Full_Intro_Cues,NEW,Cảnh sát,,,,
-NAME_DAN_EM,video NTGH_Full_Intro_Cues,NEW,Đàn em,,,,
+NAME_A_DUNG,card ADung; battle ADung; battle ADung_L5_Boss; battle ADung_L13; battle ADung_L15_Final; battle ADungBiThuong; thoại Level01; thoại Level02; thoại Level03; thoại Level04,,A Dũng,Ah Yung,阿勇,อาหย่ง,Ah Yung
+NAME_A_LAC,card ALac; battle ALac; battle ALac_L8; thoại Level04; thoại Level08,,A Lạc,Ah Lok,阿乐,อาเล่อ,Ah Lok
+NAME_CUU_CA,battle CuuCa,,Cửu Ca,Brother Nine,九哥,เฮียเก้า,Bang Nine
+NAME_DAI_PHI,card DaiPhi; battle DaiPhi; thoại Level08,,Đại Phi,Tai Fei,大飞,ต้าเฟย,Tai Fei
+NAME_DAI_THIEN_NHI,card DaiThienNhi; battle DaiThienNhi; thoại Level05,,Đại Thiên Nhị,Tai Tin-yee,大天二,ต้าเทียนเอ้อ,Tai Tin-yee
+NAME_DAU_BU,card DauBu; battle DauBu; thoại Level01; thoại Level03; thoại Level04; thoại Level05; thoại Level06; thoại Level08; thoại Level09; thoại Level13; thoại Level14; thoại Level15,,Đầu Bự,Big Head,大头仔,หัวโต,Big Head
+NAME_DIEU_DUONG,card DieuDuong; battle DieuDuong,,Diệu Dương,Yiu Yeung,耀扬,เย่าหยาง,Yiu Yeung
+NAME_HAN_HAN,card HanHan; battle HanHan; thoại Level03; thoại Level04; thoại Level05; thoại Level15,,Hân Hân,Yan Yan,欣欣,ซินซิน,Yan Yan
+NAME_HAN_TAN,card HanTan; battle HanTan; thoại Level08; thoại Level11; thoại Level12,,Hàn Tân,Hon Ban,韩宾,หานปิน,Hon Ban
+NAME_HAT_TIEU,card HatTieu; battle HatTieu,,Hạt Tiêu,Smartie,细细粒,ไซไซลับ,Smartie
+NAME_KHUNG_LONG,card KhungLong; battle KhungLong; thoại Level08; thoại Level09; thoại Level11,,Khủng Long,Dinosaur,恐龙,ไดโนเสาร์,Dinosaur
+NAME_LAC_DA,card LacDa; battle LacDa; thoại Level07; thoại Level14,,Lạc Đà,Camel,骆驼,อูฐ,Camel
+NAME_LANG_KHANH,battle LangKhanh,,Lang Khánh,Long Hing,狼庆,หลางชิ่ง,Long Hing
+NAME_LAP_HOA_CHANH_NHAN,card LapHoa; battle LapHoa; thoại Level07,,Lập Hoa Chánh Nhân,Tachibana Masahito,立花正仁,ทาจิบานะ มาซาฮิโตะ,Tachibana Masahito
+NAME_NGHIEM_PHONG,card NghiemPhong; battle NghiemPhong; thoại Level12; thoại Level15,,Nghiêm Phong,Yan Feng,严峰,เหยียนเฟิง,Yan Feng
+NAME_QUA_DEN,card QuaDen; battle QuaDen; thoại Level02; thoại Level05; thoại Level06; thoại Level07; thoại Level12; thoại Level15,,Quạ Đen,Crow,乌鸦,อีกา,Crow
+NAME_SAT_THU,battle SatThu,,Sát thủ,Hitman,杀手,นักฆ่า,Pembunuh
+NAME_TEN_DAU_XOAN,battle TenDauXoan,,Tên đầu xoăn,Curly Thug,卷毛仔,ไอ้หัวหยิก,Preman Keriting
+NAME_THAI_TU,battle ThaiTu_L14; card ThaiTu; thoại Level07; thoại Level10; thoại Level13; thoại Level14; thoại Level15,,Thái Tử,Prince,太子,ไท่จื่อ,Prince
+NAME_THAP_TAM_MUOI,card ThapTamMuoi; battle ThapTamMuoi; thoại Level10,,Thập Tam Muội,Sister Thirteen,十三妹,เจ๊สิบสาม,Sister Thirteen
+NAME_TIEU_DIEN_HO,card TieuDienHo; battle TieuDienHo; thoại Level06; thoại Level07; thoại Level12; thoại Level15,,Tiếu Diện Hổ,Smiling Tiger,笑面虎,เสือหน้ายิ้ม,Smiling Tiger
+NAME_TRAN_HAO_NAM,card TranHaoNam; battle TranHaoNam; thoại Level03; thoại Level06; thoại Level08; thoại Level12; thoại Level15,,Trần Hạo Nam,Chan Ho-nam,陈浩南,เฉินห้าวหนาน,Chan Ho-nam
+NAME_TUONG_CHAY,card TuongChay; battle TuongChay; battle TuongChay_L2; thoại Level01; thoại Level02,,Tường Chảy,Ah Cheung,口水祥,อาเสียง,Ah Cheung
+NAME_TUONG_THIEN_SINH,card TuongThienSinh; battle TuongThienSinh; thoại Level13; thoại Level14,,Tưởng Thiên Sinh,Chiang Tin-sang,蒋天生,เจียงเทียนเซิง,Chiang Tin-sang
+NAME_A_PHUC,thoại Level04,,A Phúc,Ah Fook,阿福,อาฝู,Ah Fook
+NAME_MC,thoại Level08; thoại Level15,,MC,MC,主持人,พิธีกร,MC
+NAME_B_CA,video NTGH_Full_Intro_Cues,,B Ca,Boss B,B哥,เฮียบี,Bos B
+NAME_A_NAM,video NTGH_Full_Intro_Cues,,A Nam,Ah Nam,阿南,อาหนาน,Ah Nam
+NAME_CANH_SAT,video NTGH_Full_Intro_Cues,,Cảnh sát,Officer,警察,ตำรวจ,Polisi
+NAME_DAN_EM,video NTGH_Full_Intro_Cues,,Đàn em,Underling,小弟,ลูกน้อง,Anak Buah

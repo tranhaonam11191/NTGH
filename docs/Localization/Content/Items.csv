@@ -1,146 +1,137 @@
 ﻿id,context,status,vietnamese,english,chinese,thai,indonesian
-LEVEL_LEVEL01_NAME,tên màn Level01,NEW,Sạp báo nhỏ ven đường,,,,
-LEVEL_LEVEL02_NAME,tên màn Level02,NEW,Công đạo của Quạ Đen,,,,
-LEVEL_LEVEL03_NAME,tên màn Level03,NEW,Người cũ dưới đèn đường,,,,
-LEVEL_LEVEL04_NAME,tên màn Level04,NEW,Món nợ 80.000,,,,
-LEVEL_LEVEL05_NAME,tên màn Level05,NEW,Thập Nhị Đê Hồng Hưng,,,,
-LEVEL_LEVEL06_NAME,tên màn Level06,NEW,Hắc Hổ Quyền Quán,,,,
-LEVEL_LEVEL07_NAME,tên màn Level07,NEW,Đông Anh vs Hồng Hưng,,,,
-LEVEL_LEVEL08_NAME,tên màn Level08,NEW,Lễ Thiên Hậu,,,,
-LEVEL_LEVEL09_NAME,tên màn Level09,NEW,Đồn Môn báo thù,,,,
-LEVEL_LEVEL10_NAME,tên màn Level10,NEW,Hỏi tội Tân Thiếu,,,,
-LEVEL_LEVEL11_NAME,tên màn Level11,NEW,Cái chết của Khủng Long,,,,
-LEVEL_LEVEL12_NAME,tên màn Level12,NEW,Bẫy sát thủ Nghiêm Phong,,,,
-LEVEL_LEVEL13_NAME,tên màn Level13,NEW,Hồng Hưng phản công,,,,
-LEVEL_LEVEL14_NAME,tên màn Level14,NEW,Trước giờ thượng đài,,,,
-LEVEL_LEVEL15_NAME,tên màn Level15,NEW,Chung kết võ đài — Đầu Bự vs A Dũng,,,,
-CATALOG_ITEMCATALOG_HOUSE_DEFAULT,ItemCatalog_House · nhãn mặc định,NEW,NHÀ CỬA,,,,
-CATALOG_ITEMCATALOG_HOUSE_EQUIP,ItemCatalog_House · nút chọn,NEW,CHỌN,,,,
-CATALOG_ITEMCATALOG_HOUSE_EQUIPPED,ItemCatalog_House · trạng thái đang dùng,NEW,ĐANG DÙNG,,,,
-ITEM_HOUSE_AWNING_1_NAME,ItemCatalog_House · house_Awning_1 · tên,NEW,Mái Bạt Rách,,,,
-ITEM_HOUSE_AWNING_1_SUB,ItemCatalog_House · house_Awning_1 · dòng phụ,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_AWNING_1_GROUP,ItemCatalog_House · house_Awning_1 · nhóm,NEW,Mái Hiên,,,,
-ITEM_HOUSE_AWNING_2_NAME,ItemCatalog_House · house_Awning_2 · tên,NEW,Mái Hiên Chắp Vá,,,,
-ITEM_HOUSE_AWNING_2_SUB,ItemCatalog_House · house_Awning_2 · dòng phụ,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_AWNING_2_GROUP,ItemCatalog_House · house_Awning_2 · nhóm,NEW,Mái Hiên,,,,
-ITEM_HOUSE_AWNING_3_NAME,ItemCatalog_House · house_Awning_3 · tên,NEW,Mái Sọc Xanh Trắng,,,,
-ITEM_HOUSE_AWNING_3_SUB,ItemCatalog_House · house_Awning_3 · dòng phụ,NEW,Cấp 3 • Khang Trang,,,,
-ITEM_HOUSE_AWNING_3_GROUP,ItemCatalog_House · house_Awning_3 · nhóm,NEW,Mái Hiên,,,,
-ITEM_HOUSE_DOOR_1_NAME,ItemCatalog_House · house_Door_1 · tên,NEW,Cửa Sắt Rỉ Sét,,,,
-ITEM_HOUSE_DOOR_1_SUB,ItemCatalog_House · house_Door_1 · dòng phụ,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_DOOR_1_GROUP,ItemCatalog_House · house_Door_1 · nhóm,NEW,Cửa Cuốn,,,,
-ITEM_HOUSE_DOOR_2_NAME,ItemCatalog_House · house_Door_2 · tên,NEW,Cửa Sắt Sơn Lại,,,,
-ITEM_HOUSE_DOOR_2_SUB,ItemCatalog_House · house_Door_2 · dòng phụ,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_DOOR_2_GROUP,ItemCatalog_House · house_Door_2 · nhóm,NEW,Cửa Cuốn,,,,
-ITEM_HOUSE_DOOR_3_NAME,ItemCatalog_House · house_Door_3 · tên,NEW,Cửa Cuốn Xanh Mới,,,,
-ITEM_HOUSE_DOOR_3_SUB,ItemCatalog_House · house_Door_3 · dòng phụ,NEW,Cấp 3 • Khang Trang,,,,
-ITEM_HOUSE_DOOR_3_GROUP,ItemCatalog_House · house_Door_3 · nhóm,NEW,Cửa Cuốn,,,,
-ITEM_HOUSE_WALL_1_NAME,ItemCatalog_House · house_Wall_1 · tên,NEW,Tường Loang Lổ,,,,
-ITEM_HOUSE_WALL_1_SUB,ItemCatalog_House · house_Wall_1 · dòng phụ,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_WALL_1_GROUP,ItemCatalog_House · house_Wall_1 · nhóm,NEW,Tường Nhà,,,,
-ITEM_HOUSE_WALL_2_NAME,ItemCatalog_House · house_Wall_2 · tên,NEW,Tường Trát Xi Măng,,,,
-ITEM_HOUSE_WALL_2_SUB,ItemCatalog_House · house_Wall_2 · dòng phụ,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_WALL_2_GROUP,ItemCatalog_House · house_Wall_2 · nhóm,NEW,Tường Nhà,,,,
-ITEM_HOUSE_WALL_3_NAME,ItemCatalog_House · house_Wall_3 · tên,NEW,Tường Gạch Men Mới,,,,
-ITEM_HOUSE_WALL_3_SUB,ItemCatalog_House · house_Wall_3 · dòng phụ,NEW,Cấp 3 • Khang Trang,,,,
-ITEM_HOUSE_WALL_3_GROUP,ItemCatalog_House · house_Wall_3 · nhóm,NEW,Tường Nhà,,,,
-CATALOG_ITEMCATALOG_OUTFIT_DEFAULT,ItemCatalog_Outfit · nhãn mặc định,NEW,TRANG PHỤC,,,,
-CATALOG_ITEMCATALOG_OUTFIT_EQUIP,ItemCatalog_Outfit · nút chọn,NEW,MẶC,,,,
-CATALOG_ITEMCATALOG_OUTFIT_EQUIPPED,ItemCatalog_Outfit · trạng thái đang dùng,NEW,ĐANG MẶC,,,,
-ITEM_OUTFIT_LV1_TUCUU_NAME,ItemCatalog_Outfit · outfit_lv1_tucuu · tên,NEW,Đồ Bán Báo,,,,
-ITEM_OUTFIT_LV1_TUCUU_SUB,ItemCatalog_Outfit · outfit_lv1_tucuu · dòng phụ,NEW,Tứ Cửu • +20 HP,,,,
-ITEM_OUTFIT_LV2_HONGCON_NAME,ItemCatalog_Outfit · outfit_lv2_hongcon · tên,NEW,Áo Khoác Đường Phố,,,,
-ITEM_OUTFIT_LV2_HONGCON_SUB,ItemCatalog_Outfit · outfit_lv2_hongcon · dòng phụ,NEW,Hồng Côn • +50 HP,,,,
-ITEM_OUTFIT_LV3_SONGHOA_NAME,ItemCatalog_Outfit · outfit_lv3_songhoa · tên,NEW,Áo Khoác Da,,,,
-ITEM_OUTFIT_LV3_SONGHOA_SUB,ItemCatalog_Outfit · outfit_lv3_songhoa · dòng phụ,NEW,Song Hoa Hồng Côn • +90 HP,,,,
-ITEM_OUTFIT_LV4_NHILO_NAME,ItemCatalog_Outfit · outfit_lv4_nhilo · tên,NEW,Vest Xanh Navy,,,,
-ITEM_OUTFIT_LV4_NHILO_SUB,ItemCatalog_Outfit · outfit_lv4_nhilo · dòng phụ,NEW,Nhị Lộ Nguyên Soái • +150 HP,,,,
-ITEM_OUTFIT_LV5_LONGDAU_NAME,ItemCatalog_Outfit · outfit_lv5_longdau · tên,NEW,Vest Long Đầu,,,,
-ITEM_OUTFIT_LV5_LONGDAU_SUB,ItemCatalog_Outfit · outfit_lv5_longdau · dòng phụ,NEW,Long Đầu • +250 HP,,,,
-CATALOG_ITEMCATALOG_WEAPON_DEFAULT,ItemCatalog_Weapon · nhãn mặc định,NEW,VŨ KHÍ,,,,
-CATALOG_ITEMCATALOG_WEAPON_EQUIP,ItemCatalog_Weapon · nút chọn,NEW,TRANG BỊ,,,,
-CATALOG_ITEMCATALOG_WEAPON_EQUIPPED,ItemCatalog_Weapon · trạng thái đang dùng,NEW,ĐANG DÙNG,,,,
-ITEM_KATANA_NAME,ItemCatalog_Weapon · Katana · tên,NEW,Kiếm Nhật,,,,
-ITEM_KATANA_SUB,ItemCatalog_Weapon · Katana · dòng phụ,NEW,Sắc bén • +3 Công,,,,
-ITEM_MALOAN_NAME,ItemCatalog_Weapon · MaLoan · tên,NEW,Mã Loan,,,,
-ITEM_MALOAN_SUB,ItemCatalog_Weapon · MaLoan · dòng phụ,NEW,Uy lực • +5 Công,,,,
-OUTFIT_HAN_HAN_DEFAULT_NAME,trang phục OutfitData_han_han_default · tên,NEW,Thường Ngày,,,,
-OUTFIT_HAN_HAN_DEFAULT_RANK,trang phục OutfitData_han_han_default · cấp bậc,NEW,Đường phố,,,,
-OUTFIT_HAN_HAN_DENIM_FISHNET_NAME,trang phục OutfitData_han_han_denim_fishnet · tên,NEW,Short Lưới,,,,
-OUTFIT_HAN_HAN_DENIM_FISHNET_RANK,trang phục OutfitData_han_han_denim_fishnet · cấp bậc,NEW,Phá cách,,,,
-OUTFIT_HAN_HAN_LACE_GLAM_NAME,trang phục OutfitData_han_han_lace_glam · tên,NEW,Dạ Hội Ren,,,,
-OUTFIT_HAN_HAN_LACE_GLAM_RANK,trang phục OutfitData_han_han_lace_glam · cấp bậc,NEW,Sang trọng,,,,
-OUTFIT_HAN_HAN_LACE_MINI_NAME,trang phục OutfitData_han_han_lace_mini · tên,NEW,Váy Ren Đỏ,,,,
-OUTFIT_HAN_HAN_LACE_MINI_RANK,trang phục OutfitData_han_han_lace_mini · cấp bậc,NEW,Gợi cảm,,,,
-OUTFIT_HAN_HAN_LEATHER_NAME,trang phục OutfitData_han_han_leather · tên,NEW,Đầm Da,,,,
-OUTFIT_HAN_HAN_LEATHER_RANK,trang phục OutfitData_han_han_leather · cấp bậc,NEW,Cá tính,,,,
-OUTFIT_HAN_HAN_NIGHTCLUB_NAME,trang phục OutfitData_han_han_nightclub · tên,NEW,Đầm Đỏ,,,,
-OUTFIT_HAN_HAN_NIGHTCLUB_RANK,trang phục OutfitData_han_han_nightclub · cấp bậc,NEW,Quyến rũ,,,,
-OUTFIT_HAN_HAN_STREETWEAR_NAME,trang phục OutfitData_han_han_streetwear · tên,NEW,Streetwear,,,,
-OUTFIT_HAN_HAN_STREETWEAR_RANK,trang phục OutfitData_han_han_streetwear · cấp bậc,NEW,Năng động,,,,
-OUTFIT_HAT_TIEU_BIKER_NAME,trang phục OutfitData_hat_tieu_biker · tên,NEW,Biker,,,,
-OUTFIT_HAT_TIEU_BIKER_RANK,trang phục OutfitData_hat_tieu_biker · cấp bậc,NEW,Cá tính,,,,
-OUTFIT_HAT_TIEU_DEFAULT_NAME,trang phục OutfitData_hat_tieu_default · tên,NEW,Thường Ngày,,,,
-OUTFIT_HAT_TIEU_DEFAULT_RANK,trang phục OutfitData_hat_tieu_default · cấp bậc,NEW,Đường phố,,,,
-OUTFIT_HAT_TIEU_LACE_QIPAO_NAME,trang phục OutfitData_hat_tieu_lace_qipao · tên,NEW,Sườn Xám Ren,,,,
-OUTFIT_HAT_TIEU_LACE_QIPAO_RANK,trang phục OutfitData_hat_tieu_lace_qipao · cấp bậc,NEW,Cổ điển,,,,
-OUTFIT_HAT_TIEU_LACE_SHORTS_NAME,trang phục OutfitData_hat_tieu_lace_shorts · tên,NEW,Short Ren Đỏ,,,,
-OUTFIT_HAT_TIEU_LACE_SHORTS_RANK,trang phục OutfitData_hat_tieu_lace_shorts · cấp bậc,NEW,Gợi cảm,,,,
-OUTFIT_HAT_TIEU_PARTY_NAME,trang phục OutfitData_hat_tieu_party · tên,NEW,Dạ Tiệc,,,,
-OUTFIT_HAT_TIEU_PARTY_RANK,trang phục OutfitData_hat_tieu_party · cấp bậc,NEW,Sang trọng,,,,
-OUTFIT_HAT_TIEU_PUNK_FISHNET_NAME,trang phục OutfitData_hat_tieu_punk_fishnet · tên,NEW,Váy Da Lưới,,,,
-OUTFIT_HAT_TIEU_PUNK_FISHNET_RANK,trang phục OutfitData_hat_tieu_punk_fishnet · cấp bậc,NEW,Nổi loạn,,,,
-OUTFIT_HAT_TIEU_SPORTY_NAME,trang phục OutfitData_hat_tieu_sporty · tên,NEW,Năng Động,,,,
-OUTFIT_HAT_TIEU_SPORTY_RANK,trang phục OutfitData_hat_tieu_sporty · cấp bậc,NEW,Thể thao,,,,
-OUTFIT_OUTFIT_LV1_TUCUU_NAME,trang phục OutfitData_Outfit_01_TuCuu · tên,NEW,Đồ Bán Báo,,,,
-OUTFIT_OUTFIT_LV1_TUCUU_RANK,trang phục OutfitData_Outfit_01_TuCuu · cấp bậc,NEW,Tứ Cửu,,,,
-OUTFIT_OUTFIT_LV2_HONGCON_NAME,trang phục OutfitData_Outfit_02_HongCon · tên,NEW,Áo Khoác Đường Phố,,,,
-OUTFIT_OUTFIT_LV2_HONGCON_RANK,trang phục OutfitData_Outfit_02_HongCon · cấp bậc,NEW,Hồng Côn,,,,
-OUTFIT_OUTFIT_LV3_SONGHOA_NAME,trang phục OutfitData_Outfit_03_SongHoaHongCon · tên,NEW,Áo Khoác Da,,,,
-OUTFIT_OUTFIT_LV3_SONGHOA_RANK,trang phục OutfitData_Outfit_03_SongHoaHongCon · cấp bậc,NEW,Song Hoa Hồng Côn,,,,
-OUTFIT_OUTFIT_LV4_NHILO_NAME,trang phục OutfitData_Outfit_04_NhiLoNguyenSoai · tên,NEW,Vest Xanh Navy,,,,
-OUTFIT_OUTFIT_LV4_NHILO_RANK,trang phục OutfitData_Outfit_04_NhiLoNguyenSoai · cấp bậc,NEW,Nhị Lộ Nguyên Soái,,,,
-OUTFIT_OUTFIT_LV5_LONGDAU_NAME,trang phục OutfitData_Outfit_05_LongDau · tên,NEW,Vest Long Đầu,,,,
-OUTFIT_OUTFIT_LV5_LONGDAU_RANK,trang phục OutfitData_Outfit_05_LongDau · cấp bậc,NEW,Long Đầu,,,,
-OUTFIT_HAO_NAM_BIKER_NAME,trang phục OutfitData_hao_nam_biker · tên,NEW,Biker,,,,
-OUTFIT_HAO_NAM_BIKER_RANK,trang phục OutfitData_hao_nam_biker · cấp bậc,NEW,Bụi bặm,,,,
-OUTFIT_HAO_NAM_DEFAULT_NAME,trang phục OutfitData_hao_nam_default · tên,NEW,Thường Ngày,,,,
-OUTFIT_HAO_NAM_DEFAULT_RANK,trang phục OutfitData_hao_nam_default · cấp bậc,NEW,Đường phố,,,,
-OUTFIT_HAO_NAM_STREET_NAME,trang phục OutfitData_hao_nam_street · tên,NEW,Sơ Mi Hoa,,,,
-OUTFIT_HAO_NAM_STREET_RANK,trang phục OutfitData_hao_nam_street · cấp bậc,NEW,Cổ điển,,,,
-OUTFIT_HAO_NAM_SUIT_NAME,trang phục OutfitData_hao_nam_suit · tên,NEW,Vest Đen,,,,
-OUTFIT_HAO_NAM_SUIT_RANK,trang phục OutfitData_hao_nam_suit · cấp bậc,NEW,Lịch lãm,,,,
-OUTFIT_HAO_NAM_TRENCHCOAT_NAME,trang phục OutfitData_hao_nam_trenchcoat · tên,NEW,Măng Tô,,,,
-OUTFIT_HAO_NAM_TRENCHCOAT_RANK,trang phục OutfitData_hao_nam_trenchcoat · cấp bậc,NEW,Phong trần,,,,
-BOOSTER_BOOSTER_HAMMER_NAME,booster booster_hammer · tên,NEW,Búa Phá Ô,,,,
-BOOSTER_BOOSTER_HAMMER_DESC,booster booster_hammer · mô tả,NEW,Phá hủy ngay lập tức 1 ô bất kỳ trên bàn cờ và gây sát thương.,,,,
-BOOSTER_BOOSTER_HAMMER_HINT,booster booster_hammer · hướng dẫn chọn ô,NEW,Chọn 1 ô bất kỳ để phá hủy,,,,
-BOOSTER_BOOSTER_FREE_SWAP_NAME,booster booster_free_swap · tên,NEW,Đổi Chỗ Tự Do,,,,
-BOOSTER_BOOSTER_FREE_SWAP_DESC,booster booster_free_swap · mô tả,NEW,Hoán đổi 2 ô kề nhau bất kỳ mà không cần tạo match-3.,,,,
-BOOSTER_BOOSTER_FREE_SWAP_HINT,booster booster_free_swap · hướng dẫn chọn ô,NEW,Chọn hoặc kéo 2 ô kề nhau để đổi chỗ,,,,
-BOOSTER_BOOSTER_LINE_BLAST_NAME,booster booster_line_blast · tên,NEW,Phá Hàng & Cột,,,,
-BOOSTER_BOOSTER_LINE_BLAST_DESC,booster booster_line_blast · mô tả,NEW,Quét sạch toàn bộ hàng ngang và cột dọc đi qua ô được chọn.,,,,
-BOOSTER_BOOSTER_LINE_BLAST_HINT,booster booster_line_blast · hướng dẫn chọn ô,NEW,Chọn 1 ô để phá sạch cả hàng và cột,,,,
-BOOSTER_BOOSTER_SHUFFLE_NAME,booster booster_shuffle · tên,NEW,Xáo Trộn Bàn,,,,
-BOOSTER_BOOSTER_SHUFFLE_DESC,booster booster_shuffle · mô tả,NEW,Xáo trộn toàn bộ các ô trên bàn cờ để mở ra nước đi mới.,,,,
-ITEM_HOUSE_AWNING_NAME,nhà · bộ phận Awning,NEW,Mái Hiên,,,,
-ITEM_HOUSE_AWNING_1_NAME,nhà · Awning cấp 1 · tên,NEW,Mái Bạt Rách,,,,
-ITEM_HOUSE_AWNING_1_TIER,nhà · Awning cấp 1 · nhãn cấp,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_AWNING_2_NAME,nhà · Awning cấp 2 · tên,NEW,Mái Hiên Chắp Vá,,,,
-ITEM_HOUSE_AWNING_2_TIER,nhà · Awning cấp 2 · nhãn cấp,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_AWNING_3_NAME,nhà · Awning cấp 3 · tên,NEW,Mái Sọc Xanh Trắng,,,,
-ITEM_HOUSE_AWNING_3_TIER,nhà · Awning cấp 3 · nhãn cấp,NEW,Cấp 3 • Khang Trang,,,,
-ITEM_HOUSE_DOOR_NAME,nhà · bộ phận Door,NEW,Cửa Cuốn,,,,
-ITEM_HOUSE_DOOR_1_NAME,nhà · Door cấp 1 · tên,NEW,Cửa Sắt Rỉ Sét,,,,
-ITEM_HOUSE_DOOR_1_TIER,nhà · Door cấp 1 · nhãn cấp,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_DOOR_2_NAME,nhà · Door cấp 2 · tên,NEW,Cửa Sắt Sơn Lại,,,,
-ITEM_HOUSE_DOOR_2_TIER,nhà · Door cấp 2 · nhãn cấp,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_DOOR_3_NAME,nhà · Door cấp 3 · tên,NEW,Cửa Cuốn Xanh Mới,,,,
-ITEM_HOUSE_DOOR_3_TIER,nhà · Door cấp 3 · nhãn cấp,NEW,Cấp 3 • Khang Trang,,,,
-ITEM_HOUSE_WALL_NAME,nhà · bộ phận Wall,NEW,Tường Nhà,,,,
-ITEM_HOUSE_WALL_1_NAME,nhà · Wall cấp 1 · tên,NEW,Tường Loang Lổ,,,,
-ITEM_HOUSE_WALL_1_TIER,nhà · Wall cấp 1 · nhãn cấp,NEW,Cấp 1 • Cũ Nát,,,,
-ITEM_HOUSE_WALL_2_NAME,nhà · Wall cấp 2 · tên,NEW,Tường Trát Xi Măng,,,,
-ITEM_HOUSE_WALL_2_TIER,nhà · Wall cấp 2 · nhãn cấp,NEW,Cấp 2 • Nâng Cấp,,,,
-ITEM_HOUSE_WALL_3_NAME,nhà · Wall cấp 3 · tên,NEW,Tường Gạch Men Mới,,,,
-ITEM_HOUSE_WALL_3_TIER,nhà · Wall cấp 3 · nhãn cấp,NEW,Cấp 3 • Khang Trang,,,,
+LEVEL_LEVEL01_NAME,tên màn Level01,,Sạp báo nhỏ ven đường,Roadside Newsstand,路边小报摊,แผงหนังสือข้างทาง,Kios Koran Pinggir Jalan
+LEVEL_LEVEL02_NAME,tên màn Level02,,Công đạo của Quạ Đen,Crow's Justice,乌鸦的公道,ความยุติธรรมของอีกา,Keadilan ala Crow
+LEVEL_LEVEL03_NAME,tên màn Level03,,Người cũ dưới đèn đường,Old Face Under Streetlights,路灯下的故人,คนเก่าใต้แสงไฟถนน,Wajah Lama di Bawah Lampu
+LEVEL_LEVEL04_NAME,tên màn Level04,,Món nợ 80.000,The 80K Debt,八万块债务,หนี้แปดหมื่น,Utang 80 Ribu
+LEVEL_LEVEL05_NAME,tên màn Level05,,Thập Nhị Đê Hồng Hưng,Hung Hing 12-Tier,洪兴十二底,สิบสองแกนหลักหงซิ่ง,12-Tier Hung Hing
+LEVEL_LEVEL06_NAME,tên màn Level06,,Hắc Hổ Quyền Quán,Black Tiger Gym,黑虎拳馆,ค่ายมวยพยัคฆ์ดำ,Sasana Black Tiger
+LEVEL_LEVEL07_NAME,tên màn Level07,,Đông Anh vs Hồng Hưng,Dong Ying vs Hung Hing,东英对决洪兴,ตงอิง ปะทะ หงซิ่ง,Dong Ying vs Hung Hing
+LEVEL_LEVEL08_NAME,tên màn Level08,,Lễ Thiên Hậu,Tin Hau Festival,天后诞,เทศกาลเทียนโฮ่ว,Festival Tin Hau
+LEVEL_LEVEL09_NAME,tên màn Level09,,Đồn Môn báo thù,Tuen Mun's Revenge,屯门复仇,ล้างแค้นถุนเหมิน,Balas Dendam Tuen Mun
+LEVEL_LEVEL10_NAME,tên màn Level10,,Hỏi tội Tân Thiếu,Confronting Hon Ban,问罪宾少,บุกเอาเรื่องคุณชายปิน,Menuntut Tuan Muda Ban
+LEVEL_LEVEL11_NAME,tên màn Level11,,Cái chết của Khủng Long,Death of Dinosaur,恐龙之死,จุดจบของไดโนเสาร์,Kematian Dinosaur
+LEVEL_LEVEL12_NAME,tên màn Level12,,Bẫy sát thủ Nghiêm Phong,Yan Feng's Trap,杀手严峰的陷阱,กับดักนักฆ่าเหยียนเฟิง,Jebakan Pembunuh Yan Feng
+LEVEL_LEVEL13_NAME,tên màn Level13,,Hồng Hưng phản công,Hung Hing Strikes Back,洪兴反击,หงซิ่งโต้กลับ,Serangan Balik Hung Hing
+LEVEL_LEVEL14_NAME,tên màn Level14,,Trước giờ thượng đài,Before the Ring,登台前夕,ก่อนขึ้นสังเวียน,Menjelang Naik Ring
+LEVEL_LEVEL15_NAME,tên màn Level15,,Chung kết võ đài — Đầu Bự vs A Dũng,Ring Finals — Big Head vs Ah Yung,擂台决赛——大头仔对阿勇,รอบชิงสังเวียน — หัวโต ปะทะ อาหย่ง,Final Ring — Big Head vs Ah Yung
+CATALOG_ITEMCATALOG_HOUSE_DEFAULT,ItemCatalog_House · nhãn mặc định,,NHÀ CỬA,HOUSE,房屋,บ้านเรือน,RUMAH
+CATALOG_ITEMCATALOG_HOUSE_EQUIP,ItemCatalog_House · nút chọn,,CHỌN,SELECT,选择,เลือก,PILIH
+CATALOG_ITEMCATALOG_HOUSE_EQUIPPED,ItemCatalog_House · trạng thái đang dùng,,ĐANG DÙNG,IN USE,使用中,กำลังใช้,DIPAKAI
+ITEM_HOUSE_AWNING_1_NAME,ItemCatalog_House · house_Awning_1 · tên; nhà · Awning cấp 1 · tên,,Mái Bạt Rách,Torn Tarp,破旧帆布棚,กันสาดผ้าใบขาด,Terpal Robek
+ITEM_HOUSE_AWNING_1_SUB,ItemCatalog_House · house_Awning_1 · dòng phụ,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_AWNING_1_GROUP,ItemCatalog_House · house_Awning_1 · nhóm,,Mái Hiên,Awning,雨棚,กันสาด,Kanopi
+ITEM_HOUSE_AWNING_2_NAME,ItemCatalog_House · house_Awning_2 · tên; nhà · Awning cấp 2 · tên,,Mái Hiên Chắp Vá,Patched Awning,修补雨棚,กันสาดปะซ่อม,Kanopi Tambalan
+ITEM_HOUSE_AWNING_2_SUB,ItemCatalog_House · house_Awning_2 · dòng phụ,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_AWNING_2_GROUP,ItemCatalog_House · house_Awning_2 · nhóm,,Mái Hiên,Awning,雨棚,กันสาด,Kanopi
+ITEM_HOUSE_AWNING_3_NAME,ItemCatalog_House · house_Awning_3 · tên; nhà · Awning cấp 3 · tên,,Mái Sọc Xanh Trắng,Blue-White Striped Awning,蓝白条纹雨棚,กันสาดลายฟ้าขาว,Kanopi Garis Biru Putih
+ITEM_HOUSE_AWNING_3_SUB,ItemCatalog_House · house_Awning_3 · dòng phụ,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+ITEM_HOUSE_AWNING_3_GROUP,ItemCatalog_House · house_Awning_3 · nhóm,,Mái Hiên,Awning,雨棚,กันสาด,Kanopi
+ITEM_HOUSE_DOOR_1_NAME,ItemCatalog_House · house_Door_1 · tên; nhà · Door cấp 1 · tên,,Cửa Sắt Rỉ Sét,Rusty Iron Gate,生锈铁门,ประตูเหล็กขึ้นสนิม,Pintu Besi Karatan
+ITEM_HOUSE_DOOR_1_SUB,ItemCatalog_House · house_Door_1 · dòng phụ,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_DOOR_1_GROUP,ItemCatalog_House · house_Door_1 · nhóm,,Cửa Cuốn,Roller Gate,卷帘门,ประตูม้วน,Rolling Door
+ITEM_HOUSE_DOOR_2_NAME,ItemCatalog_House · house_Door_2 · tên; nhà · Door cấp 2 · tên,,Cửa Sắt Sơn Lại,Repainted Iron Gate,翻新铁门,ประตูเหล็กทาสีใหม่,Pintu Besi Cat Ulang
+ITEM_HOUSE_DOOR_2_SUB,ItemCatalog_House · house_Door_2 · dòng phụ,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_DOOR_2_GROUP,ItemCatalog_House · house_Door_2 · nhóm,,Cửa Cuốn,Roller Gate,卷帘门,ประตูม้วน,Rolling Door
+ITEM_HOUSE_DOOR_3_NAME,ItemCatalog_House · house_Door_3 · tên; nhà · Door cấp 3 · tên,,Cửa Cuốn Xanh Mới,New Blue Roller Gate,全新蓝卷帘门,ประตูม้วนสีฟ้าใหม่,Rolling Door Biru Baru
+ITEM_HOUSE_DOOR_3_SUB,ItemCatalog_House · house_Door_3 · dòng phụ,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+ITEM_HOUSE_DOOR_3_GROUP,ItemCatalog_House · house_Door_3 · nhóm,,Cửa Cuốn,Roller Gate,卷帘门,ประตูม้วน,Rolling Door
+ITEM_HOUSE_WALL_1_NAME,ItemCatalog_House · house_Wall_1 · tên; nhà · Wall cấp 1 · tên,,Tường Loang Lổ,Peeling Wall,斑驳旧墙,ผนังลอกเป็นคราบ,Tembok Kusam
+ITEM_HOUSE_WALL_1_SUB,ItemCatalog_House · house_Wall_1 · dòng phụ,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_WALL_1_GROUP,ItemCatalog_House · house_Wall_1 · nhóm,,Tường Nhà,Wall,墙壁,ผนังบ้าน,Tembok
+ITEM_HOUSE_WALL_2_NAME,ItemCatalog_House · house_Wall_2 · tên; nhà · Wall cấp 2 · tên,,Tường Trát Xi Măng,Plastered Wall,水泥粉刷墙,ผนังฉาบปูน,Tembok Plester Semen
+ITEM_HOUSE_WALL_2_SUB,ItemCatalog_House · house_Wall_2 · dòng phụ,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_WALL_2_GROUP,ItemCatalog_House · house_Wall_2 · nhóm,,Tường Nhà,Wall,墙壁,ผนังบ้าน,Tembok
+ITEM_HOUSE_WALL_3_NAME,ItemCatalog_House · house_Wall_3 · tên; nhà · Wall cấp 3 · tên,,Tường Gạch Men Mới,New Tiled Wall,全新瓷砖墙,ผนังกระเบื้องใหม่,Tembok Keramik Baru
+ITEM_HOUSE_WALL_3_SUB,ItemCatalog_House · house_Wall_3 · dòng phụ,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+ITEM_HOUSE_WALL_3_GROUP,ItemCatalog_House · house_Wall_3 · nhóm,,Tường Nhà,Wall,墙壁,ผนังบ้าน,Tembok
+CATALOG_ITEMCATALOG_OUTFIT_DEFAULT,ItemCatalog_Outfit · nhãn mặc định,,TRANG PHỤC,OUTFIT,服装,ชุด,KOSTUM
+CATALOG_ITEMCATALOG_OUTFIT_EQUIP,ItemCatalog_Outfit · nút chọn,,MẶC,WEAR,穿戴,ใส่,PAKAI
+CATALOG_ITEMCATALOG_OUTFIT_EQUIPPED,ItemCatalog_Outfit · trạng thái đang dùng,,ĐANG MẶC,WORN,已穿戴,ใส่อยู่,DIPAKAI
+ITEM_OUTFIT_LV1_TUCUU_NAME,ItemCatalog_Outfit · outfit_lv1_tucuu · tên,,Đồ Bán Báo,Newsboy Outfit,卖报服,ชุดขายหนังสือพิมพ์,Baju Loper Koran
+ITEM_OUTFIT_LV1_TUCUU_SUB,ItemCatalog_Outfit · outfit_lv1_tucuu · dòng phụ,,Tứ Cửu • +20 HP,Rank 49 • +20 HP,四九 • +20 生命,ซื่อจิ่ว • +20 HP,Pangkat 49 • +20 HP
+ITEM_OUTFIT_LV2_HONGCON_NAME,ItemCatalog_Outfit · outfit_lv2_hongcon · tên,,Áo Khoác Đường Phố,Street Jacket,街头夹克,แจ็กเก็ตสตรีท,Jaket Jalanan
+ITEM_OUTFIT_LV2_HONGCON_SUB,ItemCatalog_Outfit · outfit_lv2_hongcon · dòng phụ,,Hồng Côn • +50 HP,Red Pole • +50 HP,红棍 • +50 生命,กระบองแดง • +50 HP,Red Pole • +50 HP
+ITEM_OUTFIT_LV3_SONGHOA_NAME,ItemCatalog_Outfit · outfit_lv3_songhoa · tên,,Áo Khoác Da,Leather Jacket,皮夹克,แจ็กเก็ตหนัง,Jaket Kulit
+ITEM_OUTFIT_LV3_SONGHOA_SUB,ItemCatalog_Outfit · outfit_lv3_songhoa · dòng phụ,,Song Hoa Hồng Côn • +90 HP,Double-Flower Red Pole • +90 HP,双花红棍 • +90 生命,กระบองแดงดอกคู่ • +90 HP,Double-Flower Red Pole • +90 HP
+ITEM_OUTFIT_LV4_NHILO_NAME,ItemCatalog_Outfit · outfit_lv4_nhilo · tên,,Vest Xanh Navy,Navy Suit,藏青西装,สูทกรมท่า,Jas Biru Navy
+ITEM_OUTFIT_LV4_NHILO_SUB,ItemCatalog_Outfit · outfit_lv4_nhilo · dòng phụ,,Nhị Lộ Nguyên Soái • +150 HP,Deputy Marshal • +150 HP,二路元帅 • +150 生命,รองจอมทัพ • +150 HP,Wakil Panglima • +150 HP
+ITEM_OUTFIT_LV5_LONGDAU_NAME,ItemCatalog_Outfit · outfit_lv5_longdau · tên,,Vest Long Đầu,Dragon Head Suit,龙头西装,สูทหัวมังกร,Jas Kepala Naga
+ITEM_OUTFIT_LV5_LONGDAU_SUB,ItemCatalog_Outfit · outfit_lv5_longdau · dòng phụ,,Long Đầu • +250 HP,Dragon Head • +250 HP,龙头 • +250 生命,หัวมังกร • +250 HP,Kepala Naga • +250 HP
+CATALOG_ITEMCATALOG_WEAPON_DEFAULT,ItemCatalog_Weapon · nhãn mặc định,,VŨ KHÍ,WEAPON,武器,อาวุธ,SENJATA
+CATALOG_ITEMCATALOG_WEAPON_EQUIP,ItemCatalog_Weapon · nút chọn,,TRANG BỊ,EQUIP,装备,ติดตั้ง,PASANG
+CATALOG_ITEMCATALOG_WEAPON_EQUIPPED,ItemCatalog_Weapon · trạng thái đang dùng,,ĐANG DÙNG,EQUIPPED,已装备,ใช้อยู่,DIPAKAI
+ITEM_KATANA_NAME,ItemCatalog_Weapon · Katana · tên,,Kiếm Nhật,Katana,武士刀,ดาบคาตานะ,Katana
+ITEM_KATANA_SUB,ItemCatalog_Weapon · Katana · dòng phụ,,Sắc bén • +3 Công,Sharp • +3 ATK,锋利 • +3 攻击,คมกริบ • +3 ATK,Tajam • +3 ATK
+ITEM_MALOAN_NAME,ItemCatalog_Weapon · MaLoan · tên,,Mã Loan,Machete,弯刀,มีดพร้าโค้ง,Parang
+ITEM_MALOAN_SUB,ItemCatalog_Weapon · MaLoan · dòng phụ,,Uy lực • +5 Công,Mighty • +5 ATK,威猛 • +5 攻击,ทรงพลัง • +5 ATK,Dahsyat • +5 ATK
+OUTFIT_HAN_HAN_DEFAULT_NAME,trang phục OutfitData_han_han_default · tên,,Thường Ngày,Casual,日常装,ชุดลำลอง,Kasual
+OUTFIT_HAN_HAN_DEFAULT_RANK,trang phục OutfitData_han_han_default · cấp bậc,,Đường phố,Street,街头风,สตรีท,Jalanan
+OUTFIT_HAN_HAN_DENIM_FISHNET_NAME,trang phục OutfitData_han_han_denim_fishnet · tên,,Short Lưới,Mesh Shorts,网纱短裤,ขาสั้นตาข่าย,Celana Jaring
+OUTFIT_HAN_HAN_DENIM_FISHNET_RANK,trang phục OutfitData_han_han_denim_fishnet · cấp bậc,,Phá cách,Edgy,前卫,แหวกแนว,Nyentrik
+OUTFIT_HAN_HAN_LACE_GLAM_NAME,trang phục OutfitData_han_han_lace_glam · tên,,Dạ Hội Ren,Lace Gown,蕾丝晚礼服,ชุดราตรีลูกไม้,Gaun Renda
+OUTFIT_HAN_HAN_LACE_GLAM_RANK,trang phục OutfitData_han_han_lace_glam · cấp bậc,,Sang trọng,Glamorous,华丽,หรูหรา,Mewah
+OUTFIT_HAN_HAN_LACE_MINI_NAME,trang phục OutfitData_han_han_lace_mini · tên,,Váy Ren Đỏ,Red Lace Mini,红蕾丝短裙,เดรสสั้นลูกไม้แดง,Mini Renda Merah
+OUTFIT_HAN_HAN_LACE_MINI_RANK,trang phục OutfitData_han_han_lace_mini · cấp bậc,,Gợi cảm,Alluring,性感,เซ็กซี่,Memikat
+OUTFIT_HAN_HAN_LEATHER_NAME,trang phục OutfitData_han_han_leather · tên,,Đầm Da,Leather Dress,皮裙,เดรสหนัง,Gaun Kulit
+OUTFIT_HAN_HAN_LEATHER_RANK,trang phục OutfitData_han_han_leather · cấp bậc,,Cá tính,Bold,个性,มีสไตล์,Keren
+OUTFIT_HAN_HAN_NIGHTCLUB_NAME,trang phục OutfitData_han_han_nightclub · tên,,Đầm Đỏ,Red Dress,红礼裙,เดรสแดง,Gaun Merah
+OUTFIT_HAN_HAN_NIGHTCLUB_RANK,trang phục OutfitData_han_han_nightclub · cấp bậc,,Quyến rũ,Sultry,迷人,เย้ายวน,Menawan
+OUTFIT_HAN_HAN_STREETWEAR_NAME,trang phục OutfitData_han_han_streetwear · tên,,Streetwear,Streetwear,潮牌街头,สตรีทแวร์,Streetwear
+OUTFIT_HAN_HAN_STREETWEAR_RANK,trang phục OutfitData_han_han_streetwear · cấp bậc,,Năng động,Dynamic,活力,คล่องตัว,Aktif
+OUTFIT_HAT_TIEU_BIKER_NAME,trang phục OutfitData_hat_tieu_biker · tên,,Biker,Biker,机车风,ไบเกอร์,Biker
+OUTFIT_HAT_TIEU_BIKER_RANK,trang phục OutfitData_hat_tieu_biker · cấp bậc,,Cá tính,Bold,个性,มีสไตล์,Keren
+OUTFIT_HAT_TIEU_DEFAULT_NAME,trang phục OutfitData_hat_tieu_default · tên,,Thường Ngày,Casual,日常装,ชุดลำลอง,Kasual
+OUTFIT_HAT_TIEU_DEFAULT_RANK,trang phục OutfitData_hat_tieu_default · cấp bậc,,Đường phố,Street,街头风,สตรีท,Jalanan
+OUTFIT_HAT_TIEU_LACE_QIPAO_NAME,trang phục OutfitData_hat_tieu_lace_qipao · tên,,Sườn Xám Ren,Lace Qipao,蕾丝旗袍,กี่เพ้าลูกไม้,Cheongsam Renda
+OUTFIT_HAT_TIEU_LACE_QIPAO_RANK,trang phục OutfitData_hat_tieu_lace_qipao · cấp bậc,,Cổ điển,Classic,复古,คลาสสิก,Klasik
+OUTFIT_HAT_TIEU_LACE_SHORTS_NAME,trang phục OutfitData_hat_tieu_lace_shorts · tên,,Short Ren Đỏ,Red Lace Shorts,红蕾丝短裤,ขาสั้นลูกไม้แดง,Short Renda Merah
+OUTFIT_HAT_TIEU_LACE_SHORTS_RANK,trang phục OutfitData_hat_tieu_lace_shorts · cấp bậc,,Gợi cảm,Alluring,性感,เซ็กซี่,Memikat
+OUTFIT_HAT_TIEU_PARTY_NAME,trang phục OutfitData_hat_tieu_party · tên,,Dạ Tiệc,Party Dress,派对礼服,ชุดปาร์ตี้,Gaun Pesta
+OUTFIT_HAT_TIEU_PARTY_RANK,trang phục OutfitData_hat_tieu_party · cấp bậc,,Sang trọng,Glamorous,华丽,หรูหรา,Mewah
+OUTFIT_HAT_TIEU_PUNK_FISHNET_NAME,trang phục OutfitData_hat_tieu_punk_fishnet · tên,,Váy Da Lưới,Punk Mesh Skirt,朋克皮网裙,กระโปรงหนังตาข่าย,Rok Kulit Jaring
+OUTFIT_HAT_TIEU_PUNK_FISHNET_RANK,trang phục OutfitData_hat_tieu_punk_fishnet · cấp bậc,,Nổi loạn,Rebellious,叛逆,ขบถ,Pemberontak
+OUTFIT_HAT_TIEU_SPORTY_NAME,trang phục OutfitData_hat_tieu_sporty · tên,,Năng Động,Sporty,运动装,สปอร์ต,Sporty
+OUTFIT_HAT_TIEU_SPORTY_RANK,trang phục OutfitData_hat_tieu_sporty · cấp bậc,,Thể thao,Athletic,运动,กีฬา,Atletis
+OUTFIT_OUTFIT_LV1_TUCUU_NAME,trang phục OutfitData_Outfit_01_TuCuu · tên,,Đồ Bán Báo,Newsboy Outfit,卖报服,ชุดขายหนังสือพิมพ์,Baju Loper Koran
+OUTFIT_OUTFIT_LV1_TUCUU_RANK,trang phục OutfitData_Outfit_01_TuCuu · cấp bậc,,Tứ Cửu,Rank 49,四九,ซื่อจิ่ว,Pangkat 49
+OUTFIT_OUTFIT_LV2_HONGCON_NAME,trang phục OutfitData_Outfit_02_HongCon · tên,,Áo Khoác Đường Phố,Street Jacket,街头夹克,แจ็กเก็ตสตรีท,Jaket Jalanan
+OUTFIT_OUTFIT_LV2_HONGCON_RANK,trang phục OutfitData_Outfit_02_HongCon · cấp bậc,,Hồng Côn,Red Pole,红棍,กระบองแดง,Red Pole
+OUTFIT_OUTFIT_LV3_SONGHOA_NAME,trang phục OutfitData_Outfit_03_SongHoaHongCon · tên,,Áo Khoác Da,Leather Jacket,皮夹克,แจ็กเก็ตหนัง,Jaket Kulit
+OUTFIT_OUTFIT_LV3_SONGHOA_RANK,trang phục OutfitData_Outfit_03_SongHoaHongCon · cấp bậc,,Song Hoa Hồng Côn,Double-Flower Red Pole,双花红棍,กระบองแดงดอกคู่,Double-Flower Red Pole
+OUTFIT_OUTFIT_LV4_NHILO_NAME,trang phục OutfitData_Outfit_04_NhiLoNguyenSoai · tên,,Vest Xanh Navy,Navy Suit,藏青西装,สูทกรมท่า,Jas Biru Navy
+OUTFIT_OUTFIT_LV4_NHILO_RANK,trang phục OutfitData_Outfit_04_NhiLoNguyenSoai · cấp bậc,,Nhị Lộ Nguyên Soái,Deputy Marshal,二路元帅,รองจอมทัพ,Wakil Panglima
+OUTFIT_OUTFIT_LV5_LONGDAU_NAME,trang phục OutfitData_Outfit_05_LongDau · tên,,Vest Long Đầu,Dragon Head Suit,龙头西装,สูทหัวมังกร,Jas Kepala Naga
+OUTFIT_OUTFIT_LV5_LONGDAU_RANK,trang phục OutfitData_Outfit_05_LongDau · cấp bậc,,Long Đầu,Dragon Head,龙头,หัวมังกร,Kepala Naga
+OUTFIT_HAO_NAM_BIKER_NAME,trang phục OutfitData_hao_nam_biker · tên,,Biker,Biker,机车风,ไบเกอร์,Biker
+OUTFIT_HAO_NAM_BIKER_RANK,trang phục OutfitData_hao_nam_biker · cấp bậc,,Bụi bặm,Rugged,硬朗,เซอร์,Gahar
+OUTFIT_HAO_NAM_DEFAULT_NAME,trang phục OutfitData_hao_nam_default · tên,,Thường Ngày,Casual,日常装,ชุดลำลอง,Kasual
+OUTFIT_HAO_NAM_DEFAULT_RANK,trang phục OutfitData_hao_nam_default · cấp bậc,,Đường phố,Street,街头风,สตรีท,Jalanan
+OUTFIT_HAO_NAM_STREET_NAME,trang phục OutfitData_hao_nam_street · tên,,Sơ Mi Hoa,Floral Shirt,花衬衫,เชิ้ตลายดอก,Kemeja Bunga
+OUTFIT_HAO_NAM_STREET_RANK,trang phục OutfitData_hao_nam_street · cấp bậc,,Cổ điển,Classic,复古,คลาสสิก,Klasik
+OUTFIT_HAO_NAM_SUIT_NAME,trang phục OutfitData_hao_nam_suit · tên,,Vest Đen,Black Suit,黑西装,สูทดำ,Jas Hitam
+OUTFIT_HAO_NAM_SUIT_RANK,trang phục OutfitData_hao_nam_suit · cấp bậc,,Lịch lãm,Sharp,儒雅,ภูมิฐาน,Elegan
+OUTFIT_HAO_NAM_TRENCHCOAT_NAME,trang phục OutfitData_hao_nam_trenchcoat · tên,,Măng Tô,Trench Coat,风衣,โค้ทยาว,Mantel Panjang
+OUTFIT_HAO_NAM_TRENCHCOAT_RANK,trang phục OutfitData_hao_nam_trenchcoat · cấp bậc,,Phong trần,Weathered,沧桑,มาดเข้ม,Klasik Gahar
+BOOSTER_BOOSTER_HAMMER_NAME,booster booster_hammer · tên,,Búa Phá Ô,Tile Hammer,碎块锤,ค้อนทุบช่อง,Palu Penghancur
+BOOSTER_BOOSTER_HAMMER_DESC,booster booster_hammer · mô tả,,Phá hủy ngay lập tức 1 ô bất kỳ trên bàn cờ và gây sát thương.,Instantly smashes any 1 tile on the board and deals damage.,立即击碎棋盘上任意 1 个方块并造成伤害。,ทุบทำลายช่องใดก็ได้บนกระดาน 1 ช่องทันทีและสร้างดาเมจ,Langsung menghancurkan 1 petak mana saja di papan dan memberi DMG.
+BOOSTER_BOOSTER_HAMMER_HINT,booster booster_hammer · hướng dẫn chọn ô,,Chọn 1 ô bất kỳ để phá hủy,Tap any 1 tile to smash,选择任意 1 个方块击碎,เลือก 1 ช่องเพื่อทุบทำลาย,Pilih 1 petak mana saja untuk dihancurkan
+BOOSTER_BOOSTER_FREE_SWAP_NAME,booster booster_free_swap · tên,,Đổi Chỗ Tự Do,Free Swap,自由交换,สลับอิสระ,Tukar Bebas
+BOOSTER_BOOSTER_FREE_SWAP_DESC,booster booster_free_swap · mô tả,,Hoán đổi 2 ô kề nhau bất kỳ mà không cần tạo match-3.,Swaps any 2 adjacent tiles without needing a match-3.,无需三消，任意交换相邻的 2 个方块。,สลับ 2 ช่องที่ติดกันได้ทันทีโดยไม่ต้องจับคู่ 3,Menukar 2 petak bersebelahan mana saja tanpa perlu cocok 3.
+BOOSTER_BOOSTER_FREE_SWAP_HINT,booster booster_free_swap · hướng dẫn chọn ô,,Chọn hoặc kéo 2 ô kề nhau để đổi chỗ,Tap or drag 2 adjacent tiles to swap,点击或拖动相邻 2 个方块进行交换,แตะหรือลาก 2 ช่องที่ติดกันเพื่อสลับ,Ketuk atau geser 2 petak bersebelahan untuk menukar
+BOOSTER_BOOSTER_LINE_BLAST_NAME,booster booster_line_blast · tên,,Phá Hàng & Cột,Cross Blast,十字爆破,ระเบิดแถวและคอลัมน์,Ledakan Silang
+BOOSTER_BOOSTER_LINE_BLAST_DESC,booster booster_line_blast · mô tả,,Quét sạch toàn bộ hàng ngang và cột dọc đi qua ô được chọn.,Clears the entire row and column crossing the chosen tile.,清除所选方块所在的整行与整列。,กวาดล้างทั้งแถวแนวนอนและแนวตั้งที่ผ่านช่องที่เลือก,Menyapu bersih seluruh baris dan kolom yang melewati petak pilihan.
+BOOSTER_BOOSTER_LINE_BLAST_HINT,booster booster_line_blast · hướng dẫn chọn ô,,Chọn 1 ô để phá sạch cả hàng và cột,Tap 1 tile to clear its row and column,选择 1 个方块清除整行与整列,เลือก 1 ช่องเพื่อล้างทั้งแถวและคอลัมน์,Pilih 1 petak untuk menyapu baris dan kolomnya
+BOOSTER_BOOSTER_SHUFFLE_NAME,booster booster_shuffle · tên,,Xáo Trộn Bàn,Board Shuffle,重排棋盘,สลับกระดาน,Acak Papan
+BOOSTER_BOOSTER_SHUFFLE_DESC,booster booster_shuffle · mô tả,,Xáo trộn toàn bộ các ô trên bàn cờ để mở ra nước đi mới.,Shuffles all tiles on the board to open up new moves.,重新打乱棋盘上的所有方块以开辟新局。,สลับช่องทั้งหมดบนกระดานเพื่อเปิดทางเดินใหม่,Mengacak semua petak di papan untuk membuka langkah baru.
+ITEM_HOUSE_AWNING_NAME,nhà · bộ phận Awning,,Mái Hiên,Awning,雨棚,กันสาด,Kanopi
+ITEM_HOUSE_AWNING_1_TIER,nhà · Awning cấp 1 · nhãn cấp,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_AWNING_2_TIER,nhà · Awning cấp 2 · nhãn cấp,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_AWNING_3_TIER,nhà · Awning cấp 3 · nhãn cấp,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+ITEM_HOUSE_DOOR_NAME,nhà · bộ phận Door,,Cửa Cuốn,Roller Gate,卷帘门,ประตูม้วน,Rolling Door
+ITEM_HOUSE_DOOR_1_TIER,nhà · Door cấp 1 · nhãn cấp,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_DOOR_2_TIER,nhà · Door cấp 2 · nhãn cấp,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_DOOR_3_TIER,nhà · Door cấp 3 · nhãn cấp,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+ITEM_HOUSE_WALL_NAME,nhà · bộ phận Wall,,Tường Nhà,Wall,墙壁,ผนังบ้าน,Tembok
+ITEM_HOUSE_WALL_1_TIER,nhà · Wall cấp 1 · nhãn cấp,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
+ITEM_HOUSE_WALL_2_TIER,nhà · Wall cấp 2 · nhãn cấp,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
+ITEM_HOUSE_WALL_3_TIER,nhà · Wall cấp 3 · nhãn cấp,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
