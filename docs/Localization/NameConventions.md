@@ -59,11 +59,19 @@ Ngôn ngữ gốc: **Tiếng Việt**.
    - `Hạt Tiêu` → **细细粒** (nguyên tác truyện tranh gọi 细细粒 / tên thật 苏阿细; tiếng Việt dịch thành "Hạt Tiêu" từ nghĩa "hạt nhỏ li ti"; khác với bản lồng tiếng phổ thông phim gọi "小结巴")
    - `B Ca` → **B哥** (cách gọi gốc của 大佬B)
 3. **Băng nhóm & địa danh**: Phục nguyên nguyên tác truyện tranh: `洪兴`, `东英` (bản truyện là 东英, không dùng 东星 của bản phim), `和记`, `和兴和`, `铜锣湾`, `尖沙咀`, `北角`, `葵涌`, `屯门`, `钵兰街`, `旺角`, `黑虎拳馆`, `O记`.
-4. **Danh sách tên chưa chắc chắn 100% chữ Hán gốc trong bản in chap gốc (đã kiểm tra & đánh dấu)**:
-   - `Tường Chảy` → tạm chốt **口水祥** (biệt danh đường phố tiếng Quảng Đông tương ứng nghĩa "chảy dãi/chảy nước miếng" của nhân vật phụ A Tường, khớp cách gọi `祥哥` trong thoại Level 01). Chưa tìm thấy chữ Hán chính thức của biệt danh "Tường Chảy" trong wiki truyện gốc (trong Chap 149–150 gốc chỉ có A Tường 阿祥 và nhóm đầu xoăn Hòa Hưng Hòa).
-   - `Nghiêm Phong` → tạm chốt **严峰** (sát thủ Đại Lục xuất hiện trong Vol 05 Chap 171–197; âm Hán Việt có thể là `严峰` hoặc `严风`, chưa đối chiếu trực tiếp scan bản tiếng Hoa gốc).
-   - `Lang Khánh` → tạm chốt **狼庆** (quyền thủ bị Đầu Bự hạ ở vòng Bát Cường Chap 188; âm Hán Việt có thể là `狼庆` hoặc `朗庆`, chưa đối chiếu scan tiếng Hoa gốc).
-   - `Cửu Ca` → tạm chốt **九哥** (đàn em Đông Anh bị Quạ Đen giết giá họa ở Chap 203; cách viết rất phổ biến nhưng chưa đối chiếu scan gốc).
+4. **Danh sách tên chưa xác minh 100% chữ Hán gốc trong bản in chap gốc (đã kiểm tra lore & nguồn Hoa ngữ ngày 2026-12-14)**:
+   - Nguồn đã tra cứu:
+     - `D:\NTGH\Vol05_QuaDen_TieuDienHo_Chap149_219.txt` (tóm tắt chi tiết từng chap) và `D:\NTGH\TomTat_CacArc_NTGH_Chap0001_2335.txt` (không có mục riêng cho 4 nhân vật phụ này).
+     - Bản scan trong `D:\NTGH\Chap-149`, `Chap-188` là bản dịch tiếng Việt (comicvn.net), không hiển thị chữ Hán gốc.
+     - Wiki & nguồn Hoa ngữ đã kiểm tra (không tìm thấy mục riêng của 4 nhân vật phụ này):
+       - Wikipedia tiếng Hoa *古惑仔*: `https://zh.wikipedia.org/wiki/古惑仔`
+       - Wikipedia tiếng Hoa *古惑仔角色列表*: `https://zh.wikipedia.org/wiki/古惑仔角色列表`
+       - Wikipedia tiếng Hoa *大头仔 (古惑仔)*: `https://zh.wikipedia.org/wiki/大头仔`
+       - Moegirl / Gamer.com.tw (Bahamut): `https://zh.moegirl.org.cn`, `https://www.gamer.com.tw`
+   - `Tường Chảy` → giữ tạm **口水祥** (**chưa xác minh**). Trong `Vol05` (Chap 149–150, dòng 146–198), nhân vật là **A Tường** (đàn em Hồng Hưng dưới trướng Nhị Ca bảo vệ sạp báo Đầu Bự; thoại game Level 01 gọi `Anh Tường` / `祥哥` / `Brother Cheung` / `เฮียเสียง`). Chưa tìm thấy chữ Hán chính thức của biệt danh "Tường Chảy" trong wiki/nguồn Hoa ngữ.
+   - `Nghiêm Phong` → giữ tạm **严峰** (**chưa xác minh**; có thể là `严风`, cùng phiên âm *Yán Fēng* / `Yan Feng` / `เหยียนเฟิง`). Trong `Vol05` (Chap 171–197, dòng 35, 78, 84, 114, 885), là sát thủ Đại Lục biệt danh **"Chuột Đen"** (`黑鼠`), từng là lính giải ngũ, bị Trần Hạo Nam đâm trọng thương và Thiên Thu giết bịt đầu mối. Không có mục trong `古惑仔角色列表`.
+   - `Lang Khánh` → giữ tạm **狼庆** (**chưa xác minh**; có thể là `朗庆` hoặc **`梁庆`** — phát hiện dòng 1149 & 1176 của `Vol05` viết là **Lương Khánh**, trong khi dòng 83 & 1385–1405 viết là **Lang Khánh**). Võ sĩ Quyền hội Võ Tự Do bị Đầu Bự hạ knock-out ở vòng Bát Cường (Chap 188). Không có mục trong `古惑仔角色列表`.
+   - `Cửu Ca` → giữ tạm **九哥** (**chưa xác minh**). Trong `Vol05` (Chap 203–204, dòng 49, 86, 113, 1813–1902), là Giày Cỏ Đông Anh dưới trướng Quạ Đen, giao chiến với Đại Phi ở chợ rồi bị Cá Mập giết giá họa cho Trần Hạo Nam trước cửa Tân Khổng Tước. Cách viết `九哥` rất phổ biến trong văn hóa giang hồ Hồng Kông nhưng chưa đối chiếu scan tiếng Hoa gốc và không có mục trong `古惑仔角色列表`.
 
 ---
 
@@ -143,7 +151,7 @@ File `Assets/Resources/MasterData/LocalizedData.json` hiện chỉ có `LV {0}` 
 |---|---|---|---|---|---|---|
 | `NAME_A_DUNG` | A Dũng | Ah Yung | 阿勇 | อาหย่ง | Ah Yung | Nguyên tác 何勇 (阿勇) — chắc chắn |
 | `NAME_A_LAC` | A Lạc | Ah Lok | 阿乐 | อาเล่อ | Ah Lok | Nguyên tác 阿乐 — chắc chắn |
-| `NAME_CUU_CA` | Cửu Ca | Brother Nine | 九哥 | เฮียเก้า | Bang Nine | Nhân vật phụ Chap 203 — chữ Hán 九哥 rất khả năng đúng, chưa đối chiếu scan |
+| `NAME_CUU_CA` | Cửu Ca | Brother Nine | 九哥 | เฮียเก้า | Bang Nine | **Chưa xác minh** — Giày Cỏ Đông Anh Chap 203 (`Vol05` d.1813–1902); chưa có trên `古惑仔角色列表` |
 | `NAME_DAI_PHI` | Đại Phi | Tai Fei | 大飞 | ต้าเฟย | Tai Fei | Nguyên tác 大飞 (徐飞鸿) — chắc chắn |
 | `NAME_DAI_THIEN_NHI` | Đại Thiên Nhị | Tai Tin-yee | 大天二 | ต้าเทียนเอ้อ | Tai Tin-yee | Nguyên tác 大天二 (梁二) — chắc chắn |
 | `NAME_DAU_BU` | Đầu Bự | Big Head | 大头仔 | หัวโต | Big Head | Nguyên tác 大头仔 (杨添) — chắc chắn |
@@ -153,9 +161,9 @@ File `Assets/Resources/MasterData/LocalizedData.json` hiện chỉ có `LV {0}` 
 | `NAME_HAT_TIEU` | Hạt Tiêu | Smartie | 细细粒 | ไซไซลับ | Smartie | Nguyên tác 细细粒 (苏阿细) — chắc chắn |
 | `NAME_KHUNG_LONG` | Khủng Long | Dinosaur | 恐龙 | ไดโนเสาร์ | Dinosaur | Nguyên tác 恐龙 — chắc chắn |
 | `NAME_LAC_DA` | Lạc Đà | Camel | 骆驼 | อูฐ | Camel | Nguyên tác 骆驼 — chắc chắn |
-| `NAME_LANG_KHANH` | Lang Khánh | Long Hing | 狼庆 | หลางชิ่ง | Long Hing | **Chưa chắc chữ Hán gốc** (狼庆 hoặc 朗庆, Chap 188) |
+| `NAME_LANG_KHANH` | Lang Khánh | Long Hing | 狼庆 | หลางชิ่ง | Long Hing | **Chưa xác minh** — Chap 188 (`Vol05` d.1149 ghi "Lương Khánh" / `梁庆`, d.1385 ghi "Lang Khánh" / `狼庆` hoặc `朗庆`) |
 | `NAME_LAP_HOA_CHANH_NHAN` | Lập Hoa Chánh Nhân | Tachibana Masahito | 立花正仁 | ทาจิบานะ มาซาฮิโตะ | Tachibana Masahito | Nguyên tác 立花正仁 (người Nhật) — chắc chắn |
-| `NAME_NGHIEM_PHONG` | Nghiêm Phong | Yan Feng | 严峰 | เหยียนเฟิง | Yan Feng | **Chưa chắc chữ Hán gốc** (严峰 hoặc 严风, sát thủ Đại Lục Vol 05) |
+| `NAME_NGHIEM_PHONG` | Nghiêm Phong | Yan Feng | 严峰 | เหยียนเฟิง | Yan Feng | **Chưa xác minh** — sát thủ Đại Lục "Chuột Đen" Chap 171–197 (`严峰` hoặc `严风`, cùng phát âm *Yán Fēng*) |
 | `NAME_QUA_DEN` | Quạ Đen | Crow | 乌鸦 | อีกา | Crow | Nguyên tác 乌鸦 (陈天雄) — chắc chắn |
 | `NAME_SAT_THU` | Sát thủ | Hitman | 杀手 | นักฆ่า | Pembunuh | Vai diễn chung |
 | `NAME_TEN_DAU_XOAN` | Tên đầu xoăn | Curly Thug | 卷毛仔 | ไอ้หัวหยิก | Preman Keriting | Vai diễn chung |
@@ -163,7 +171,7 @@ File `Assets/Resources/MasterData/LocalizedData.json` hiện chỉ có `LV {0}` 
 | `NAME_THAP_TAM_MUOI` | Thập Tam Muội | Sister Thirteen | 十三妹 | เจ๊สิบสาม | Sister Thirteen | Nguyên tác 十三妹 — chắc chắn |
 | `NAME_TIEU_DIEN_HO` | Tiếu Diện Hổ | Smiling Tiger | 笑面虎 | เสือหน้ายิ้ม | Smiling Tiger | Nguyên tác 笑面虎 (吴志伟) — chắc chắn |
 | `NAME_TRAN_HAO_NAM` | Trần Hạo Nam | Chan Ho-nam | 陈浩南 | เฉินห้าวหนาน | Chan Ho-nam | Nguyên tác 陈浩南 — chắc chắn |
-| `NAME_TUONG_CHAY` | Tường Chảy | Ah Cheung | 口水祥 | อาเสียง | Ah Cheung | **Chưa chắc chữ Hán gốc** (tên Việt gộp từ A Tường / đầu xoăn Chap 149–150) |
+| `NAME_TUONG_CHAY` | Tường Chảy | Ah Cheung | 口水祥 | อาเสียง | Ah Cheung | **Chưa xác minh** — chưa thấy chữ Hán chính thức của biệt danh (`Vol05` Chap 149–150 gọi A Tường) |
 | `NAME_TUONG_THIEN_SINH` | Tưởng Thiên Sinh | Chiang Tin-sang | 蒋天生 | เจียงเทียนเซิง | Chiang Tin-sang | Nguyên tác 蒋天生 — chắc chắn |
 | `NAME_A_PHUC` | A Phúc | Ah Fook | 阿福 | อาฝู | Ah Fook | Nguyên tác 阿福 — chắc chắn |
 | `NAME_MC` | MC | MC | 主持人 | พิธีกร | MC | Vai dẫn chương trình |
