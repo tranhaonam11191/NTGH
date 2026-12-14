@@ -26,6 +26,9 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 0
+  m_bangHoi: {fileID: 11400000, guid: bcc6ba33120227445b6c9a63101f35a5, type: 2}
+  m_chucVu: {fileID: 11400000, guid: 503b6fb06b1c61a49a310a0657c1e0e7, type: 2}
   m_id: tm_tuong_thien_sinh
   m_displayName: "T\u01B0\u1EDFng Thi\xEAn Sinh"
   m_role: 0

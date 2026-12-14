@@ -29,6 +29,10 @@ public class CharacterData : ScriptableObject
              "Nếu màn cũng đặt chu kỳ riêng thì lấy số nhanh hơn.")]
     [Min(0f)] public float attackInterval;
 
+    [Header("Bang Hội & Chức Vụ")]
+    [SerializeField] private BangHoiData m_bangHoi;
+    [SerializeField] private ChucVuData m_chucVu;
+
     [Header("Teammate Card – Identity (để trống Id nếu nhân vật không có thẻ)")]
     [SerializeField] private string m_id;
     [SerializeField] private string m_displayName;
@@ -85,6 +89,10 @@ public class CharacterData : ScriptableObject
     public CharacterData Card => IsTeammateCard ? this : (linkedCard != null && linkedCard.IsTeammateCard ? linkedCard : null);
 
     public string Id => m_id;
+    public BangHoiData BangHoi => m_bangHoi;
+    public ChucVuData ChucVu => m_chucVu;
+    public string BangHoiName => m_bangHoi != null ? m_bangHoi.DisplayName : string.Empty;
+    public string ChucVuName => m_chucVu != null ? m_chucVu.DisplayName : string.Empty;
     /// <summary>Card name in the current language (Names table). Use <see cref="SourceDisplayName"/> to match or save data.</summary>
     public string DisplayName => LocalizedContent.Name(m_displayName);
     /// <summary>Vietnamese card name as authored: the stable value for lookups, never shown as is.</summary>
@@ -259,6 +267,12 @@ public class CharacterData : ScriptableObject
         }
     }
 #endif
+
+    public void SetBangHoiChucVu(BangHoiData bangHoi, ChucVuData chucVu)
+    {
+        m_bangHoi = bangHoi;
+        m_chucVu = chucVu;
+    }
 
     public void ConfigureCard(
         string id,

@@ -26,6 +26,9 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 0
+  m_bangHoi: {fileID: 11400000, guid: 9371a44f401dd61419de997cc3434ad9, type: 2}
+  m_chucVu: {fileID: 11400000, guid: 955da9a1141c1ca4eb8bb077ffbcf230, type: 2}
   m_id: tm_han_han
   m_displayName: "H\xE2n H\xE2n"
   m_role: 0

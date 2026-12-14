@@ -26,6 +26,9 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 0
+  m_bangHoi: {fileID: 11400000, guid: 3c1f29f3c23d18e4f8ed09f7fa0d7377, type: 2}
+  m_chucVu: {fileID: 11400000, guid: e439b50492473c7479fdf367bad822cd, type: 2}
   m_id: 
   m_displayName: 
   m_role: 0
@@ -41,6 +44,7 @@ MonoBehaviour:
   m_effectValue: 10
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_cardDefense: 0
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 300

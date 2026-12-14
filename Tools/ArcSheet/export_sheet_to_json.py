@@ -86,7 +86,7 @@ def map_char_to_card(char_by_id, raw_id):
 def main():
     arc_rows = read_range("ArcInfo!A1:B20")
     cat_rows = read_range("Catalog_Images!A1:E200")
-    char_rows = read_range("Characters!A1:AI200")
+    char_rows = read_range("Characters!A1:AK200")
     level_rows = read_range("Levels!A1:R50")
     dlg_rows = read_range("Dialogues!A1:T500")
 
@@ -133,6 +133,8 @@ def main():
     card_desc_idx = find_header(ch_hdr, "carddescription")
     card_detail_idx = find_header(ch_hdr, "carddetail")
     card_skill_detail_idx = find_header(ch_hdr, "cardskilldetail")
+    bang_hoi_idx = find_header(ch_hdr, "banghoi")
+    chuc_vu_idx = find_header(ch_hdr, "chucvu")
 
     for r in char_rows[1:]:
         cid = s(cell(r, 0))
@@ -173,6 +175,9 @@ def main():
             "cardDescription": s(cell(r, card_desc_idx)) if card_desc_idx >= 0 else "",
             "cardDetail": s(cell(r, card_detail_idx)) if card_detail_idx >= 0 else "",
             "cardSkillDetail": s(cell(r, card_skill_detail_idx)) if card_skill_detail_idx >= 0 else "",
+            "hasBangHoiChucVu": (bang_hoi_idx >= 0 or chuc_vu_idx >= 0),
+            "bangHoi": s(cell(r, bang_hoi_idx)) if bang_hoi_idx >= 0 else "",
+            "chucVu": s(cell(r, chuc_vu_idx)) if chuc_vu_idx >= 0 else "",
         }
         characters.append(c_obj)
         char_by_id[cid] = c_obj

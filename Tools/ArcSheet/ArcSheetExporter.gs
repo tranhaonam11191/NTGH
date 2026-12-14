@@ -398,6 +398,8 @@ function buildArcJsonFromSheet(embedDriveImages) {
     var cardDescColIdx = findHeaderIndex(hdr, 'carddescription');
     var cardDetailColIdx = findHeaderIndex(hdr, 'carddetail');
     var cardSkillDetailColIdx = findHeaderIndex(hdr, 'cardskilldetail');
+    var bangHoiColIdx = findHeaderIndex(hdr, 'banghoi');
+    var chucVuColIdx = findHeaderIndex(hdr, 'chucvu');
 
     for (var cr = 1; cr < charRows.length; cr++) {
       var cId = str(charRows[cr][0]);
@@ -442,7 +444,10 @@ function buildArcJsonFromSheet(embedDriveImages) {
         cardFaction: cardFactionColIdx >= 0 ? str(cRow[cardFactionColIdx]) : '',
         cardDescription: cardDescColIdx >= 0 ? str(cRow[cardDescColIdx]) : '',
         cardDetail: cardDetailColIdx >= 0 ? str(cRow[cardDetailColIdx]) : '',
-        cardSkillDetail: cardSkillDetailColIdx >= 0 ? str(cRow[cardSkillDetailColIdx]) : ''
+        cardSkillDetail: cardSkillDetailColIdx >= 0 ? str(cRow[cardSkillDetailColIdx]) : '',
+        hasBangHoiChucVu: bangHoiColIdx >= 0 || chucVuColIdx >= 0,
+        bangHoi: bangHoiColIdx >= 0 ? str(cRow[bangHoiColIdx]) : '',
+        chucVu: chucVuColIdx >= 0 ? str(cRow[chucVuColIdx]) : ''
       };
       characters.push(charObj);
       charById[cId] = charObj;

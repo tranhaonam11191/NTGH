@@ -26,6 +26,9 @@ MonoBehaviour:
   equippedOutfitId: outfit_lv2_hongcon
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 0
+  m_bangHoi: {fileID: 11400000, guid: 3c1f29f3c23d18e4f8ed09f7fa0d7377, type: 2}
+  m_chucVu: {fileID: 11400000, guid: 5ef69cfeecbaeee459ef448699a0de11, type: 2}
   m_id: tm_tuong_chay
   m_displayName: "T\u01B0\u1EDDng Ch\u1EA3y"
   m_role: 1
@@ -41,6 +44,7 @@ MonoBehaviour:
   m_effectValue: 2
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_cardDefense: 0
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 200

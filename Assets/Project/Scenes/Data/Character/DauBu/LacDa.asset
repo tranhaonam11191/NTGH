@@ -26,6 +26,9 @@ MonoBehaviour:
   equippedOutfitId: 
   outfitIcon: {fileID: 0}
   outfitBonusHealth: 0
+  attackInterval: 0
+  m_bangHoi: {fileID: 11400000, guid: 3c1f29f3c23d18e4f8ed09f7fa0d7377, type: 2}
+  m_chucVu: {fileID: 11400000, guid: 503b6fb06b1c61a49a310a0657c1e0e7, type: 2}
   m_id: tm_lac_da
   m_displayName: "L\u1EA1c \u0110\xE0"
   m_role: 1
@@ -41,6 +44,7 @@ MonoBehaviour:
   m_effectValue: 3
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
+  m_cardDefense: 0
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 900

@@ -63,6 +63,9 @@ namespace NTGH.Editor
             public string cardDescription;
             public string cardDetail;
             public string cardSkillDetail;
+            public bool hasBangHoiChucVu;
+            public string bangHoi;
+            public string chucVu;
         }
 
         [Serializable]
@@ -1035,6 +1038,10 @@ namespace NTGH.Editor
                 {
                     ApplyCardFields(asset, entry);
                 }
+                if (entry.hasBangHoiChucVu)
+                {
+                    ApplyBangHoiAndChucVu(asset, entry);
+                }
                 ApplyLinkedCard(asset, entry, resolver, id);
 
                 EditorUtility.SetDirty(asset);
@@ -1107,6 +1114,55 @@ namespace NTGH.Editor
             SetStringProp(so, "m_skillDetail", entry.cardSkillDetail ?? string.Empty);
 
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void ApplyBangHoiAndChucVu(CharacterData asset, CharacterEntryJson entry)
+        {
+            if (asset == null || entry == null) return;
+            var so = new SerializedObject(asset);
+            if (!string.IsNullOrWhiteSpace(entry.bangHoi))
+            {
+                var bangHoi = FindBangHoiByKey(entry.bangHoi.Trim());
+                var p = so.FindProperty("m_bangHoi");
+                if (p != null && bangHoi != null) p.objectReferenceValue = bangHoi;
+            }
+            if (!string.IsNullOrWhiteSpace(entry.chucVu))
+            {
+                var chucVu = FindChucVuByKey(entry.chucVu.Trim());
+                var p = so.FindProperty("m_chucVu");
+                if (p != null && chucVu != null) p.objectReferenceValue = chucVu;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static BangHoiData FindBangHoiByKey(string key)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:BangHoiData"))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var item = AssetDatabase.LoadAssetAtPath<BangHoiData>(path);
+                if (item == null) continue;
+                if (string.Equals(item.Id, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(item.DisplayName, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(item.name, key, StringComparison.OrdinalIgnoreCase))
+                    return item;
+            }
+            return null;
+        }
+
+        private static ChucVuData FindChucVuByKey(string key)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:ChucVuData"))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var item = AssetDatabase.LoadAssetAtPath<ChucVuData>(path);
+                if (item == null) continue;
+                if (string.Equals(item.Id, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(item.DisplayName, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(item.name, key, StringComparison.OrdinalIgnoreCase))
+                    return item;
+            }
+            return null;
         }
 
         private static void SetStringProp(SerializedObject so, string name, string value)
