@@ -1,0 +1,24 @@
+CUTSCENE LV2: CÔNG ĐẠO CỦA QUẠ ĐEN (Góc quay từ sau lưng — bị bao vây)
+- Keyframe chuẩn game (720x1600, 9:20): Cutscene_Lv2_Surround_KeyFrame_720x1600.png
+- Keyframe tỷ lệ 9:16 (756x1344, dùng trực tiếp cho Gemini Web/Veo nếu nền tảng xuất 9:16): Cutscene_Lv2_Surround_KeyFrame_9x16.png
+- Sprite Sheet tham chiếu 5 khung: Cutscene_Lv2_SpriteSheet_v2.png
+
+CÁCH DÙNG TRÊN GEMINI WEB:
+Upload ảnh KeyFrame (9x16 hoặc 720x1600) làm khung hình đầu tiên, có thể đính kèm thêm SpriteSheet_v2 để AI giữ đúng ngoại hình từng nhân vật.
+
+--- PROMPT TIẾNG ANH (KHUYÊN DÙNG CHO GEMINI WEB / VEO) ---
+90s Hong Kong gritty comic book manga animation, strictly matching the exact thick black ink lines, cross-hatching, neon lighting, and composition of the input image. Vertical portrait cinematic shot, 5-6 seconds, tense gangster ambush atmosphere.
+
+Scene action & animation:
+- Foreground left (back view only): The gang boss in the black leather jacket with fluffy gray fur collar and shaved-side dark mullet (Qua Den) slowly walks forward down the wet alley toward the terrified man in the center, shoulders relaxed and menacing, never turning his face to the camera.
+- Foreground right (back view only): The muscular young man in the white tank top and short curly afro hair (A Dung) walks forward slowly alongside him, his right fist clenched tight and swinging subtly with each heavy step, never turning his face to the camera.
+- Midground center: The smaller terrified man in the patterned yellow/orange floral shirt and dark pants (Tuong Chay) trembles and takes a slow, hesitant backward step into the wet alley. His wide panicked eyes glance nervously left and right at the silhouettes behind him and forward at the two approaching men, breathing heavily with cold sweat on his pale face.
+- Deep background: The four dark shadowy silhouettes of gang henchmen behind Tuong Chay shift slightly and step closer together through the glowing neon mist, completely blocking his escape route.
+- Environment: Soft flickering red, orange, and blue neon signs reflect dynamically across the wet puddles on the alley floor. Subtle mist drifts past the hanging cables and rusted shutters, with faint light night drizzle.
+
+Camera & pacing:
+- Slow, smooth forward tracking shot following closely behind Qua Den and A Dung's backs as they advance down the narrow alley toward the trapped Tuong Chay, amplifying the claustrophobic sense of being completely surrounded.
+- Keep all character designs, back views, outfits, and comic ink lines strictly consistent with the input image. No text, no subtitles, no speech bubbles, no morphing, do NOT reveal the faces of the two foreground men.
+
+--- GỢI Ý ÂM THANH ---
+Slow heavy footsteps splashing softly on wet asphalt from foreground left and right, low ominous bass drone, faint flickering neon hum, distant Hong Kong night street ambiance, subtle nervous breath. No dialogue, no pop music.
