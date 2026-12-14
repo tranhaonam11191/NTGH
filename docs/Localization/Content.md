@@ -49,7 +49,7 @@ Không dùng giá trị đã dịch để tra cứu, so sánh hay lưu save.
 
 1. **NTGH > Localization > Content > Assign Keys and Split Speakers**: gán key cho thoại và cue mới, tách tên người nói. Chạy lại an toàn.
 2. **… > Export Source CSVs**: ghi `docs/Localization/Content/<Bảng>.csv` với các cột `id, context, status, vietnamese, english, chinese, thai, indonesian`. Bản dịch đã có được giữ nguyên. Cột `status` là `NEW` (chưa có dòng) hoặc `STALE` (câu gốc đã đổi).
-3. Dịch trong Google Sheet, mỗi bảng một tab cùng tên, rồi tải từng tab về dạng CSV, ghi đè file cùng tên trong `docs/Localization/Content/`. Quy tắc tên theo từng thị trường: `NameConventions.md`. Brief cho Antigravity: `docs/ANTIGRAVITY_LOCALIZATION_CONTENT_TASK.md`.
+3. Dịch trong Google Sheet [NTGH - Localization Content](https://docs.google.com/spreadsheets/d/1DwDp3O5OdjrP2Vyrs9_a5xQaWfc8PfmVYQci_hNFsVs/edit), mỗi bảng một tab cùng tên, rồi tải từng tab về dạng CSV, ghi đè file cùng tên trong `docs/Localization/Content/`. Quy tắc tên theo từng thị trường: `NameConventions.md`. Brief cho Antigravity: `docs/ANTIGRAVITY_LOCALIZATION_CONTENT_TASK.md`. Khi đưa CSV lên Sheet, ô bắt đầu bằng `+`, `-`, `=`, `@` (ví dụ `+{0} Công`) phải thêm `'` ở đầu, nếu không Sheets hiểu là công thức và báo `#ERROR!`.
 4. **… > Import CSVs from docs folder**: ghi các file JSON và chạy Validate. Để nhập một tab lẻ, dùng **Import CSV...**; tên file phải kết thúc bằng tên bảng.
 5. **… > Validate**: báo số câu chưa có dòng dịch, số câu cũ, key trùng và số câu thiếu ở từng ngôn ngữ.
 6. Kiểm tra trong game: **NTGH > Localization > Simulate Country** hoặc **Switch Language**.

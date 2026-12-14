@@ -62,7 +62,7 @@ Ghi vào `docs/Localization/VideoAudit.md`.
 
 ## Bước 4: Cập nhật Google Sheet
 
-Sheet: Google Sheet dịch thuật của dự án NTGH mà bạn (Antigravity) đang dùng cho project này. Mỗi file CSV ứng với một tab cùng tên (`Names`, `Characters`, `Story`, `VideoSubs`, `Items`, `Common`), giữ nguyên hàng tiêu đề và thứ tự cột. Tab nào chưa có thì tạo mới. Ghi đè nội dung tab bằng CSV đã dịch.
+Sheet: [NTGH - Localization Content](https://docs.google.com/spreadsheets/d/1DwDp3O5OdjrP2Vyrs9_a5xQaWfc8PfmVYQci_hNFsVs/edit) (id `1DwDp3O5OdjrP2Vyrs9_a5xQaWfc8PfmVYQci_hNFsVs`). Không ghi vào Sheet `NTGH - Arc Đầu Bự` (dữ liệu màn chơi). Mỗi file CSV ứng với một tab cùng tên (`Names`, `Characters`, `Story`, `VideoSubs`, `Items`, `Common`), giữ nguyên hàng tiêu đề và thứ tự cột. Tab nào chưa có thì tạo mới. Ghi đè nội dung tab bằng CSV đã dịch.
 
 Nếu không ghi được vào Sheet, vẫn hoàn tất các file CSV và báo lại lý do.
 
