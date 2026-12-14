@@ -26,28 +26,38 @@ MonoBehaviour:
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "T\u1EA1i qu\xE1n bar c\u1EE7a H\xE0n T\xE2n..."
+    - key: STORY_LEVEL10_0001
+      speaker: 
+      content: "T\u1EA1i qu\xE1n bar c\u1EE7a H\xE0n T\xE2n..."
       imgCharacter: {fileID: 0}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\xE1i T\u1EED: \u0110\u1EA7u B\u1EF1, \u0110\u1EA1i Thi\xEAn Nh\u1ECB, theo tao \u0111i h\u1ECFi t\u1ED9i T\xE2n Thi\u1EBFu!"
+      videoClipVariants: []
+    - key: STORY_LEVEL10_0002
+      speaker: "Th\xE1i T\u1EED"
+      content: "\u0110\u1EA7u B\u1EF1, \u0110\u1EA1i Thi\xEAn Nh\u1ECB, theo tao \u0111i h\u1ECFi t\u1ED9i T\xE2n Thi\u1EBFu!"
       imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\u1EADp Tam Mu\u1ED9i: \u0110\xE2y kh\xF4ng ph\u1EA3i Ti\xEAm Sa Ch\u1EE7y!"
+      videoClipVariants: []
+    - key: STORY_LEVEL10_0003
+      speaker: "Th\u1EADp Tam Mu\u1ED9i"
+      content: "\u0110\xE2y kh\xF4ng ph\u1EA3i Ti\xEAm Sa Ch\u1EE7y!"
       imgCharacter: {fileID: 21300000, guid: 6a2753f7164b21344b715c2a31d8985d, type: 3}
       isPlayer: 0
       enlargeImage: 1
       rewardTeammateCards:
       - {fileID: 11400000, guid: 08a0bc2011771cc43baae5005ee1185c, type: 2}
       videoClip: {fileID: 0}
+      videoClipVariants: []
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  videoClipVariants: []
   overridePlayerTeammates: 0
   fixedPlayerTeammates: []
   lockedPlayerTeammates: []

@@ -150,7 +150,7 @@ public static class LocalizedContentEditorTools
         int next = cues.OfType<JObject>().Select(c => ParseKeyNumber((string)c["id"], prefix)).DefaultIfEmpty(0).Max() + 1;
         int assigned = 0;
 
-        foreach (var cue in cues.OfType<JObject>())
+        foreach (var cue in cues.OfType<JObject>().ToList())
         {
             if (!string.IsNullOrEmpty((string)cue["id"]) || string.IsNullOrWhiteSpace((string)cue["text"])) continue;
             // Put id first so the file stays readable.

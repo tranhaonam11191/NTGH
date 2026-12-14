@@ -24,27 +24,37 @@ MonoBehaviour:
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "Kh\u1EE7ng Long d\u1EABn ng\u01B0\u1EDDi k\xE9o t\u1EDBi \u0111\u1ECBa b\xE0n c\u1EE7a Tr\u1EA7n H\u1EA1o Nam..."
+    - key: STORY_LEVEL09_0001
+      speaker: 
+      content: "Kh\u1EE7ng Long d\u1EABn ng\u01B0\u1EDDi k\xE9o t\u1EDBi \u0111\u1ECBa b\xE0n c\u1EE7a Tr\u1EA7n H\u1EA1o Nam..."
       imgCharacter: {fileID: 0}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Kh\u1EE7ng Long: Th\u1EB1ng ch\xF3 Tr\u1EA7n H\u1EA1o Nam! Ra \u0111\xE2y cho tao!!"
+      videoClipVariants: []
+    - key: STORY_LEVEL09_0002
+      speaker: "Kh\u1EE7ng Long"
+      content: "Th\u1EB1ng ch\xF3 Tr\u1EA7n H\u1EA1o Nam! Ra \u0111\xE2y cho tao!!"
       imgCharacter: {fileID: 21300000, guid: 090cb6336a740754c9b30ced3378edf4, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "\u0110\u1EA7u B\u1EF1: Kh\u1EE7ng Long ca, ng\u01B0\u1EDDi m\u1ED9t nh\xE0, v\u1EC1 \u0111i \u0111\u1EEBng g\xE2y chuy\u1EC7n!"
+      videoClipVariants: []
+    - key: STORY_LEVEL09_0003
+      speaker: "\u0110\u1EA7u B\u1EF1"
+      content: "Kh\u1EE7ng Long ca, ng\u01B0\u1EDDi m\u1ED9t nh\xE0, v\u1EC1 \u0111i \u0111\u1EEBng g\xE2y chuy\u1EC7n!"
       imgCharacter: {fileID: 21300000, guid: 1a6a8cf25540ad14fa02f47d62444058, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
+      videoClipVariants: []
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  videoClipVariants: []
   overridePlayerTeammates: 0
   fixedPlayerTeammates: []
   lockedPlayerTeammates: []

@@ -11,6 +11,7 @@
   ],
   "cues": [
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_001",
       "kind": "bottom",
       "speaker": "B Ca",
       "text": "Nam à, tao đã thu xếp xong, 2 ngày nữa mày sẽ được thả.",
@@ -18,6 +19,7 @@
       "endSeconds": 3.6
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_002",
       "kind": "bottom",
       "speaker": "A Nam",
       "text": "Thật à đại ca, còn thằng Quỷ thì sao?",
@@ -25,6 +27,7 @@
       "endSeconds": 6.8
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_003",
       "kind": "bottom",
       "speaker": "B Ca",
       "text": "Thằng Quỷ bị bán đứng rồi, đành để nó 1 mình chịu tội.",
@@ -32,6 +35,7 @@
       "endSeconds": 10.2
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_004",
       "kind": "top",
       "speaker": "",
       "text": "NHÀ GIAM HONG KONG",
@@ -39,6 +43,7 @@
       "endSeconds": 13.5
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_005",
       "kind": "bottom",
       "speaker": "A Nam",
       "text": "Sir à, cho tôi vào thăm Dương Thiêm.",
@@ -46,6 +51,7 @@
       "endSeconds": 16.4
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_006",
       "kind": "bottom",
       "speaker": "Cảnh sát",
       "text": "Mày không có trong danh sách thăm nuôi, đi về đi.",
@@ -53,6 +59,7 @@
       "endSeconds": 19.266667
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_007",
       "kind": "bottom",
       "speaker": "Đàn em",
       "text": "Nam ca, bọn em có đến nhà thằng Quỷ, nhưng cả nhà nó đã dọn đi, không biết đi đâu.",
@@ -60,6 +67,7 @@
       "endSeconds": 25.2
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_008",
       "kind": "bottom",
       "speaker": "A Nam",
       "text": "Haizz, thằng Quỷ, là tao không phải với mày.",
@@ -67,6 +75,7 @@
       "endSeconds": 30.066667
     },
     {
+      "id": "VIDEO_NTGH_FULL_INTRO_CUES_009",
       "kind": "center",
       "speaker": "",
       "text": "Vài năm sau",

@@ -13,18 +13,48 @@ MonoBehaviour:
   m_Name: StoryConversation
   m_EditorClassIdentifier: Assembly-CSharp::StoryConversations
   conversations:
-  - content: abcxyz
+  - key: STORY_STORYCONVERSATION_0001
+    speaker: 
+    content: abcxyz
     imgCharacter: {fileID: 21300000, guid: 0250d57a96c937741a4550a1c50b5ca9, type: 3}
     isPlayer: 1
-  - content: abcxyzzz
+    enlargeImage: 0
+    rewardTeammateCards: []
+    videoClip: {fileID: 0}
+    videoClipVariants: []
+  - key: STORY_STORYCONVERSATION_0002
+    speaker: 
+    content: abcxyzzz
     imgCharacter: {fileID: 21300000, guid: 0250d57a96c937741a4550a1c50b5ca9, type: 3}
     isPlayer: 1
-  - content: 111222333
+    enlargeImage: 0
+    rewardTeammateCards: []
+    videoClip: {fileID: 0}
+    videoClipVariants: []
+  - key: STORY_STORYCONVERSATION_0003
+    speaker: 
+    content: 111222333
     imgCharacter: {fileID: 21300000, guid: 9364fa68948686243a4106d55c914ef1, type: 3}
     isPlayer: 0
-  - content: 444555666
+    enlargeImage: 0
+    rewardTeammateCards: []
+    videoClip: {fileID: 0}
+    videoClipVariants: []
+  - key: STORY_STORYCONVERSATION_0004
+    speaker: 
+    content: 444555666
     imgCharacter: {fileID: 21300000, guid: 0250d57a96c937741a4550a1c50b5ca9, type: 3}
     isPlayer: 1
-  - content: bbbbb
+    enlargeImage: 0
+    rewardTeammateCards: []
+    videoClip: {fileID: 0}
+    videoClipVariants: []
+  - key: STORY_STORYCONVERSATION_0005
+    speaker: 
+    content: bbbbb
     imgCharacter: {fileID: 21300000, guid: 9364fa68948686243a4106d55c914ef1, type: 3}
     isPlayer: 0
+    enlargeImage: 0
+    rewardTeammateCards: []
+    videoClip: {fileID: 0}
+    videoClipVariants: []

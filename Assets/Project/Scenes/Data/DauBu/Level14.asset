@@ -24,69 +24,100 @@ MonoBehaviour:
     healthThreshold: 0
     delaySeconds: 0
     lines:
-    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: ..."
+    - key: STORY_LEVEL14_0001
+      speaker: "T\u01B0\u1EDFng Thi\xEAn Sinh"
+      content: ...
       imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "L\u1EA1c \u0110\xE0: L\xE3o T\u01B0\u1EDFng, hai ng\xE0y tr\u01B0\u1EDBc b\xEAn O K\xFD g\u1ECDi cho tao, n\xF3i r\u1EA5t lo l\u1EAFng v\u1EC1 hi\u1EC3u nh\u1EA7m gi\u1EEFa hai bang h\u1ED9i ch\xFAng ta."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0002
+      speaker: "L\u1EA1c \u0110\xE0"
+      content: "L\xE3o T\u01B0\u1EDFng, hai ng\xE0y tr\u01B0\u1EDBc b\xEAn O K\xFD g\u1ECDi cho tao, n\xF3i r\u1EA5t lo l\u1EAFng v\u1EC1 hi\u1EC3u nh\u1EA7m gi\u1EEFa hai bang h\u1ED9i ch\xFAng ta."
       imgCharacter: {fileID: 21300000, guid: fc074d7b5660b1e488ab8b23afbd12d2, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "T\u01B0\u1EDFng Thi\xEAn Sinh: V\u1EADy \xFD \xF4ng sao?"
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0003
+      speaker: "T\u01B0\u1EDFng Thi\xEAn Sinh"
+      content: "V\u1EADy \xFD \xF4ng sao?"
       imgCharacter: {fileID: 21300000, guid: 59dfbb590ac15654f9a8fd07bc5406cc, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\xE1i T\u1EED: \xD4ng T\u01B0\u1EDFng g\u1ECDi cho tao, n\xF3i b\xEAn \u0110\xF4ng Anh g\u1ECDi \u0111i\u1EC7n \u0111\xE0m ph\xE1n."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0004
+      speaker: "Th\xE1i T\u1EED"
+      content: "\xD4ng T\u01B0\u1EDFng g\u1ECDi cho tao, n\xF3i b\xEAn \u0110\xF4ng Anh g\u1ECDi \u0111i\u1EC7n \u0111\xE0m ph\xE1n."
       imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\xE1i T\u1EED: Ch\xFAng mu\u1ED1n m\u1EDF v\xF5 \u0111\xE0i c\xF4ng khai, gi\u1EA3i quy\u1EBFt \xE2n o\xE1n hai b\xEAn m\u1ED9t l\u1EA7n."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0005
+      speaker: "Th\xE1i T\u1EED"
+      content: "Ch\xFAng mu\u1ED1n m\u1EDF v\xF5 \u0111\xE0i c\xF4ng khai, gi\u1EA3i quy\u1EBFt \xE2n o\xE1n hai b\xEAn m\u1ED9t l\u1EA7n."
       imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "\u0110\u1EA7u B\u1EF1: B\xEAn \u0111\xF3 ai s\u1EBD ra \u0111\xE1nh?"
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0006
+      speaker: "\u0110\u1EA7u B\u1EF1"
+      content: "B\xEAn \u0111\xF3 ai s\u1EBD ra \u0111\xE1nh?"
       imgCharacter: {fileID: 21300000, guid: b1b4bd6f6fe697541882237b2758fe5f, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\xE1i T\u1EED: L\xE0 th\u1EB1ng b\u1EA1n m\xE0y \u2014 A D\u0169ng \u0111\u1EA5y."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0007
+      speaker: "Th\xE1i T\u1EED"
+      content: "L\xE0 th\u1EB1ng b\u1EA1n m\xE0y \u2014 A D\u0169ng \u0111\u1EA5y."
       imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "\u0110\u1EA7u B\u1EF1: L\xE0 n\xF3..."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0008
+      speaker: "\u0110\u1EA7u B\u1EF1"
+      content: "L\xE0 n\xF3..."
       imgCharacter: {fileID: 21300000, guid: bfa0c1646166dcf448b4f9e57d723509, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "Th\xE1i T\u1EED: \u0110\u1EBFn quy\u1EC1n qu\xE1n, tao hu\u1EA5n luy\u1EC7n cho m\xE0y. M\xE0y s\u1EBD \u0111\u1EA1i di\u1EC7n cho H\u1ED3ng H\u01B0ng ch\xFAng ta!"
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0009
+      speaker: "Th\xE1i T\u1EED"
+      content: "\u0110\u1EBFn quy\u1EC1n qu\xE1n, tao hu\u1EA5n luy\u1EC7n cho m\xE0y. M\xE0y s\u1EBD \u0111\u1EA1i di\u1EC7n cho H\u1ED3ng H\u01B0ng ch\xFAng ta!"
       imgCharacter: {fileID: 21300000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
       isPlayer: 0
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
-    - content: "\u0110\u1EA7u B\u1EF1: ..."
+      videoClipVariants: []
+    - key: STORY_LEVEL14_0010
+      speaker: "\u0110\u1EA7u B\u1EF1"
+      content: ...
       imgCharacter: {fileID: 21300000, guid: bfa0c1646166dcf448b4f9e57d723509, type: 3}
       isPlayer: 1
       enlargeImage: 0
       rewardTeammateCards: []
       videoClip: {fileID: 0}
+      videoClipVariants: []
   itemReward: {fileID: 0}
   videoClip: {fileID: 0}
   textJson: {fileID: 0}
+  videoClipVariants: []
   overridePlayerTeammates: 0
   fixedPlayerTeammates: []
   lockedPlayerTeammates: []
