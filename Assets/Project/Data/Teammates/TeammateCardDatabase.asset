@@ -15,6 +15,7 @@ MonoBehaviour:
   m_attackTheme: {fileID: 11400000, guid: f34ac4c9344bca04ba35254201c26439, type: 2}
   m_supportTheme: {fileID: 11400000, guid: ffed79b613e27334c8b8c4fee080c92d, type: 2}
   m_healTheme: {fileID: 11400000, guid: 028d3bd2fe02fb44b9ba8fed75406c90, type: 2}
+  m_manaTheme: {fileID: 11400000, guid: e4afbf20830a42afb061ab289c51529f, type: 2}
   m_cards:
   - {fileID: 11400000, guid: d262b90a48fb4a058f92db58c736c2db, type: 2}
   - {fileID: 11400000, guid: ea3dde83ec114844386359305d0c2459, type: 2}

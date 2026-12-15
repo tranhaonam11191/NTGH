@@ -138,3 +138,4 @@ ITEM_HOUSE_WALL_3_TIER,nhà · Wall cấp 3 · nhãn cấp,,Cấp 3 • Khang Tr
 CARD_THEME_CARDTHEME_ATTACK_LABEL,thẻ · nhãn loại (CardTheme_Attack) · rất ngắn,,CÔNG,ATK,攻击,ATK,ATK
 CARD_THEME_CARDTHEME_HEAL_LABEL,thẻ · nhãn loại (CardTheme_Heal) · rất ngắn,,HỒI,HEAL,治疗,ฮีล,HEAL
 CARD_THEME_CARDTHEME_SUPPORT_LABEL,thẻ · nhãn loại (CardTheme_Support) · rất ngắn,,THỦ,DEF,防御,DEF,DEF
+CARD_THEME_CARDTHEME_MANA_LABEL,thẻ · nhãn loại (CardTheme_Mana) · rất ngắn,,MANA,MANA,能量,มานา,MANA
