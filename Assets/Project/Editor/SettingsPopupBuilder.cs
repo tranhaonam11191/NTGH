@@ -21,6 +21,7 @@ namespace NTGH.Editor
         private const string BorderOuterPath = "Assets/Project/Textures/UI/Common/ui_neon_border_outer.png";
         private const string BorderInnerPath = "Assets/Project/Textures/UI/Common/ui_neon_border_inner.png";
         private const string CircleFillPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_fill.png";
+        private const string ArrowIconPath = "Assets/Project/Textures/UI/Common/icon_neon_upgrade_arrow.png";
         private const string CircleBorderPath = "Assets/Project/Textures/UI/Common/ui_neon_circle_border.png";
         private const string CloseIconPath = "Assets/Project/Textures/UI/Common/icon_neon_close.png";
         private const string SettingsIconPath = "Assets/Project/Textures/UI/Common/icon_neon_settings.png";
@@ -31,10 +32,10 @@ namespace NTGH.Editor
         private const string SettingsRefPath = "Assets/Resources/Screens/SettingsPopup.asset";
         private const string GameScenePath = "Assets/Project/Scenes/Game.unity";
 
-        // Rows: SFX at -126, BGM at -246, language at -366 (LanguageRowHeight tall). Game mode adds the exit section (186) below.
-        private const float LanguageRowHeight = 176f;
-        private const float HomePanelHeight = 610f;
-        private const float GamePanelHeight = 770f;
+        // Rows (96 tall): SFX at -126, BGM at -246, language at -366. Game mode adds the exit section (186) below.
+        private const float HomePanelHeight = 530f;
+        private const float GamePanelHeight = 690f;
+        private const float LanguageItemHeight = 52f;
 
         // Neon 90s palette
         private static readonly Color PanelFill = new Color(0.07f, 0.09f, 0.14f, 0.97f);
@@ -90,7 +91,7 @@ namespace NTGH.Editor
             // Audio Rows Container
             var sfxRow = CreateAudioToggleRow(panel, "RowSfx", -126f, LocalizedKey.LABEL_SFX, out var sfxToggle, out var sfxStateText, out var sfxTrackImg, out var sfxKnob);
             var bgmRow = CreateAudioToggleRow(panel, "RowBgm", -246f, LocalizedKey.LABEL_BGM, out var bgmToggle, out var bgmStateText, out var bgmTrackImg, out var bgmKnob);
-            CreateLanguageRow(panel, "RowLanguage", -366f, out var languageOptions);
+            CreateLanguageRow(panel, "RowLanguage", -366f, out var languageDropdown);
 
             // Game-only Exit Section (bottom of panel)
             var exitSectionRt = CreateUI("ExitSection", panel);
@@ -131,7 +132,7 @@ namespace NTGH.Editor
                 bgmKnob,
                 exitSectionRt.gameObject,
                 btnExit);
-            controller.SetEditorLanguageReferences(languageOptions);
+            controller.SetEditorLanguageReference(languageDropdown);
             controller.SetEditorPanelHeights(HomePanelHeight, GamePanelHeight);
 
             SavePrefabAndScreenRef(root, SettingsPrefabPath, SettingsRefPath);
@@ -332,74 +333,138 @@ namespace NTGH.Editor
         }
 
         /// <summary>
-        /// Language row: the label on top, then one chip per language in <see cref="SupportedLanguage.All"/>
-        /// (3 on the first line, the rest on the second). Tapping a chip applies that language at once.
+        /// Language row: the label on the left, a dropdown on the right with the native name of every language in
+        /// <see cref="SupportedLanguage.All"/>. Picking one applies it at once. The list opens below the button.
         /// </summary>
-        private static RectTransform CreateLanguageRow(
-            RectTransform parent,
-            string name,
-            float topOffsetY,
-            out SettingsPopupController.LanguageOption[] options)
+        private static RectTransform CreateLanguageRow(RectTransform parent, string name, float topOffsetY, out TMP_Dropdown dropdown)
         {
             var row = CreateSettingsRow(parent, name, topOffsetY, LocalizedKey.LABEL_LANGUAGE);
-            row.sizeDelta = new Vector2(row.sizeDelta.x, LanguageRowHeight);
-
-            // The shared row centres its label; here it sits in a 56 px band at the top.
-            var label = row.Find("TxtLabel") as RectTransform;
-            label.anchorMin = new Vector2(0f, 1f);
-            label.anchorMax = new Vector2(1f, 1f);
-            label.pivot = new Vector2(0.5f, 1f);
-            label.offsetMin = new Vector2(28f, -56f);
-            label.offsetMax = new Vector2(-28f, 0f);
-
-            const float padding = 20f;
-            const float gap = 10f;
-            const float chipHeight = 46f;
-            const int perLine = 3;
+            Localizes.Reload();
             string[] languages = SupportedLanguage.All;
-            options = new SettingsPopupController.LanguageOption[languages.Length];
+            var fill = new Color(0.10f, 0.52f, 0.50f, 1f);
+            var listFill = new Color(0.06f, 0.08f, 0.13f, 0.98f);
 
-            for (int i = 0; i < languages.Length; i++)
-            {
-                int line = i / perLine;
-                int inLine = line == 0 ? Mathf.Min(perLine, languages.Length) : languages.Length - perLine;
-                int column = i % perLine;
-                float left = (float)column / inLine;
-                float right = (float)(column + 1) / inLine;
+            // Closed button: current language + down arrow.
+            var dropRt = CreateUI("DropLanguage", row);
+            dropRt.anchorMin = new Vector2(1f, 0.5f);
+            dropRt.anchorMax = new Vector2(1f, 0.5f);
+            dropRt.pivot = new Vector2(1f, 0.5f);
+            dropRt.anchoredPosition = new Vector2(-24f, 0f);
+            dropRt.sizeDelta = new Vector2(270f, 58f);
+            var dropImg = dropRt.gameObject.AddComponent<Image>();
+            AssignSliced(dropImg, PanelFillPath, fill);
 
-                var chipRt = CreateUI("LangChip_" + languages[i], row);
-                chipRt.anchorMin = new Vector2(left, 0f);
-                chipRt.anchorMax = new Vector2(right, 0f);
-                chipRt.pivot = new Vector2(0.5f, 0f);
-                // Bottom line first: line 0 sits above line 1.
-                float bottom = 16f + (languages.Length > perLine && line == 0 ? chipHeight + gap : 0f);
-                chipRt.offsetMin = new Vector2(column == 0 ? padding : gap * 0.5f, bottom);
-                chipRt.offsetMax = new Vector2(column == inLine - 1 ? -padding : -gap * 0.5f, bottom + chipHeight);
+            var dropBorder = CreateUI("Border", dropRt);
+            StretchFull(dropBorder);
+            var dropBorderImg = dropBorder.gameObject.AddComponent<Image>();
+            AssignSliced(dropBorderImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.70f));
+            dropBorderImg.raycastTarget = false;
 
-                var bgImg = chipRt.gameObject.AddComponent<Image>();
-                AssignSliced(bgImg, PanelFillPath, new Color(0.16f, 0.19f, 0.25f, 1f));
+            var captionRt = CreateUI("TxtLanguage", dropRt);
+            StretchFull(captionRt);
+            captionRt.offsetMin = new Vector2(18f, 0f);
+            captionRt.offsetMax = new Vector2(-48f, 0f);
+            var caption = MakeTMP(captionRt, Localizes.GetLanguageDisplayName(SupportedLanguage.Default), 24f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, Color.white);
+            caption.enableAutoSizing = true;
+            caption.fontSizeMin = 16f;
+            caption.fontSizeMax = 24f;
+            caption.textWrappingMode = TextWrappingModes.NoWrap;
 
-                var textRt = CreateUI("TxtLanguage", chipRt);
-                StretchFull(textRt);
-                textRt.offsetMin = new Vector2(8f, 0f);
-                textRt.offsetMax = new Vector2(-8f, 0f);
-                Localizes.Reload();
-                var text = MakeTMP(textRt, Localizes.GetLanguageDisplayName(languages[i]), 22f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
-                text.enableAutoSizing = true;
-                text.fontSizeMin = 14f;
-                text.fontSizeMax = 22f;
+            var arrowRt = CreateUI("Arrow", dropRt);
+            arrowRt.anchorMin = new Vector2(1f, 0.5f);
+            arrowRt.anchorMax = new Vector2(1f, 0.5f);
+            arrowRt.pivot = new Vector2(0.5f, 0.5f);
+            arrowRt.anchoredPosition = new Vector2(-26f, 0f);
+            arrowRt.sizeDelta = new Vector2(24f, 24f);
+            arrowRt.localEulerAngles = new Vector3(0f, 0f, 180f); // the icon points up
+            var arrowImg = arrowRt.gameObject.AddComponent<Image>();
+            arrowImg.sprite = LoadSprite(ArrowIconPath);
+            arrowImg.preserveAspect = true;
+            arrowImg.color = Color.white;
+            arrowImg.raycastTarget = false;
 
-                var button = chipRt.gameObject.AddComponent<Button>();
-                button.targetGraphic = bgImg;
+            // Template: the list TMP_Dropdown clones when opened (kept inactive in the prefab).
+            var templateRt = CreateUI("Template", dropRt);
+            templateRt.anchorMin = new Vector2(0f, 0f);
+            templateRt.anchorMax = new Vector2(1f, 0f);
+            templateRt.pivot = new Vector2(0.5f, 1f);
+            templateRt.anchoredPosition = new Vector2(0f, -6f);
+            templateRt.sizeDelta = new Vector2(0f, languages.Length * LanguageItemHeight);
+            var templateImg = templateRt.gameObject.AddComponent<Image>();
+            AssignSliced(templateImg, PanelFillPath, listFill);
+            var scroll = templateRt.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
 
-                options[i] = new SettingsPopupController.LanguageOption
-                {
-                    language = languages[i],
-                    button = button,
-                    background = bgImg,
-                    label = text,
-                };
-            }
+            var templateBorder = CreateUI("Border", templateRt);
+            StretchFull(templateBorder);
+            var templateBorderImg = templateBorder.gameObject.AddComponent<Image>();
+            AssignSliced(templateBorderImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.70f));
+            templateBorderImg.raycastTarget = false;
+
+            var viewportRt = CreateUI("Viewport", templateRt);
+            // No inset: TMP_Dropdown shrinks the list to the content height, so an inset viewport clips the last item.
+            StretchFull(viewportRt);
+            viewportRt.pivot = new Vector2(0f, 1f);
+            viewportRt.gameObject.AddComponent<RectMask2D>();
+
+            var contentRt = CreateUI("Content", viewportRt);
+            contentRt.anchorMin = new Vector2(0f, 1f);
+            contentRt.anchorMax = new Vector2(1f, 1f);
+            contentRt.pivot = new Vector2(0.5f, 1f);
+            contentRt.anchoredPosition = Vector2.zero;
+            contentRt.sizeDelta = new Vector2(0f, LanguageItemHeight);
+            scroll.viewport = viewportRt;
+            scroll.content = contentRt;
+
+            // One item; TMP_Dropdown copies it per option.
+            var itemRt = CreateUI("Item", contentRt);
+            itemRt.anchorMin = new Vector2(0f, 0.5f);
+            itemRt.anchorMax = new Vector2(1f, 0.5f);
+            itemRt.sizeDelta = new Vector2(0f, LanguageItemHeight);
+            var itemToggle = itemRt.gameObject.AddComponent<Toggle>();
+
+            var itemBgRt = CreateUI("Item Background", itemRt);
+            StretchFull(itemBgRt, 2f);
+            var itemBg = itemBgRt.gameObject.AddComponent<Image>();
+            AssignSliced(itemBg, PanelFillPath, new Color(0.16f, 0.19f, 0.25f, 1f));
+
+            var checkRt = CreateUI("Item Checkmark", itemRt);
+            StretchFull(checkRt, 2f);
+            var check = checkRt.gameObject.AddComponent<Image>();
+            AssignSliced(check, PanelFillPath, fill);
+            check.raycastTarget = false;
+
+            var itemLabelRt = CreateUI("Item Label", itemRt);
+            StretchFull(itemLabelRt);
+            itemLabelRt.offsetMin = new Vector2(18f, 0f);
+            itemLabelRt.offsetMax = new Vector2(-12f, 0f);
+            var itemLabel = MakeTMP(itemLabelRt, "Option", 22f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, Color.white);
+            itemLabel.enableAutoSizing = true;
+            itemLabel.fontSizeMin = 14f;
+            itemLabel.fontSizeMax = 22f;
+            itemLabel.textWrappingMode = TextWrappingModes.NoWrap;
+
+            itemToggle.targetGraphic = itemBg;
+            itemToggle.graphic = check;
+            itemToggle.isOn = true;
+            var colors = itemToggle.colors;
+            colors.highlightedColor = new Color(0.85f, 1f, 1f, 1f);
+            colors.pressedColor = new Color(0.70f, 0.90f, 0.90f, 1f);
+            itemToggle.colors = colors;
+
+            templateRt.gameObject.SetActive(false);
+
+            dropdown = dropRt.gameObject.AddComponent<TMP_Dropdown>();
+            dropdown.targetGraphic = dropImg;
+            dropdown.template = templateRt;
+            dropdown.captionText = caption;
+            dropdown.itemText = itemLabel;
+            dropdown.options.Clear();
+            foreach (string language in languages)
+                dropdown.options.Add(new TMP_Dropdown.OptionData(Localizes.GetLanguageDisplayName(language)));
+            dropdown.SetValueWithoutNotify(System.Array.IndexOf(languages, SupportedLanguage.Default));
+            dropdown.RefreshShownValue();
 
             return row;
         }

@@ -75,7 +75,14 @@ Hàng đầu của Sheet là tên cột JSON (`id`, `vietnamese`, `english`, `ch
 
 ## Font
 
-`NotoSans-Bold SDF` (font mặc định) không có chữ Trung và chữ Thái. Chạy **NTGH > Localization > Setup Font Fallbacks (Chinese, Thai)** một lần: tạo `NotoSansSC-Bold SDF` và `NotoSansThai-Bold SDF` (dynamic, từ `NotoSansSC-Bold.otf` / `NotoSansThai-Bold.ttf`, giấy phép OFL) trong `Assets/Project/Font/NotoSans/` và đưa lên đầu danh sách fallback của TMP Settings. SC đứng trước `NotoSansJP` để chữ Trung dùng nét giản thể. Chạy lại không tạo trùng.
+`NotoSans-Bold SDF` (font mặc định) không có chữ Trung và chữ Thái. Chạy **NTGH > Localization > Setup Font Fallbacks (Chinese, Thai)** một lần: tạo `NotoSansSC-Bold SDF` và `NotoSansThai-Bold SDF` (dynamic, từ `NotoSansSC-Bold.otf` / `NotoSansThai-Bold.ttf`, giấy phép OFL) trong `Assets/Project/Font/NotoSans/` và đưa lên đầu danh sách fallback của TMP Settings. SC đứng trước `NotoSansJP` để chữ Trung dùng nét giản thể. Chạy lại không tạo trùng. Hai font asset này phải có trong repo và trong TMP Settings; thiếu thì chữ Trung chỉ hiện các chữ trùng với font Nhật, chữ Thái mất hết.
+
+Chữ Thái chồng dấu thanh lên nguyên âm trên (ตั้ง, เนื้อ). TMP chỉ đặt đúng vị trí khi text bật font feature `mark` và `mkmk` và font asset có bảng GPOS; thiếu thì dấu đè lên nhau, trông như mất chữ. **NTGH > Localization > Enable Thai Mark Positioning** (cũng chạy sau Setup Font Fallbacks):
+- nạp bảng GPOS vào `NotoSansThai-Bold SDF`, tắt *Clear Dynamic Data On Build* để bản build giữ bảng này, và đặt *Bold Spacing* = 0 (font đã đậm sẵn; giãn đậm sẽ đẩy dấu ra, tạo khe như `เนื้ อ`);
+- đặt mặc định `kern, mark, mkmk` trong TMP Settings (text mới và text tạo lúc chạy);
+- thêm `mark, mkmk` cho mọi TMP text trong prefab và scene dưới `Assets/Project`. Scene đang mở có thay đổi chưa lưu thì bị bỏ qua (có cảnh báo).
+
+Prefab hoặc scene mới thêm text bằng tay: chạy lại lệnh này.
 
 ## Chọn ngôn ngữ
 
@@ -91,7 +98,7 @@ Hàng đầu của Sheet là tên cột JSON (`id`, `vietnamese`, `english`, `ch
 
   Android đọc quốc gia của SIM, rồi của mạng di động, rồi vùng của locale; iOS đọc vùng trong Cài đặt. Không cần quyền vị trí hay mạng. Không đọc được quốc gia → theo ngôn ngữ hệ thống (Việt/Trung/Thái/Indo), còn lại English.
 - Người chơi cũ đã có `user_language` trong save giữ nguyên lựa chọn.
-- Settings popup (Home và Game) có hàng **NGÔN NGỮ** với 5 nút (`LangChip_<Ngôn ngữ>`, tên hiển thị gốc từ `LANGUAGE_NAME_*`, nút đang chọn tô kiểu tab). Bấm là gọi `Localizes.SetLanguage`, lưu vào save và bắn `Localizes.OnLanguageChanged`: mọi `LocalizeElements` đang bật tự đổi chữ, các màn đặt chữ bằng code (Home ribbon, tên nhân vật và tiêu đề màn trong trận, câu thoại đang chạy, gợi ý booster, thẻ đồng đội) nghe sự kiện này và vẽ lại ngay.
+- Settings popup (Home và Game) có hàng **NGÔN NGỮ** với một dropdown (`DropLanguage`, `TMP_Dropdown`): nút hiện ngôn ngữ đang dùng, danh sách xổ xuống ghi tên gốc của 5 ngôn ngữ (`LANGUAGE_NAME_*`) theo thứ tự `SupportedLanguage.All`. Chọn là gọi `Localizes.SetLanguage`, lưu vào save và bắn `Localizes.OnLanguageChanged`: mọi `LocalizeElements` đang bật tự đổi chữ, các màn đặt chữ bằng code (Home ribbon, tên nhân vật và tiêu đề màn trong trận, câu thoại đang chạy, gợi ý booster, thẻ đồng đội) nghe sự kiện này và vẽ lại ngay.
 - Prefab do **NTGH > UI > Build Settings Popup Prefab** tạo (`SettingsPopupBuilder.CreateLanguageRow`); đừng sửa tay prefab.
 - Test nhanh trong Play Mode: **NTGH > Localization > Switch Language (Play Mode)**.
 - **AllTool > ClearPlayerPrefs** xóa lựa chọn → lần chạy sau tự nhận lại theo máy.

@@ -10,8 +10,8 @@ namespace NTGH.UI
     /// Shared Neon 90s Settings popup (SS.UI screen) used by both Home and Game scenes.
     /// - Home mode: audio settings only (SFX / BGM).
     /// - Game mode: audio settings + Exit Game button (deducts 1 heart with confirmation).
-    /// Both modes have a language picker (one chip per language); choosing a language applies it at once:
-    /// every open text listens to <see cref="Localizes.OnLanguageChanged"/>.
+    /// Both modes have a language dropdown (native names, in <see cref="SupportedLanguage.All"/> order); choosing a
+    /// language applies it at once: every open text listens to <see cref="Localizes.OnLanguageChanged"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public class SettingsPopupController : MonoBehaviour, IKeyBack
@@ -33,17 +33,8 @@ namespace NTGH.UI
         [SerializeField] private Image m_bgmTrackImage;
         [SerializeField] private RectTransform m_bgmKnob;
 
-        [Serializable]
-        public class LanguageOption
-        {
-            public string language;
-            public Button button;
-            public Image background;
-            public TextMeshProUGUI label;
-        }
-
         [Header("Language")]
-        [SerializeField] private LanguageOption[] m_languageOptions = new LanguageOption[0];
+        [SerializeField] private TMP_Dropdown m_languageDropdown;
 
         [Header("Game-Only Exit Action")]
         [SerializeField] private GameObject m_exitSection;
@@ -58,10 +49,6 @@ namespace NTGH.UI
         private static readonly Color ToggleOffTrackColor = new Color(0.16f, 0.19f, 0.25f, 1f);
         private static readonly Color ToggleOnTextColor = new Color(0.16f, 0.92f, 0.88f, 1f);
         private static readonly Color ToggleOffTextColor = new Color(0.55f, 0.60f, 0.68f, 1f);
-        private static readonly Color LanguageSelectedFill = new Color(0.10f, 0.52f, 0.50f, 1f);
-        private static readonly Color LanguageFill = new Color(0.16f, 0.19f, 0.25f, 1f);
-        private static readonly Color LanguageSelectedText = new Color(1f, 0.97f, 0.88f, 1f);
-        private static readonly Color LanguageText = new Color(0.70f, 0.74f, 0.80f, 1f);
 
         private bool m_showExitGame;
         private Action m_onExitGame;
@@ -109,12 +96,13 @@ namespace NTGH.UI
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.AddListener(OnClickExitGame);
 
-            foreach (var option in m_languageOptions)
+            if (m_languageDropdown != null)
             {
-                if (option == null || option.button == null)
-                    continue;
-                string language = option.language;
-                option.button.onClick.AddListener(() => OnClickLanguage(language));
+                // Native names never change with the language, so the options are filled once.
+                m_languageDropdown.ClearOptions();
+                foreach (string language in SupportedLanguage.All)
+                    m_languageDropdown.options.Add(new TMP_Dropdown.OptionData(Localizes.GetLanguageDisplayName(language)));
+                m_languageDropdown.onValueChanged.AddListener(OnLanguageSelected);
             }
 
             Localizes.OnLanguageChanged += RefreshTexts;
@@ -134,11 +122,8 @@ namespace NTGH.UI
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.RemoveListener(OnClickExitGame);
 
-            foreach (var option in m_languageOptions)
-            {
-                if (option != null && option.button != null)
-                    option.button.onClick.RemoveAllListeners();
-            }
+            if (m_languageDropdown != null)
+                m_languageDropdown.onValueChanged.RemoveListener(OnLanguageSelected);
 
             Localizes.OnLanguageChanged -= RefreshTexts;
 
@@ -172,30 +157,25 @@ namespace NTGH.UI
             if (m_titleText != null)
                 m_titleText.text = Localizes.GetString(LocalizedKey.TITLE_SETTINGS);
 
-            RefreshLanguageOptions();
+            RefreshLanguageDropdown();
             RefreshAudioToggles();
         }
 
-        private void RefreshLanguageOptions()
+        private void RefreshLanguageDropdown()
         {
-            string current = Localizes.CurrentLanguage();
-            foreach (var option in m_languageOptions)
-            {
-                if (option == null)
-                    continue;
+            if (m_languageDropdown == null)
+                return;
 
-                bool selected = string.Equals(option.language, current, StringComparison.OrdinalIgnoreCase);
-                if (option.label != null)
-                    option.label.text = Localizes.GetLanguageDisplayName(option.language);
+            int index = Array.FindIndex(SupportedLanguage.All,
+                language => string.Equals(language, Localizes.CurrentLanguage(), StringComparison.OrdinalIgnoreCase));
+            m_languageDropdown.SetValueWithoutNotify(Mathf.Max(0, index));
+            m_languageDropdown.RefreshShownValue();
+        }
 
-                if (!UIKitSkinSO.ApplyTab(option.background, selected, option.label))
-                {
-                    if (option.background != null)
-                        option.background.color = selected ? LanguageSelectedFill : LanguageFill;
-                    if (option.label != null)
-                        option.label.color = selected ? LanguageSelectedText : LanguageText;
-                }
-            }
+        private void OnLanguageSelected(int index)
+        {
+            if (index >= 0 && index < SupportedLanguage.All.Length)
+                OnClickLanguage(SupportedLanguage.All[index]);
         }
 
         private void OnClickLanguage(string language)
@@ -379,9 +359,9 @@ namespace NTGH.UI
             m_exitGameButton = exitGameButton;
         }
 
-        public void SetEditorLanguageReferences(LanguageOption[] options)
+        public void SetEditorLanguageReference(TMP_Dropdown dropdown)
         {
-            m_languageOptions = options;
+            m_languageDropdown = dropdown;
         }
 
         public void SetEditorPanelHeights(float homeHeight, float gameHeight)
