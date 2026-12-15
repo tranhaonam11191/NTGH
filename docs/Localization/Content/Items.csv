@@ -135,3 +135,6 @@ ITEM_HOUSE_WALL_NAME,nhà · bộ phận Wall,,Tường Nhà,Wall,墙壁,ผน�
 ITEM_HOUSE_WALL_1_TIER,nhà · Wall cấp 1 · nhãn cấp,,Cấp 1 • Cũ Nát,Lv.1 • Run-Down,1级 • 破旧,ขั้น 1 • เก่าโทรม,Lv.1 • Reyot
 ITEM_HOUSE_WALL_2_TIER,nhà · Wall cấp 2 · nhãn cấp,,Cấp 2 • Nâng Cấp,Lv.2 • Upgraded,2级 • 升级,ขั้น 2 • อัปเกรด,Lv.2 • Upgrade
 ITEM_HOUSE_WALL_3_TIER,nhà · Wall cấp 3 · nhãn cấp,,Cấp 3 • Khang Trang,Lv.3 • Renovated,3级 • 焕新,ขั้น 3 • สภาพใหม่,Lv.3 • Rapi Baru
+CARD_THEME_CARDTHEME_ATTACK_LABEL,thẻ · nhãn loại (CardTheme_Attack) · rất ngắn,,CÔNG,ATK,攻击,ATK,ATK
+CARD_THEME_CARDTHEME_HEAL_LABEL,thẻ · nhãn loại (CardTheme_Heal) · rất ngắn,,HỒI,HEAL,治疗,ฮีล,HEAL
+CARD_THEME_CARDTHEME_SUPPORT_LABEL,thẻ · nhãn loại (CardTheme_Support) · rất ngắn,,THỦ,DEF,防御,DEF,DEF

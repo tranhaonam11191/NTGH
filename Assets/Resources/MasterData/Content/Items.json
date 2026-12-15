@@ -134,5 +134,8 @@
   {"id":"ITEM_HOUSE_WALL_NAME","vietnamese":"Tường Nhà","english":"Wall","chinese":"墙壁","thai":"ผนังบ้าน","indonesian":"Tembok"},
   {"id":"ITEM_HOUSE_WALL_1_TIER","vietnamese":"Cấp 1 • Cũ Nát","english":"Lv.1 • Run-Down","chinese":"1级 • 破旧","thai":"ขั้น 1 • เก่าโทรม","indonesian":"Lv.1 • Reyot"},
   {"id":"ITEM_HOUSE_WALL_2_TIER","vietnamese":"Cấp 2 • Nâng Cấp","english":"Lv.2 • Upgraded","chinese":"2级 • 升级","thai":"ขั้น 2 • อัปเกรด","indonesian":"Lv.2 • Upgrade"},
-  {"id":"ITEM_HOUSE_WALL_3_TIER","vietnamese":"Cấp 3 • Khang Trang","english":"Lv.3 • Renovated","chinese":"3级 • 焕新","thai":"ขั้น 3 • สภาพใหม่","indonesian":"Lv.3 • Rapi Baru"}
+  {"id":"ITEM_HOUSE_WALL_3_TIER","vietnamese":"Cấp 3 • Khang Trang","english":"Lv.3 • Renovated","chinese":"3级 • 焕新","thai":"ขั้น 3 • สภาพใหม่","indonesian":"Lv.3 • Rapi Baru"},
+  {"id":"CARD_THEME_CARDTHEME_ATTACK_LABEL","vietnamese":"CÔNG","english":"ATK","chinese":"攻击","thai":"ATK","indonesian":"ATK"},
+  {"id":"CARD_THEME_CARDTHEME_HEAL_LABEL","vietnamese":"HỒI","english":"HEAL","chinese":"治疗","thai":"ฮีล","indonesian":"HEAL"},
+  {"id":"CARD_THEME_CARDTHEME_SUPPORT_LABEL","vietnamese":"THỦ","english":"DEF","chinese":"防御","thai":"DEF","indonesian":"DEF"}
 ]

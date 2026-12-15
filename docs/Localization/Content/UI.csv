@@ -1,0 +1,254 @@
+﻿id,context,status,vietnamese,english,chinese,thai,indonesian
+UI_STAGE_NUMBER,"UITexts.StageNumber · giữ nguyên {0}, {1}…",,MÀN {0},LEVEL {0},第{0}关,ด่าน {0},LEVEL {0}
+UI_STAGE_NUMBER_WITH_NAME,"UITexts.StageNumberWithName · giữ nguyên {0}, {1}…",,MÀN {0} · {1},LEVEL {0} · {1},第{0}关 · {1},ด่าน {0} · {1},LEVEL {0} · {1}
+UI_STAGE_TITLE,"UITexts.StageTitle · giữ nguyên {0}, {1}…",,MÀN {0}\n{1},LEVEL {0}\n{1},第{0}关\n{1},ด่าน {0}\n{1},LEVEL {0}\n{1}
+UI_WEAPON,UITexts.Weapon,,VŨ KHÍ,WEAPON,武器,อาวุธ,SENJATA
+UI_OUTFIT,UITexts.Outfit,,TRANG PHỤC,OUTFIT,服装,ชุด,KOSTUM
+UI_HOUSE,UITexts.House,,NHÀ CỬA,HOUSE,房屋,บ้านเรือน,RUMAH
+UI_CONTINUE,UITexts.Continue,,TIẾP TỤC,CONTINUE,继续,ดำเนินการต่อ,LANJUTKAN
+UI_CANCEL,UITexts.Cancel,,HỦY,CANCEL,取消,ยกเลิก,BATAL
+UI_CLOSE,UITexts.Close,,ĐÓNG,CLOSE,关闭,ปิด,TUTUP
+UI_NOTICE,UITexts.Notice,,THÔNG BÁO,NOTICE,提示,แจ้งเตือน,INFO
+UI_SELECT,UITexts.Select,,CHỌN,SELECT,选择,เลือก,PILIH
+UI_IN_USE,UITexts.InUse,,ĐANG DÙNG,IN USE,使用中,กำลังใช้,DIPAKAI
+UI_SELECT_ITEM,UITexts.SelectItem,,CHỌN VẬT PHẨM,SELECT ITEM,选择物品,เลือกไอเทม,PILIH ITEM
+UI_HEARTS_FULL,UITexts.HeartsFull,,ĐẦY,FULL,已满,เต็ม,PENUH
+UI_NEW_BADGE,UITexts.NewBadge,,MỚI,NEW,新,ใหม่,BARU
+UI_LOCKED,UITexts.Locked,,KHÓA,LOCKED,未解锁,ล็อก,TERKUNCI
+UI_UNLOCK_LEVEL_SHORT,"UITexts.UnlockLevelShort · giữ nguyên {0}, {1}…",,Màn {0},Level {0},第{0}关,ด่าน {0},Level {0}
+UI_AD_PROGRESS,"UITexts.AdProgress · giữ nguyên {0}, {1}…",,Đã xem quảng cáo ({0}/{1}),Ads watched ({0}/{1}),已观看广告 ({0}/{1}),ดูโฆษณาแล้ว ({0}/{1}),Iklan ditonton ({0}/{1})
+UI_NOT_ENOUGH_GOLD_UNLOCK,UITexts.NotEnoughGoldToUnlock,,Không đủ tiền để mở khóa!,Not enough cash to unlock!,金钱不足，无法解锁！,เงินไม่พอสำหรับปลดล็อก!,Uang tidak cukup untuk membuka!
+UI_AD_NOT_READY,UITexts.AdNotReady,,"Quảng cáo chưa sẵn sàng, thử lại sau!","Ad not ready, try again later!",广告尚未就绪，请稍后再试！,โฆษณายังไม่พร้อม ลองใหม่ภายหลัง!,"Iklan belum siap, coba lagi nanti!"
+UI_DEFAULT_HERO_NAME,UITexts.DefaultHeroName,,Đầu Bự,Big Head,大头仔,หัวโต,Big Head
+UI_TUTORIAL_FREE_BATTLE,UITexts.TutorialFreeBattle,,Đã mở khóa Đấu tự do!\nChạm <color=#FFD147>TỰ DO</color> để tự chọn đấu thủ và thẻ cho cả hai bên.,Free Battle unlocked!\nTap <color=#FFD147>FREE</color> to pick fighters and cards for both sides.,已解锁自由对战！\n点击<color=#FFD147>自由</color>为双方自选斗士和卡牌。,ปลดล็อกต่อสู้อิสระแล้ว!\nแตะ <color=#FFD147>อิสระ</color> เพื่อเลือกนักสู้และการ์ดให้ทั้งสองฝ่าย,Laga Bebas terbuka!\nKetuk <color=#FFD147>BEBAS</color> untuk memilih petarung dan kartu kedua pihak.
+UI_TUTORIAL_HOUSE,UITexts.TutorialHouse,,Đã mở khóa Nhà cửa!\nChạm <color=#FFD147>NHÀ CỬA</color> để dùng vàng sửa sang căn nhà.,House unlocked!\nTap <color=#FFD147>HOUSE</color> to spend cash and renovate your house.,已解锁房屋！\n点击<color=#FFD147>房屋</color>花费金钱翻新你的房子。,ปลดล็อกบ้านเรือนแล้ว!\nแตะ <color=#FFD147>บ้านเรือน</color> เพื่อใช้เงินปรับปรุงบ้าน,Rumah terbuka!\nKetuk <color=#FFD147>RUMAH</color> untuk renovasi rumah dengan uang.
+UI_TUTORIAL_OUTFIT,UITexts.TutorialOutfit,,Đã mở khóa Trang phục!\nChạm <color=#FFD147>TRANG PHỤC</color> để thay đồ và tăng máu khi chiến đấu.,Outfits unlocked!\nTap <color=#FFD147>OUTFIT</color> to change gear and boost HP in battle.,已解锁服装！\n点击<color=#FFD147>服装</color>换装并提升战斗生命值。,ปลดล็อกชุดแล้ว!\nแตะ <color=#FFD147>ชุด</color> เพื่อเปลี่ยนชุดและเพิ่ม HP ในการต่อสู้,Kostum terbuka!\nKetuk <color=#FFD147>KOSTUM</color> untuk ganti baju dan tambah HP saat bertarung.
+UI_TUTORIAL_WEAPON,UITexts.TutorialWeapon,,Đã mở khóa Vũ khí!\nChạm <color=#FFD147>VŨ KHÍ</color> để trang bị vũ khí mạnh hơn.,Weapons unlocked!\nTap <color=#FFD147>WEAPON</color> to equip stronger weapons.,已解锁武器！\n点击<color=#FFD147>武器</color>装备更强武器。,ปลดล็อกอาวุธแล้ว!\nแตะ <color=#FFD147>อาวุธ</color> เพื่อติดตั้งอาวุธที่แกร่งขึ้น,Senjata terbuka!\nKetuk <color=#FFD147>SENJATA</color> untuk pasang senjata lebih kuat.
+UI_TUTORIAL_SQUAD,UITexts.TutorialSquad,,Bạn vừa có đồng đội mới!\nChạm <color=#FFD147>ĐỘI HÌNH</color> để xếp đội trước khi vào trận.,New ally joined!\nTap <color=#FFD147>SQUAD</color> to arrange your team before battle.,获得新队友！\n点击<color=#FFD147>阵容</color>在战前编排队伍。,ได้ลูกทีมใหม่แล้ว!\nแตะ <color=#FFD147>ทีม</color> เพื่อจัดทัพก่อนเข้าต่อสู้,Rekan baru bergabung!\nKetuk <color=#FFD147>SKUAD</color> untuk atur tim sebelum bertarung.
+UI_HOUSE_NEXT_LEVEL_SOON,UITexts.HouseNextLevelSoon,,Cấp nâng cấp tiếp theo sẽ sớm ra mắt!,Next upgrade tier coming soon!,下一升级阶段即将推出！,ขั้นอัปเกรดถัดไปจะมาเร็วๆ นี้!,Level upgrade berikutnya segera hadir!
+UI_COMING_SOON_TITLE,UITexts.ComingSoonTitle,,Sắp ra mắt,Coming Soon,敬请期待,เร็วๆ นี้,Segera Hadir
+UI_COMING_SOON_MESSAGE,UITexts.ComingSoonMessage,,"Bạn đã hoàn thành toàn bộ cốt truyện hiện có!\nChương mới đang được phát triển, hãy đón chờ bản cập nhật tiếp theo.\n\nBạn có muốn chơi lại từ đầu? Tiến độ hiện tại được giữ lại, khi có chương mới bạn có thể quay về chơi tiếp.",You've completed all available story levels!\nNew chapters are in development—stay tuned for the next update.\n\nReplay from the beginning? Your current progress is saved so you can resume when new chapters arrive.,你已完成当前全部剧情！\n新章节正在开发中，敬请期待下次更新。\n\n要从头重玩吗？当前进度会保留，新章节上线后可随时回来继续。,คุณเล่นเนื้อเรื่องที่มีทั้งหมดจบแล้ว!\nบทใหม่กำลังพัฒนา รอติดตามในอัปเดตถัดไป\n\nอยากเล่นใหม่ตั้งแต่ต้นไหม? ความคืบหน้าปัจจุบันจะถูกเก็บไว้ เมื่อมีบทใหม่สามารถกลับมาเล่นต่อได้,"Kamu sudah menamatkan semua cerita yang tersedia!\nBab baru sedang dikembangkan, nantikan pembaruan berikutnya.\n\nIngin main ulang dari awal? Progres saat ini tetap tersimpan agar kamu bisa lanjut saat bab baru rilis."
+UI_REPLAY_FROM_START,UITexts.ReplayFromStart,,Chơi lại,Replay,重玩,เล่นใหม่,Main Ulang
+UI_GO_HOME,UITexts.GoHome,,Về nhà,Go Home,返回主页,กลับหน้าหลัก,Ke Home
+UI_NEW_STORY_TITLE,UITexts.NewStoryTitle,,Cốt truyện mới,New Story,全新剧情,เนื้อเรื่องใหม่,Cerita Baru
+UI_NEW_STORY_MESSAGE,"UITexts.NewStoryMessage · giữ nguyên {0}, {1}…",,"Đã có chương mới! Bạn có muốn tiếp tục cốt truyện từ lần chơi trước (Màn {0})?\n\n<color=#FF5A5A>Lưu ý: toàn bộ dữ liệu của lần chơi lại (tiến độ, vàng, vật phẩm, đồng đội... nhận được từ khi chơi lại) sẽ bị mất và không thể khôi phục.</color>","New chapters are out! Continue your previous story run (Level {0})?\n\n<color=#FF5A5A>Note: all data from this replay (progress, cash, items, allies, etc. earned since restarting) will be lost permanently.</color>",新章节已上线！要继续上次的剧情进度（第{0}关）吗？\n\n<color=#FF5A5A>注意：本次重玩期间获得的全部数据（进度、金钱、物品、队友等）都将丢失且无法恢复。</color>,มีบทใหม่แล้ว! ต้องการเล่นเนื้อเรื่องต่อจากรอบก่อน (ด่าน {0}) ไหม?\n\n<color=#FF5A5A>หมายเหตุ: ข้อมูลทั้งหมดจากการเล่นใหม่ (ความคืบหน้า เงิน ไอเทม ลูกทีม ฯลฯ ที่ได้รับหลังเริ่มใหม่) จะหายไปและกู้คืนไม่ได้</color>,"Bab baru telah rilis! Lanjutkan cerita dari progres sebelumnya (Level {0})?\n\n<color=#FF5A5A>Catatan: semua data dari main ulang ini (progres, uang, item, rekan, dll. yang didapat sejak mengulang) akan hilang permanen.</color>"
+UI_CONTINUE_STORY,UITexts.ContinueStory,,Chơi tiếp,Continue,继续游玩,เล่นต่อ,Lanjut Main
+UI_LATER,UITexts.Later,,Để sau,Later,稍后再说,ไว้ทีหลัง,Nanti Saja
+UI_BOOSTER_PICK_TARGET,UITexts.BoosterPickTarget,,Chọn mục tiêu trên bàn cờ,Tap a target on the board,在棋盘上选择目标,เลือกเป้าหมายบนกระดาน,Pilih target di papan
+UI_BOOSTER_UNLOCK_AT_STAGE,"UITexts.BoosterUnlockAtStage · giữ nguyên {0}, {1}…",,Mở khóa ở Màn {0}!,Unlocks at Level {0}!,第{0}关解锁！,ปลดล็อกที่ด่าน {0}!,Terbuka di Level {0}!
+UI_BOOSTER_WAIT_FOR_BOARD,UITexts.BoosterWaitForBoard,,Đợi các ô rơi xong nhé!,Wait for the board to settle!,请等方块落下！,รอให้ช่องตกเสร็จก่อน!,Tunggu petak selesai jatuh!
+UI_FREE_BATTLE_TITLE,UITexts.FreeBattleTitle,,ĐẤU TỰ DO,FREE BATTLE,自由对战,ต่อสู้อิสระ,LAGA BEBAS
+UI_REMATCH,UITexts.Rematch,,ĐẤU LẠI,REMATCH,再战,สู้ใหม่,LAWAN LAGI
+UI_CHANGE_SQUAD,UITexts.ChangeSquad,,ĐỔI ĐỘI HÌNH,EDIT SQUAD,调整阵容,เปลี่ยนทีม,UBAH SKUAD
+UI_BACK_HOME,UITexts.BackHome,,VỀ HOME,HOME,返回主页,กลับหน้าหลัก,KE HOME
+UI_VICTORY,UITexts.Victory,,CHIẾN THẮNG,VICTORY,胜利,ชัยชนะ,MENANG
+UI_DEFEAT,UITexts.Defeat,,THẤT BẠI,DEFEAT,失败,พ่ายแพ้,KALAH
+UI_OUT_OF_HEALTH,UITexts.OutOfHealth,,Bạn đã hết máu!,You're out of HP!,你的生命值已耗尽！,HP ของคุณหมดแล้ว!,HP kamu sudah habis!
+UI_GOLD_LOST,"UITexts.GoldLost · giữ nguyên {0}, {1}…",,-{0:N0} Tiền,-{0:N0} Cash,-{0:N0} 金钱,-{0:N0} เงิน,-{0:N0} Uang
+UI_WARNING,UITexts.Warning,,CẢNH BÁO,WARNING,警告,คำเตือน,PERINGATAN
+UI_LOSE_GOLD_WARNING,"UITexts.LoseGoldWarning · giữ nguyên {0}, {1}…",,Thua trận sẽ bị mất <color=#FF5C77>{0:N0}</color> tiền!,Losing will cost <color=#FF5C77>{0:N0}</color> cash!,战败将损失 <color=#FF5C77>{0:N0}</color> 金钱！,แพ้จะเสียเงิน <color=#FF5C77>{0:N0}</color>!,Kalah akan kehilangan <color=#FF5C77>{0:N0}</color> uang!
+UI_LOSE_GOLD_WARNING_NO_AMOUNT,UITexts.LoseGoldWarningNoAmount,,Thua trận sẽ bị mất tiền!,Losing will cost cash!,战败将损失金钱！,แพ้จะเสียเงิน!,Kalah akan kehilangan uang!
+UI_REVIVE_HINT,UITexts.ReviveHint,,Hồi phục máu để tiếp tục chiến đấu ngay.,Restore HP to keep fighting right away.,恢复生命，立即继续战斗。,ฟื้นฟู HP เพื่อสู้ต่อทันที,Pulihkan HP untuk langsung lanjut bertarung.
+UI_YOU_WIN,UITexts.YouWin,,BẠN THẮNG,YOU WIN,你赢了,คุณชนะ,KAMU MENANG
+UI_YOU_LOSE,UITexts.YouLose,,BẠN THUA,YOU LOSE,你输了,คุณแพ้,KAMU KALAH
+UI_TAP_TO_SKIP,UITexts.TapToSkip,,Chạm để bỏ qua ›,Tap to skip ›,点击跳过 ›,แตะเพื่อข้าม ›,Ketuk untuk lewati ›
+UI_CLAIM,UITexts.Claim,,NHẬN,CLAIM,领取,รับ,KLAIM
+UI_BOOSTERS_UNLOCKED_COUNT,"UITexts.BoostersUnlockedCount · giữ nguyên {0}, {1}…",,MỞ KHÓA {0} BOOSTER MỚI!,{0} NEW BOOSTERS UNLOCKED!,解锁 {0} 个新道具！,ปลดล็อก {0} บูสเตอร์ใหม่!,{0} BOOSTER BARU TERBUKA!
+UI_BOOSTER_UNLOCKED,UITexts.BoosterUnlocked,,MỞ KHÓA BOOSTER MỚI!,NEW BOOSTER UNLOCKED!,解锁新道具！,ปลดล็อกบูสเตอร์ใหม่!,BOOSTER BARU TERBUKA!
+UI_BOOSTER_FREE_USES,"UITexts.BoosterFreeUses · giữ nguyên {0}, {1}…",,{0}\n<color=#29EBE0>Tặng +{1} lượt dùng miễn phí!</color>,{0}\n<color=#29EBE0>+{1} free uses included!</color>,{0}\n<color=#29EBE0>免费赠送 +{1} 次使用！</color>,{0}\n<color=#29EBE0>ฟรี +{1} ครั้ง!</color>,{0}\n<color=#29EBE0>Gratis +{1} kali pakai!</color>
+UI_BOOSTERS_UNLOCKED_ALL,UITexts.BoostersUnlockedAll,,Tất cả booster mới sẽ được mở khóa ngay vào thanh chiến đấu!,All new boosters are unlocked right onto your battle bar!,所有新道具将直接解锁至战斗栏！,บูสเตอร์ใหม่ทั้งหมดจะปลดล็อกลงแถบต่อสู้ทันที!,Semua booster baru langsung terbuka di bilah pertarungan!
+UI_BUY_BOOSTER_TITLE,UITexts.BuyBoosterTitle,,MUA BOOSTER,BUY BOOSTER,购买道具,ซื้อบูสเตอร์,BELI BOOSTER
+UI_OWNED_COUNT,"UITexts.OwnedCount · giữ nguyên {0}, {1}…",,Đang có: <color=#29EBE0>{0}</color>,Owned: <color=#29EBE0>{0}</color>,拥有：<color=#29EBE0>{0}</color>,มีอยู่: <color=#29EBE0>{0}</color>,Dimiliki: <color=#29EBE0>{0}</color>
+UI_OUT_OF_HEARTS_TITLE,UITexts.OutOfHeartsTitle,,HẾT TIM,NO HEARTS,爱心不足,หัวใจหมด,HATI HABIS
+UI_BUY_HEARTS_TITLE,UITexts.BuyHeartsTitle,,MUA TIM,BUY HEARTS,购买爱心,ซื้อหัวใจ,BELI HATI
+UI_HEARTS_FULL_COUNT,"UITexts.HeartsFullCount · giữ nguyên {0}, {1}…",,Tim đã đầy ({0}/{0}),Hearts full ({0}/{0}),爱心已满 ({0}/{0}),หัวใจเต็มแล้ว ({0}/{0}),Hati penuh ({0}/{0})
+UI_NEXT_HEART_IN,"UITexts.NextHeartIn · giữ nguyên {0}, {1}…",,Hồi +1 tim sau: <color=#29EBE0>{0}</color>,+1 heart in: <color=#29EBE0>{0}</color>,+1 爱心倒计时：<color=#29EBE0>{0}</color>,ฟื้น +1 หัวใจใน: <color=#29EBE0>{0}</color>,+1 hati dalam: <color=#29EBE0>{0}</color>
+UI_OUT_OF_HEARTS_MESSAGE,"UITexts.OutOfHeartsMessage · giữ nguyên {0}, {1}…",,Bạn đã hết tim để vào trận!\nMua <color=#FFD15C>FULL {0} TIM</color> bằng tiền hoặc xem QC nhận <color=#29EBE0>+1 tim</color>.,You're out of hearts for battle!\nBuy <color=#FFD15C>FULL {0} HEARTS</color> with cash or watch an ad for <color=#29EBE0>+1 heart</color>.,你的爱心已用完，无法参战！\n用金钱购买<color=#FFD15C>补满 {0} 颗心</color>，或看广告领 <color=#29EBE0>+1 爱心</color>。,หัวใจไม่พอสำหรับเข้าต่อสู้!\nซื้อ <color=#FFD15C>เต็ม {0} หัวใจ</color> ด้วยเงิน หรือดูโฆษณารับ <color=#29EBE0>+1 หัวใจ</color>,Hati kamu habis untuk bertarung!\nBeli <color=#FFD15C>PENUH {0} HATI</color> dengan uang atau tonton iklan untuk <color=#29EBE0>+1 hati</color>.
+UI_BUY_HEARTS_MESSAGE,"UITexts.BuyHeartsMessage · giữ nguyên {0}, {1}…",,Mua <color=#FFD15C>FULL {0} TIM</color> bằng tiền hoặc xem QC nhận <color=#29EBE0>+1 tim</color>.,Buy <color=#FFD15C>FULL {0} HEARTS</color> with cash or watch an ad for <color=#29EBE0>+1 heart</color>.,用金钱购买<color=#FFD15C>补满 {0} 颗心</color>，或看广告领 <color=#29EBE0>+1 爱心</color>。,ซื้อ <color=#FFD15C>เต็ม {0} หัวใจ</color> ด้วยเงิน หรือดูโฆษณารับ <color=#29EBE0>+1 หัวใจ</color>,Beli <color=#FFD15C>PENUH {0} HATI</color> dengan uang atau tonton iklan untuk <color=#29EBE0>+1 hati</color>.
+UI_HEARTS_FULL_MESSAGE,UITexts.HeartsFullMessage,,Tim của bạn đã đầy. Sẵn sàng chiến đấu!,Your hearts are full. Ready to fight!,你的爱心已满，随时可以开战！,หัวใจเต็มแล้ว พร้อมลุย!,Hatimu sudah penuh. Siap bertarung!
+UI_HEARTS_FULL_TOAST,UITexts.HeartsFullToast,,Tim đã đầy!,Hearts are full!,爱心已满！,หัวใจเต็มแล้ว!,Hati sudah penuh!
+UI_PLUS_ONE_HEART,UITexts.PlusOneHeart,NEW,+1 Tim,+1 Heart,+1 爱心,+1 หัวใจ,+1 Hati
+UI_HEARTS_REFILLED,"UITexts.HeartsRefilled · giữ nguyên {0}, {1}…",,Đã hồi đầy {0} tim!,Refilled {0} hearts!,已补满 {0} 颗心！,เติมเต็ม {0} หัวใจแล้ว!,{0} hati terisi penuh!
+UI_FREE_GOLD_TITLE,UITexts.FreeGoldTitle,,NHẬN TIỀN MIỄN PHÍ,FREE CASH,免费领金钱,รับเงินฟรี,UANG GRATIS
+UI_FREE_GOLD_MESSAGE,"UITexts.FreeGoldMessage · giữ nguyên {0}, {1}…",,Xem quảng cáo để nhận ngay\n<color=#FFD15C>+{0:N0}</color> tiền miễn phí!,Watch an ad to get\n<color=#FFD15C>+{0:N0}</color> free cash now!,观看广告即可免费领取\n<color=#FFD15C>+{0:N0}</color> 金钱！,ดูโฆษณาเพื่อรับฟรีทันที\n<color=#FFD15C>+{0:N0}</color> เงิน!,Tonton iklan untuk langsung dapat\n<color=#FFD15C>+{0:N0}</color> uang gratis!
+UI_GOLD_RECEIVED,"UITexts.GoldReceived · giữ nguyên {0}, {1}…",,+{0:N0} tiền!,+{0:N0} cash!,+{0:N0} 金钱！,+{0:N0} เงิน!,+{0:N0} uang!
+UI_CARD_DETAIL_TITLE,UITexts.CardDetailTitle,,CHI TIẾT ĐỒNG ĐỘI,ALLY DETAILS,队友详情,ข้อมูลลูกทีม,DETAIL REKAN
+UI_CARD_STATUS_DEPLOYED,UITexts.CardStatusDeployed,,ĐANG XUẤT TRẬN,DEPLOYED,已上阵,ลงสนามอยู่,TERPASANG
+UI_CARD_STATUS_ENEMY,UITexts.CardStatusEnemy,,THẺ ĐỊCH,ENEMY CARD,敌方卡牌,การ์ดศัตรู,KARTU MUSUH
+UI_CARD_STATUS_OWNED,UITexts.CardStatusOwned,,ĐÃ SỞ HỮU,OWNED,已拥有,มีแล้ว,DIMILIKI
+UI_CARD_STATUS_LOCKED,UITexts.CardStatusLocked,,CHƯA MỞ KHÓA,LOCKED,未解锁,ยังไม่ปลดล็อก,TERKUNCI
+UI_CARD_STATUS_STORY,UITexts.CardStatusStory,,CỐT TRUYỆN,STORY,剧情,เนื้อเรื่อง,CERITA
+UI_HOME_HERO_HEADER,UITexts.HomeHeroHeader,,NHÂN VẬT Ở HOME,HOME CHARACTER,主页角色,ตัวละครหน้าหลัก,KARAKTER HOME
+UI_HOME_HERO_NOT_OWNED,UITexts.HomeHeroNotOwned,,CHƯA SỞ HỮU,NOT OWNED,未拥有,ยังไม่มี,BELUM PUNYA
+UI_HOME_HERO_ON_HOME,UITexts.HomeHeroOnHome,,ĐÃ ĐẶT RA HOME,ON HOME,已在主页,อยู่หน้าหลักแล้ว,DI HOME
+UI_HOME_HERO_PLACE,UITexts.HomeHeroPlace,,ĐẶT RA HOME,SET ON HOME,放到主页,วางหน้าหลัก,TARUH DI HOME
+UI_HOME_HERO_OWN_HINT,UITexts.HomeHeroOwnHint,,Sở hữu thẻ này để đưa nhân vật ra đứng ở màn hình chính.,Own this card to display this character on the Home screen.,拥有此卡即可将该角色展示在主页。,ครอบครองการ์ดนี้เพื่อนำตัวละครไปไว้ที่หน้าหลัก,Miliki kartu ini untuk menampilkan karakter di layar Home.
+UI_HOME_HERO_NEW_HINT,UITexts.HomeHeroNewHint,,"MỚI! Bấm ĐẶT RA HOME để nhân vật này đứng ở màn hình chính, rồi mua trang phục ở nút TRANG PHỤC.","NEW! Tap SET ON HOME to display this character on Home, then buy outfits via OUTFIT.",新！点击“放到主页”将该角色展示在主页，再通过“服装”按钮购买服装。,ใหม่! แตะ วางหน้าหลัก เพื่อนำตัวละครนี้ไว้ที่หน้าหลัก แล้วซื้อชุดได้ที่ปุ่ม ชุด,"BARU! Ketuk TARUH DI HOME agar karakter tampil di Home, lalu beli kostum di tombol KOSTUM."
+UI_HOME_HERO_ON_HOME_HINT,UITexts.HomeHeroOnHomeHint,,Nhân vật đang đứng ở Home. Đổi trang phục ở nút TRANG PHỤC trên Home.,Character is on Home. Change outfits via the OUTFIT button on Home.,角色已在主页。可在主页点击“服装”按钮换装。,ตัวละครอยู่หน้าหลักแล้ว เปลี่ยนชุดได้ที่ปุ่ม ชุด บนหน้าหลัก,Karakter sedang di Home. Ganti kostum lewat tombol KOSTUM di Home.
+UI_HOME_HERO_PLACE_HINT,UITexts.HomeHeroPlaceHint,,Bấm ĐẶT RA HOME để nhân vật này đứng ở màn hình chính.,Tap SET ON HOME to display this character on the Home screen.,点击“放到主页”将该角色展示在主页。,แตะ วางหน้าหลัก เพื่อนำตัวละครนี้ไปไว้ที่หน้าหลัก,Ketuk TARUH DI HOME untuk menampilkan karakter ini di layar Home.
+UI_COLLECTION_TITLE,UITexts.CollectionTitle,,BỘ SƯU TẬP,COLLECTION,图鉴,คอลเลกชัน,KOLEKSI
+UI_CARD_EMPTY,UITexts.CardEmpty,,TRỐNG,EMPTY,空,ว่าง,KOSONG
+UI_CARD_ADD,UITexts.CardAdd,,THÊM THẺ,ADD CARD,添加卡牌,เพิ่มการ์ด,TAMBAH
+UI_CARD_SLOT,"UITexts.CardSlot · giữ nguyên {0}, {1}…",,Ô {0},SLOT {0},槽位 {0},ช่อง {0},SLOT {0}
+UI_CARD_BADGE_ATTACK,UITexts.CardBadgeAttack,,CÔNG,ATK,攻击,ATK,ATK
+UI_CARD_BADGE_HEAL,UITexts.CardBadgeHeal,,HỒI,HEAL,治疗,ฮีล,HEAL
+UI_CARD_BADGE_DEFENSE,UITexts.CardBadgeDefense,,THỦ,DEF,防御,DEF,DEF
+UI_REWARD_TAP_TO_FLIP,UITexts.RewardTapToFlip,,CHẠM ĐỂ LẬT,TAP TO FLIP,点击翻牌,แตะเพื่อเปิด,KETUK BUKA
+UI_REWARD_TAP_TO_CONTINUE,UITexts.RewardTapToContinue,,Chạm để tiếp tục,Tap to continue,点击继续,แตะเพื่อดำเนินการต่อ,Ketuk untuk melanjutkan
+UI_REWARD_OPEN_ALL,UITexts.RewardOpenAll,,MỞ HẾT,OPEN ALL,全部打开,เปิดทั้งหมด,BUKA SEMUA
+UI_REWARD_ENEMY_CARD_TITLE,UITexts.RewardEnemyCardTitle,,THẺ ĐỊCH MỚI!,NEW ENEMY CARD!,获得新敌方卡牌！,การ์ดศัตรูใหม่!,KARTU MUSUH BARU!
+UI_REWARD_ONE_CARD_TITLE,UITexts.RewardOneCardTitle,,CHIÊU MỘ ĐỒNG ĐỘI MỚI!,NEW ALLY RECRUITED!,招募到新队友！,รับลูกทีมใหม่แล้ว!,REKAN BARU DIREKRUT!
+UI_REWARD_CARDS_TITLE,UITexts.RewardCardsTitle,,ĐỒNG ĐỘI MỚI GIA NHẬP!,NEW ALLIES JOINED!,新队友加入！,ลูกทีมใหม่เข้าร่วมแล้ว!,REKAN BARU BERGABUNG!
+UI_REWARD_ENEMY_CARD_SUBTITLE,UITexts.RewardEnemyCardSubtitle,,Đã nhận vào bộ sưu tập • thẻ địch không đưa vào đội hình được,Added to collection • enemy cards can't join your squad,已收入图鉴 • 敌方卡牌无法编入阵容,เพิ่มเข้าคอลเลกชันแล้ว • การ์ดศัตรูไม่สามารถจัดลงทีมได้,Masuk koleksi • kartu musuh tidak bisa masuk skuad
+UI_REWARD_ONE_CARD_SUBTITLE,UITexts.RewardOneCardSubtitle,,Đã nhận miễn phí theo cốt truyện,Claimed free from story,随剧情免费获得,รับฟรีตามเนื้อเรื่อง,Didapat gratis dari cerita
+UI_REWARD_CARDS_SUBTITLE,"UITexts.RewardCardsSubtitle · giữ nguyên {0}, {1}…",,Đã nhận miễn phí {0} thẻ đồng đội,Claimed {0} free ally cards,免费获得 {0} 张队友卡牌,รับฟรีการ์ดลูกทีม {0} ใบ,Dapat {0} kartu rekan gratis
+UI_REWARD_REMAINING,"UITexts.RewardRemaining · giữ nguyên {0}, {1}…",,• còn {0} thẻ ở lượt sau,• {0} more next,• 还有 {0} 张待开启,• เหลืออีก {0} ใบในรอบถัดไป,• sisa {0} kartu berikutnya
+UI_REWARD_OPEN_NEXT,"UITexts.RewardOpenNext · giữ nguyên {0}, {1}…",,MỞ TIẾP ({0}),OPEN NEXT ({0}),继续打开 ({0}),เปิดต่อ ({0}),BUKA LAGI ({0})
+UI_REWARD_GO_TO_SQUAD,UITexts.RewardGoToSquad,,XẾP ĐỘI HÌNH,EDIT SQUAD,编排阵容,จัดทีม,ATUR SKUAD
+UI_CARD_TYPE_ATTACK_LONG,UITexts.CardTypeAttack,,Tấn công,Attack,攻击,โจมตี,Serang
+UI_CARD_TYPE_DEFENSE_LONG,UITexts.CardTypeDefense,,Phòng thủ,Defense,防御,ป้องกัน,Bertahan
+UI_CARD_TYPE_HEAL_LONG,UITexts.CardTypeHeal,,Hồi máu,Heal,治疗,ฟื้นฟู,Heal
+UI_SQUAD_LOCK_ENEMY,UITexts.SquadLockEnemy,,PHE ĐỊCH,ENEMY,敌方,ฝ่ายศัตรู,MUSUH
+UI_SQUAD_LOCK_PLAYER,UITexts.SquadLockPlayer,,ĐANG CHƠI,PLAYING,出战中,กำลังเล่น,BERMAIN
+UI_SQUAD_LOCK_ABSENT,UITexts.SquadLockAbsent,,VẮNG MẶT,ABSENT,缺席,ไม่อยู่,ABSEN
+UI_SQUAD_LOCK_ENEMY_NOTICE,"UITexts.SquadLockEnemyNotice · giữ nguyên {0}, {1}…",,"{0} đang ở phe địch trong màn này, không thể ra trận cùng bạn.",{0} is on the enemy side in this level and can't fight alongside you.,{0} 在本关属于敌方阵营，无法与你并肩作战。,{0} อยู่ฝ่ายศัตรูในด่านนี้ ไม่สามารถร่วมสู้กับคุณได้,{0} berada di kubu musuh di level ini dan tidak bisa ikut bertarung.
+UI_SQUAD_LOCK_PLAYER_NOTICE,"UITexts.SquadLockPlayerNotice · giữ nguyên {0}, {1}…",,"Bạn đang điều khiển {0} trong màn này, không thể mang thẻ này làm hỗ trợ.",You're controlling {0} in this level and can't equip their support card.,你正在本关操控 {0}，无法携带此支援卡。,คุณกำลังควบคุม {0} ในด่านนี้ ไม่สามารถใช้การ์ดนี้เป็นตัวช่วยได้,Kamu sedang memainkan {0} di level ini dan tidak bisa membawa kartunya sebagai dukungan.
+UI_SQUAD_LOCK_ABSENT_NOTICE,"UITexts.SquadLockAbsentNotice · giữ nguyên {0}, {1}…",,"{0} vắng mặt trong màn này, không thể ra trận cùng bạn.",{0} is absent in this level and can't fight alongside you.,{0} 在本关缺席，无法与你并肩作战。,{0} ไม่อยู่ในด่านนี้ ไม่สามารถร่วมสู้กับคุณได้,{0} absen di level ini dan tidak bisa ikut bertarung.
+UI_SQUAD_NEW_TEAMMATE,UITexts.SquadNewTeammate,,Đồng đội mới đã gia nhập! Chạm XUẤT TRẬN để xếp vào đội hình.,New ally joined! Tap DEPLOY to add them to your squad.,新队友已加入！点击“上阵”编入阵容。,ลูกทีมใหม่เข้าร่วมแล้ว! แตะ ลงสนาม เพื่อจัดเข้าทีม,Rekan baru bergabung! Ketuk PASANG untuk memasukkan ke skuad.
+UI_SQUAD_START_BATTLE,UITexts.SquadStartBattle,,VÀO TRẬN,BATTLE,开始战斗,เข้าต่อสู้,BERTARUNG
+UI_SQUAD_TITLE_PRE_BATTLE,UITexts.SquadTitlePreBattle,,SẮP XẾP ĐỘI HÌNH,SET UP SQUAD,编排阵容,จัดทีม,ATUR SKUAD
+UI_SQUAD_TITLE,UITexts.SquadTitle,,ĐỘI HÌNH ĐỒNG ĐỘI,ALLY SQUAD,队友阵容,ทีมร่วมรบ,SKUAD REKAN
+UI_SQUAD_HEADER,"UITexts.SquadHeader · giữ nguyên {0}, {1}…",,ĐỘI HÌNH XUẤT TRẬN ({0}/{1})  •  Chạm ô để tháo,ACTIVE SQUAD ({0}/{1})  •  Tap a slot to remove,出战阵容 ({0}/{1})  •  点击槽位卸下,ทีมลงสนาม ({0}/{1})  •  แตะช่องเพื่อถอดออก,SKUAD AKTIF ({0}/{1})  •  Ketuk slot untuk lepas
+UI_SQUAD_LOCKED_SLOTS,"UITexts.SquadLockedSlots · giữ nguyên {0}, {1}…",,{0} không thể ra trận ở màn này (phe địch / vắng mặt). Ô đó sẽ để trống.,{0} can't deploy in this level (enemy / absent). That slot will stay empty.,{0} 无法在本关上阵（敌方/缺席），该槽位将留空。,{0} ลงสนามในด่านนี้ไม่ได้ (ฝ่ายศัตรู / ไม่อยู่) ช่องนั้นจะเว้นว่างไว้,{0} tidak bisa turun di level ini (musuh / absen). Slot tersebut akan kosong.
+UI_SQUAD_REMOVE,UITexts.SquadRemove,,GỠ,REMOVE,卸下,ถอด,LEPAS
+UI_SQUAD_DEPLOY,UITexts.SquadDeploy,,XUẤT TRẬN,DEPLOY,上阵,ลงสนาม,PASANG
+UI_SQUAD_TUTORIAL_PENDING,"UITexts.SquadTutorialPending · giữ nguyên {0}, {1}…",,Chạm XUẤT TRẬN để đưa {0} vào đội hình. Đồng đội sẽ cùng bạn chiến đấu!,Tap DEPLOY to add {0} to your squad. Allies fight alongside you!,点击“上阵”将 {0} 编入阵容，队友将与你并肩作战！,แตะ ลงสนาม เพื่อนำ {0} เข้าทีม ลูกทีมจะร่วมสู้เคียงข้างคุณ!,Ketuk PASANG untuk masukkan {0} ke skuad. Rekan akan bertarung bersamamu!
+UI_SQUAD_NAME_JOIN,UITexts.SquadNameJoin,,và,and,和,และ,dan
+UI_SQUAD_TUTORIAL_DONE,UITexts.SquadTutorialDone,,"Tuyệt vời! Đội hình đã sẵn sàng. Thẻ Tấn công tăng sát thương, thẻ Hỗ trợ giảm sát thương nhận vào. Đóng để quay lại.","Awesome! Your squad is ready. Attack cards boost damage, Support cards reduce damage taken. Close to return.",太棒了！阵容已就绪。攻击卡提升伤害，辅助卡降低所受伤害。关闭即可返回。,เยี่ยมมาก! ทีมพร้อมแล้ว การ์ดโจมตีเพิ่มดาเมจ การ์ดสนับสนุนลดดาเมจที่ได้รับ ปิดเพื่อกลับไป,"Mantap! Skuad siap. Kartu Serang menaikkan DMG, kartu Dukungan mengurangi DMG diterima. Tutup untuk kembali."
+UI_SQUAD_REMOVED_SLOT,"UITexts.SquadRemovedSlot · giữ nguyên {0}, {1}…",,Đã tháo đồng đội khỏi ô {0}.,Removed ally from slot {0}.,已将队友从槽位 {0} 卸下。,ถอดลูกทีมออกจากช่อง {0} แล้ว,Rekan dilepas dari slot {0}.
+UI_SQUAD_REMOVED_CARD,"UITexts.SquadRemovedCard · giữ nguyên {0}, {1}…",,Đã tháo {0} khỏi đội hình.,Removed {0} from squad.,已将 {0} 移出阵容。,ถอด {0} ออกจากทีมแล้ว,{0} dilepas dari skuad.
+UI_SQUAD_MAX_ATTACK,"UITexts.SquadMaxAttack · giữ nguyên {0}, {1}…",,Tối đa {0} thẻ CÔNG trong đội hình! Tháo bớt 1 thẻ CÔNG để thay.,Max {0} ATK cards per squad! Remove 1 ATK card to swap.,阵容中最多携带 {0} 张攻击卡！请先卸下 1 张攻击卡再替换。,ใส่การ์ด ATK ได้สูงสุด {0} ใบในทีม! ถอดการ์ด ATK ออก 1 ใบก่อนเปลี่ยน,Maks {0} kartu ATK di skuad! Lepas 1 kartu ATK untuk ganti.
+UI_SQUAD_ADDED_WITH_NOTICE,"UITexts.SquadAddedWithNotice · giữ nguyên {0}, {1}…",,Đã đưa {0} vào đội hình. Lưu ý: {1},Added {0} to squad. Note: {1},已将 {0} 编入阵容。注意：{1},นำ {0} เข้าทีมแล้ว หมายเหตุ: {1},{0} masuk skuad. Catatan: {1}
+UI_SQUAD_ADDED,"UITexts.SquadAdded · giữ nguyên {0}, {1}…",,Đã đưa {0} vào đội hình!,Added {0} to squad!,已将 {0} 编入阵容！,นำ {0} เข้าทีมแล้ว!,{0} masuk ke skuad!
+UI_SQUAD_FULL,UITexts.SquadFull,,Đội hình đã đủ 4/4 đồng đội! Chạm vào 1 ô phía trên để tháo bớt.,Squad is full (4/4)! Tap a slot above to remove one.,阵容已满 4/4 名队友！点击上方槽位即可卸下。,ทีมครบ 4/4 คนแล้ว! แตะช่องด้านบนเพื่อถอดออกก่อน,Skuad penuh (4/4)! Ketuk 1 slot di atas untuk melepas.
+UI_CLAIM_FREE,UITexts.ClaimFree,,NHẬN MIỄN PHÍ,CLAIM FREE,免费领取,รับฟรี,KLAIM GRATIS
+UI_BUY_FOR_GOLD,"UITexts.BuyForGold · giữ nguyên {0}, {1}…",,MUA {0:N0}$,BUY ${0:N0},购买 {0:N0}$,ซื้อ {0:N0}$,BELI {0:N0}$
+UI_RECRUITED,"UITexts.Recruited · giữ nguyên {0}, {1}…",,Đã chiêu mộ {0}!,Recruited {0}!,已招募 {0}！,รับ {0} เข้าพวกแล้ว!,{0} berhasil direkrut!
+UI_SIDE_ENEMY,UITexts.SideEnemy,,ĐỐI THỦ,ENEMY,对手,คู่ต่อสู้,LAWAN
+UI_SIDE_ALLY,UITexts.SideAlly,,PHE TA,ALLY,我方,ฝ่ายเรา,TIM KITA
+UI_PICK_CARDS_TITLE,"UITexts.PickCardsTitle · giữ nguyên {0}, {1}…",,CHỌN THẺ · {0},PICK CARDS · {0},选择卡牌 · {0},เลือกการ์ด · {0},PILIH KARTU · {0}
+UI_PICK_FIGHTER_TITLE,"UITexts.PickFighterTitle · giữ nguyên {0}, {1}…",,CHỌN ĐẤU THỦ · {0},PICK FIGHTER · {0},选择斗士 · {0},เลือกนักสู้ · {0},PILIH PETARUNG · {0}
+UI_PICK_CARDS_SUBTITLE,"UITexts.PickCardsSubtitle · giữ nguyên {0}, {1}…",,ĐÃ CHỌN: {0} / {1}   ·   Nhấn giữ thẻ để xem chi tiết,SELECTED: {0} / {1}   ·   Hold a card for details,已选：{0} / {1}   ·   长按卡牌查看详情,เลือกแล้ว: {0} / {1}   ·   กดค้างที่การ์ดเพื่อดูข้อมูล,DIPILIH: {0} / {1}   ·   Tahan kartu untuk detail
+UI_ENEMY_USES_ANY_CARD,UITexts.EnemyUsesAnyCard,,Đối thủ dùng được mọi thẻ,Enemy can use any card,对手可使用任意卡牌,คู่ต่อสู้ใช้ได้ทุกการ์ด,Lawan bisa pakai semua kartu
+UI_NO_CARDS_YET,UITexts.NoCardsYet,,Chưa có thẻ nào · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện,No cards yet · Recruit in <color=#FFD147>SQUAD</color> or earn via story,暂无卡牌 · 可在<color=#FFD147>阵容</color>招募或通过剧情获得,ยังไม่มีการ์ด · รับเพิ่มที่ <color=#FFD147>ทีม</color> หรือรับจากเนื้อเรื่อง,Belum ada kartu · Rekrut di <color=#FFD147>SKUAD</color> atau dapat dari cerita
+UI_CARDS_NOT_OWNED,"UITexts.CardsNotOwned · giữ nguyên {0}, {1}…",,Còn {0} thẻ chưa sở hữu · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện,{0} cards not owned yet · Recruit in <color=#FFD147>SQUAD</color> or earn via story,还有 {0} 张卡牌未拥有 · 可在<color=#FFD147>阵容</color>招募或通过剧情获得,ยังไม่มีอีก {0} ใบ · รับเพิ่มที่ <color=#FFD147>ทีม</color> หรือรับจากเนื้อเรื่อง,{0} kartu belum dimiliki · Rekrut di <color=#FFD147>SKUAD</color> atau dapat dari cerita
+UI_IS_FIGHTER,UITexts.IsFighter,,ĐANG LÀ ĐẤU THỦ,IS FIGHTER,当前斗士,เป็นนักสู้อยู่,JADI PETARUNG
+UI_SELECTED,UITexts.Selected,,ĐANG CHỌN,SELECTED,已选择,เลือกอยู่,DIPILIH
+UI_PICK_ENEMY_FIGHTER_HINT,UITexts.PickEnemyFighterHint,,Chọn đấu thủ đối diện · Chỉ số gốc + thẻ của đối thủ,Pick opponent fighter · Base stats + enemy cards,选择敌方斗士 · 基础属性 + 对手卡牌,เลือกนักสู้ฝ่ายตรงข้าม · ค่าพลังพื้นฐาน + การ์ดคู่ต่อสู้,Pilih petarung lawan · Stat dasar + kartu lawan
+UI_PICK_ALLY_FIGHTER_HINT,UITexts.PickAllyFighterHint,,Chọn nhân vật cầm quân · Vũ khí & trang phục đang dùng vẫn được cộng,Pick your lead fighter · Equipped weapon & outfit still apply,选择主战角色 · 当前装备的武器与服装属性仍会生效,เลือกตัวละครหลัก · อาวุธและชุดที่ใส่อยู่ยังคงบวกค่าพลัง,Pilih petarung utama · Senjata & kostum dipakai tetap dihitung
+UI_CARD_TAG_SIDE,"UITexts.CardTagSide · giữ nguyên {0}, {1}…",,THẺ · {0},CARD · {0},卡牌 · {0},การ์ด · {0},KARTU · {0}
+UI_FIGHTER_IN_BATTLE,UITexts.FighterInBattle,,Nhân vật này đang là đấu thủ trong trận,This character is currently a fighter in the match,该角色已是本场斗士,ตัวละครนี้เป็นนักสู้ในการต่อสู้นี้อยู่แล้ว,Karakter ini sedang jadi petarung di laga ini
+UI_MOVE_SIDE_TITLE,UITexts.MoveSideTitle,,Chuyển bên,Switch Side,切换阵营,ย้ายฝ่าย,Pindah Kubu
+UI_MOVE_SIDE_MESSAGE,"UITexts.MoveSideMessage · giữ nguyên {0}, {1}…",,Chuyển {0} từ {1} sang {2}?,Move {0} from {1} to {2}?,将 {0} 从{1}移至{2}？,ย้าย {0} จาก{1}ไป{2}ไหม?,Pindahkan {0} dari {1} ke {2}?
+UI_MOVE_SIDE_YES,UITexts.MoveSideYes,,CHUYỂN SANG,SWITCH,确认切换,ย้ายเลย,PINDAH
+UI_SWAP_FIGHTER_TITLE,UITexts.SwapFighterTitle,,Đổi đấu thủ,Swap Fighters,互换斗士,สลับนักสู้,Tukar Petarung
+UI_SWAP_FIGHTER_MESSAGE,"UITexts.SwapFighterMessage · giữ nguyên {0}, {1}…",,{0} đang là đấu thủ bên kia. Đổi chỗ hai đấu thủ?,{0} is the opposing fighter. Swap both fighters?,{0} 是对方斗士，要互换双方斗士吗？,{0} เป็นนักสู้ฝั่งตรงข้าม สลับนักสู้ทั้งสองฝั่งไหม?,{0} adalah petarung lawan. Tukar posisi keduanya?
+UI_SWAP_FIGHTER_YES,UITexts.SwapFighterYes,,ĐỔI CHỖ,SWAP,互换,สลับ,TUKAR
+UI_PICK_FIGHTER_DIALOG_TITLE,UITexts.PickFighterDialogTitle,,Chọn đấu thủ,Pick Fighter,选择斗士,เลือกนักสู้,Pilih Petarung
+UI_PICK_FIGHTER_MESSAGE,"UITexts.PickFighterMessage · giữ nguyên {0}, {1}…",,Dùng {0} làm đấu thủ? Thẻ đồng đội của nhân vật này sẽ tự gỡ khỏi khay.,Use {0} as fighter? Their ally card will be removed from the tray.,让 {0} 担任斗士？该角色的队友卡将自动从卡槽卸下。,ใช้ {0} เป็นนักสู้ไหม? การ์ดลูกทีมของตัวละครนี้จะถูกถอดออกจากถาดอัตโนมัติ,Pakai {0} sebagai petarung? Kartu rekannya akan otomatis dilepas dari slot.
+UI_AGREE,UITexts.Agree,,ĐỒNG Ý,CONFIRM,同意,ตกลง,SETUJU
+UI_FIGHTER_STATS,"UITexts.FighterStats · giữ nguyên {0}, {1}…",,<color=#FF6B78>{0} MÁU</color> · <color=#FFB347>{1} CÔNG</color>,<color=#FF6B78>{0} HP</color> · <color=#FFB347>{1} ATK</color>,<color=#FF6B78>{0} 生命</color> · <color=#FFB347>{1} 攻击</color>,<color=#FF6B78>{0} HP</color> · <color=#FFB347>{1} ATK</color>,<color=#FF6B78>{0} HP</color> · <color=#FFB347>{1} ATK</color>
+UI_FREE_BATTLE_READY_NOTE,UITexts.FreeBattleReadyNote,,Thưởng tiền như trận thường · Không tiến cốt truyện,Normal cash rewards · Does not advance story,金钱奖励同常规战 · 不推进剧情,ได้รางวัลเงินเหมือนด่านปกติ · ไม่เดินเนื้อเรื่อง,Hadiah uang seperti laga biasa · Tidak memajukan cerita
+UI_FREE_BATTLE_NEED_ENEMY,UITexts.FreeBattleNeedEnemy,,Chọn đối thủ để vào trận,Pick an opponent to battle,选择对手即可开战,เลือกคู่ต่อสู้เพื่อเริ่มสู้,Pilih lawan untuk mulai bertarung
+UI_FREE_BATTLE_SKIPPED_CARDS,"UITexts.FreeBattleSkippedCards · giữ nguyên {0}, {1}…",,Bỏ qua {0} thẻ đang được dùng ở chỗ khác,Skipped {0} cards already in use elsewhere,已跳过 {0} 张正在他处使用的卡牌,ข้ามการ์ด {0} ใบที่ถูกใช้อยู่ที่อื่น,Melewati {0} kartu yang sedang dipakai di tempat lain
+UI_NO_ENEMY_FIGHTER,UITexts.NoEnemyFighter,,CHƯA CHỌN ĐỐI THỦ,NO OPPONENT,未选对手,ยังไม่เลือกคู่ต่อสู้,BELUM PILIH LAWAN
+UI_PICK_FIGHTER,UITexts.PickFighter,,CHỌN ĐẤU THỦ,PICK FIGHTER,选择斗士,เลือกนักสู้,PILIH PETARUNG
+UI_FIGHTER_BASE_STATS,"UITexts.FighterBaseStats · giữ nguyên {0}, {1}…",,Gốc: {0} Máu · {1} Công,Base: {0} HP · {1} ATK,基础：{0} 生命 · {1} 攻击,พื้นฐาน: {0} HP · {1} ATK,Dasar: {0} HP · {1} ATK
+UI_TAP_PORTRAIT_TO_PICK,UITexts.TapPortraitToPick,,Chạm ô chân dung để chọn,Tap portrait to pick,点击头像选择,แตะรูปเพื่อเลือก,Ketuk potret untuk pilih
+UI_WEAPON_BONUS,"UITexts.WeaponBonus · giữ nguyên {0}, {1}…",,+{0} CÔNG,+{0} ATK,+{0} 攻击,+{0} ATK,+{0} ATK
+UI_OUTFIT_BONUS,"UITexts.OutfitBonus · giữ nguyên {0}, {1}…",,+{0} MÁU,+{0} HP,+{0} 生命,+{0} HP,+{0} HP
+UI_UNLOCKED,UITexts.Unlocked,,ĐÃ MỞ,UNLOCKED,已解锁,เปิดแล้ว,TERBUKA
+UI_UNLOCK_WITH_GOLD,UITexts.UnlockWithGold,,MỞ BẰNG TIỀN,BUY WITH CASH,用金钱解锁,ปลดล็อกด้วยเงิน,BUKA PAKAI UANG
+UI_WATCH_AD,UITexts.WatchAd,,XEM QUẢNG CÁO,WATCH AD,观看广告,ดูโฆษณา,TONTON IKLAN
+UI_UPGRADE_HOUSE_TITLE,UITexts.UpgradeHouseTitle,,NÂNG CẤP NHÀ CỬA,UPGRADE HOUSE,升级房屋,อัปเกรดบ้าน,UPGRADE RUMAH
+UI_OUTFIT_OF_HERO,"UITexts.OutfitOfHero · giữ nguyên {0}, {1}…",,TRANG PHỤC · {0},OUTFIT · {0},服装 · {0},ชุด · {0},KOSTUM · {0}
+UI_PICK_OUTFIT,UITexts.PickOutfit,,CHỌN TRANG PHỤC,SELECT OUTFIT,选择服装,เลือกชุด,PILIH KOSTUM
+UI_WEARING,UITexts.Wearing,,ĐANG MẶC,WORN,已穿戴,ใส่อยู่,DIPAKAI
+UI_WEAR,UITexts.Wear,,MẶC,WEAR,穿戴,ใส่,PAKAI
+UI_WORN,"UITexts.Worn · giữ nguyên {0}, {1}…",,Đã mặc {0},Equipped {0},已穿戴 {0},ใส่ {0} แล้ว,Memakai {0}
+UI_UNLOCKED_AND_WORN,"UITexts.UnlockedAndWorn · giữ nguyên {0}, {1}…",,Đã mở khóa & mặc {0}!,Unlocked & equipped {0}!,已解锁并穿戴 {0}！,ปลดล็อกและใส่ {0} แล้ว!,Terbuka & dipakai: {0}!
+UI_BOUGHT_AND_WORN,"UITexts.BoughtAndWorn · giữ nguyên {0}, {1}…",,Đã mua & mặc {0}!,Bought & equipped {0}!,已购买并穿戴 {0}！,ซื้อและใส่ {0} แล้ว!,Dibeli & dipakai: {0}!
+UI_PICKED,"UITexts.Picked · giữ nguyên {0}, {1}…",,Đã chọn {0},Selected {0},已选择 {0},เลือก {0} แล้ว,Memilih {0}
+UI_UNLOCKED_ITEM,"UITexts.UnlockedItem · giữ nguyên {0}, {1}…",,Đã mở khóa {0}!,Unlocked {0}!,已解锁 {0}！,ปลดล็อก {0} แล้ว!,{0} terbuka!
+UI_UPGRADED,"UITexts.Upgraded · giữ nguyên {0}, {1}…",,Đã nâng cấp {0}!,Upgraded {0}!,已升级 {0}！,อัปเกรด {0} แล้ว!,{0} di-upgrade!
+UI_NOT_ENOUGH_GOLD_UPGRADE,UITexts.NotEnoughGoldToUpgrade,,Không đủ tiền để nâng cấp!,Not enough cash to upgrade!,金钱不足，无法升级！,เงินไม่พอสำหรับอัปเกรด!,Uang tidak cukup untuk upgrade!
+UI_UNLOCKED_AND_PICKED,"UITexts.UnlockedAndPicked · giữ nguyên {0}, {1}…",,Đã mở khóa & chọn {0}!,Unlocked & selected {0}!,已解锁并选择 {0}！,ปลดล็อกและเลือก {0} แล้ว!,Terbuka & dipilih: {0}!
+UI_ITEM_IMGLOCK_TEXT_TMP,Item · Item/ImgLock/Text (TMP),,Lock,Locked,未解锁,ล็อก,Terkunci
+UI_ITEM_IMGUPDATE_TEXT_TMP,Item · Item/ImgUpdate/Text (TMP),,will update,Coming Soon,即将更新,เร็วๆ นี้,Segera Hadir
+UI_BUYBOOSTERPOPUP_PANELROOT_PACKBUTTONSROW_BTNBUYPACK1_TXTPACKTITLE,BuyBoosterPopup · BuyBoosterPopup/PanelRoot/PackButtonsRow/BtnBuyPack1/TxtPackTitle,,GÓI x1,PACK x1,x1 礼包,แพ็ก x1,PAKET x1
+UI_BUYBOOSTERPOPUP_PANELROOT_PACKBUTTONSROW_BTNBUYPACK3_TXTPACKTITLE,BuyBoosterPopup · BuyBoosterPopup/PanelRoot/PackButtonsRow/BtnBuyPack3/TxtPackTitle,,GÓI x3,PACK x3,x3 礼包,แพ็ก x3,PAKET x3
+UI_BUYHEARTPOPUP_PANELROOT_ACTIONBUTTONS_BTNBUYCOIN_TXTPRIMARY,BuyHeartPopup · BuyHeartPopup/PanelRoot/ActionButtons/BtnBuyCoin/TxtPrimary,NEW,FULL TIM,FULL HEARTS,补满爱心,เติมเต็มหัวใจ,PENUHI HATI
+UI_BUYHEARTPOPUP_PANELROOT_ACTIONBUTTONS_BTNWATCHAD_TXTPRIMARY,BuyHeartPopup · BuyHeartPopup/PanelRoot/ActionButtons/BtnWatchAd/TxtPrimary,NEW,XEM QC,WATCH AD,看广告,ดูโฆษณา,TONTON IKLAN
+UI_CARDDETAILSCREEN_PANEL_SHOWCASESECTION_CARDVIEW_BADGENEW_LABEL,CardDetailScreen · CardDetailScreen/Panel/ShowcaseSection/CardView/BadgeNew/Label,,NEW,NEW,新,ใหม่,BARU
+UI_CARDDETAILSCREEN_PANEL_SHOWCASESECTION_IDENTITYCOLUMN_EFFECTSUMMARYBOX_HEADER,CardDetailScreen · CardDetailScreen/Panel/ShowcaseSection/IdentityColumn/EffectSummaryBox/Header,,CHỈ SỐ CHIẾN ĐẤU,COMBAT STATS,战斗属性,ค่าพลังต่อสู้,STAT TEMPUR
+UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXSKILLDETAIL_HEADER,CardDetailScreen · CardDetailScreen/Panel/ScrollView/Viewport/Content/BoxSkillDetail/Header,,CHI TIẾT KỸ NĂNG,SKILL DETAILS,技能详情,ข้อมูลสกิล,DETAIL SKILL
+UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXDETAIL_HEADER,CardDetailScreen · CardDetailScreen/Panel/ScrollView/Viewport/Content/BoxDetail/Header,,TIỂU SỬ & THÔNG TIN,BIO & INFO,简介与信息,ประวัติและข้อมูล,BIO & INFO
+UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXUNLOCK_HEADER,CardDetailScreen · CardDetailScreen/Panel/ScrollView/Viewport/Content/BoxUnlock/Header,,NGUỒN MỞ KHÓA,HOW TO UNLOCK,解锁方式,วิธีปลดล็อก,CARA MEMBUKA
+UI_CARDDETAILSCREEN_PANEL_BTNCONFIRMCLOSE_LABEL,CardDetailScreen · CardDetailScreen/Panel/BtnConfirmClose/Label,,ĐÓNG,CLOSE,关闭,ปิด,TUTUP
+UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_0_LABEL,FreeBattlePicker · FreeBattlePicker/Sheet/FilterBar/Tab_0/Label,,TẤT CẢ,ALL,全部,ทั้งหมด,SEMUA
+UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_1_LABEL,FreeBattlePicker · FreeBattlePicker/Sheet/FilterBar/Tab_1/Label,,TẤN CÔNG,ATTACK,攻击,โจมตี,SERANG
+UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_2_LABEL,FreeBattlePicker · FreeBattlePicker/Sheet/FilterBar/Tab_2/Label,,PHÒNG THỦ,DEFENSE,防御,ป้องกัน,BERTAHAN
+UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_3_LABEL,FreeBattlePicker · FreeBattlePicker/Sheet/FilterBar/Tab_3/Label,,HỒI MÁU,HEAL,治疗,ฟื้นฟู,HEAL
+UI_FREEBATTLESETUP_CONTENT_HEADERLIGHTBOX_TITLE,FreeBattleSetup · FreeBattleSetup/Content/HeaderLightbox/Title,,ĐẤU TỰ DO,FREE BATTLE,自由对战,ต่อสู้อิสระ,LAGA BEBAS
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_BTNCLEAR_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/BtnClear/Label,NEW,XÓA,CLEAR,清空,ล้าง,HAPUS
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_BTNRANDOM_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/BtnRandom/Label,NEW,NGẪU NHIÊN,RANDOM,随机,สุ่ม,ACAK
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_FIGHTER_EMPTY_TEXT,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Fighter/Empty/Text,,+\nCHỌN,+\nPICK,+\n选择,+\nเลือก,+\nPILIH
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_FIGHTER_CHANGETAG_TEXT,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Fighter/ChangeTag/Text,,ĐỔI,SWAP,更换,เปลี่ยน,GANTI
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_HEALTH_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Health/Label,,MÁU,HP,生命,HP,HP
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_ATTACK_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Attack/Label,,CÔNG,ATK,攻击,ATK,ATK
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_DEFENSE_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Defense/Label,,GIẢM ST,DEF,防御,DEF,DEF
+UI_FREEBATTLESETUP_CONTENT_ENEMYPANEL_HEAL_LABEL,FreeBattleSetup · FreeBattleSetup/Content/EnemyPanel/Heal/Label,,HỒI MÁU,HEAL,治疗,ฟื้นฟู,HEAL
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_BTNCLEAR_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/BtnClear/Label,NEW,XÓA,CLEAR,清空,ล้าง,HAPUS
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_BTNUSESQUAD_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/BtnUseSquad/Label,NEW,DÙNG ĐỘI HÌNH,USE SQUAD,使用阵容,ใช้ทีม,PAKAI SKUAD
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_FIGHTER_EMPTY_TEXT,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Fighter/Empty/Text,,+\nCHỌN,+\nPICK,+\n选择,+\nเลือก,+\nPILIH
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_FIGHTER_CHANGETAG_TEXT,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Fighter/ChangeTag/Text,,ĐỔI,SWAP,更换,เปลี่ยน,GANTI
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_HEALTH_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Health/Label,,MÁU,HP,生命,HP,HP
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_ATTACK_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Attack/Label,,CÔNG,ATK,攻击,ATK,ATK
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_DEFENSE_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Defense/Label,,GIẢM ST,DEF,防御,DEF,DEF
+UI_FREEBATTLESETUP_CONTENT_PLAYERPANEL_HEAL_LABEL,FreeBattleSetup · FreeBattleSetup/Content/PlayerPanel/Heal/Label,,HỒI MÁU,HEAL,治疗,ฟื้นฟู,HEAL
+UI_FREEBATTLESETUP_CONTENT_BTNSTART_LABEL,FreeBattleSetup · FreeBattleSetup/Content/BtnStart/Label,NEW,VÀO TRẬN  (-1 TIM),BATTLE  (-1 HEART),开始战斗  (-1 爱心),เข้าต่อสู้  (-1 หัวใจ),BERTARUNG  (-1 HATI)
+UI_GAMELOSEPOPUP_PANELROOT_RETRYROW_BTNRETRY_LABEL,GameLosePopup · GameLosePopup/PanelRoot/RetryRow/BtnRetry/Label,NEW,ĐÁNH LẠI,RETRY,重试,ลองใหม่,COBA LAGI
+UI_GAMEWINPOPUP_PANELROOT_REWARDCONTENT_TXTREWARDHEADER,GameWinPopup · GameWinPopup/PanelRoot/RewardContent/TxtRewardHeader,,PHẦN THƯỞNG,REWARDS,奖励,รางวัล,HADIAH
+UI_GAMEWINPOPUP_PANELROOT_BOTTOMBUTTONS_BTNWATCHADSX2_TXTPRIMARY,GameWinPopup · GameWinPopup/PanelRoot/BottomButtons/BtnWatchAdsX2/TxtPrimary,NEW,NHẬN x2,CLAIM x2,领取 x2,รับ x2,KLAIM x2
+UI_HOMECUSTOMIZEPOPUP_PANEL_BODY_CURRENCYROW_LEGENDHINT,HomeCustomizePopup · HomeCustomizePopup/Panel/Body/CurrencyRow/LegendHint,,Mở khóa bằng Tiền hoặc Xem QC,Unlock with Cash or Watch Ad,用金钱或看广告解锁,ปลดล็อกด้วยเงินหรือดูโฆษณา,Buka pakai Uang atau Tonton Iklan
+UI_LOSEWARNINGPOPUP_PANELROOT_REVIVEBUTTONS_BTNREVIVEGOLD_TXTPRIMARY,LoseWarningPopup · LoseWarningPopup/PanelRoot/ReviveButtons/BtnReviveGold/TxtPrimary,NEW,HỒI SINH,REVIVE,复活,คืนชีพ,BANGKIT
+UI_LOSEWARNINGPOPUP_PANELROOT_REVIVEBUTTONS_BTNREVIVERV_TXTPRIMARY,LoseWarningPopup · LoseWarningPopup/PanelRoot/ReviveButtons/BtnReviveRV/TxtPrimary,NEW,XEM QC,WATCH AD,看广告,ดูโฆษณา,TONTON IKLAN
+UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_ALL_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/FilterRow/Tab_All/Label,,TẤT CẢ,ALL,全部,ทั้งหมด,SEMUA
+UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_ATTACK_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/FilterRow/Tab_Attack/Label,,TẤN CÔNG,ATTACK,攻击,โจมตี,SERANG
+UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_SUPPORT_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/FilterRow/Tab_Support/Label,,PHÒNG THỦ,DEFENSE,防御,ป้องกัน,BERTAHAN
+UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_HEAL_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/FilterRow/Tab_Heal/Label,,HỒI MÁU,HEAL,治疗,ฟื้นฟู,HEAL
+UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_CARDVIEW_DEPLOYEDTAG_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/ScrollView/Viewport/Content/ShopCardTemplate/CardView/DeployedTag/Label,,RA TRẬN,DEPLOYED,已上阵,ลงสนาม,TERPASANG
+UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_BADGENEW_LABEL,TeammateSquadPopup · TeammateSquadPopup/Panel/ScrollView/Viewport/Content/ShopCardTemplate/BadgeNew/Label,,NEW,NEW,新,ใหม่,BARU
+UI_CONTINUE_TEXT_TMP,Continue · Canvas/Text (TMP),,To Be Continue...,To Be Continued...,未完待续……,โปรดติดตามตอนต่อไป...,Bersambung...
+UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_WEAPON_LABEL,Game · GameController/Canvas/Footer/SupportCardsBar/Card_Weapon/Label,,VŨ KHÍ,WEAPON,武器,อาวุธ,SENJATA
+UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_OUTFIT_LABEL,Game · GameController/Canvas/Footer/SupportCardsBar/Card_Outfit/Label,,TRANG PHỤC,OUTFIT,服装,ชุด,KOSTUM
+UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_ALLY1_LABEL,Game · GameController/Canvas/Footer/SupportCardsBar/Card_Ally1/Label,,ĐỒNG ĐỘI 1,ALLY 1,队友 1,ลูกทีม 1,REKAN 1
+UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_ALLY2_LABEL,Game · GameController/Canvas/Footer/SupportCardsBar/Card_Ally2/Label,,ĐỒNG ĐỘI 2,ALLY 2,队友 2,ลูกทีม 2,REKAN 2
+UI_GAME_CANVAS_FOOTER_BOOSTERTARGETINGBANNER_BTNCANCEL_TEXT,Game · GameController/Canvas/Footer/BoosterTargetingBanner/BtnCancel/Text,,HỦY,CANCEL,取消,ยกเลิก,BATAL
+UI_HOME_CANVAS_HOMEHUD_LEFTMENUGROUP_BTNCOLLECTION_LABELPLATE_LABEL,Home · HomeController/Canvas/HomeHUD/LeftMenuGroup/BtnCollection/LabelPlate/Label,NEW,BỘ SƯU TẬP,COLLECTION,图鉴,คอลเลกชัน,KOLEKSI
+UI_HOME_CANVAS_HOMEHUD_LEFTMENUGROUP_BTNCOLLECTION_COLLECTIONLABEL,Home · HomeController/Canvas/HomeHUD/LeftMenuGroup/BtnCollection/CollectionLabel,,BỘ SƯU\nTẬP,COLLECTION,图鉴,คอลเลกชัน,KOLEKSI
+UI_HOME_CANVAS_HOMEHUD_RIGHTMENUGROUP_BTNTEAMMATES_LABELPLATE_LABEL,Home · HomeController/Canvas/HomeHUD/RightMenuGroup/BtnTeammates/LabelPlate/Label,NEW,ĐỒNG ĐỘI,SQUAD,阵容,ทีม,SKUAD
+UI_HOME_CANVAS_HOMEHUD_RIGHTMENUGROUP_BTNTEAMMATES_TEAMMATELABEL,Home · HomeController/Canvas/HomeHUD/RightMenuGroup/BtnTeammates/TeammateLabel,,ĐỘI\nHÌNH,SQUAD,阵容,ทีม,SKUAD
+UI_HOME_CANVAS_HOMEHUD_RIGHTMENUGROUP_BTNOUTFIT_LABELPLATE_LABEL,Home · HomeController/Canvas/HomeHUD/RightMenuGroup/BtnOutfit/LabelPlate/Label,NEW,TRANG PHỤC,OUTFIT,服装,ชุด,KOSTUM
+UI_HOME_CANVAS_HOMEHUD_RIGHTMENUGROUP_BTNWEAPON_LABELPLATE_LABEL,Home · HomeController/Canvas/HomeHUD/RightMenuGroup/BtnWeapon/LabelPlate/Label,NEW,VŨ KHÍ,WEAPON,武器,อาวุธ,SENJATA
+UI_HOME_CANVAS_HOMEHUD_BTNHOUSE_LABEL,Home · HomeController/Canvas/HomeHUD/BtnHouse/Label,NEW,HOUSE,HOUSE,房屋,บ้านเรือน,RUMAH
+UI_HOME_CANVAS_HOMEHUD_BTNPLAY_LABEL,Home · HomeController/Canvas/HomeHUD/BtnPlay/Label,NEW,CỐT TRUYỆN,STORY,剧情,เนื้อเรื่อง,CERITA
+UI_HOME_CANVAS_HOMEHUD_BTNFREEPLAY_LABEL,Home · HomeController/Canvas/HomeHUD/BtnFreePlay/Label,NEW,TỰ DO,FREE,自由,อิสระ,BEBAS
+UI_HOME_CANVAS_SOUNDSETTINGS_TEXT_TMP,Home · HomeController/Canvas/SoundSettings/Text (TMP),,Settings,Settings,设置,ตั้งค่า,Pengaturan
+UI_HOME_CANVAS_SOUNDSETTINGS_TOGGLE_TEXT_TMP,Home · HomeController/Canvas/SoundSettings/Toggle/Text (TMP),,Sfx,SFX,音效,เอฟเฟกต์,SFX
+UI_LEVELUP_CANVAS_PANEL_POPUP_TEXTRESULT,LevelUp · LevelUp/Canvas/Panel/Popup/TextResult,,"Chúc Mừng, bạn đã là:","Congrats, you are now:",恭喜，你已晋升为：,ยินดีด้วย คุณได้เลื่อนขั้นเป็น:,"Selamat, kamu kini menjadi:"
+UI_POPUPREWARD_CANVAS_PANEL_POPUP_TEXTRESULT,PopupReward · Popup/Canvas/Panel/Popup/TextResult,,Bạn Nhận Được,You Received,你获得了,คุณได้รับ,Kamu Mendapat
+UI_POPUPYESNO_IMAGE_TEXT_TMP,PopupYesNo · Canvas/Image/Text (TMP),,Bạn Muốn Mua Bằng?,How to Buy?,选择购买方式？,ต้องการซื้อด้วยวิธีใด?,Ingin Beli Pakai Apa?
+UI_POPUPYESNO_IMAGE_GROUP_BTNMONEY_TEXT_TMP,PopupYesNo · Canvas/Image/Group/BtnMoney/Text (TMP),,Tiền,Cash,金钱,เงิน,Uang
+UI_POPUPYESNO_IMAGE_GROUP_BTNADS_TEXT_TMP,PopupYesNo · Canvas/Image/Group/BtnAds/Text (TMP),,Xem Quảng Cáo,Watch Ad,观看广告,ดูโฆษณา,Tonton Iklan
+UI_SCENECOMPLETE_PANEL_IMAGE_TEXT_TMP,SceneComplete · Canvas/Panel/Image/Text (TMP),,Complete,Complete,完成,สำเร็จ,Selesai
