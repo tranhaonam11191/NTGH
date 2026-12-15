@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 7043250053048037056}
   - component: {fileID: 498639119869942027}
   - component: {fileID: 3380209564218051139}
+  - component: {fileID: 4682310900826072872}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -258,6 +259,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4682310900826072872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105957194906463576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXDETAIL_HEADER
+  m_source: "TI\u1EC2U S\u1EEC & TH\xD4NG TIN"
 --- !u!1 &236598219771530251
 GameObject:
   m_ObjectHideFlags: 0
@@ -556,6 +571,7 @@ GameObject:
   - component: {fileID: 6331438247278707620}
   - component: {fileID: 236805051079901238}
   - component: {fileID: 5731612215872798471}
+  - component: {fileID: 1686541097049332962}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -682,6 +698,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1686541097049332962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971095340445596349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXUNLOCK_HEADER
+  m_source: "NGU\u1ED2N M\u1EDE KH\xD3A"
 --- !u!1 &1046987058103108177
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,6 +1351,7 @@ GameObject:
   - component: {fileID: 5058077564104840131}
   - component: {fileID: 2050606742749445068}
   - component: {fileID: 204051868350358021}
+  - component: {fileID: 7479039558797903965}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1447,6 +1478,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7479039558797903965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899411348016458961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_SHOWCASESECTION_CARDVIEW_BADGENEW_LABEL
+  m_source: NEW
 --- !u!1 &2012962408704468632
 GameObject:
   m_ObjectHideFlags: 0
@@ -1713,6 +1758,7 @@ GameObject:
   - component: {fileID: 812426914008518409}
   - component: {fileID: 2347351630134814286}
   - component: {fileID: 6084059139957747598}
+  - component: {fileID: 4293035217909663924}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1839,6 +1885,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4293035217909663924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2569748362084236679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_BTNCONFIRMCLOSE_LABEL
+  m_source: "\u0110\xD3NG"
 --- !u!1 &2822298730693945979
 GameObject:
   m_ObjectHideFlags: 0
@@ -2564,6 +2624,7 @@ GameObject:
   - component: {fileID: 3281293615716938047}
   - component: {fileID: 3203267244860330223}
   - component: {fileID: 908903217286431564}
+  - component: {fileID: 7040436094295959448}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -2690,6 +2751,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7040436094295959448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4274163479973932625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_BOXSKILLDETAIL_HEADER
+  m_source: "CHI TI\u1EBET K\u1EF8 N\u0102NG"
 --- !u!1 &4611462786051121393
 GameObject:
   m_ObjectHideFlags: 0
@@ -3034,6 +3109,7 @@ MonoBehaviour:
   m_txtDetail: {fileID: 5434943011006683304}
   m_txtUnlockInfo: {fileID: 2147573123302376504}
   m_btnConfirmClose: {fileID: 6714687134236957924}
+  m_homeHeroPanel: {fileID: 0}
 --- !u!1 &5274555716958949076
 GameObject:
   m_ObjectHideFlags: 0
@@ -4396,6 +4472,7 @@ GameObject:
   - component: {fileID: 8187447609390700885}
   - component: {fileID: 2475338873778964679}
   - component: {fileID: 3647134349676977769}
+  - component: {fileID: 3837271895566730112}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -4522,6 +4599,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3837271895566730112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8634094105644500661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_CARDDETAILSCREEN_PANEL_SHOWCASESECTION_IDENTITYCOLUMN_EFFECTSUMMARYBOX_HEADER
+  m_source: "CH\u1EC8 S\u1ED0 CHI\u1EBEN \u0110\u1EA4U"
 --- !u!1 &8645076608231640234
 GameObject:
   m_ObjectHideFlags: 0

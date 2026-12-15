@@ -21,6 +21,27 @@ public static class StaticTexts
     const string Root = "Assets/Project";
     static readonly string[] SkipPaths = { "/Editor/", "/Screens/Debug/" };
 
+    /// <summary>
+    /// Keys left alone: placeholders that code fills by name (Find), debug labels and symbols that read the same in
+    /// every language.
+    /// </summary>
+    static readonly HashSet<string> SkipKeys = new HashSet<string>
+    {
+        "UI_CHARACTERPANEL_RIGHTCOLUMN_STATSTOP_TXTNAME",
+        "UI_CHARACTERPANEL_RIGHTCOLUMN_STATSTOP_LEVELBADGE_TXTLEVEL",
+        "UI_CHARACTERPANEL_RIGHTCOLUMN_MANAROW_TXTMPLABEL",
+        "UI_BOOSTERINTROSCREEN_ICONSCONTAINER_INTROITEMTEMPLATE_TXTNAME",
+        "UI_FREEBATTLESETUP_CONTENT_VS_BADGE_TEXT",
+        "UI_GAMELOSEPOPUP_PANELROOT_LOSECONTENT_HEALTHEMPTYBADGE_TXTHPZERO",
+        "UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_TXTEFFECT",
+        "UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_BTNACTION_LABEL",
+        "UI_GAME_CANVAS_BODY_PLAYERPANEL_AVATARFRAME_AVATARMASK_AVATAR_TEXT_TMP",
+        "UI_GAME_CANVAS_ADBANNERZONE_LABEL",
+        "UI_GAME_CANVAS_BTNDEBUG_TXTLABEL",
+        "UI_LEVELUP_CANVAS_PANEL_POPUP_TEXTRESULT_1",
+        "UI_STORYVIDEO_TEXTTAPTOCONTINUE",
+    };
+
     public struct Found
     {
         public string Key;
@@ -142,8 +163,10 @@ public static class StaticTexts
                 if (source != null && source.text == tmp.text) continue;
             }
 
-            string key = UniqueKey("UI_" + LocalizedContent.Slug(Path.GetFileNameWithoutExtension(assetPath)) + "_" +
-                                   LocalizedContent.Slug(RelativePath(root.transform, tmp.transform)), usedKeys);
+            string baseKey = "UI_" + LocalizedContent.Slug(Path.GetFileNameWithoutExtension(assetPath)) + "_" +
+                             LocalizedContent.Slug(RelativePath(root.transform, tmp.transform));
+            if (SkipKeys.Contains(baseKey)) continue;
+            string key = UniqueKey(baseKey, usedKeys);
             report.AppendLine($"  {key} = \"{tmp.text.Replace("\n", "\\n")}\"  ({Context(assetPath, tmp.transform)})");
             if (apply)
             {

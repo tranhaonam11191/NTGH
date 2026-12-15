@@ -38711,6 +38711,7 @@ GameObject:
   - component: {fileID: 453517491}
   - component: {fileID: 453517493}
   - component: {fileID: 453517492}
+  - component: {fileID: 453517494}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -38837,6 +38838,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 453517490}
   m_CullTransparentMesh: 1
+--- !u!114 &453517494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453517490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_WEAPON_LABEL
+  m_source: "V\u0168 KH\xCD"
 --- !u!1 &458947035
 GameObject:
   m_ObjectHideFlags: 0
@@ -48729,6 +48744,7 @@ GameObject:
   - component: {fileID: 540937613}
   - component: {fileID: 540937615}
   - component: {fileID: 540937614}
+  - component: {fileID: 540937616}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -48855,6 +48871,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 540937612}
   m_CullTransparentMesh: 1
+--- !u!114 &540937616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540937612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAME_CANVAS_FOOTER_BOOSTERTARGETINGBANNER_BTNCANCEL_TEXT
+  m_source: "H\u1EE6Y"
 --- !u!1 &543273697
 GameObject:
   m_ObjectHideFlags: 0
@@ -93050,6 +93080,7 @@ GameObject:
   - component: {fileID: 1270758830}
   - component: {fileID: 1270758832}
   - component: {fileID: 1270758831}
+  - component: {fileID: 1270758833}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -93176,6 +93207,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1270758829}
   m_CullTransparentMesh: 1
+--- !u!114 &1270758833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270758829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_ALLY2_LABEL
+  m_source: "\u0110\u1ED2NG \u0110\u1ED8I 2"
 --- !u!1 &1275163921
 GameObject:
   m_ObjectHideFlags: 0
@@ -96506,6 +96551,7 @@ GameObject:
   - component: {fileID: 1282426331}
   - component: {fileID: 1282426333}
   - component: {fileID: 1282426332}
+  - component: {fileID: 1282426334}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -96632,6 +96678,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1282426330}
   m_CullTransparentMesh: 1
+--- !u!114 &1282426334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282426330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_ALLY1_LABEL
+  m_source: "\u0110\u1ED2NG \u0110\u1ED8I 1"
 --- !u!1 &1284363449
 GameObject:
   m_ObjectHideFlags: 0
@@ -125476,6 +125536,7 @@ GameObject:
   - component: {fileID: 1735852653}
   - component: {fileID: 1735852655}
   - component: {fileID: 1735852654}
+  - component: {fileID: 1735852656}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -125602,6 +125663,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1735852652}
   m_CullTransparentMesh: 1
+--- !u!114 &1735852656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735852652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAME_CANVAS_FOOTER_SUPPORTCARDSBAR_CARD_OUTFIT_LABEL
+  m_source: "TRANG PH\u1EE4C"
 --- !u!1 &1737019818
 GameObject:
   m_ObjectHideFlags: 0

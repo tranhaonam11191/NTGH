@@ -1202,6 +1202,7 @@ GameObject:
   - component: {fileID: 301577388}
   - component: {fileID: 301577390}
   - component: {fileID: 301577389}
+  - component: {fileID: 301577391}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1328,6 +1329,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 301577387}
   m_CullTransparentMesh: 1
+--- !u!114 &301577391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301577387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_HOME_CANVAS_SOUNDSETTINGS_TOGGLE_TEXT_TMP
+  m_source: Sfx
 --- !u!1 &312059733
 GameObject:
   m_ObjectHideFlags: 0
@@ -4574,6 +4589,7 @@ GameObject:
   - component: {fileID: 1041405396}
   - component: {fileID: 1041405398}
   - component: {fileID: 1041405397}
+  - component: {fileID: 1041405399}
   m_Layer: 5
   m_Name: TeammateLabel
   m_TagString: Untagged
@@ -4700,6 +4716,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1041405395}
   m_CullTransparentMesh: 1
+--- !u!114 &1041405399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041405395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_HOME_CANVAS_HOMEHUD_RIGHTMENUGROUP_BTNTEAMMATES_TEAMMATELABEL
+  m_source: "\u0110\u1ED8I\nH\xCCNH"
 --- !u!1 &1055890963
 GameObject:
   m_ObjectHideFlags: 0
@@ -5969,6 +5999,7 @@ GameObject:
   - component: {fileID: 1349376626}
   - component: {fileID: 1349376628}
   - component: {fileID: 1349376627}
+  - component: {fileID: 1349376629}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -6095,6 +6126,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1349376625}
   m_CullTransparentMesh: 1
+--- !u!114 &1349376629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349376625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_HOME_CANVAS_SOUNDSETTINGS_TEXT_TMP
+  m_source: Settings
 --- !u!1 &1350030717
 GameObject:
   m_ObjectHideFlags: 0
@@ -6331,6 +6376,7 @@ GameObject:
   - component: {fileID: 1394550295}
   - component: {fileID: 1394550297}
   - component: {fileID: 1394550296}
+  - component: {fileID: 1394550298}
   m_Layer: 5
   m_Name: CollectionLabel
   m_TagString: Untagged
@@ -6457,6 +6503,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1394550294}
   m_CullTransparentMesh: 1
+--- !u!114 &1394550298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394550294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_HOME_CANVAS_HOMEHUD_LEFTMENUGROUP_BTNCOLLECTION_COLLECTIONLABEL
+  m_source: "B\u1ED8 S\u01AFU\nT\u1EACP"
 --- !u!1 &1467826673
 GameObject:
   m_ObjectHideFlags: 0

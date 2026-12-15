@@ -1057,6 +1057,7 @@ GameObject:
   - component: {fileID: 3979018464484289013}
   - component: {fileID: 5637922343659817705}
   - component: {fileID: 5825572818864594354}
+  - component: {fileID: 5251973416393719055}
   m_Layer: 5
   m_Name: TxtRewardHeader
   m_TagString: Untagged
@@ -1183,6 +1184,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5251973416393719055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3200384435403650499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAMEWINPOPUP_PANELROOT_REWARDCONTENT_TXTREWARDHEADER
+  m_source: "PH\u1EA6N TH\u01AF\u1EDENG"
 --- !u!1 &3486044416079052170
 GameObject:
   m_ObjectHideFlags: 0

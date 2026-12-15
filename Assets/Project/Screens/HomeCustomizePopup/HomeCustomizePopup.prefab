@@ -1183,6 +1183,7 @@ GameObject:
   - component: {fileID: 4911022347043542831}
   - component: {fileID: 5231817554568305941}
   - component: {fileID: 5353881009773054048}
+  - component: {fileID: 8066444347481413516}
   m_Layer: 0
   m_Name: LegendHint
   m_TagString: Untagged
@@ -1309,6 +1310,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8066444347481413516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3476494565209765480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_HOMECUSTOMIZEPOPUP_PANEL_BODY_CURRENCYROW_LEGENDHINT
+  m_source: "M\u1EDF kh\xF3a b\u1EB1ng Ti\u1EC1n ho\u1EB7c Xem QC"
 --- !u!1 &3820599422185724502
 GameObject:
   m_ObjectHideFlags: 0

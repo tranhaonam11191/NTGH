@@ -569,6 +569,7 @@ GameObject:
   - component: {fileID: 3065026963165495125}
   - component: {fileID: 3185873212756853124}
   - component: {fileID: 6515222244388943763}
+  - component: {fileID: 2665820951546200737}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -695,6 +696,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2665820951546200737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676377842357882843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_3_LABEL
+  m_source: "H\u1ED2I M\xC1U"
 --- !u!1 &1713247274897915581
 GameObject:
   m_ObjectHideFlags: 0
@@ -1710,6 +1725,7 @@ GameObject:
   - component: {fileID: 6138309911302821342}
   - component: {fileID: 7155811653787772897}
   - component: {fileID: 2259571529923523141}
+  - component: {fileID: 673011220399310251}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1836,6 +1852,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &673011220399310251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2813493095027303218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_1_LABEL
+  m_source: "T\u1EA4N C\xD4NG"
 --- !u!1 &2910593361972328288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1968,6 +1998,7 @@ GameObject:
   - component: {fileID: 3718974522693393944}
   - component: {fileID: 6438068697916582290}
   - component: {fileID: 158110709102037082}
+  - component: {fileID: 2140500952551092059}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -2094,6 +2125,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2140500952551092059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2933257758429793786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_0_LABEL
+  m_source: "T\u1EA4T C\u1EA2"
 --- !u!1 &3057691804551275673
 GameObject:
   m_ObjectHideFlags: 0
@@ -4456,6 +4501,7 @@ GameObject:
   - component: {fileID: 2122504225529707730}
   - component: {fileID: 3938073405892468471}
   - component: {fileID: 7051552887939597624}
+  - component: {fileID: 1765254318043795088}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -4582,6 +4628,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1765254318043795088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7715829208461628285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_FREEBATTLEPICKER_SHEET_FILTERBAR_TAB_2_LABEL
+  m_source: "PH\xD2NG TH\u1EE6"
 --- !u!1 &7893063264395076173
 GameObject:
   m_ObjectHideFlags: 0

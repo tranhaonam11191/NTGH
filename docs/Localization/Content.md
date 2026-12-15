@@ -1,6 +1,6 @@
 # Localization dữ liệu game
 
-Phần này dịch **dữ liệu**: tên nhân vật, thẻ, hội thoại, phụ đề video, tên màn, vật phẩm, trang phục, đồ trong nhà và booster. Chữ trên giao diện vẫn dùng `LocalizedData.json` (xem `Localization.md`).
+Phần này dịch **dữ liệu**: tên nhân vật, thẻ, hội thoại, phụ đề video, tên màn, vật phẩm, trang phục, đồ trong nhà và booster. Chữ giao diện dùng bảng `UI` bên dưới; một số key chung vẫn ở `LocalizedData.json` (xem `Localization.md`).
 
 ## Nguyên tắc
 
@@ -17,8 +17,9 @@ Phần này dịch **dữ liệu**: tên nhân vật, thẻ, hội thoại, ph�
 | `Characters` | `CHAR_<Id thẻ hoặc tên asset>_DESC/TITLE/FACTION/DETAIL/SKILL` | Các trường thẻ của `CharacterData` |
 | `Story` | `STORY_<asset>_<số>`, lưu trong `ConversationData.key` | Thoại trong `LevelData` và `StoryConversations` |
 | `VideoSubs` | `VIDEO_<file>_<số>`, lưu trong trường `id` của cue | `LevelData.textJson`, `*Cues*.json` |
-| `Items` | `LEVEL_<asset>_NAME`, `ITEM_<id>_NAME/SUB/GROUP/TIER`, `CATALOG_<asset>_…`, `OUTFIT_<id>_NAME/RANK`, `BOOSTER_<id>_NAME/DESC/HINT` | Tên màn, `ItemCatalogSO`, `OutfitData`, `BoosterDatabaseSO`, `HomeHouseTheme` |
+| `Items` | `LEVEL_<asset>_NAME`, `ITEM_<id>_NAME/SUB/GROUP/TIER`, `CATALOG_<asset>_…`, `OUTFIT_<id>_NAME/RANK`, `BOOSTER_<id>_NAME/DESC/HINT`, `CARD_THEME_<asset>_LABEL` | Tên màn, `ItemCatalogSO`, `OutfitData`, `BoosterDatabaseSO`, `HomeHouseTheme`, nhãn loại thẻ của `TeammateCardThemeSO` |
 | `Common` | Key đặt trong `ContentTexts.cs` | Mẫu câu tạo bằng code (chỉ số thẻ, kỹ năng, nguồn mở khóa) |
+| `UI` | `UI_<TÊN>` trong `UITexts.cs`; `UI_<ASSET>_<ĐƯỜNG DẪN>` của `LocalizedContentTMP` | Chữ giao diện đặt bằng code và chữ tĩnh trên prefab, scene |
 
 Property hiển thị và giá trị gốc tương ứng:
 
@@ -30,6 +31,7 @@ Property hiển thị và giá trị gốc tương ứng:
 | `SelectableItemEntry.Subtitle` | `SelectableItemEntry.SourceSubtitle` (BattleLoadout đọc HP từ đây) |
 | `BoosterConfig.DisplayName/Description/TargetingHint` | các trường viết thường cùng tên |
 | `ConversationData.GetDisplayText()` | `speaker` + `content` |
+| `TeammateCardThemeSO.TypeLabel` | `TeammateCardThemeSO.SourceTypeLabel` |
 
 Không dùng giá trị đã dịch để tra cứu, so sánh hay lưu save.
 
@@ -49,13 +51,12 @@ Không dùng giá trị đã dịch để tra cứu, so sánh hay lưu save.
 
 1. **NTGH > Localization > Content > Assign Keys and Split Speakers**: gán key cho thoại và cue mới, tách tên người nói. Chạy lại an toàn.
 2. **… > Export Source CSVs**: ghi `docs/Localization/Content/<Bảng>.csv` với các cột `id, context, status, vietnamese, english, chinese, thai, indonesian`. Bản dịch đã có được giữ nguyên. Cột `status` là `NEW` (chưa có dòng) hoặc `STALE` (câu gốc đã đổi).
-3. Dịch trong Google Sheet [NTGH - Localization Content](https://docs.google.com/spreadsheets/d/1DwDp3O5OdjrP2Vyrs9_a5xQaWfc8PfmVYQci_hNFsVs/edit), mỗi bảng một tab cùng tên, rồi tải từng tab về dạng CSV, ghi đè file cùng tên trong `docs/Localization/Content/`. Quy tắc tên theo từng thị trường: `NameConventions.md`. Brief cho Antigravity: `docs/ANTIGRAVITY_LOCALIZATION_CONTENT_TASK.md`. Khi đưa CSV lên Sheet, ô bắt đầu bằng `+`, `-`, `=`, `@` (ví dụ `+{0} Công`) phải thêm `'` ở đầu, nếu không Sheets hiểu là công thức và báo `#ERROR!`.
+3. Dịch trong Google Sheet [NTGH - Localization Content](https://docs.google.com/spreadsheets/d/1DwDp3O5OdjrP2Vyrs9_a5xQaWfc8PfmVYQci_hNFsVs/edit), mỗi bảng một tab cùng tên, rồi tải từng tab về dạng CSV, ghi đè file cùng tên trong `docs/Localization/Content/`. Quy tắc tên theo từng thị trường: `NameConventions.md`. Brief cho Antigravity: `docs/ANTIGRAVITY_LOCALIZATION_CONTENT_TASK.md` (dữ liệu) và `docs/ANTIGRAVITY_LOCALIZATION_UI_TASK.md` (bảng UI). Khi đưa CSV lên Sheet, ô bắt đầu bằng `+`, `-`, `=`, `@` (ví dụ `+{0} Công`) phải thêm `'` ở đầu, nếu không Sheets hiểu là công thức và báo `#ERROR!`.
 4. **… > Import CSVs from docs folder**: ghi các file JSON và chạy Validate. Để nhập một tab lẻ, dùng **Import CSV...**; tên file phải kết thúc bằng tên bảng.
 5. **… > Validate**: báo số câu chưa có dòng dịch, số câu cũ, key trùng và số câu thiếu ở từng ngôn ngữ.
 6. Kiểm tra trong game: **NTGH > Localization > Simulate Country** hoặc **Switch Language**.
 
 ## Còn thiếu
 
-- Màn đang mở không tự làm mới chữ dữ liệu khi đổi ngôn ngữ; mở lại màn đó là thấy chữ mới. Câu thoại đang hiện cũng giữ ngôn ngữ cũ cho đến câu sau.
-- Chữ giao diện viết cứng trong các màn (ví dụ "Đã mua & mặc …", "Tặng +N lượt dùng miễn phí") thuộc bảng UI. Chuyển sang `LocalizedKey` khi sửa màn đó.
+- Màn đặt chữ dữ liệu bằng code chỉ đổi ngay khi màn đó nghe `Localizes.OnLanguageChanged` (Home, Game, hội thoại, booster HUD, thẻ đồng đội). Các popup khác mở lại là thấy chữ mới.
 - Tên tiền tệ (`CurrencyConfig.displayName`) chưa dịch.

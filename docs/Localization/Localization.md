@@ -19,6 +19,7 @@ Hệ thống port từ `CoffeeMania/Assets/Thirdparties/LocalizationTools`, gi�
 | `LocalizedKeyText.cs` | TMP set từ code có tham số: `SetText(LocalizedKey.LEVEL_NUMBER_FORMAT, level)` |
 | `LocalizedText.cs` | Như trên cho uGUI `Text` cũ |
 | `LocalizedImage.cs` | Đổi sprite theo ngôn ngữ (ảnh có chữ) |
+| `LocalizedContentTMP.cs` | TMP tĩnh trên prefab hoặc scene, tra bảng `UI` của [Content.md](Content.md) theo `Key` và `Source` (tiếng Việt) |
 | `Editor/LocalizationEditorTools.cs` | Menu **NTGH > Localization > …** |
 | `Assets/Resources/MasterData/LocalizedData.json` | Bảng chữ |
 | `Assets/Project/Scenes/Scripts/Home/UserData_Language.cs` | Lưu `User.data.user_language` |
@@ -90,14 +91,17 @@ Hàng đầu của Sheet là tên cột JSON (`id`, `vietnamese`, `english`, `ch
 
   Android đọc quốc gia của SIM, rồi của mạng di động, rồi vùng của locale; iOS đọc vùng trong Cài đặt. Không cần quyền vị trí hay mạng. Không đọc được quốc gia → theo ngôn ngữ hệ thống (Việt/Trung/Thái/Indo), còn lại English.
 - Người chơi cũ đã có `user_language` trong save giữ nguyên lựa chọn.
-- Settings popup (Home và Game) có hàng **NGÔN NGỮ**: bấm nút để chuyển vòng qua các ngôn ngữ, mọi text đang hiện đổi ngay.
+- Settings popup (Home và Game) có hàng **NGÔN NGỮ** với 5 nút (`LangChip_<Ngôn ngữ>`, tên hiển thị gốc từ `LANGUAGE_NAME_*`, nút đang chọn tô kiểu tab). Bấm là gọi `Localizes.SetLanguage`, lưu vào save và bắn `Localizes.OnLanguageChanged`: mọi `LocalizeElements` đang bật tự đổi chữ, các màn đặt chữ bằng code (Home ribbon, tên nhân vật và tiêu đề màn trong trận, câu thoại đang chạy, gợi ý booster, thẻ đồng đội) nghe sự kiện này và vẽ lại ngay.
+- Prefab do **NTGH > UI > Build Settings Popup Prefab** tạo (`SettingsPopupBuilder.CreateLanguageRow`); đừng sửa tay prefab.
 - Test nhanh trong Play Mode: **NTGH > Localization > Switch Language (Play Mode)**.
 - **AllTool > ClearPlayerPrefs** xóa lựa chọn → lần chạy sau tự nhận lại theo máy.
 - Giả lập quốc gia trong Editor: **NTGH > Localization > Simulate Country > …** (VN, CN, TH, ID, US, Off). Lệnh xóa ngôn ngữ đã lưu, bấm Play là chọn lại như lần cài đầu. Console in `[Localizes] Device country XX -> …`.
 
 ## Phạm vi hiện tại
 
-Đã chuyển: Settings popup (tiêu đề, ÂM THANH / NHẠC NỀN, BẬT / TẮT, nút và hộp thoại thoát game).
-Chưa chuyển: các màn hình khác. Khi sửa một màn, chuyển chữ cứng của màn đó sang key theo các bước trên.
+- `LocalizedData.json` (`LocalizedKey`): Settings popup, nút YES/NO, Tap To Continue và các key chung.
+- Chữ giao diện còn lại thuộc bảng `UI` của [Content.md](Content.md):
+  - Chữ đặt bằng code: `UITexts.cs` (`Assets/Project/Scenes/Scripts/UITexts.cs`), mỗi trường là một `ContentText` key `UI_<TÊN>`, bản gốc tiếng Việt. Dùng `UITexts.X.Get()` hoặc `UITexts.X.Format(args)`; không viết chuỗi cứng mới trong code giao diện.
+  - Chữ tĩnh trên prefab và scene: component `LocalizedContentTMP`, key `UI_<ASSET>_<ĐƯỜNG DẪN>`. Gắn hàng loạt bằng **NTGH > Localization > Content > Report Static Prefab Texts** (chỉ liệt kê) rồi **Localize Static Prefab Texts**. Tool bỏ qua TMP đã có `LocalizeElements`, TMP có script trỏ tới (code tự đặt chữ) và các key trong `SkipKeys` (chữ mẫu code tìm theo tên, nhãn debug, ký hiệu như VS, MP).
 
 Dữ liệu game (hội thoại, tên và thẻ nhân vật, phụ đề và video, tên màn, vật phẩm, trang phục, booster) dùng bảng riêng: xem [Content.md](Content.md).

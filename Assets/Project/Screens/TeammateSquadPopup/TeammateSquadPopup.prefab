@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6660260050351115412}
   - component: {fileID: 7848411785281766702}
   - component: {fileID: 1374207212381493047}
+  - component: {fileID: 3608280950924420904}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -137,6 +138,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3608280950924420904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261337982924046958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_ATTACK_LABEL
+  m_source: "T\u1EA4N C\xD4NG"
 --- !u!1 &489742413637962088
 GameObject:
   m_ObjectHideFlags: 0
@@ -2827,6 +2842,7 @@ GameObject:
   - component: {fileID: 6822639938156489962}
   - component: {fileID: 8906159463140949734}
   - component: {fileID: 6948962739941957264}
+  - component: {fileID: 6742434365784934626}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -2953,6 +2969,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6742434365784934626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859246475011632480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_BADGENEW_LABEL
+  m_source: NEW
 --- !u!1 &3938887254804923797
 GameObject:
   m_ObjectHideFlags: 0
@@ -5751,6 +5781,7 @@ GameObject:
   - component: {fileID: 8611183164332650437}
   - component: {fileID: 4865874464569339363}
   - component: {fileID: 8771067026323324680}
+  - component: {fileID: 2969775214892731458}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -5877,6 +5908,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2969775214892731458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6136856615278560316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_SCROLLVIEW_VIEWPORT_CONTENT_SHOPCARDTEMPLATE_CARDVIEW_DEPLOYEDTAG_LABEL
+  m_source: "RA TR\u1EACN"
 --- !u!1 &6163131367007379652
 GameObject:
   m_ObjectHideFlags: 0
@@ -6527,6 +6572,7 @@ GameObject:
   - component: {fileID: 4070696160830287995}
   - component: {fileID: 5960288621876382539}
   - component: {fileID: 8731471800731109921}
+  - component: {fileID: 5883093277221573965}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -6653,6 +6699,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5883093277221573965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6869813551052589496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_ALL_LABEL
+  m_source: "T\u1EA4T C\u1EA2"
 --- !u!1 &6952864319898057525
 GameObject:
   m_ObjectHideFlags: 0
@@ -7396,6 +7456,7 @@ GameObject:
   - component: {fileID: 3687495306963700814}
   - component: {fileID: 4070043970710418767}
   - component: {fileID: 3601450225476128299}
+  - component: {fileID: 4893868575153454392}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -7522,6 +7583,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4893868575153454392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7630051039323412195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_HEAL_LABEL
+  m_source: "H\u1ED2I M\xC1U"
 --- !u!1 &7793185966209715356
 GameObject:
   m_ObjectHideFlags: 0
@@ -8047,6 +8122,7 @@ GameObject:
   - component: {fileID: 9119747558490395679}
   - component: {fileID: 345827457648004480}
   - component: {fileID: 1040517509589871188}
+  - component: {fileID: 4569809562916454024}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -8173,6 +8249,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4569809562916454024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8097106203039941856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_TEAMMATESQUADPOPUP_PANEL_FILTERROW_TAB_SUPPORT_LABEL
+  m_source: "PH\xD2NG TH\u1EE6"
 --- !u!1 &8260546321137657246
 GameObject:
   m_ObjectHideFlags: 0
