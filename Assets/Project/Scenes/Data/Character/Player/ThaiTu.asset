@@ -45,6 +45,9 @@ MonoBehaviour:
   m_effectValueMax: 0
   m_healIntervalSeconds: 5
   m_cardDefense: 1
+  m_specialSwordCount: 5
+  m_specialDamageMultiplier: 1.3
+  m_specialMoveArt: {fileID: 0}
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 300

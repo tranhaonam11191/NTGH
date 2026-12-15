@@ -217,7 +217,7 @@ namespace NTGH.FreeBattle
             switch (m_filter)
             {
                 case Filter.Attack: return card.CardType == TeammateCardType.Attack;
-                case Filter.Defense: return card.CardType == TeammateCardType.Defender;
+                case Filter.Defense: return card.CardType == TeammateCardType.Defender || card.CardType == TeammateCardType.ManaBoost;
                 case Filter.Heal: return card.CardType == TeammateCardType.HealOnMatch || card.CardType == TeammateCardType.HealOverTime;
                 default: return true;
             }

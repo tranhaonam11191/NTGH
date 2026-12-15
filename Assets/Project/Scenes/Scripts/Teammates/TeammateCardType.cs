@@ -13,7 +13,9 @@ namespace NTGH.Teammates
         /// <summary>Hồi ngẫu nhiên [X, XMax] máu mỗi lần người chơi ăn ô.</summary>
         HealOnMatch = 2,
         /// <summary>Hồi X máu mỗi N giây.</summary>
-        HealOverTime = 3
+        HealOverTime = 3,
+        /// <summary>+X mana mỗi lần tích mana (người chơi: mỗi lần ăn ô; địch: mỗi đòn đánh).</summary>
+        ManaBoost = 4
     }
 
     /// <summary>

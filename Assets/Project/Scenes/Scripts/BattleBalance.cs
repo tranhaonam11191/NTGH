@@ -6,12 +6,18 @@ using UnityEngine;
 /// - Thủ (defense) = character defence + support cards.
 /// - Match damage  = Công × multiplier (3 tiles ×1, 4 tiles ×1.5, 5+ tiles ×2), then reduced by the target's Thủ.
 /// - Every hit deals at least <see cref="DamageFloorPercent"/> of its raw damage.
+/// - Mana (0..<see cref="MaxMana"/>): the player gains it per match, the enemy per attack; a full bar auto-casts a special move of several swords.
 /// </summary>
 public static class BattleBalance
 {
     public const float DefaultEnemyAttackInterval = 1f / 0.06f; // ≈16.7s, the original fixed pace
     public const float DamageFloorPercent = 0.2f;
     public const int MaxAttackCards = 2;
+    public const int MaxMana = 100;
+    public const int ManaPerMatch = 20;
+    public const int ManaPerEnemyAttack = 20;
+    public const int DefaultSpecialSwords = 3;
+    public const float DefaultSpecialDamageMultiplier = 1f;
 
     public static float MatchMultiplier(int clearedItems)
     {
@@ -23,6 +29,11 @@ public static class BattleBalance
     public static int MatchDamage(int power, int clearedItems)
     {
         return Mathf.Max(1, Mathf.FloorToInt(Mathf.Max(0, power) * MatchMultiplier(clearedItems)));
+    }
+
+    public static int SpecialSwordDamage(int power, float multiplier)
+    {
+        return Mathf.Max(1, Mathf.FloorToInt(Mathf.Max(0, power) * Mathf.Max(0f, multiplier)));
     }
 
     public static int ApplyDefense(int rawDamage, int defense)

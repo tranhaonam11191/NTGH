@@ -59,7 +59,7 @@ public class CharacterData : ScriptableObject
 
     [Header("Teammate Card – Combat Effect")]
     [Tooltip("Attack: +X Công. Defender: giảm X sát thương mỗi đòn địch. " +
-             "HealOnMatch: hồi tối thiểu X máu mỗi lần ăn ô. HealOverTime: hồi X máu mỗi chu kỳ.")]
+             "HealOnMatch: hồi tối thiểu X máu mỗi lần ăn ô. HealOverTime: hồi X máu mỗi chu kỳ. ManaBoost: +X mana mỗi lần tích mana.")]
     [SerializeField, Min(0)] private int m_effectValue = 10;
     [Tooltip("HealOnMatch: hồi tối đa (ngẫu nhiên trong [effectValue, giá trị này]) mỗi lần ăn ô.")]
     [SerializeField, Min(0)] private int m_effectValueMax;
@@ -68,6 +68,14 @@ public class CharacterData : ScriptableObject
 
     [Tooltip("Thủ của thẻ: khi ra trận, giảm thêm X sát thương mỗi đòn nhận vào (mọi loại thẻ, cộng dồn với hiệu ứng Defender).")]
     [SerializeField, Min(0)] private int m_cardDefense;
+
+    [Header("Special Move (Mana)")]
+    [Tooltip("Số kiếm khi đầy mana tung chiêu. 0 = lấy theo thẻ liên kết (linkedCard), nếu không có thì 3.")]
+    [SerializeField, Min(0)] private int m_specialSwordCount;
+    [Tooltip("Hệ số sát thương mỗi kiếm (× Công, sau đó trừ Thủ). 0 = theo thẻ liên kết, nếu không có thì 1.")]
+    [SerializeField, Min(0f)] private float m_specialDamageMultiplier;
+    [Tooltip("Ảnh nhân vật đang tung chiêu (nền trong suốt). Trống = theo thẻ liên kết, cuối cùng dùng avatar thẻ.")]
+    [SerializeField] private Sprite m_specialMoveArt;
 
     [Header("Teammate Card – Unlock")]
     [Tooltip("Story: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu). " +
@@ -146,6 +154,24 @@ public class CharacterData : ScriptableObject
     /// <summary>Companion cards unlocked together with this card. See <see cref="TeammateCompanionUnlock"/>.</summary>
     public IReadOnlyList<CharacterData> UnlockWithCards => m_unlockWithCards;
 
+    CharacterData SpecialFallback => linkedCard != null && linkedCard != this ? linkedCard : null;
+    /// <summary>Swords thrown by the special move: own value, else the linked card's, else the default.</summary>
+    public int SpecialSwordCount =>
+        m_specialSwordCount > 0 ? m_specialSwordCount
+        : SpecialFallback != null && SpecialFallback.m_specialSwordCount > 0 ? SpecialFallback.m_specialSwordCount
+        : BattleBalance.DefaultSpecialSwords;
+    /// <summary>Damage multiplier per special sword (× Công): own value, else the linked card's, else the default.</summary>
+    public float SpecialDamageMultiplier =>
+        m_specialDamageMultiplier > 0f ? m_specialDamageMultiplier
+        : SpecialFallback != null && SpecialFallback.m_specialDamageMultiplier > 0f ? SpecialFallback.m_specialDamageMultiplier
+        : BattleBalance.DefaultSpecialDamageMultiplier;
+    /// <summary>Cut-in art: own, else the linked card's, else the card avatar (may be null).</summary>
+    public Sprite SpecialMoveArt =>
+        m_specialMoveArt != null ? m_specialMoveArt
+        : SpecialFallback != null && SpecialFallback.m_specialMoveArt != null ? SpecialFallback.m_specialMoveArt
+        : m_avatar != null ? m_avatar
+        : SpecialFallback != null ? SpecialFallback.m_avatar : null;
+
     string HealRangeText => EffectValueMax > EffectValue ? $"{EffectValue}-{EffectValueMax}" : EffectValue.ToString();
 
     public string GetStatShortText()
@@ -155,6 +181,7 @@ public class CharacterData : ScriptableObject
             case TeammateCardType.Attack: return ContentTexts.CardStatAttack.Format(EffectValue);
             case TeammateCardType.HealOnMatch: return ContentTexts.CardStatHealOnMatch.Format(HealRangeText);
             case TeammateCardType.HealOverTime: return ContentTexts.CardStatHealOverTime.Format(EffectValue, HealIntervalSeconds);
+            case TeammateCardType.ManaBoost: return ContentTexts.CardStatMana.Format(EffectValue);
             default: return ContentTexts.CardStatDefense.Format(DamageReduction);
         }
     }
@@ -175,6 +202,7 @@ public class CharacterData : ScriptableObject
             case TeammateCardType.Attack: return ContentTexts.CardEffectAttack.Format(EffectValue);
             case TeammateCardType.HealOnMatch: return ContentTexts.CardEffectHealOnMatch.Format(HealRangeText);
             case TeammateCardType.HealOverTime: return ContentTexts.CardEffectHealOverTime.Format(EffectValue, HealIntervalSeconds);
+            case TeammateCardType.ManaBoost: return ContentTexts.CardEffectMana.Format(EffectValue);
             default: return ContentTexts.CardEffectDefense.Format(DamageReduction);
         }
     }
@@ -186,6 +214,7 @@ public class CharacterData : ScriptableObject
             case TeammateCardType.Attack: return ContentTexts.CardTypeAttack.Get();
             case TeammateCardType.HealOnMatch:
             case TeammateCardType.HealOverTime: return ContentTexts.CardTypeHeal.Get();
+            case TeammateCardType.ManaBoost: return ContentTexts.CardTypeMana.Get();
             default: return ContentTexts.CardTypeDefense.Get();
         }
     }
@@ -222,6 +251,8 @@ public class CharacterData : ScriptableObject
                 return ContentTexts.CardSkillHealOnMatch.Format(HealRangeText);
             case TeammateCardType.HealOverTime:
                 return ContentTexts.CardSkillHealOverTime.Format(EffectValue, HealIntervalSeconds);
+            case TeammateCardType.ManaBoost:
+                return ContentTexts.CardSkillMana.Format(EffectValue);
             default:
                 return ContentTexts.CardSkillDefense.Format(EffectValue);
         }

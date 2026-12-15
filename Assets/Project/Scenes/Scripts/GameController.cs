@@ -39,6 +39,9 @@ public class CharacterOnGame
 
     public TeammateCardView[] m_teammateSlots;
 
+    [Header("Mana")]
+    public ManaBarView m_manaBar;
+
     Vector2 m_avatarBaseAnchoredPos;
     Color m_avatarBaseColor = Color.white;
     bool m_avatarDefaultsCached;
@@ -182,6 +185,16 @@ public class CharacterOnGame
                 slot.PlayHealPulse();
             }
         }
+    }
+
+    public void PlayManaCardsPulse()
+    {
+        PlayHealCardsPulse(TeammateCardType.ManaBoost);
+    }
+
+    public void UpdateMana(float current, float max, bool animate = true)
+    {
+        if (m_manaBar != null) m_manaBar.SetMana(current, max, animate);
     }
 
     public void KillTweens()
@@ -345,6 +358,13 @@ public class GameController : MonoBehaviour
     [SerializeField] ParticleSystem m_effShield;
     [SerializeField] float m_shieldEffectScale = 0.35f;
 
+    [Header("Special Move")]
+    [SerializeField] SpecialMoveCutInView m_specialCutIn;
+    [SerializeField] float m_specialSwordSpread = 0.6f;
+    [SerializeField] float m_specialSwordStagger = 0.1f;
+    float m_PlayerMana, m_EnemyMana;
+    bool m_SpecialPlaying;
+
     [Header("Weapon")]
     [SerializeField] Image m_WeaponImage;
     CreateItemReward weapon;
@@ -458,7 +478,7 @@ public class GameController : MonoBehaviour
     int m_SettingsPopupOpenCount;
     int m_DebugPopupOpenCount;
 
-    public bool BlocksBoard => Data == null || endGame || m_ShowingStory || m_PendingLines.Count > 0 || m_BoosterPopupOpenCount > 0 || m_SettingsPopupOpenCount > 0 || m_DebugPopupOpenCount > 0;
+    public bool BlocksBoard => Data == null || endGame || m_ShowingStory || m_PendingLines.Count > 0 || m_BoosterPopupOpenCount > 0 || m_SettingsPopupOpenCount > 0 || m_DebugPopupOpenCount > 0 || m_SpecialPlaying;
     public Canvas BattleCanvas => GetBattleCanvas();
 
     public void PushBoosterPopupBlock()
@@ -654,6 +674,11 @@ public class GameController : MonoBehaviour
         m_EnemyMaxHp = Mathf.Max(1, Data.enemy.Character.health + m_EnemyLoadout.OutfitBonusHealth);
         m_PlayerHp = m_PlayerMaxHp;
         m_EnemyHp = m_EnemyMaxHp;
+        m_PlayerMana = 0f;
+        m_EnemyMana = 0f;
+        m_SpecialPlaying = false;
+        Player?.UpdateMana(0f, BattleBalance.MaxMana, false);
+        Enemy?.UpdateMana(0f, BattleBalance.MaxMana, false);
         m_PlayerPower = m_PlayerLoadout.GetPower(Data.defaultPlayer.Character);
         m_PlayerDefense = m_PlayerLoadout.GetDefense(Data.defaultPlayer.Character);
         m_EnemyPower = m_EnemyLoadout.GetPower(Data.enemy.Character);
@@ -1078,6 +1103,11 @@ public class GameController : MonoBehaviour
 
         if (!BlocksBoard)
         {
+            TryStartSpecialMove();
+        }
+
+        if (!BlocksBoard)
+        {
             EnemyAttack();
             TickHealOverTime();
         }
@@ -1106,6 +1136,7 @@ public class GameController : MonoBehaviour
 
             LaunchAttackCards(Enemy, Player);
             HealOnMatch(m_EnemyLoadout, Enemy, ref m_EnemyHp, m_EnemyMaxHp);
+            GainMana(false, ManaGain(m_EnemyLoadout, BattleBalance.ManaPerEnemyAttack));
         }
 
         Enemy?.UpdateAttackTimer(m_EnemyAttackProgress);
@@ -1416,7 +1447,116 @@ public class GameController : MonoBehaviour
         if (Data == null || endGame || clearedItems < Constants.MinimumMatches) return;
         PlayerHitEnemy(clearedItems, boardPosition);
         HealOnMatch(m_PlayerLoadout, Player, ref m_PlayerHp, m_PlayerMaxHp);
+        GainMana(true, ManaGain(m_PlayerLoadout, BattleBalance.ManaPerMatch));
     }
+
+    #region Mana / special move
+    /// <summary>Base mana plus the EffectValue of every ManaBoost card (pulses those card slots).</summary>
+    private int ManaGain(BattleLoadout loadout, int baseGain)
+    {
+        int total = baseGain;
+        bool boosted = false;
+        var cards = loadout != null ? loadout.Teammates : null;
+        if (cards != null)
+        {
+            for (int i = 0; i < cards.Length; i++)
+            {
+                var card = cards[i];
+                if (card == null || card.CardType != TeammateCardType.ManaBoost) continue;
+                total += card.EffectValue;
+                boosted = true;
+            }
+        }
+        if (boosted)
+        {
+            (loadout == m_PlayerLoadout ? Player : Enemy)?.PlayManaCardsPulse();
+        }
+        return total;
+    }
+
+    private void GainMana(bool isPlayer, int amount)
+    {
+        if (endGame || amount <= 0) return;
+        float max = BattleBalance.MaxMana;
+        if (isPlayer)
+        {
+            m_PlayerMana = Mathf.Clamp(m_PlayerMana + amount, 0f, max);
+            Player?.UpdateMana(m_PlayerMana, max);
+        }
+        else
+        {
+            m_EnemyMana = Mathf.Clamp(m_EnemyMana + amount, 0f, max);
+            Enemy?.UpdateMana(m_EnemyMana, max);
+        }
+    }
+
+    private void TryStartSpecialMove()
+    {
+        if (endGame || m_SpecialPlaying) return;
+        if (m_PlayerMana >= BattleBalance.MaxMana) StartSpecialMove(true);
+        else if (m_EnemyMana >= BattleBalance.MaxMana) StartSpecialMove(false);
+    }
+
+    private void StartSpecialMove(bool isPlayer)
+    {
+        m_SpecialPlaying = true;
+        if (isPlayer) m_PlayerMana = 0f; else m_EnemyMana = 0f;
+        var attacker = isPlayer ? Player : Enemy;
+        attacker?.UpdateMana(0f, BattleBalance.MaxMana);
+
+        CharacterData data = isPlayer ? Data.defaultPlayer : Data.enemy;
+        Sprite art = data != null ? data.SpecialMoveArt : null;
+        if (art == null && attacker != null && attacker.m_imgAvatar != null) art = attacker.m_imgAvatar.sprite;
+        int swords = data != null ? data.SpecialSwordCount : BattleBalance.DefaultSpecialSwords;
+        float mult = data != null ? data.SpecialDamageMultiplier : BattleBalance.DefaultSpecialDamageMultiplier;
+
+        if (m_specialCutIn != null && m_specialCutIn.gameObject.activeInHierarchy)
+        {
+            m_specialCutIn.Play(art, !isPlayer,
+                onImpact: () => LaunchSpecialSwords(isPlayer, swords, mult),
+                onFinished: () => m_SpecialPlaying = false);
+        }
+        else
+        {
+            LaunchSpecialSwords(isPlayer, swords, mult);
+            m_SpecialPlaying = false;
+        }
+    }
+
+    private void LaunchSpecialSwords(bool isPlayer, int count, float multiplier)
+    {
+        if (endGame || Data == null) return;
+        CharacterOnGame attacker = isPlayer ? Player : Enemy;
+        CharacterOnGame target = isPlayer ? Enemy : Player;
+        int power = isPlayer ? m_PlayerPower : m_EnemyPower;
+        int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
+        int damage = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
+
+        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
+        Vector3 center = attacker != null && attacker.m_imgAvatar != null
+            ? GetAvatarWorldPosition(attacker, effectZ)
+            : Vector3.zero;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 start = center + new Vector3((i - (count - 1) / 2f) * m_specialSwordSpread, 0f, 0f);
+            float delay = i * m_specialSwordStagger;
+            if (isPlayer)
+            {
+                LaunchAttackEffect(start, target, damage, () =>
+                {
+                    Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+                }, delay);
+            }
+            else
+            {
+                LaunchAttackEffect(start, target, damage, () =>
+                {
+                    Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
+                }, delay);
+            }
+        }
+    }
+    #endregion
 
     #region Heal cards
     /// <summary>

@@ -1046,6 +1046,7 @@ namespace NTGH.UI
             {
                 case TeammateCardType.Attack: return UITexts.CardTypeAttack.Get();
                 case TeammateCardType.Defender: return UITexts.CardTypeDefense.Get();
+                case TeammateCardType.ManaBoost: return ContentTexts.CardTypeMana.Get();
                 default: return UITexts.CardTypeHeal.Get();
             }
         }

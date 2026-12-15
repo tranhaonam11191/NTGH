@@ -10,6 +10,7 @@ public static class ContentTexts
     public static readonly ContentText CardStatHealOnMatch = new ContentText("CARD_STAT_HEAL_ON_MATCH", "+{0} Máu/lượt");
     public static readonly ContentText CardStatHealOverTime = new ContentText("CARD_STAT_HEAL_OVER_TIME", "+{0} Máu/{1:0.#}s");
     public static readonly ContentText CardStatDefense = new ContentText("CARD_STAT_DEFENSE", "+{0} Thủ");
+    public static readonly ContentText CardStatMana = new ContentText("CARD_STAT_MANA", "+{0} Mana/lượt");
 
     // Card effect summary
     public static readonly ContentText CardEffectWithDefense = new ContentText("CARD_EFFECT_WITH_DEFENSE", "{0}, +{1} Thủ");
@@ -17,11 +18,13 @@ public static class ContentTexts
     public static readonly ContentText CardEffectHealOnMatch = new ContentText("CARD_EFFECT_HEAL_ON_MATCH", "Hồi {0} máu mỗi lần ăn ô");
     public static readonly ContentText CardEffectHealOverTime = new ContentText("CARD_EFFECT_HEAL_OVER_TIME", "Hồi {0} máu mỗi {1:0.#} giây");
     public static readonly ContentText CardEffectDefense = new ContentText("CARD_EFFECT_DEFENSE", "Giảm {0} sát thương mỗi đòn địch");
+    public static readonly ContentText CardEffectMana = new ContentText("CARD_EFFECT_MANA", "Tăng thêm {0} mana mỗi lần ăn ô");
 
     // Card type label
     public static readonly ContentText CardTypeAttack = new ContentText("CARD_TYPE_ATTACK", "TẤN CÔNG");
     public static readonly ContentText CardTypeHeal = new ContentText("CARD_TYPE_HEAL", "HỒI MÁU");
     public static readonly ContentText CardTypeDefense = new ContentText("CARD_TYPE_DEFENSE", "PHÒNG THỦ");
+    public static readonly ContentText CardTypeMana = new ContentText("CARD_TYPE_MANA", "MANA");
 
     // Card detail view
     public static readonly ContentText CardDetailMissing = new ContentText("CARD_DETAIL_MISSING", "Chưa có thông tin chi tiết về đồng đội này.");
@@ -30,6 +33,7 @@ public static class ContentTexts
     public static readonly ContentText CardSkillHealOnMatch = new ContentText("CARD_SKILL_HEAL_ON_MATCH", "Khi ra trận, mỗi lần bạn ăn ô sẽ được hồi ngẫu nhiên {0} máu.");
     public static readonly ContentText CardSkillHealOverTime = new ContentText("CARD_SKILL_HEAL_OVER_TIME", "Khi ra trận, cứ mỗi {1:0.#} giây bạn được hồi {0} máu.");
     public static readonly ContentText CardSkillDefense = new ContentText("CARD_SKILL_DEFENSE", "Khi ra trận ở hàng thủ, tự động che chắn và giảm {0} sát thương từ mỗi đòn tấn công của kẻ địch.");
+    public static readonly ContentText CardSkillMana = new ContentText("CARD_SKILL_MANA", "Khi ra trận, mỗi lần bạn ăn ô được cộng thêm {0} mana. Đầy mana sẽ tự tung chiêu đặc biệt.");
 
     // Card unlock source
     public static readonly ContentText CardUnlockMainHero = new ContentText("CARD_UNLOCK_MAIN_HERO", "Nhân vật chính, có sẵn từ đầu game");

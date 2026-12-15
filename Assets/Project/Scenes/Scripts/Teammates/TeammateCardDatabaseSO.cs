@@ -13,6 +13,8 @@ namespace NTGH.Teammates
         [SerializeField] private TeammateCardThemeSO m_supportTheme;
         [Tooltip("Heal cards (HealOnMatch / HealOverTime). Falls back to the support theme when empty.")]
         [SerializeField] private TeammateCardThemeSO m_healTheme;
+        [Tooltip("Mana cards (ManaBoost). Falls back to the support theme when empty.")]
+        [SerializeField] private TeammateCardThemeSO m_manaTheme;
 
         [Header("All Teammate Cards")]
         [SerializeField] private List<CharacterData> m_cards = new List<CharacterData>();
@@ -20,12 +22,14 @@ namespace NTGH.Teammates
         public TeammateCardThemeSO AttackTheme => m_attackTheme;
         public TeammateCardThemeSO SupportTheme => m_supportTheme;
         public TeammateCardThemeSO HealTheme => m_healTheme;
+        public TeammateCardThemeSO ManaTheme => m_manaTheme;
         public IReadOnlyList<CharacterData> Cards => m_cards;
 
         public TeammateCardThemeSO GetTheme(TeammateCardType cardType)
         {
             if (cardType == TeammateCardType.Attack) return m_attackTheme;
             if (cardType.IsHeal() && m_healTheme != null) return m_healTheme;
+            if (cardType == TeammateCardType.ManaBoost && m_manaTheme != null) return m_manaTheme;
             return m_supportTheme;
         }
 
