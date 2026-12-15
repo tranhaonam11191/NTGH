@@ -335,7 +335,7 @@ namespace NTGH.UI
 
             m_onHeartsUpdated?.Invoke();
             RefreshUI();
-            ShowToast("+1 Tim!");
+            ShowToast(UITexts.PlusOneHeart.Get() + "!");
 
             if (User.data.IsHeartsFull())
             {
