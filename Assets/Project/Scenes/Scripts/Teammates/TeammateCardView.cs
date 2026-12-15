@@ -36,6 +36,8 @@ namespace NTGH.Teammates
         [SerializeField] private GameObject m_statPill;
 
         private static readonly Color ColAttackBg = new Color(0.32f, 0.06f, 0.08f, 0.96f);
+        private static readonly Color ColManaBorder = new Color(0.247f, 0.722f, 1f, 1f); // #3FB8FF
+        private static readonly Color ColManaBg = new Color(0.03f, 0.10f, 0.26f, 0.96f);
         private static readonly Color ColSupportBg = new Color(0.05f, 0.16f, 0.28f, 0.96f);
         private static readonly Color ColHealBg = new Color(0.04f, 0.22f, 0.12f, 0.96f);
         private static readonly Color ColEmptyBg = new Color(0.06f, 0.07f, 0.10f, 0.65f);
@@ -80,6 +82,8 @@ namespace NTGH.Teammates
         private bool m_pendingSeenCheck;
         private bool m_showingNewBadge;
         private float m_portraitAreaBottomDefault = -1f;
+        private bool m_artOnlyPosterMode;
+        private Image m_posterEchoImage;
 
         private void Awake()
         {
@@ -298,7 +302,85 @@ namespace NTGH.Teammates
             }
 
             CacheBaseColors();
+            ApplyArtOnlyVisuals();
             EvaluateFirstSeenBadge(card);
+        }
+
+        /// <summary>
+        /// When enabled, shows pure character poster artwork with zero text clutter (no nameplate,
+        /// stat pill, or type badge text) while keeping click-to-open-detail and deployed indicator.
+        /// </summary>
+        public void SetArtOnlyPosterMode(bool artOnly)
+        {
+            m_artOnlyPosterMode = artOnly;
+            ApplyArtOnlyVisuals();
+        }
+
+        private void ApplyArtOnlyVisuals()
+        {
+            bool hideChrome = m_artOnlyPosterMode && CurrentCard != null;
+
+            if (m_txtName != null) m_txtName.gameObject.SetActive(!hideChrome);
+            if (m_txtStat != null) m_txtStat.gameObject.SetActive(!hideChrome && CurrentCard != null);
+            if (m_statPill != null) m_statPill.SetActive(!hideChrome && CurrentCard != null);
+            if (m_nameplate != null) m_nameplate.enabled = !hideChrome && CurrentTheme != null && CurrentTheme.NameplateSprite != null;
+            if (m_typeBadgeBg != null) m_typeBadgeBg.gameObject.SetActive(!hideChrome && CurrentCard != null);
+            if (m_txtTypeBadge != null)
+            {
+                bool hasBadgeIcon = CurrentTheme != null && CurrentTheme.TypeBadgeSprite != null;
+                m_txtTypeBadge.gameObject.SetActive(!hideChrome && CurrentCard != null && !hasBadgeIcon);
+            }
+            if (m_miniBarFill != null) m_miniBarFill.enabled = !hideChrome && CurrentCard != null;
+
+            if (m_portraitImage != null)
+            {
+                var portraitArea = m_portraitImage.rectTransform.parent as RectTransform;
+                if (portraitArea != null && portraitArea != transform)
+                {
+                    if (m_portraitAreaBottomDefault < 0f)
+                    {
+                        m_portraitAreaBottomDefault = portraitArea.anchorMin.y;
+                    }
+                    Vector2 anchorMin = portraitArea.anchorMin;
+                    anchorMin.y = hideChrome ? 0f : m_portraitAreaBottomDefault;
+                    portraitArea.anchorMin = anchorMin;
+                }
+
+                if (hideChrome)
+                {
+                    EnsurePosterEchoImage();
+                    if (m_posterEchoImage != null)
+                    {
+                        m_posterEchoImage.sprite = CurrentCard.Avatar;
+                        m_posterEchoImage.enabled = CurrentCard.Avatar != null;
+                    }
+                }
+                else if (m_posterEchoImage != null)
+                {
+                    m_posterEchoImage.enabled = false;
+                }
+            }
+        }
+
+        private void EnsurePosterEchoImage()
+        {
+            if (m_posterEchoImage != null || m_portraitImage == null) return;
+            Transform parent = m_portraitImage.transform.parent;
+            if (parent == null) return;
+
+            var go = new GameObject("PosterEchoPortrait", typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.SetSiblingIndex(m_portraitImage.transform.GetSiblingIndex());
+            rt.anchorMin = new Vector2(0.15f, 0.20f);
+            rt.anchorMax = new Vector2(1.18f, 1.12f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            m_posterEchoImage = go.AddComponent<Image>();
+            m_posterEchoImage.preserveAspect = true;
+            m_posterEchoImage.color = new Color(0.58f, 0.60f, 0.64f, 0.22f);
+            m_posterEchoImage.raycastTarget = false;
         }
 
         /// <summary>
@@ -342,18 +424,21 @@ namespace NTGH.Teammates
         private static Color GetFallbackTypeColor(TeammateCardType type)
         {
             if (type == TeammateCardType.Attack) return ColAttackBorder;
+            if (type == TeammateCardType.ManaBoost) return ColManaBorder;
             return type.IsHeal() ? ColHealBorder : ColSupportBorder;
         }
 
         private static Color GetFallbackBgColor(TeammateCardType type)
         {
             if (type == TeammateCardType.Attack) return ColAttackBg;
+            if (type == TeammateCardType.ManaBoost) return ColManaBg;
             return type.IsHeal() ? ColHealBg : ColSupportBg;
         }
 
         private static string GetFallbackTypeLabel(TeammateCardType type)
         {
             if (type == TeammateCardType.Attack) return UITexts.CardBadgeAttack.Get();
+            if (type == TeammateCardType.ManaBoost) return ContentTexts.CardTypeMana.Get();
             return type.IsHeal() ? UITexts.CardBadgeHeal.Get() : UITexts.CardBadgeDefense.Get();
         }
 
@@ -604,8 +689,14 @@ namespace NTGH.Teammates
                 m_portraitImage.enabled = false;
                 m_portraitImage.sprite = null;
             }
+            if (m_posterEchoImage != null)
+            {
+                m_posterEchoImage.enabled = false;
+                m_posterEchoImage.sprite = null;
+            }
             if (m_txtName != null)
             {
+                m_txtName.gameObject.SetActive(true);
                 m_txtName.text = emptyLabel;
                 m_txtName.color = new Color(0.58f, 0.64f, 0.72f, 0.75f);
             }

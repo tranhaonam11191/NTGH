@@ -53,7 +53,7 @@ namespace NTGH.UI
 
         private Action m_onClosed;
         private bool m_isClosing;
-        private CardDetailYuGiOhSkin m_ygoSkin;
+        private CardDetailPosterSkin m_posterSkin;
 
         public static void Open(
             CharacterData card,
@@ -88,7 +88,7 @@ namespace NTGH.UI
                 useExistingScreen: true,
                 onScreenLoad: screen => screen.Setup(card, theme, onClosed),
                 hasShield: true,
-                shieldAlpha: 0.78f,
+                shieldAlpha: 0.88f,
                 hideTopScreen: false);
         }
 
@@ -120,13 +120,14 @@ namespace NTGH.UI
             RectTransform panelRt = transform.Find("Panel") as RectTransform;
             if (panelRt != null)
             {
-                m_ygoSkin = new CardDetailYuGiOhSkin(panelRt);
-                m_ygoSkin.BuildIfNeeded(
+                m_posterSkin = new CardDetailPosterSkin(panelRt);
+                m_posterSkin.BuildIfNeeded(
                     m_txtHeaderTitle,
                     m_btnClose,
                     m_cardView,
                     m_txtCardName,
                     m_txtTitleAndFaction,
+                    m_typeBadgeBg,
                     m_statusBadgeBg,
                     m_scrollRect,
                     m_btnConfirmClose);
@@ -135,6 +136,8 @@ namespace NTGH.UI
 
         private void OnDestroy()
         {
+            m_posterSkin?.Dispose();
+
             if (m_btnClose != null)
             {
                 m_btnClose.onClick.RemoveListener(CloseScreen);
@@ -234,9 +237,9 @@ namespace NTGH.UI
                 m_homeHeroPanel.Bind(card);
             }
 
-            if (m_ygoSkin != null)
+            if (m_posterSkin != null)
             {
-                m_ygoSkin.ApplyTheme(card, theme, m_txtTitleAndFaction);
+                m_posterSkin.ApplyCard(card, theme);
             }
 
             if (m_scrollRect != null)
@@ -308,6 +311,12 @@ namespace NTGH.UI
 
         public void OnKeyBack()
         {
+            if (m_posterSkin != null && m_posterSkin.IsInfoVisible)
+            {
+                m_posterSkin.SetInfoVisible(false, instant: false);
+                return;
+            }
+
             CloseScreen();
         }
 

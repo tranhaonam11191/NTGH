@@ -433,6 +433,7 @@ namespace NTGH.UI
                 var card = m_database.GetCardById(cardId);
                 var theme = card != null ? m_database.GetTheme(card.CardType) : null;
                 view.Bind(card, theme, UITexts.CardSlot, i + 1);
+                view.SetArtOnlyPosterMode(true);
                 view.SetDimmed(GetLevelLock(card) != LevelData.TeammateLockReason.None);
             }
         }
@@ -550,6 +551,7 @@ namespace NTGH.UI
             if (cardView != null)
             {
                 cardView.Bind(card, m_database.GetTheme(card.CardType));
+                cardView.SetArtOnlyPosterMode(true);
                 cardView.SetDimmed(levelLocked);
             }
 
