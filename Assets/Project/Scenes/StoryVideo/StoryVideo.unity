@@ -224,8 +224,10 @@ MonoBehaviour:
   m_textBottom: {fileID: 1668936377}
   m_textTapToContinue: {fileID: 1408852804}
   m_tapButton: {fileID: 564835421}
+  m_skipButton: {fileID: 0}
   m_nearEndSeconds: 2
   m_videoFadeInDuration: 0.5
+  m_skipSeekEpsilon: 0.25
   m_defaultTextJson: {fileID: 0}
 --- !u!4 &292941522
 Transform:
@@ -712,7 +714,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
+  m_ActiveFontFeatures: 6e72656b6b72616d6b6d6b6du
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -921,7 +923,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
+  m_ActiveFontFeatures: 6e72656b6b72616d6b6d6b6du
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1058,7 +1060,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
+  m_ActiveFontFeatures: 6e72656b6b72616d6b6d6b6du
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1195,7 +1197,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
+  m_ActiveFontFeatures: 6e72656b6b72616d6b6d6b6du
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1

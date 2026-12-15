@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using TMPro;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TextCore;
 using UnityEngine.TextCore.LowLevel;
 using Object = UnityEngine.Object;
 
@@ -207,6 +211,128 @@ public static class LocalizationEditorTools
         EditorUtility.SetDirty(settings);
         AssetDatabase.SaveAssets();
         Debug.Log("[Localization] TMP fallback fonts: " + string.Join(", ", created.Select(f => f.name)) + " added first.");
+
+        EnableMarkPositioning();
+    }
+
+    // ---- Thai marks ---------------------------------------------------------------------
+
+    /// <summary>Kerning plus mark-to-base and mark-to-mark positioning (Thai vowels and tone marks).</summary>
+    static readonly OTL_FeatureTag[] TextFeatures = { OTL_FeatureTag.kern, OTL_FeatureTag.mark, OTL_FeatureTag.mkmk };
+
+    const string MarkScanRoot = "Assets/Project";
+
+    /// <summary>
+    /// Thai stacks a tone mark over an upper vowel (ตั้ง, เนื้อ). TMP places marks only when the text has the
+    /// <c>mark</c>/<c>mkmk</c> features and the font asset holds its GPOS tables; otherwise the stacked marks are drawn
+    /// on top of each other and look missing. This:
+    /// 1. imports the GPOS tables into the Thai font asset and keeps them in builds (no Clear Dynamic Data On Build),
+    ///    with no bold spacing (it would push the zero-width marks apart),
+    /// 2. makes kern + mark + mkmk the TMP Settings default (new and runtime-created texts),
+    /// 3. adds mark + mkmk to every TMP text in prefabs and scenes under Assets/Project.
+    /// Safe to run again.
+    /// </summary>
+    [MenuItem("NTGH/Localization/Enable Thai Mark Positioning")]
+    public static void EnableMarkPositioning()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[Localization] Exit Play Mode first.");
+            return;
+        }
+
+        var thai = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontFolder + FallbackFonts[1, 1]);
+        if (thai != null)
+            KeepMarkTables(thai);
+        else
+            Debug.LogError("[Localization] Thai font asset missing: run Setup Font Fallbacks first.");
+
+        var settings = TMP_Settings.instance;
+        var defaults = typeof(TMP_Settings).GetField("m_ActiveFontFeatures", BindingFlags.NonPublic | BindingFlags.Instance);
+        if (settings != null && defaults != null)
+        {
+            defaults.SetValue(settings, new List<OTL_FeatureTag>(TextFeatures));
+            EditorUtility.SetDirty(settings);
+        }
+
+        int texts = 0;
+        foreach (string path in AssetDatabase.FindAssets("t:Prefab", new[] { MarkScanRoot }).Select(AssetDatabase.GUIDToAssetPath))
+        {
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                int changed = AddMarkFeatures(root);
+                if (changed > 0) PrefabUtility.SaveAsPrefabAsset(root, path);
+                texts += changed;
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        foreach (string path in AssetDatabase.FindAssets("t:Scene", new[] { MarkScanRoot }).Select(AssetDatabase.GUIDToAssetPath))
+        {
+            var scene = SceneManager.GetSceneByPath(path);
+            if (scene.isLoaded && scene.isDirty)
+            {
+                // Saving it would also save someone's unsaved edits.
+                Debug.LogWarning($"[Localization] {path} is open with unsaved changes: save or close it, then run again.");
+                continue;
+            }
+            bool opened = !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                int changed = scene.GetRootGameObjects().Sum(AddMarkFeatures);
+                if (changed > 0)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
+                }
+                texts += changed;
+            }
+            finally
+            {
+                if (opened) EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Localization] Mark positioning on: Thai GPOS tables kept, TMP default features set, {texts} texts updated.");
+    }
+
+    static void KeepMarkTables(TMP_FontAsset font)
+    {
+        var so = new SerializedObject(font);
+        so.FindProperty("m_ClearDynamicDataOnBuild").boolValue = false;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        // The font is already bold: extra bold spacing would also widen the zero-width marks and open gaps (เนื้ อ).
+        font.boldSpacing = 0f;
+
+        // Start from an empty atlas: glyphs are added at runtime; the GPOS tables cover the whole font.
+        font.ClearFontAssetData(true);
+        typeof(TMP_FontAsset).GetMethod("ImportFontFeatures", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance)
+            ?.Invoke(font, null);
+        EditorUtility.SetDirty(font);
+        Debug.Log($"[Localization] {font.name}: {font.fontFeatureTable.MarkToBaseAdjustmentRecords.Count} mark-to-base, " +
+                  $"{font.fontFeatureTable.MarkToMarkAdjustmentRecords.Count} mark-to-mark records.");
+    }
+
+    /// <summary>Adds the missing features to the texts this root owns (a nested prefab's texts are done in that prefab).</summary>
+    static int AddMarkFeatures(GameObject root)
+    {
+        int changed = 0;
+        foreach (var text in root.GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (PrefabUtility.IsPartOfPrefabInstance(text) && !PrefabUtility.IsAddedComponentOverride(text)) continue;
+            var features = text.fontFeatures ?? new List<OTL_FeatureTag>();
+            if (TextFeatures.All(features.Contains)) continue;
+            text.fontFeatures = TextFeatures.Union(features).ToList();
+            EditorUtility.SetDirty(text);
+            changed++;
+        }
+        return changed;
     }
 
     static TMP_FontAsset GetOrCreateDynamicFontAsset(string fontPath, string assetPath)
