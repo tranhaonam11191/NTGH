@@ -32,6 +32,7 @@ namespace NTGH.UI
 
             GameObject box = Instantiate(boxTemplate.gameObject, boxTemplate.parent, false);
             box.name = "BoxHomeHero";
+            LocalizeElements.StripFrom(box);
             box.transform.SetSiblingIndex(0);
             var panel = box.AddComponent<CardHomeHeroPanel>();
             panel.Build(buttonTemplate);
@@ -49,6 +50,7 @@ namespace NTGH.UI
 
             m_button = Instantiate(buttonTemplate, transform, false);
             m_button.name = "BtnHomeHero";
+            LocalizeElements.StripFrom(m_button.gameObject);
             m_button.onClick = new Button.ButtonClickedEvent();
             m_button.onClick.AddListener(OnButtonClicked);
             var buttonLayout = m_button.gameObject.AddComponent<LayoutElement>();

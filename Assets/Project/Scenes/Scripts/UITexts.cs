@@ -89,6 +89,7 @@ public static class UITexts
     public static readonly ContentText BuyHeartsMessage = T("BUY_HEARTS_MESSAGE", "Mua <color=#FFD15C>FULL {0} TIM</color> bằng tiền hoặc xem QC nhận <color=#29EBE0>+1 tim</color>.");
     public static readonly ContentText HeartsFullMessage = T("HEARTS_FULL_MESSAGE", "Tim của bạn đã đầy. Sẵn sàng chiến đấu!");
     public static readonly ContentText HeartsFullToast = T("HEARTS_FULL_TOAST", "Tim đã đầy!");
+    public static readonly ContentText PlusOneHeart = T("PLUS_ONE_HEART", "+1 Tim");
     public static readonly ContentText HeartsRefilled = T("HEARTS_REFILLED", "Đã hồi đầy {0} tim!");
 
     // Gold

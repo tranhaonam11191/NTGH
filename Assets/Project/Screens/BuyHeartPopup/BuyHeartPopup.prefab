@@ -862,6 +862,7 @@ GameObject:
   - component: {fileID: 5957598976574064527}
   - component: {fileID: 2046132397107083812}
   - component: {fileID: 4272779198859239186}
+  - component: {fileID: 9000393347244448803}
   m_Layer: 5
   m_Name: TxtPrimary
   m_TagString: Untagged
@@ -988,6 +989,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &9000393347244448803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2349904922768908945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_BUYHEARTPOPUP_PANELROOT_ACTIONBUTTONS_BTNWATCHAD_TXTPRIMARY
+  m_source: XEM QC
 --- !u!1 &2516405553228589953
 GameObject:
   m_ObjectHideFlags: 0
@@ -2620,6 +2635,7 @@ GameObject:
   - component: {fileID: 5127410480263189024}
   - component: {fileID: 552213668182276168}
   - component: {fileID: 5365234155136015797}
+  - component: {fileID: 8418923062797466742}
   m_Layer: 5
   m_Name: TxtPrimary
   m_TagString: Untagged
@@ -2746,6 +2762,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8418923062797466742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4797491993859209157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_BUYHEARTPOPUP_PANELROOT_ACTIONBUTTONS_BTNBUYCOIN_TXTPRIMARY
+  m_source: FULL TIM
 --- !u!1 &4870459839802325645
 GameObject:
   m_ObjectHideFlags: 0

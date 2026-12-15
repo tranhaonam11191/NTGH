@@ -635,6 +635,8 @@ public class HomeCharacterMode : MonoBehaviour
         go.name = name;
         Button button = go.GetComponent<Button>();
         if (button != null) button.onClick = new Button.ButtonClickedEvent();
+        // The copy gets its own label from code: drop the source button's localized text.
+        LocalizeElements.StripFrom(go);
         return (RectTransform)go.transform;
     }
 }

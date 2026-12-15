@@ -40,6 +40,10 @@ public static class StaticTexts
         "UI_GAME_CANVAS_BTNDEBUG_TXTLABEL",
         "UI_LEVELUP_CANVAS_PANEL_POPUP_TEXTRESULT_1",
         "UI_STORYVIDEO_TEXTTAPTOCONTINUE",
+        "UI_NEONBUTTON_TEXT_LABEL",
+        "UI_NEONBUTTON_ICONTEXT_LABELPLATE_LABEL",
+        "UI_GAMEWINPOPUP_PANELROOT_BOTTOMBUTTONS_BTNNEXT_LABEL",
+        "UI_ITEMSELECTPOPUP_PANEL_BODY_CONTENTCONTAINER_GROUPFILTERBAR_GROUPTABTEMPLATE_LABEL",
     };
 
     public struct Found
@@ -111,6 +115,12 @@ public static class StaticTexts
 
     static void Process(bool apply)
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[StaticTexts] Exit Play Mode first: scenes are opened in the editor.");
+            return;
+        }
+
         var report = new StringBuilder();
         var usedKeys = new HashSet<string>(CollectLocalized().Select(f => f.Key));
         int count = 0;
@@ -186,6 +196,8 @@ public static class StaticTexts
         foreach (var component in root.GetComponentsInChildren<Component>(true))
         {
             if (component == null || component is TMP_Text || component is Transform || component is CanvasRenderer) continue;
+            // NeonButtonStyle only styles its label; SetLabel is used on buttons built at runtime.
+            if (component.GetType().Name == "NeonButtonStyle") continue;
             var so = new SerializedObject(component);
             var property = so.GetIterator();
             while (property.Next(true))

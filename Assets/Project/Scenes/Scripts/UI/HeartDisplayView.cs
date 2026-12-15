@@ -42,6 +42,7 @@ namespace NTGH.UI
             if (Application.isPlaying)
             {
                 User.OnHeartsChanged += HandleHeartsChanged;
+                Localizes.OnLanguageChanged += RefreshFromUserData;
                 if (m_autoRefreshOnEnable)
                 {
                     RefreshFromUserData();
@@ -56,6 +57,7 @@ namespace NTGH.UI
             if (Application.isPlaying)
             {
                 User.OnHeartsChanged -= HandleHeartsChanged;
+                Localizes.OnLanguageChanged -= RefreshFromUserData;
             }
         }
 

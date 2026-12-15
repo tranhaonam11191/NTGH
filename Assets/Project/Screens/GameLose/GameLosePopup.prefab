@@ -1696,6 +1696,7 @@ GameObject:
   - component: {fileID: 4481193538119645929}
   - component: {fileID: 112727651715154801}
   - component: {fileID: 719404343995238228}
+  - component: {fileID: 2915756891957721922}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1822,6 +1823,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2915756891957721922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6404409551631846371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5de69657e120c4399f561b5cd8c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedContentTMP
+  m_key: UI_GAMELOSEPOPUP_PANELROOT_RETRYROW_BTNRETRY_LABEL
+  m_source: "\u0110\xC1NH L\u1EA0I"
 --- !u!1 &7212482508891263061
 GameObject:
   m_ObjectHideFlags: 0

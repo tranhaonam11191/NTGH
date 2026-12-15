@@ -233,7 +233,7 @@ namespace NTGH.UI
 
             if (m_watchAdSubLabel != null)
             {
-                m_watchAdSubLabel.text = "+1 Tim";
+                m_watchAdSubLabel.text = UITexts.PlusOneHeart.Get();
             }
 
             if (m_buyFullByCoinButton != null)

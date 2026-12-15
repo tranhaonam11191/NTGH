@@ -117,6 +117,7 @@ namespace NTGH.UI
                 var action = actions[i];
                 var clone = UnityEngine.Object.Instantiate(template.gameObject, row);
                 clone.name = "Btn_" + i;
+                LocalizeElements.StripFrom(clone);
                 clone.SetActive(true);
 
                 var element = clone.GetComponent<LayoutElement>() ?? clone.AddComponent<LayoutElement>();
