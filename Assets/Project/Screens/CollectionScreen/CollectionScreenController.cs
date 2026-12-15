@@ -158,7 +158,7 @@ namespace NTGH.UI
             m_isClosing = false;
             SetViewerOnly(false);
 
-            if (m_txtTitle != null) m_txtTitle.text = "BỘ SƯU TẬP";
+            if (m_txtTitle != null) m_txtTitle.text = UITexts.CollectionTitle.Get();
 
             HideViewerImmediate();
             RefreshGrid();

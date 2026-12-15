@@ -120,7 +120,7 @@ namespace NTGH.UI
             ElevateGameHud();
 
             if (m_titleText != null)
-                m_titleText.text = "WARNING";
+                m_titleText.text = UITexts.Warning.Get();
 
             if (m_penaltyBadgeText != null)
             {
@@ -132,12 +132,12 @@ namespace NTGH.UI
             if (m_warningMessageText != null)
             {
                 m_warningMessageText.text = m_goldPenalty > 0
-                    ? $"Thua trận sẽ bị mất <color=#FF5C77>{m_goldPenalty:N0}</color> tiền!"
-                    : "Thua trận sẽ bị mất tiền!";
+                    ? UITexts.LoseGoldWarning.Format(m_goldPenalty)
+                    : UITexts.LoseGoldWarningNoAmount.Get();
             }
 
             if (m_subMessageText != null)
-                m_subMessageText.text = "Hồi phục máu để tiếp tục chiến đấu ngay.";
+                m_subMessageText.text = UITexts.ReviveHint.Get();
 
             if (m_reviveByGoldCostText != null)
                 m_reviveByGoldCostText.text = m_reviveGoldCost.ToString("N0");

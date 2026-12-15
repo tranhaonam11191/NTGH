@@ -412,7 +412,7 @@ namespace NTGH.FreeBattle
             var level = ScriptableObject.CreateInstance<LevelData>();
             level.name = "FreeBattle";
             level.hideFlags = HideFlags.DontSave;
-            level.displayName = "ĐẤU TỰ DO";
+            level.displayName = UITexts.FreeBattleTitle.Source;
             level.defaultPlayer = Player.Fighter;
             level.enemy = CreateEnemyData();
             level.enemyTeammates = new List<CharacterData>();

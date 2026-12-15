@@ -189,7 +189,7 @@ namespace NTGH.UI
 
             if (m_titleText != null)
             {
-                m_titleText.text = currentHearts <= 0 ? "HẾT TIM" : "MUA TIM";
+                m_titleText.text = currentHearts <= 0 ? UITexts.OutOfHeartsTitle.Get() : UITexts.BuyHeartsTitle.Get();
             }
 
             if (m_heartCountBadgeText != null)
@@ -201,12 +201,12 @@ namespace NTGH.UI
             {
                 if (isFull)
                 {
-                    m_timerText.text = "Tim đã đầy (5/5)";
+                    m_timerText.text = UITexts.HeartsFullCount.Format(maxHearts);
                 }
                 else
                 {
                     int remainingSeconds = User.data.GetSecondsUntilNextHeart();
-                    m_timerText.text = $"Hồi +1 tim sau: <color=#29EBE0>{UserData.FormatHeartTimer(remainingSeconds)}</color>";
+                    m_timerText.text = UITexts.NextHeartIn.Format(UserData.FormatHeartTimer(remainingSeconds));
                 }
             }
 
@@ -214,18 +214,15 @@ namespace NTGH.UI
             {
                 if (currentHearts <= 0)
                 {
-                    m_messageText.text =
-                        $"Bạn đã hết tim để vào trận!\n" +
-                        $"Mua <color=#FFD15C>FULL {maxHearts} TIM</color> bằng tiền hoặc xem QC nhận <color=#29EBE0>+1 tim</color>.";
+                    m_messageText.text = UITexts.OutOfHeartsMessage.Format(maxHearts);
                 }
                 else if (isFull)
                 {
-                    m_messageText.text = "Tim của bạn đã đầy. Sẵn sàng chiến đấu!";
+                    m_messageText.text = UITexts.HeartsFullMessage.Get();
                 }
                 else
                 {
-                    m_messageText.text =
-                        $"Mua <color=#FFD15C>FULL {maxHearts} TIM</color> bằng tiền hoặc xem QC nhận <color=#29EBE0>+1 tim</color>.";
+                    m_messageText.text = UITexts.BuyHeartsMessage.Format(maxHearts);
                 }
             }
 
@@ -263,7 +260,7 @@ namespace NTGH.UI
 
             if (User.data.IsHeartsFull())
             {
-                ShowToast("Tim đã đầy!");
+                ShowToast(UITexts.HeartsFullToast.Get());
                 RefreshUI();
                 return;
             }
@@ -280,7 +277,7 @@ namespace NTGH.UI
 
                 m_onHeartsUpdated?.Invoke();
                 RefreshUI();
-                ShowToast($"Đã hồi đầy {UserData.MAX_HEARTS} tim!");
+                ShowToast(UITexts.HeartsRefilled.Format(UserData.MAX_HEARTS));
 
                 m_autoCloseTween?.Kill();
                 m_autoCloseTween = DOVirtual.DelayedCall(0.6f, Close).SetUpdate(true);
@@ -308,7 +305,7 @@ namespace NTGH.UI
 
             if (User.data.IsHeartsFull())
             {
-                ShowToast("Tim đã đầy!");
+                ShowToast(UITexts.HeartsFullToast.Get());
                 RefreshUI();
                 return;
             }
@@ -320,7 +317,7 @@ namespace NTGH.UI
             }
 
             RefreshUI();
-            ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
+            ShowToast(UITexts.AdNotReady.Get());
         }
 
         private void GrantAdHeartReward()

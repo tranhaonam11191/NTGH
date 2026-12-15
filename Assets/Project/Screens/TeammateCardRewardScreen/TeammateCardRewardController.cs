@@ -47,7 +47,7 @@ namespace NTGH.UI
         private const float OpenAllStagger = 0.06f;
         private const float ClaimDelayAfterLastFlip = 0.35f;
         private const float ActionFadeDur = 0.28f;
-        private const string TapHintText = "CHẠM ĐỂ LẬT";
+        private static string TapHintText => UITexts.RewardTapToFlip.Get();
 
         // Stage layout on the 720 x 1600 reference canvas (concept card-reveal-focus §2).
         private const float CardBaseWidth = 184f; // TeammateCardView width built by TeammateSystemBuilder
@@ -69,8 +69,8 @@ namespace NTGH.UI
         private const float FocusTapGuard = 0.18f;
         private const float FocusSkipMinShown = 0.3f;
         private const float FocusSwitchMinShown = 1f;
-        private const string FocusSkipHintText = "Chạm để tiếp tục";
-        private const string OpenAllLabel = "MỞ HẾT";
+        private static string FocusSkipHintText => UITexts.RewardTapToContinue.Get();
+        private static string OpenAllLabel => UITexts.RewardOpenAll.Get();
 
         private static readonly Color ChargeColor = new Color(0.42f, 0.94f, 1f, 1f);
         private static readonly Color OpenAllColor = new Color(0.93f, 0.55f, 0.16f, 1f);
@@ -351,20 +351,20 @@ namespace NTGH.UI
             if (m_txtTitle != null)
             {
                 m_txtTitle.text = allEnemyCards
-                    ? "THẺ ĐỊCH MỚI!"
-                    : count == 1 ? "CHIÊU MỘ ĐỒNG ĐỘI MỚI!" : "ĐỒNG ĐỘI MỚI GIA NHẬP!";
+                    ? UITexts.RewardEnemyCardTitle.Get()
+                    : count == 1 ? UITexts.RewardOneCardTitle.Get() : UITexts.RewardCardsTitle.Get();
             }
 
             if (m_txtSubtitle != null)
             {
                 string text = allEnemyCards
-                    ? "Đã nhận vào bộ sưu tập • thẻ địch không đưa vào đội hình được"
+                    ? UITexts.RewardEnemyCardSubtitle.Get()
                     : count == 1
-                        ? "Đã nhận miễn phí theo cốt truyện"
-                        : $"Đã nhận miễn phí {count} thẻ đồng đội";
+                        ? UITexts.RewardOneCardSubtitle.Get()
+                        : UITexts.RewardCardsSubtitle.Format(count);
                 if (remainingAfterThis > 0)
                 {
-                    text += $" • còn {remainingAfterThis} thẻ ở lượt sau";
+                    text += UITexts.RewardRemaining.Format(remainingAfterThis);
                 }
                 m_txtSubtitle.text = text;
             }
@@ -373,13 +373,13 @@ namespace NTGH.UI
             {
                 if (remainingAfterThis > 0)
                 {
-                    m_txtClaimLabel.text = $"MỞ TIẾP ({remainingAfterThis})";
+                    m_txtClaimLabel.text = UITexts.RewardOpenNext.Format(remainingAfterThis);
                 }
                 else
                 {
                     m_txtClaimLabel.text = !string.IsNullOrWhiteSpace(queue.ClaimButtonLabel)
                         ? queue.ClaimButtonLabel
-                        : (queue.OpenSquadOnClose ? "XẾP ĐỘI HÌNH" : "ĐÓNG");
+                        : (queue.OpenSquadOnClose ? UITexts.RewardGoToSquad.Get() : UITexts.Close.Get());
                 }
             }
 
@@ -1044,9 +1044,9 @@ namespace NTGH.UI
         {
             switch (type)
             {
-                case TeammateCardType.Attack: return "Tấn công";
-                case TeammateCardType.Defender: return "Phòng thủ";
-                default: return "Hồi máu";
+                case TeammateCardType.Attack: return UITexts.CardTypeAttack.Get();
+                case TeammateCardType.Defender: return UITexts.CardTypeDefense.Get();
+                default: return UITexts.CardTypeHeal.Get();
             }
         }
 
@@ -1548,7 +1548,7 @@ namespace NTGH.UI
             var tmp = labelRt.gameObject.AddComponent<TextMeshProUGUI>();
             var fontSource = m_txtSubtitle != null ? m_txtSubtitle : m_txtTitle;
             if (fontSource != null) tmp.font = fontSource.font;
-            tmp.text = "NEW";
+            tmp.text = UITexts.NewBadge.Get();
             tmp.fontSize = 13f;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;

@@ -38,8 +38,8 @@ namespace NTGH.UI
         private Action<SelectableItemEntry> m_onItemSelected;
         private Func<SelectableItemEntry, bool> m_isEquippedPredicate;
         private Func<SelectableItemEntry, bool> m_isUnlockedPredicate;
-        private string m_equipActionText = "CHỌN";
-        private string m_equippedStatusText = "ĐANG DÙNG";
+        private string m_equipActionText;
+        private string m_equippedStatusText;
         private string m_activeGroup = string.Empty;
 
         // Neon 90s filter tab palette
@@ -85,8 +85,8 @@ namespace NTGH.UI
             Action<SelectableItemEntry> onItemSelected,
             Func<SelectableItemEntry, bool> isEquipped = null,
             Func<SelectableItemEntry, bool> isUnlocked = null,
-            string equipActionText = "CHỌN",
-            string equippedStatusText = "ĐANG DÙNG",
+            string equipActionText = null,
+            string equippedStatusText = null,
             Canvas callerCanvas = null)
         {
             NeonPopupBase.EnsureSSCanvasAbove(callerCanvas);
@@ -137,8 +137,8 @@ namespace NTGH.UI
             Action<SelectableItemEntry> onItemSelected,
             Func<SelectableItemEntry, bool> isEquipped = null,
             Func<SelectableItemEntry, bool> isUnlocked = null,
-            string equipActionText = "CHỌN",
-            string equippedStatusText = "ĐANG DÙNG")
+            string equipActionText = null,
+            string equippedStatusText = null)
         {
             if (m_popupBase == null)
                 m_popupBase = GetComponent<NeonPopupBase>();
@@ -147,12 +147,12 @@ namespace NTGH.UI
             m_onItemSelected = onItemSelected;
             m_isEquippedPredicate = isEquipped;
             m_isUnlockedPredicate = isUnlocked;
-            m_equipActionText = string.IsNullOrEmpty(equipActionText) ? "CHỌN" : equipActionText;
-            m_equippedStatusText = string.IsNullOrEmpty(equippedStatusText) ? "ĐANG DÙNG" : equippedStatusText;
+            m_equipActionText = string.IsNullOrEmpty(equipActionText) ? UITexts.Select.Get() : equipActionText;
+            m_equippedStatusText = string.IsNullOrEmpty(equippedStatusText) ? UITexts.InUse.Get() : equippedStatusText;
 
             if (m_popupBase != null)
             {
-                m_popupBase.SetTitle(string.IsNullOrEmpty(label) ? "CHỌN VẬT PHẨM" : label.ToUpperInvariant());                
+                m_popupBase.SetTitle(string.IsNullOrEmpty(label) ? UITexts.SelectItem.Get() : label.ToUpperInvariant());                
                 if (m_popupBase.CurrencyDisplay != null)
                 {
                     m_popupBase.CurrencyDisplay.RefreshFromUserData();
@@ -379,7 +379,7 @@ namespace NTGH.UI
             {
                 m_onItemSelected?.Invoke(item);
                 card.PlayUnlockPunch();
-                ShowToast($"Đã chọn {item.DisplayName}");
+                ShowToast(UITexts.Picked.Format(item.DisplayName));
                 RebuildGrid();
                 return;
             }
@@ -411,8 +411,8 @@ namespace NTGH.UI
                         if (this == null) return;
                         card.PlayUnlockPunch();
                         ShowToast(unlockedNow
-                            ? $"Đã mở khóa & chọn {item.DisplayName}!"
-                            : $"Đã xem quảng cáo ({GetAdProgress(item)}/{item.AdsRequired})");
+                            ? UITexts.UnlockedAndPicked.Format(item.DisplayName)
+                            : UITexts.AdProgress.Format(GetAdProgress(item), item.AdsRequired));
                         RebuildGrid();
                     }
                 }, GetComponentInParent<Canvas>(), ShowToast);
@@ -426,13 +426,13 @@ namespace NTGH.UI
                 User.Save();
                 m_onItemSelected?.Invoke(item);
                 card.PlayUnlockPunch();
-                ShowToast($"Đã mở khóa & chọn {item.DisplayName}!");
+                ShowToast(UITexts.UnlockedAndPicked.Format(item.DisplayName));
                 RebuildGrid();
             }
             else
             {
                 card.PlayErrorShake();
-                ShowToast("Không đủ tiền để mở khóa!");
+                ShowToast(UITexts.NotEnoughGoldToUnlock.Get());
             }
         }
 

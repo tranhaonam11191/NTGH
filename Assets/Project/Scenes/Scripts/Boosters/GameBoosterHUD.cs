@@ -71,6 +71,7 @@ namespace NTGH.Boosters
         private void OnEnable()
         {
             User.OnBoosterCountChanged += HandleBoosterCountChanged;
+            Localizes.OnLanguageChanged += HandleLanguageChanged;
             if (m_shapesManager != null)
             {
                 m_shapesManager.OnBoosterModeChanged += HandleBoosterModeChanged;
@@ -81,6 +82,7 @@ namespace NTGH.Boosters
         private void OnDisable()
         {
             User.OnBoosterCountChanged -= HandleBoosterCountChanged;
+            Localizes.OnLanguageChanged -= HandleLanguageChanged;
             if (m_shapesManager != null)
             {
                 m_shapesManager.OnBoosterModeChanged -= HandleBoosterModeChanged;
@@ -375,8 +377,14 @@ namespace NTGH.Boosters
             }
         }
 
+        private BoosterType? m_activeMode;
+
+        // Language changed mid-battle: rewrite the targeting hint and the booster buttons.
+        private void HandleLanguageChanged() => HandleBoosterModeChanged(m_activeMode);
+
         private void HandleBoosterModeChanged(BoosterType? activeMode)
         {
+            m_activeMode = activeMode;
             if (m_targetingBanner != null)
             {
                 bool show = activeMode.HasValue;
@@ -386,7 +394,7 @@ namespace NTGH.Boosters
                     BoosterConfig cfg = m_database != null ? m_database.GetConfig(activeMode.Value) : null;
                     m_targetingHintText.text = cfg != null && !string.IsNullOrEmpty(cfg.targetingHint)
                         ? cfg.TargetingHint
-                        : "Chọn mục tiêu trên bàn cờ";
+                        : UITexts.BoosterPickTarget.Get();
                 }
             }
 
@@ -432,13 +440,13 @@ namespace NTGH.Boosters
                 (User.data == null || User.data.HasClaimedBoosterUnlock(type));
             if (!isUnlocked)
             {
-                ShowToast($"Mở khóa ở Màn {config.unlockLevel}!");
+                ShowToast(UITexts.BoosterUnlockAtStage.Format(config.unlockLevel));
                 return;
             }
 
             if (m_shapesManager != null && m_shapesManager.IsBoardBusy)
             {
-                ShowToast("Đợi các ô rơi xong nhé!");
+                ShowToast(UITexts.BoosterWaitForBoard.Get());
                 return;
             }
 
@@ -467,7 +475,7 @@ namespace NTGH.Boosters
             bool activated = m_shapesManager.TryActivateBooster(booster, ConsumeBoosterCharge);
             if (!activated)
             {
-                ShowToast("Đợi các ô rơi xong nhé!");
+                ShowToast(UITexts.BoosterWaitForBoard.Get());
             }
         }
 

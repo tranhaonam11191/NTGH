@@ -73,6 +73,17 @@ public class CharacterOnGame
         }
     }
 
+    Character m_character;
+
+    /// <summary>Writes the fighter's name in the current language.</summary>
+    public void RefreshName()
+    {
+        if (m_txtName != null && m_character != null && !string.IsNullOrEmpty(m_character.Name))
+        {
+            m_txtName.text = m_character.DisplayName;
+        }
+    }
+
     public void Setup(Character character)
     {
         if (m_imgAvatar != null && character.avatar != null)
@@ -87,10 +98,8 @@ public class CharacterOnGame
         {
             m_timeToAttack.fillAmount = 1f;
         }
-        if (m_txtName != null && !string.IsNullOrEmpty(character.Name))
-        {
-            m_txtName.text = character.Name;
-        }
+        m_character = character;
+        RefreshName();
         CacheAvatarDefaults();
         UpdateHealthText(character.health, character.health);
     }
@@ -269,9 +278,27 @@ public class GameController : MonoBehaviour
 
     [SerializeField] float speedMove;
 
+    private void RefreshStageTitle()
+    {
+        if (m_StageTitle == null || Data == null) return;
+        m_StageTitle.text = m_IsFreeBattle
+            ? ContentTexts.BattleVersus.Format(Data.DisplayName, Data.defaultPlayer.Character.DisplayName, Data.enemy.Character.DisplayName)
+            : UITexts.StageTitle.Format(SOManager.instance.CurrentLevelNumber, Data.DisplayName);
+    }
+
+    // The Settings popup can change the language mid-battle: rewrite what this controller set in code.
+    // Teammate cards, dialogue lines, the booster bar and localized components refresh themselves.
+    private void OnLanguageChanged()
+    {
+        RefreshStageTitle();
+        Player?.RefreshName();
+        Enemy?.RefreshName();
+    }
+
     private void Awake()
     {
         instance = this;
+        Localizes.OnLanguageChanged += OnLanguageChanged;
         if (m_EnemyPanel != null)
         {
             m_EnemyPanelParent = (RectTransform)m_EnemyPanel.parent;
@@ -637,9 +664,7 @@ public class GameController : MonoBehaviour
         canClick = true;
         moving = false;
 
-        m_StageTitle.text = m_IsFreeBattle
-            ? ContentTexts.BattleVersus.Format(Data.DisplayName, Data.defaultPlayer.Character.DisplayName, Data.enemy.Character.DisplayName)
-            : $"STAGE {SOManager.instance.CurrentLevelNumber}\n{Data.DisplayName}";
+        RefreshStageTitle();
         SetupCharacter();
         SetupWeapon();
         if (m_effAttack != null)
@@ -814,7 +839,7 @@ public class GameController : MonoBehaviour
                     }
                 },
                 callerCanvas: battleCanvas,
-                nextLabel: m_IsFreeBattle ? "ĐẤU LẠI" : null,
+                nextLabel: m_IsFreeBattle ? UITexts.Rematch.Get() : null,
                 extraActions: m_IsFreeBattle ? BuildFreeBattleResultActions(includeHome: true) : null,
                 progress: freeBattleProgress);
 
@@ -921,15 +946,16 @@ public class GameController : MonoBehaviour
     {
         var actions = new List<PopupExtraAction>
         {
-            new PopupExtraAction("ĐỔI ĐỘI HÌNH", NeonButtonPreset.BuyAmber, NTGH.FreeBattle.FreeBattleSession.ReturnToSetup),
+            new PopupExtraAction(UITexts.ChangeSquad.Get(), NeonButtonPreset.BuyAmber, NTGH.FreeBattle.FreeBattleSession.ReturnToSetup),
         };
         if (includeHome)
-            actions.Add(new PopupExtraAction("VỀ HOME", NeonButtonPreset.NeutralSlate, NTGH.FreeBattle.FreeBattleSession.GoHome));
+            actions.Add(new PopupExtraAction(UITexts.BackHome.Get(), NeonButtonPreset.NeutralSlate, NTGH.FreeBattle.FreeBattleSession.GoHome));
         return actions;
     }
 
     void OnDestroy()
     {
+        Localizes.OnLanguageChanged -= OnLanguageChanged;
         AdsController.instance?.HideBanner();
         RestoreBattleHudImmediate();
         Player?.KillTweens();

@@ -118,7 +118,7 @@ namespace NTGH.UI
 
             if (m_claimButtonLabel != null)
             {
-                m_claimButtonLabel.text = "NHẬN";
+                m_claimButtonLabel.text = UITexts.Claim.Get();
             }
 
             RebuildShowcase();
@@ -141,8 +141,8 @@ namespace NTGH.UI
             if (m_titleText != null)
             {
                 m_titleText.text = count > 1
-                    ? $"MỞ KHÓA {count} BOOSTER MỚI!"
-                    : "MỞ KHÓA BOOSTER MỚI!";
+                    ? UITexts.BoostersUnlockedCount.Format(count)
+                    : UITexts.BoosterUnlocked.Get();
             }
 
             if (m_descriptionText != null)
@@ -150,11 +150,11 @@ namespace NTGH.UI
                 if (count == 1)
                 {
                     BoosterConfig single = m_configs[0];
-                    m_descriptionText.text = $"{single.Description}\n<color=#29EBE0>Tặng +{Mathf.Max(0, single.initialFreeCount)} lượt dùng miễn phí!</color>";
+                    m_descriptionText.text = UITexts.BoosterFreeUses.Format(single.Description, Mathf.Max(0, single.initialFreeCount));
                 }
                 else
                 {
-                    m_descriptionText.text = "Tất cả booster mới sẽ được mở khóa ngay vào thanh chiến đấu!";
+                    m_descriptionText.text = UITexts.BoostersUnlockedAll.Get();
                 }
             }
 

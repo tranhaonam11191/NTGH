@@ -10,7 +10,8 @@ namespace NTGH.UI
     /// Shared Neon 90s Settings popup (SS.UI screen) used by both Home and Game scenes.
     /// - Home mode: audio settings only (SFX / BGM).
     /// - Game mode: audio settings + Exit Game button (deducts 1 heart with confirmation).
-    /// Both modes have a language picker; texts come from <see cref="Localizes"/>.
+    /// Both modes have a language picker (one chip per language); choosing a language applies it at once:
+    /// every open text listens to <see cref="Localizes.OnLanguageChanged"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public class SettingsPopupController : MonoBehaviour, IKeyBack
@@ -32,9 +33,17 @@ namespace NTGH.UI
         [SerializeField] private Image m_bgmTrackImage;
         [SerializeField] private RectTransform m_bgmKnob;
 
+        [Serializable]
+        public class LanguageOption
+        {
+            public string language;
+            public Button button;
+            public Image background;
+            public TextMeshProUGUI label;
+        }
+
         [Header("Language")]
-        [SerializeField] private Button m_languageButton;
-        [SerializeField] private TextMeshProUGUI m_languageValueText;
+        [SerializeField] private LanguageOption[] m_languageOptions = new LanguageOption[0];
 
         [Header("Game-Only Exit Action")]
         [SerializeField] private GameObject m_exitSection;
@@ -49,6 +58,10 @@ namespace NTGH.UI
         private static readonly Color ToggleOffTrackColor = new Color(0.16f, 0.19f, 0.25f, 1f);
         private static readonly Color ToggleOnTextColor = new Color(0.16f, 0.92f, 0.88f, 1f);
         private static readonly Color ToggleOffTextColor = new Color(0.55f, 0.60f, 0.68f, 1f);
+        private static readonly Color LanguageSelectedFill = new Color(0.10f, 0.52f, 0.50f, 1f);
+        private static readonly Color LanguageFill = new Color(0.16f, 0.19f, 0.25f, 1f);
+        private static readonly Color LanguageSelectedText = new Color(1f, 0.97f, 0.88f, 1f);
+        private static readonly Color LanguageText = new Color(0.70f, 0.74f, 0.80f, 1f);
 
         private bool m_showExitGame;
         private Action m_onExitGame;
@@ -96,8 +109,13 @@ namespace NTGH.UI
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.AddListener(OnClickExitGame);
 
-            if (m_languageButton != null)
-                m_languageButton.onClick.AddListener(OnClickLanguage);
+            foreach (var option in m_languageOptions)
+            {
+                if (option == null || option.button == null)
+                    continue;
+                string language = option.language;
+                option.button.onClick.AddListener(() => OnClickLanguage(language));
+            }
 
             Localizes.OnLanguageChanged += RefreshTexts;
         }
@@ -116,8 +134,11 @@ namespace NTGH.UI
             if (m_exitGameButton != null)
                 m_exitGameButton.onClick.RemoveListener(OnClickExitGame);
 
-            if (m_languageButton != null)
-                m_languageButton.onClick.RemoveListener(OnClickLanguage);
+            foreach (var option in m_languageOptions)
+            {
+                if (option != null && option.button != null)
+                    option.button.onClick.RemoveAllListeners();
+            }
 
             Localizes.OnLanguageChanged -= RefreshTexts;
 
@@ -151,19 +172,41 @@ namespace NTGH.UI
             if (m_titleText != null)
                 m_titleText.text = Localizes.GetString(LocalizedKey.TITLE_SETTINGS);
 
-            if (m_languageValueText != null)
-                m_languageValueText.text = Localizes.GetLanguageDisplayName(Localizes.CurrentLanguage());
-
+            RefreshLanguageOptions();
             RefreshAudioToggles();
         }
 
-        private void OnClickLanguage()
+        private void RefreshLanguageOptions()
+        {
+            string current = Localizes.CurrentLanguage();
+            foreach (var option in m_languageOptions)
+            {
+                if (option == null)
+                    continue;
+
+                bool selected = string.Equals(option.language, current, StringComparison.OrdinalIgnoreCase);
+                if (option.label != null)
+                    option.label.text = Localizes.GetLanguageDisplayName(option.language);
+
+                if (!UIKitSkinSO.ApplyTab(option.background, selected, option.label))
+                {
+                    if (option.background != null)
+                        option.background.color = selected ? LanguageSelectedFill : LanguageFill;
+                    if (option.label != null)
+                        option.label.color = selected ? LanguageSelectedText : LanguageText;
+                }
+            }
+        }
+
+        private void OnClickLanguage(string language)
         {
             if (m_isClosing)
                 return;
 
             PlayClickSfx();
-            Localizes.SetLanguage(Localizes.NextLanguage());
+            // Saves the choice and raises OnLanguageChanged: this popup, the scene behind it and every
+            // localized component refresh right away.
+            Localizes.SetLanguage(language);
         }
 
         private void RefreshAudioToggles()
@@ -336,10 +379,15 @@ namespace NTGH.UI
             m_exitGameButton = exitGameButton;
         }
 
-        public void SetEditorLanguageReferences(Button languageButton, TextMeshProUGUI languageValueText)
+        public void SetEditorLanguageReferences(LanguageOption[] options)
         {
-            m_languageButton = languageButton;
-            m_languageValueText = languageValueText;
+            m_languageOptions = options;
+        }
+
+        public void SetEditorPanelHeights(float homeHeight, float gameHeight)
+        {
+            m_homePanelHeight = homeHeight;
+            m_gamePanelHeight = gameHeight;
         }
     }
 }

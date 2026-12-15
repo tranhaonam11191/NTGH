@@ -130,7 +130,7 @@ namespace NTGH.UI
             {
                 if (current >= max)
                 {
-                    m_textTimer.text = "FULL";
+                    m_textTimer.text = UITexts.HeartsFull.Get();
                 }
                 else
                 {

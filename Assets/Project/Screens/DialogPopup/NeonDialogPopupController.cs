@@ -153,16 +153,16 @@ namespace NTGH.UI
                 m_confirmButtonGroup.SetActive(true);
 
             if (m_yesLabel != null)
-                m_yesLabel.text = string.IsNullOrEmpty(yesLabel) ? "YES" : yesLabel.ToUpperInvariant();
+                m_yesLabel.text = string.IsNullOrEmpty(yesLabel) ? Localizes.GetString(LocalizedKey.BUTTON_YES) : yesLabel.ToUpperInvariant();
             if (m_noLabel != null)
-                m_noLabel.text = string.IsNullOrEmpty(noLabel) ? "NO" : noLabel.ToUpperInvariant();
+                m_noLabel.text = string.IsNullOrEmpty(noLabel) ? Localizes.GetString(LocalizedKey.BUTTON_NO) : noLabel.ToUpperInvariant();
         }
 
         private void ApplyCommonVisuals(string title, string message)
         {
             if (m_popupBase != null)
             {
-                m_popupBase.SetTitle(string.IsNullOrEmpty(title) ? "THÔNG BÁO" : title.ToUpperInvariant());
+                m_popupBase.SetTitle(string.IsNullOrEmpty(title) ? UITexts.Notice.Get() : title.ToUpperInvariant());
             }
 
             if (m_messageText != null)

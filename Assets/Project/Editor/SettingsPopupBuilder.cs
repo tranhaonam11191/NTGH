@@ -31,6 +31,11 @@ namespace NTGH.Editor
         private const string SettingsRefPath = "Assets/Resources/Screens/SettingsPopup.asset";
         private const string GameScenePath = "Assets/Project/Scenes/Game.unity";
 
+        // Rows: SFX at -126, BGM at -246, language at -366 (LanguageRowHeight tall). Game mode adds the exit section (186) below.
+        private const float LanguageRowHeight = 176f;
+        private const float HomePanelHeight = 610f;
+        private const float GamePanelHeight = 770f;
+
         // Neon 90s palette
         private static readonly Color PanelFill = new Color(0.07f, 0.09f, 0.14f, 0.97f);
         private static readonly Color CyanOuter = new Color(0.16f, 0.92f, 0.88f, 1f);
@@ -56,8 +61,8 @@ namespace NTGH.Editor
             var rootRt = root.GetComponent<RectTransform>();
             StretchFull(rootRt);
 
-            // Main Neon Panel (600 x 680 default; resized at runtime between Home 500 and Game 680)
-            var panel = CreateNeonPanel(rootRt, "PanelRoot", new Vector2(600f, 680f), PanelFill, CyanOuter, GoldInner, out var borderOuter, out var borderInner);
+            // Main Neon Panel (resized at runtime between HomePanelHeight and GamePanelHeight)
+            var panel = CreateNeonPanel(rootRt, "PanelRoot", new Vector2(600f, GamePanelHeight), PanelFill, CyanOuter, GoldInner, out var borderOuter, out var borderInner);
 
             // Close Button (top-right corner)
             var btnClose = CreateCloseButton(panel, CyanOuter, new Color(0.08f, 0.12f, 0.18f, 1f));
@@ -85,7 +90,7 @@ namespace NTGH.Editor
             // Audio Rows Container
             var sfxRow = CreateAudioToggleRow(panel, "RowSfx", -126f, LocalizedKey.LABEL_SFX, out var sfxToggle, out var sfxStateText, out var sfxTrackImg, out var sfxKnob);
             var bgmRow = CreateAudioToggleRow(panel, "RowBgm", -246f, LocalizedKey.LABEL_BGM, out var bgmToggle, out var bgmStateText, out var bgmTrackImg, out var bgmKnob);
-            CreateLanguageRow(panel, "RowLanguage", -366f, out var languageButton, out var languageValueText);
+            CreateLanguageRow(panel, "RowLanguage", -366f, out var languageOptions);
 
             // Game-only Exit Section (bottom of panel)
             var exitSectionRt = CreateUI("ExitSection", panel);
@@ -126,7 +131,8 @@ namespace NTGH.Editor
                 bgmKnob,
                 exitSectionRt.gameObject,
                 btnExit);
-            controller.SetEditorLanguageReferences(languageButton, languageValueText);
+            controller.SetEditorLanguageReferences(languageOptions);
+            controller.SetEditorPanelHeights(HomePanelHeight, GamePanelHeight);
 
             SavePrefabAndScreenRef(root, SettingsPrefabPath, SettingsRefPath);
             AssetDatabase.SaveAssets();
@@ -325,43 +331,76 @@ namespace NTGH.Editor
             return row;
         }
 
-        /// <summary>Language row: tapping the button cycles through <see cref="SupportedLanguage.All"/>.</summary>
+        /// <summary>
+        /// Language row: the label on top, then one chip per language in <see cref="SupportedLanguage.All"/>
+        /// (3 on the first line, the rest on the second). Tapping a chip applies that language at once.
+        /// </summary>
         private static RectTransform CreateLanguageRow(
             RectTransform parent,
             string name,
             float topOffsetY,
-            out Button languageButton,
-            out TextMeshProUGUI valueText)
+            out SettingsPopupController.LanguageOption[] options)
         {
             var row = CreateSettingsRow(parent, name, topOffsetY, LocalizedKey.LABEL_LANGUAGE);
+            row.sizeDelta = new Vector2(row.sizeDelta.x, LanguageRowHeight);
 
-            var btnRt = CreateUI("BtnLanguage", row);
-            btnRt.anchorMin = new Vector2(1f, 0.5f);
-            btnRt.anchorMax = new Vector2(1f, 0.5f);
-            btnRt.pivot = new Vector2(1f, 0.5f);
-            btnRt.anchoredPosition = new Vector2(-24f, 0f);
-            btnRt.sizeDelta = new Vector2(230f, 60f);
+            // The shared row centres its label; here it sits in a 56 px band at the top.
+            var label = row.Find("TxtLabel") as RectTransform;
+            label.anchorMin = new Vector2(0f, 1f);
+            label.anchorMax = new Vector2(1f, 1f);
+            label.pivot = new Vector2(0.5f, 1f);
+            label.offsetMin = new Vector2(28f, -56f);
+            label.offsetMax = new Vector2(-28f, 0f);
 
-            var bgImg = btnRt.gameObject.AddComponent<Image>();
-            AssignSliced(bgImg, PanelFillPath, new Color(0.10f, 0.52f, 0.50f, 1f));
+            const float padding = 20f;
+            const float gap = 10f;
+            const float chipHeight = 46f;
+            const int perLine = 3;
+            string[] languages = SupportedLanguage.All;
+            options = new SettingsPopupController.LanguageOption[languages.Length];
 
-            var btnBorder = CreateUI("Border", btnRt);
-            StretchFull(btnBorder);
-            var bbImg = btnBorder.gameObject.AddComponent<Image>();
-            AssignSliced(bbImg, BorderInnerPath, new Color(0.16f, 0.92f, 0.88f, 0.70f));
-            bbImg.raycastTarget = false;
+            for (int i = 0; i < languages.Length; i++)
+            {
+                int line = i / perLine;
+                int inLine = line == 0 ? Mathf.Min(perLine, languages.Length) : languages.Length - perLine;
+                int column = i % perLine;
+                float left = (float)column / inLine;
+                float right = (float)(column + 1) / inLine;
 
-            var valueRt = CreateUI("TxtValue", btnRt);
-            StretchFull(valueRt);
-            valueRt.offsetMin = new Vector2(12f, 0f);
-            valueRt.offsetMax = new Vector2(-12f, 0f);
-            valueText = MakeTMP(valueRt, "TIẾNG VIỆT", 24f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
-            valueText.enableAutoSizing = true;
-            valueText.fontSizeMin = 16f;
-            valueText.fontSizeMax = 24f;
+                var chipRt = CreateUI("LangChip_" + languages[i], row);
+                chipRt.anchorMin = new Vector2(left, 0f);
+                chipRt.anchorMax = new Vector2(right, 0f);
+                chipRt.pivot = new Vector2(0.5f, 0f);
+                // Bottom line first: line 0 sits above line 1.
+                float bottom = 16f + (languages.Length > perLine && line == 0 ? chipHeight + gap : 0f);
+                chipRt.offsetMin = new Vector2(column == 0 ? padding : gap * 0.5f, bottom);
+                chipRt.offsetMax = new Vector2(column == inLine - 1 ? -padding : -gap * 0.5f, bottom + chipHeight);
 
-            languageButton = btnRt.gameObject.AddComponent<Button>();
-            languageButton.targetGraphic = bgImg;
+                var bgImg = chipRt.gameObject.AddComponent<Image>();
+                AssignSliced(bgImg, PanelFillPath, new Color(0.16f, 0.19f, 0.25f, 1f));
+
+                var textRt = CreateUI("TxtLanguage", chipRt);
+                StretchFull(textRt);
+                textRt.offsetMin = new Vector2(8f, 0f);
+                textRt.offsetMax = new Vector2(-8f, 0f);
+                Localizes.Reload();
+                var text = MakeTMP(textRt, Localizes.GetLanguageDisplayName(languages[i]), 22f, FontStyles.Bold, TextAlignmentOptions.Center, Color.white);
+                text.enableAutoSizing = true;
+                text.fontSizeMin = 14f;
+                text.fontSizeMax = 22f;
+
+                var button = chipRt.gameObject.AddComponent<Button>();
+                button.targetGraphic = bgImg;
+
+                options[i] = new SettingsPopupController.LanguageOption
+                {
+                    language = languages[i],
+                    button = button,
+                    background = bgImg,
+                    label = text,
+                };
+            }
+
             return row;
         }
 

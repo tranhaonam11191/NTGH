@@ -164,7 +164,7 @@ namespace NTGH.UI
 
             if (m_txtHeaderTitle != null)
             {
-                m_txtHeaderTitle.text = "CHI TIẾT ĐỒNG ĐỘI";
+                m_txtHeaderTitle.text = UITexts.CardDetailTitle.Get();
             }
 
             if (m_cardView != null)
@@ -278,27 +278,27 @@ namespace NTGH.UI
             Color color;
             if (equipped)
             {
-                label = "ĐANG XUẤT TRẬN";
+                label = UITexts.CardStatusDeployed.Get();
                 color = ColEquippedBadge;
             }
             else if (unlocked && card.IsEnemyCard)
             {
-                label = "THẺ ĐỊCH";
+                label = UITexts.CardStatusEnemy.Get();
                 color = ColStoryBadge;
             }
             else if (unlocked)
             {
-                label = "ĐÃ SỞ HỮU";
+                label = UITexts.CardStatusOwned.Get();
                 color = ColOwnedBadge;
             }
             else if (card.IsShopCard)
             {
-                label = "CHƯA MỞ KHÓA";
+                label = UITexts.CardStatusLocked.Get();
                 color = ColLockedBadge;
             }
             else
             {
-                label = "CỐT TRUYỆN";
+                label = UITexts.CardStatusStory.Get();
                 color = ColStoryBadge;
             }
 

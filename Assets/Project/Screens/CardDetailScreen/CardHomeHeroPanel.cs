@@ -44,7 +44,7 @@ namespace NTGH.UI
             Transform body = transform.Find("Body");
             m_header = header != null ? header.GetComponent<TextMeshProUGUI>() : null;
             m_body = body != null ? body.GetComponent<TextMeshProUGUI>() : null;
-            if (m_header != null) m_header.text = "NHÂN VẬT Ở HOME";
+            if (m_header != null) m_header.text = UITexts.HomeHeroHeader.Get();
             if (m_body != null) m_bodyColor = m_body.color;
 
             m_button = Instantiate(buttonTemplate, transform, false);
@@ -94,21 +94,21 @@ namespace NTGH.UI
             m_button.interactable = owned && !onHome;
             if (m_buttonLabel != null)
             {
-                m_buttonLabel.text = !owned ? "CHƯA SỞ HỮU"
-                    : onHome ? "ĐÃ ĐẶT RA HOME"
-                    : "ĐẶT RA HOME";
+                m_buttonLabel.text = !owned ? UITexts.HomeHeroNotOwned.Get()
+                    : onHome ? UITexts.HomeHeroOnHome.Get()
+                    : UITexts.HomeHeroPlace.Get();
             }
 
             if (m_body != null)
             {
                 m_body.color = hint ? ColHint : m_bodyColor;
                 m_body.text = !owned
-                    ? "Sở hữu thẻ này để đưa nhân vật ra đứng ở màn hình chính."
+                    ? UITexts.HomeHeroOwnHint.Get()
                     : hint
-                        ? "MỚI! Bấm ĐẶT RA HOME để nhân vật này đứng ở màn hình chính, rồi mua trang phục ở nút TRANG PHỤC."
+                        ? UITexts.HomeHeroNewHint.Get()
                         : onHome
-                            ? "Nhân vật đang đứng ở Home. Đổi trang phục ở nút TRANG PHỤC trên Home."
-                            : "Bấm ĐẶT RA HOME để nhân vật này đứng ở màn hình chính.";
+                            ? UITexts.HomeHeroOnHomeHint.Get()
+                            : UITexts.HomeHeroPlaceHint.Get();
             }
 
             if (hint) StartPulse();

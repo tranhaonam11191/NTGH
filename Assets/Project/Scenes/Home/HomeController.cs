@@ -68,6 +68,7 @@ public class HomeController : MonoBehaviour
     {
         if (Outfits != null)
             Outfits.RankChanged += OnOutfitUpgraded;
+        Localizes.OnLanguageChanged += OnLanguageChanged;
         User.ResolveAbandonedBattleHeartAndSave();
         SetData();
         RefreshTeammateFeatureVisibility();
@@ -93,8 +94,12 @@ public class HomeController : MonoBehaviour
 
     private void OnOutfitUpgraded(int rank) => SetData();
 
+    // Settings popup changes the language over Home: rewrite the texts this controller sets in code.
+    private void OnLanguageChanged() => RefreshStageRibbon();
+
     private void OnDestroy()
     {
+        Localizes.OnLanguageChanged -= OnLanguageChanged;
         if (m_outfitView && Outfits != null)
             Outfits.RankChanged -= OnOutfitUpgraded;
         AdsController.instance?.HideBanner();
@@ -128,8 +133,8 @@ public class HomeController : MonoBehaviour
             ? level.DisplayName.ToUpperInvariant()
             : string.Empty;
         m_stageRibbonText.text = string.IsNullOrEmpty(title)
-            ? $"MÀN {SOManager.instance.CurrentLevelNumber}"
-            : $"MÀN {SOManager.instance.CurrentLevelNumber} · {title}";
+            ? UITexts.StageNumber.Format(SOManager.instance.CurrentLevelNumber)
+            : UITexts.StageNumberWithName.Format(SOManager.instance.CurrentLevelNumber, title);
     }
     public void onCLickPlay()
     {
@@ -175,7 +180,7 @@ public class HomeController : MonoBehaviour
                 onItemSelected: HandleWeaponSelected,
                 isEquipped: item => User.data != null && User.data.current_weapon_id == item.Id,
                 isUnlocked: item => User.data != null && User.data.IsItemUnlocked(item.Id),
-                labelOverride: "VŨ KHÍ",
+                labelOverride: UITexts.Weapon.Get(),
                 callerCanvas: GetComponentInChildren<Canvas>());
             return;
         }
@@ -206,7 +211,7 @@ public class HomeController : MonoBehaviour
                 onItemSelected: HandleOutfitSelected,
                 isEquipped: item => Outfits != null && Outfits.CurrentOutfitId == item.Id,
                 isUnlocked: item => Outfits != null && Outfits.IsUnlocked(item.Id),
-                labelOverride: "TRANG PHỤC",
+                labelOverride: UITexts.Outfit.Get(),
                 callerCanvas: GetComponentInChildren<Canvas>());
             return;
         }
@@ -214,7 +219,7 @@ public class HomeController : MonoBehaviour
         OutfitProgression progression = m_outfitView != null ? m_outfitView.CurrentProgression : null;
         ItemSelectPopupController.Open(
             BuildOutfitEntries(progression),
-            "TRANG PHỤC",
+            UITexts.Outfit.Get(),
             onItemSelected: item =>
             {
                 if (item == null || progression == null) return;
@@ -293,7 +298,7 @@ public class HomeController : MonoBehaviour
             onItemSelected: HandleHouseSelected,
             isEquipped: IsHouseEntryEquipped,
             isUnlocked: IsHouseEntryUnlocked,
-            labelOverride: "NHÀ CỬA",
+            labelOverride: UITexts.House.Get(),
             callerCanvas: GetComponentInChildren<Canvas>());
     }
 
@@ -508,7 +513,7 @@ public class HomeController : MonoBehaviour
         bool clicked = false;
         HomeSquadTutorialOverlay.Show(
             button.transform as RectTransform,
-            "Đã mở khóa Đấu tự do!\nChạm <color=#FFD147>TỰ DO</color> để tự chọn đấu thủ và thẻ cho cả hai bên.",
+            UITexts.TutorialFreeBattle.Get(),
             () =>
             {
                 clicked = true;
@@ -582,11 +587,11 @@ public class HomeController : MonoBehaviour
         switch (feature)
         {
             case HomeFeatureGate.Feature.House:
-                return "Đã mở khóa Nhà cửa!\nChạm <color=#FFD147>NHÀ CỬA</color> để dùng vàng sửa sang căn nhà.";
+                return UITexts.TutorialHouse.Get();
             case HomeFeatureGate.Feature.Outfit:
-                return "Đã mở khóa Trang phục!\nChạm <color=#FFD147>TRANG PHỤC</color> để thay đồ và tăng máu khi chiến đấu.";
+                return UITexts.TutorialOutfit.Get();
             default:
-                return "Đã mở khóa Vũ khí!\nChạm <color=#FFD147>VŨ KHÍ</color> để trang bị vũ khí mạnh hơn.";
+                return UITexts.TutorialWeapon.Get();
         }
     }
 
@@ -640,7 +645,7 @@ public class HomeController : MonoBehaviour
                 onClaimed: () => claimed = true,
                 callerCanvas: callerCanvas,
                 openSquadOnClose: false,
-                claimButtonLabel: "TIẾP TỤC");
+                claimButtonLabel: UITexts.Continue.Get());
 
             while (!claimed) yield return null;
 
@@ -671,7 +676,7 @@ public class HomeController : MonoBehaviour
 
         HomeSquadTutorialOverlay.Show(
             button != null ? button.transform as RectTransform : null,
-            "Bạn vừa có đồng đội mới!\nChạm <color=#FFD147>ĐỘI HÌNH</color> để xếp đội trước khi vào trận.",
+            UITexts.TutorialSquad.Get(),
             () =>
             {
                 onTargetClicked?.Invoke();

@@ -125,7 +125,7 @@ namespace NTGH.UI
             ElevateGameHeartDisplay();
 
             if (m_titleText != null)
-                m_titleText.text = "CHIẾN THẮNG";
+                m_titleText.text = UITexts.Victory.Get();
 
             if (m_multiplierBadge != null)
                 m_multiplierBadge.SetActive(false);

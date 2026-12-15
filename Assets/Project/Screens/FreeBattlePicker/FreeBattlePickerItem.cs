@@ -66,7 +66,7 @@ namespace NTGH.FreeBattle
             if (m_txtStats != null)
             {
                 m_txtStats.text = character != null
-                    ? $"<color=#FF6B78>{character.health} MÁU</color> · <color=#FFB347>{character.attack} CÔNG</color>"
+                    ? UITexts.FighterStats.Format(character.health, character.attack)
                     : string.Empty;
             }
         }

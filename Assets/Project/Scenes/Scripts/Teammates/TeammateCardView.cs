@@ -102,6 +102,7 @@ namespace NTGH.Teammates
 
         private void OnEnable()
         {
+            Localizes.OnLanguageChanged += RefreshLocalizedTexts;
             if (m_pendingSeenCheck && CurrentCard != null)
             {
                 EvaluateFirstSeenBadge(CurrentCard);
@@ -110,6 +111,7 @@ namespace NTGH.Teammates
 
         private void OnDisable()
         {
+            Localizes.OnLanguageChanged -= RefreshLocalizedTexts;
             // Once hidden after being shown, subsequent appearances are no longer the first time.
             if (m_showingNewBadge)
             {
@@ -130,7 +132,59 @@ namespace NTGH.Teammates
             CardDetailScreenController.Open(CurrentCard, CurrentTheme, GetComponentInParent<Canvas>());
         }
 
-        public void Bind(CharacterData card, TeammateCardThemeSO theme = null, string emptyLabel = "TRỐNG")
+        // Empty-slot label: a template read again on a language change; m_emptyLabelText is a fixed caller string.
+        private ContentText m_emptyLabel;
+        private object[] m_emptyLabelArgs;
+        private string m_emptyLabelText;
+
+        /// <summary>Shows <paramref name="card"/>, or an empty slot labelled <paramref name="emptyLabel"/> (default "TRỐNG").</summary>
+        public void Bind(CharacterData card, TeammateCardThemeSO theme = null, string emptyLabel = null)
+        {
+            m_emptyLabel = null;
+            m_emptyLabelArgs = null;
+            m_emptyLabelText = emptyLabel;
+            BindInternal(card, theme);
+        }
+
+        /// <summary>As <see cref="Bind(CharacterData, TeammateCardThemeSO, string)"/>, with a localized empty-slot label.</summary>
+        public void Bind(CharacterData card, TeammateCardThemeSO theme, ContentText emptyLabel, params object[] args)
+        {
+            m_emptyLabel = emptyLabel;
+            m_emptyLabelArgs = args;
+            m_emptyLabelText = null;
+            BindInternal(card, theme);
+        }
+
+        private string EmptyLabel
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(m_emptyLabelText)) return m_emptyLabelText;
+                ContentText label = m_emptyLabel ?? UITexts.CardEmpty;
+                return m_emptyLabelArgs != null && m_emptyLabelArgs.Length > 0 ? label.Format(m_emptyLabelArgs) : label.Get();
+            }
+        }
+
+        /// <summary>Rewrites the texts in the current language (name, stat line, type badge or empty label).</summary>
+        private void RefreshLocalizedTexts()
+        {
+            if (CurrentCard == null)
+            {
+                if (m_txtName != null) m_txtName.text = EmptyLabel;
+                return;
+            }
+
+            if (m_txtName != null) m_txtName.text = CurrentCard.DisplayName;
+            if (m_txtStat != null) m_txtStat.text = CurrentCard.GetStatShortText();
+            if (m_txtTypeBadge != null) m_txtTypeBadge.text = GetTypeLabel(CurrentTheme, CurrentCard.CardType);
+        }
+
+        private static string GetTypeLabel(TeammateCardThemeSO theme, TeammateCardType type)
+        {
+            return theme != null && !string.IsNullOrEmpty(theme.TypeLabel) ? theme.TypeLabel : GetFallbackTypeLabel(type);
+        }
+
+        private void BindInternal(CharacterData card, TeammateCardThemeSO theme)
         {
             KillHighlightTween(restoreVisuals: false);
             CacheBaseScale();
@@ -139,7 +193,7 @@ namespace NTGH.Teammates
 
             if (card == null)
             {
-                ApplyEmptyState(emptyLabel);
+                ApplyEmptyState(EmptyLabel);
                 return;
             }
 
@@ -233,9 +287,7 @@ namespace NTGH.Teammates
             if (m_txtTypeBadge != null)
             {
                 m_txtTypeBadge.gameObject.SetActive(!hasBadgeIcon);
-                m_txtTypeBadge.text = theme != null && !string.IsNullOrEmpty(theme.TypeLabel)
-                    ? theme.TypeLabel
-                    : GetFallbackTypeLabel(card.CardType);
+                m_txtTypeBadge.text = GetTypeLabel(theme, card.CardType);
             }
 
             if (m_miniBarFill != null)
@@ -301,8 +353,8 @@ namespace NTGH.Teammates
 
         private static string GetFallbackTypeLabel(TeammateCardType type)
         {
-            if (type == TeammateCardType.Attack) return "CÔNG";
-            return type.IsHeal() ? "HỒI" : "THỦ";
+            if (type == TeammateCardType.Attack) return UITexts.CardBadgeAttack.Get();
+            return type.IsHeal() ? UITexts.CardBadgeHeal.Get() : UITexts.CardBadgeDefense.Get();
         }
 
         private void EvaluateFirstSeenBadge(CharacterData card)
@@ -406,7 +458,7 @@ namespace NTGH.Teammates
             {
                 tmp.font = refTmp.font;
             }
-            tmp.text = "NEW";
+            tmp.text = UITexts.NewBadge.Get();
             tmp.fontSize = 11f;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;

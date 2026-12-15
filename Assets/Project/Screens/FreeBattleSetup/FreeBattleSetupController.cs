@@ -33,8 +33,8 @@ namespace NTGH.FreeBattle
         [SerializeField] private Button m_btnStart;
         [SerializeField] private NeonButtonStyle m_startStyle;
 
-        const string ReadyNote = "Thưởng tiền như trận thường · Không tiến cốt truyện";
-        const string NeedEnemyNote = "Chọn đối thủ để vào trận";
+        static string ReadyNote => UITexts.FreeBattleReadyNote.Get();
+        static string NeedEnemyNote => UITexts.FreeBattleNeedEnemy.Get();
 
         FreeBattleSetup m_setup;
         Action m_onClosed;
@@ -155,7 +155,7 @@ namespace NTGH.FreeBattle
 
             int skipped = m_setup.UseHomeSquad();
             Refresh();
-            if (skipped > 0) Toast($"Bỏ qua {skipped} thẻ đang được dùng ở chỗ khác");
+            if (skipped > 0) Toast(UITexts.FreeBattleSkippedCards.Format(skipped));
         }
 
         void OnClickClear(bool enemy)

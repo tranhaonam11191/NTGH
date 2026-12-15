@@ -212,9 +212,24 @@ public class Conversation : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        Localizes.OnLanguageChanged += OnLanguageChanged;
+    }
+
     void OnDisable()
     {
+        Localizes.OnLanguageChanged -= OnLanguageChanged;
         CompleteTyping();
+    }
+
+    // Language changed while this line is on screen: swap in the translated text, keep the typing progress.
+    void OnLanguageChanged()
+    {
+        if (_conversationData == null || m_textContent == null) return;
+        m_textContent.text = _conversationData.GetDisplayText();
+        m_textContent.ForceMeshUpdate(true);
+        if (IsComplete) m_textContent.maxVisibleCharacters = int.MaxValue;
     }
 
     public void SkipTyping ()

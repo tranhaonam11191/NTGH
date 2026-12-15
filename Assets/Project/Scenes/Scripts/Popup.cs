@@ -79,7 +79,7 @@ public class Popup : PopupBase
         
             Data = data;
 
-            m_textDetail.text = Data.result == resultType.win ? "YOU WIN" : "YOU LOSE";
+            m_textDetail.text = Data.result == resultType.win ? UITexts.YouWin.Get() : UITexts.YouLose.Get();
 
             m_btnNext.SetActive(Data.result == resultType.win); m_btnAds.SetActive(m_btnNext.activeInHierarchy);
 

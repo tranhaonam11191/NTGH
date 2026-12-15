@@ -219,7 +219,7 @@ namespace NTGH.Boosters
                     m_lockOverlay.SetActive(true);
 
                 if (m_lockLevelText != null)
-                    m_lockLevelText.text = config != null ? $"Lv.{config.unlockLevel}" : "LOCK";
+                    m_lockLevelText.text = config != null ? $"Lv.{config.unlockLevel}" : UITexts.Locked.Get();
 
                 if (m_badgeRoot != null)
                     m_badgeRoot.SetActive(false);

@@ -94,17 +94,17 @@ namespace NTGH.UI
             ElevateGameHeartDisplay();
 
             if (m_titleText != null)
-                m_titleText.text = "THẤT BẠI";
+                m_titleText.text = UITexts.Defeat.Get();
 
             if (m_statusText != null)
-                m_statusText.text = "Bạn đã hết máu!";
+                m_statusText.text = UITexts.OutOfHealth.Get();
 
             int clampedLost = Mathf.Max(0, goldLost);
             if (m_goldLostPill != null)
                 m_goldLostPill.SetActive(clampedLost > 0);
 
             if (m_goldLostText != null && clampedLost > 0)
-                m_goldLostText.text = $"-{clampedLost:N0} Tiền";
+                m_goldLostText.text = UITexts.GoldLost.Format(clampedLost);
         }
 
         /// <summary>Adds the optional row under ĐẤU LẠI (rebuilt on every open).</summary>

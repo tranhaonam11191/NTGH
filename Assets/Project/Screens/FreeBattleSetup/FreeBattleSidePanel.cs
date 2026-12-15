@@ -53,7 +53,7 @@ namespace NTGH.FreeBattle
         {
             if (setup == null) return;
             var side = setup.GetSide(m_isEnemy);
-            string label = m_isEnemy ? "ĐỐI THỦ" : "PHE TA";
+            string label = m_isEnemy ? UITexts.SideEnemy.Get() : UITexts.SideAlly.Get();
             if (m_txtHeader != null) m_txtHeader.text = $"{label} ({side.CardCount}/{TeammateCardDatabaseSO.MaxSquadSlots})";
 
             RefreshFighter(side.Fighter);
@@ -81,10 +81,10 @@ namespace NTGH.FreeBattle
                 if (has) m_imgFighter.sprite = fighter.Character.avatar;
             }
             if (m_fighterEmpty != null) m_fighterEmpty.SetActive(!has);
-            SetText(m_txtFighterName, has ? fighter.Character.DisplayName.ToUpperInvariant() : (m_isEnemy ? "CHƯA CHỌN ĐỐI THỦ" : "CHỌN ĐẤU THỦ"));
+            SetText(m_txtFighterName, has ? fighter.Character.DisplayName.ToUpperInvariant() : (m_isEnemy ? UITexts.NoEnemyFighter.Get() : UITexts.PickFighter.Get()));
             SetText(m_txtFighterBase, has
-                ? $"Gốc: {fighter.Character.health} Máu · {fighter.Character.attack} Công"
-                : "Chạm ô chân dung để chọn");
+                ? UITexts.FighterBaseStats.Format(fighter.Character.health, fighter.Character.attack)
+                : UITexts.TapPortraitToPick.Get());
         }
 
         void RefreshEquipment(FreeBattleSetup setup)
@@ -97,13 +97,13 @@ namespace NTGH.FreeBattle
                 m_imgWeapon.enabled = loadout.WeaponIcon != null;
                 m_imgWeapon.sprite = loadout.WeaponIcon;
             }
-            SetText(m_txtWeapon, $"+{loadout.WeaponBonusAttack} CÔNG");
+            SetText(m_txtWeapon, UITexts.WeaponBonus.Format(loadout.WeaponBonusAttack));
             if (m_imgOutfit != null)
             {
                 m_imgOutfit.enabled = loadout.OutfitIcon != null;
                 m_imgOutfit.sprite = loadout.OutfitIcon;
             }
-            SetText(m_txtOutfit, $"+{loadout.OutfitBonusHealth} MÁU");
+            SetText(m_txtOutfit, UITexts.OutfitBonus.Format(loadout.OutfitBonusHealth));
         }
 
         static void SetText(TextMeshProUGUI text, string value)

@@ -106,8 +106,8 @@ namespace NTGH.FreeBattle
             m_filter = Filter.All;
             m_closing = false;
 
-            string side = forEnemy ? "ĐỐI THỦ" : "PHE TA";
-            if (m_txtTitle != null) m_txtTitle.text = (mode == Mode.Cards ? "CHỌN THẺ · " : "CHỌN ĐẤU THỦ · ") + side;
+            string side = forEnemy ? UITexts.SideEnemy.Get() : UITexts.SideAlly.Get();
+            if (m_txtTitle != null) m_txtTitle.text = (mode == Mode.Cards ? UITexts.PickCardsTitle : UITexts.PickFighterTitle).Format(side);
             if (m_headerImage != null && UIKitSkinSO.Instance != null)
             {
                 var sprite = UIKitSkinSO.Instance.GetHeader(forEnemy ? PopupHeaderTone.Red : PopupHeaderTone.Jade);
@@ -201,13 +201,13 @@ namespace NTGH.FreeBattle
             if (m_txtSubtitle != null)
             {
                 int count = m_setup.GetSide(m_forEnemy).CardCount;
-                m_txtSubtitle.text = $"ĐÃ CHỌN: {count} / {TeammateCardDatabaseSO.MaxSquadSlots}   ·   Nhấn giữ thẻ để xem chi tiết";
+                m_txtSubtitle.text = UITexts.PickCardsSubtitle.Format(count, TeammateCardDatabaseSO.MaxSquadSlots);
             }
             if (m_txtFooter != null)
             {
-                if (m_forEnemy) m_txtFooter.text = "Đối thủ dùng được mọi thẻ";
-                else if (shown == 0 && hiddenUnowned > 0) m_txtFooter.text = "Chưa có thẻ nào · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện";
-                else if (hiddenUnowned > 0) m_txtFooter.text = $"Còn {hiddenUnowned} thẻ chưa sở hữu · Chiêu mộ ở <color=#FFD147>ĐỘI HÌNH</color> hoặc nhận qua cốt truyện";
+                if (m_forEnemy) m_txtFooter.text = UITexts.EnemyUsesAnyCard.Get();
+                else if (shown == 0 && hiddenUnowned > 0) m_txtFooter.text = UITexts.NoCardsYet.Get();
+                else if (hiddenUnowned > 0) m_txtFooter.text = UITexts.CardsNotOwned.Format(hiddenUnowned);
                 else m_txtFooter.text = string.Empty;
             }
         }
@@ -227,15 +227,15 @@ namespace NTGH.FreeBattle
         {
             Color self = m_forEnemy ? Red : Jade;
             Color other = m_forEnemy ? Jade : Red;
-            string otherLabel = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
+            string otherLabel = m_forEnemy ? UITexts.SideAlly.Get() : UITexts.SideEnemy.Get();
             var usage = m_setup.GetCardUsage(card, m_forEnemy);
 
             bool inThisSlot = usage == FreeBattleSetup.Usage.CardThisSide && FreeBattleSetup.SameCard(SlotCard, card);
             item.SetSelected(inThisSlot, self);
-            item.SetDimmed(usage == FreeBattleSetup.Usage.FighterThisSide || usage == FreeBattleSetup.Usage.FighterOtherSide ? "ĐANG LÀ ĐẤU THỦ" : null);
+            item.SetDimmed(usage == FreeBattleSetup.Usage.FighterThisSide || usage == FreeBattleSetup.Usage.FighterOtherSide ? UITexts.IsFighter.Get() : null);
             switch (usage)
             {
-                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(inThisSlot ? "ĐANG CHỌN" : "#" + (m_setup.GetSide(m_forEnemy).IndexOf(card) + 1), self); break;
+                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(inThisSlot ? UITexts.Selected.Get() : "#" + (m_setup.GetSide(m_forEnemy).IndexOf(card) + 1), self); break;
                 case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(otherLabel, other); break;
                 default: item.SetTag(null, Slate); break;
             }
@@ -260,8 +260,8 @@ namespace NTGH.FreeBattle
             if (m_txtSubtitle != null)
             {
                 m_txtSubtitle.text = m_forEnemy
-                    ? "Chọn đấu thủ đối diện · Chỉ số gốc + thẻ của đối thủ"
-                    : "Chọn nhân vật cầm quân · Vũ khí & trang phục đang dùng vẫn được cộng";
+                    ? UITexts.PickEnemyFighterHint.Get()
+                    : UITexts.PickAllyFighterHint.Get();
             }
             if (m_txtFooter != null) m_txtFooter.text = string.Empty;
         }
@@ -276,10 +276,10 @@ namespace NTGH.FreeBattle
             item.SetDimmed(null);
             switch (usage)
             {
-                case FreeBattleSetup.Usage.FighterThisSide: item.SetTag("ĐANG CHỌN", self); break;
-                case FreeBattleSetup.Usage.FighterOtherSide: item.SetTag(m_forEnemy ? "PHE TA" : "ĐỐI THỦ", other); break;
-                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(m_forEnemy ? "THẺ · ĐỐI THỦ" : "THẺ · PHE TA", self); break;
-                case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(m_forEnemy ? "THẺ · PHE TA" : "THẺ · ĐỐI THỦ", other); break;
+                case FreeBattleSetup.Usage.FighterThisSide: item.SetTag(UITexts.Selected.Get(), self); break;
+                case FreeBattleSetup.Usage.FighterOtherSide: item.SetTag(m_forEnemy ? UITexts.SideAlly.Get() : UITexts.SideEnemy.Get(), other); break;
+                case FreeBattleSetup.Usage.CardThisSide: item.SetTag(UITexts.CardTagSide.Format(m_forEnemy ? UITexts.SideEnemy.Get() : UITexts.SideAlly.Get()), self); break;
+                case FreeBattleSetup.Usage.CardOtherSide: item.SetTag(UITexts.CardTagSide.Format(m_forEnemy ? UITexts.SideAlly.Get() : UITexts.SideEnemy.Get()), other); break;
                 default: item.SetTag(null, Slate); break;
             }
         }
@@ -296,18 +296,18 @@ namespace NTGH.FreeBattle
             {
                 case FreeBattleSetup.Usage.FighterThisSide:
                 case FreeBattleSetup.Usage.FighterOtherSide:
-                    Toast("Nhân vật này đang là đấu thủ trong trận");
+                    Toast(UITexts.FighterInBattle.Get());
                     return;
 
                 case FreeBattleSetup.Usage.CardOtherSide:
-                    string from = m_forEnemy ? "PHE TA" : "ĐỐI THỦ";
-                    string to = m_forEnemy ? "ĐỐI THỦ" : "PHE TA";
+                    string from = m_forEnemy ? UITexts.SideAlly.Get() : UITexts.SideEnemy.Get();
+                    string to = m_forEnemy ? UITexts.SideEnemy.Get() : UITexts.SideAlly.Get();
                     NeonDialogPopupController.ShowConfirm(
-                        "Chuyển bên",
-                        $"Chuyển {card.DisplayName} từ {from} sang {to}?",
+                        UITexts.MoveSideTitle.Get(),
+                        UITexts.MoveSideMessage.Format(card.DisplayName, from, to),
                         onYes: () => PickCard(card),
-                        yesLabel: "CHUYỂN SANG",
-                        noLabel: "HỦY",
+                        yesLabel: UITexts.MoveSideYes.Get(),
+                        noLabel: UITexts.Cancel.Get(),
                         callerCanvas: GetComponentInParent<Canvas>());
                     return;
 
@@ -341,22 +341,22 @@ namespace NTGH.FreeBattle
 
                 case FreeBattleSetup.Usage.FighterOtherSide:
                     NeonDialogPopupController.ShowConfirm(
-                        "Đổi đấu thủ",
-                        $"{fighter.Character.DisplayName} đang là đấu thủ bên kia. Đổi chỗ hai đấu thủ?",
+                        UITexts.SwapFighterTitle.Get(),
+                        UITexts.SwapFighterMessage.Format(fighter.Character.DisplayName),
                         onYes: () => PickFighter(fighter),
-                        yesLabel: "ĐỔI CHỖ",
-                        noLabel: "HỦY",
+                        yesLabel: UITexts.SwapFighterYes.Get(),
+                        noLabel: UITexts.Cancel.Get(),
                         callerCanvas: GetComponentInParent<Canvas>());
                     return;
 
                 case FreeBattleSetup.Usage.CardThisSide:
                 case FreeBattleSetup.Usage.CardOtherSide:
                     NeonDialogPopupController.ShowConfirm(
-                        "Chọn đấu thủ",
-                        $"Dùng {fighter.Character.DisplayName} làm đấu thủ? Thẻ đồng đội của nhân vật này sẽ tự gỡ khỏi khay.",
+                        UITexts.PickFighterDialogTitle.Get(),
+                        UITexts.PickFighterMessage.Format(fighter.Character.DisplayName),
                         onYes: () => PickFighter(fighter),
-                        yesLabel: "ĐỒNG Ý",
-                        noLabel: "HỦY",
+                        yesLabel: UITexts.Agree.Get(),
+                        noLabel: UITexts.Cancel.Get(),
                         callerCanvas: GetComponentInParent<Canvas>());
                     return;
 

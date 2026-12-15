@@ -250,7 +250,7 @@ public class HomeHouseUpgradeMode : MonoBehaviour
         {
             NeonDialogPopupController.ShowNotice(
                 title: "COMING SOON",
-                message: "Cấp nâng cấp tiếp theo sẽ sớm ra mắt!",
+                message: UITexts.HouseNextLevelSoon.Get(),
                 okLabel: "OK",
                 callerCanvas: m_ownerCanvas);
             return;

@@ -464,14 +464,12 @@ public class SOManager : MonoBehaviour
         Core.Init();
         bool inHome = HomeController.instance != null && HomeController.instance.isActiveAndEnabled;
         NeonDialogPopupController.ShowConfirm(
-            "Sắp ra mắt",
-            "Bạn đã hoàn thành toàn bộ cốt truyện hiện có!\n" +
-            "Chương mới đang được phát triển, hãy đón chờ bản cập nhật tiếp theo.\n\n" +
-            "Bạn có muốn chơi lại từ đầu? Tiến độ hiện tại được giữ lại, khi có chương mới bạn có thể quay về chơi tiếp.",
+            UITexts.ComingSoonTitle.Get(),
+            UITexts.ComingSoonMessage.Get(),
             onYes: StartReplayFromBeginning,
             onNo: inHome ? (System.Action)null : LoadHome,
-            yesLabel: "Chơi lại",
-            noLabel: inHome ? "Đóng" : "Về nhà",
+            yesLabel: UITexts.ReplayFromStart.Get(),
+            noLabel: inHome ? Localizes.GetString(LocalizedKey.BUTTON_CLOSE) : UITexts.GoHome.Get(),
             callerCanvas: callerCanvas);
     }
 
@@ -497,10 +495,8 @@ public class SOManager : MonoBehaviour
 
         Core.Init();
         NeonDialogPopupController.ShowConfirm(
-            "Cốt truyện mới",
-            $"Đã có chương mới! Bạn có muốn tiếp tục cốt truyện từ lần chơi trước (Màn {data.replay_main_level + 1})?\n\n" +
-            "<color=#FF5A5A>Lưu ý: toàn bộ dữ liệu của lần chơi lại (tiến độ, vàng, vật phẩm, đồng đội... nhận được từ khi chơi lại) " +
-            "sẽ bị mất và không thể khôi phục.</color>",
+            UITexts.NewStoryTitle.Get(),
+            UITexts.NewStoryMessage.Format(data.replay_main_level + 1),
             onYes: ContinueLatestStory,
             onNo: () =>
             {
@@ -511,8 +507,8 @@ public class SOManager : MonoBehaviour
                     User.Save();
                 }
             },
-            yesLabel: "Chơi tiếp",
-            noLabel: "Để sau",
+            yesLabel: UITexts.ContinueStory.Get(),
+            noLabel: UITexts.Later.Get(),
             callerCanvas: callerCanvas);
         return true;
     }

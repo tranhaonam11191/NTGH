@@ -318,12 +318,25 @@ public static class LocalizedContentEditorTools
             }
         }
 
+        // Card theme badges
+        foreach (var theme in LoadAll<NTGH.Teammates.TeammateCardThemeSO>())
+            Add(LocalizedContent.Table.Items, theme.LabelKey, theme.SourceTypeLabel, $"thẻ · nhãn loại ({theme.name}) · rất ngắn");
+
         // Templates built in code
         foreach (var field in typeof(ContentTexts).GetFields(BindingFlags.Public | BindingFlags.Static))
         {
             if (field.GetValue(null) is ContentText text)
                 Add(LocalizedContent.Table.Common, text.Key, text.Source, "ContentTexts." + field.Name + " · giữ nguyên {0}, {1}…");
         }
+        foreach (var field in typeof(UITexts).GetFields(BindingFlags.Public | BindingFlags.Static))
+        {
+            if (field.GetValue(null) is ContentText text)
+                Add(LocalizedContent.Table.UI, text.Key, text.Source, "UITexts." + field.Name + (text.Source.Contains("{") ? " · giữ nguyên {0}, {1}…" : string.Empty));
+        }
+
+        // Static texts on prefabs and scenes
+        foreach (var text in StaticTexts.CollectLocalized())
+            Add(LocalizedContent.Table.UI, text.Key, text.Source, text.Context);
 
         return entries;
     }

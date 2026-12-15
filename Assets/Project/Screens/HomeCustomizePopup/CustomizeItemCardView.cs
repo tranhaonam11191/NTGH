@@ -165,7 +165,7 @@ namespace NTGH.UI
                         cardInner: ColBronze,
                         previewBg: new Color(0.06f, 0.18f, 0.22f, 0.85f),
                         tagBg: new Color(0.07f, 0.36f, 0.38f, 0.95f),
-                        tagText: "ĐANG DÙNG",
+                        tagText: UITexts.InUse.Get(),
                         tagTextColor: ColCyan,
                         badgeBg: ColCyan,
                         badgeIcon: m_spriteCheck,
@@ -175,7 +175,7 @@ namespace NTGH.UI
                         actionInner: ColGold,
                         actionIcon: m_spriteCheck,
                         actionIconColor: ColCyan,
-                        actionText: string.IsNullOrEmpty(model.ActionText) ? "ĐANG DÙNG" : model.ActionText,
+                        actionText: string.IsNullOrEmpty(model.ActionText) ? UITexts.InUse.Get() : model.ActionText,
                         actionTextColor: ColCyan,
                         interactable: false,
                         actionPreset: NeonButtonPreset.NeutralSlate);
@@ -188,7 +188,7 @@ namespace NTGH.UI
                         cardInner: new Color(ColBronze.r, ColBronze.g, ColBronze.b, 0.35f),
                         previewBg: new Color(0.05f, 0.14f, 0.14f, 0.82f),
                         tagBg: new Color(0.06f, 0.28f, 0.20f, 0.95f),
-                        tagText: "ĐÃ MỞ",
+                        tagText: UITexts.Unlocked.Get(),
                         tagTextColor: ColEmerald,
                         badgeBg: ColEmerald,
                         badgeIcon: m_spriteCheck,
@@ -224,7 +224,7 @@ namespace NTGH.UI
                         cardInner: new Color(accent.r, accent.g, accent.b, 0.42f),
                         previewBg: new Color(0.09f, 0.08f, 0.11f, 0.90f),
                         tagBg: new Color(0.24f, 0.16f, 0.04f, 0.95f),
-                        tagText: "MỞ BẰNG TIỀN",
+                        tagText: UITexts.UnlockWithGold.Get(),
                         tagTextColor: ColGold,
                         badgeBg: accent,
                         badgeIcon: m_spriteLock,
@@ -251,7 +251,7 @@ namespace NTGH.UI
 
                     string tag = model.AdsRequired > 1
                         ? $"XEM QC ({model.AdsWatched}/{model.AdsRequired})"
-                        : "XEM QUẢNG CÁO";
+                        : UITexts.WatchAd.Get();
 
                     ApplyColors(
                         cardFill: ColCardFillLocked,

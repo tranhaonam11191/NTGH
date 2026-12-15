@@ -193,9 +193,9 @@ namespace NTGH.UI
         {
             switch (reason)
             {
-                case LevelData.TeammateLockReason.EnemySide: return "PHE ĐỊCH";
-                case LevelData.TeammateLockReason.PlayerCharacter: return "ĐANG CHƠI";
-                default: return "VẮNG MẶT";
+                case LevelData.TeammateLockReason.EnemySide: return UITexts.SquadLockEnemy.Get();
+                case LevelData.TeammateLockReason.PlayerCharacter: return UITexts.SquadLockPlayer.Get();
+                default: return UITexts.SquadLockAbsent.Get();
             }
         }
 
@@ -204,11 +204,11 @@ namespace NTGH.UI
             switch (reason)
             {
                 case LevelData.TeammateLockReason.EnemySide:
-                    return $"{card.DisplayName} đang ở phe địch trong màn này, không thể ra trận cùng bạn.";
+                    return UITexts.SquadLockEnemyNotice.Format(card.DisplayName);
                 case LevelData.TeammateLockReason.PlayerCharacter:
-                    return $"Bạn đang điều khiển {card.DisplayName} trong màn này, không thể mang thẻ này làm hỗ trợ.";
+                    return UITexts.SquadLockPlayerNotice.Format(card.DisplayName);
                 default:
-                    return $"{card.DisplayName} vắng mặt trong màn này, không thể ra trận cùng bạn.";
+                    return UITexts.SquadLockAbsentNotice.Format(card.DisplayName);
             }
         }
 
@@ -349,7 +349,7 @@ namespace NTGH.UI
             string lockedNotice = BuildEquippedLockedNotice();
             SetNotice(!string.IsNullOrEmpty(lockedNotice)
                 ? lockedNotice
-                : (m_isPreBattle ? "Đồng đội mới đã gia nhập! Chạm XUẤT TRẬN để xếp vào đội hình." : string.Empty));
+                : (m_isPreBattle ? UITexts.SquadNewTeammate.Get() : string.Empty));
             RefreshAll();
             UpdateTutorialNotice();
 
@@ -373,7 +373,7 @@ namespace NTGH.UI
 
             if (m_txtStartBattleLabel != null)
             {
-                m_txtStartBattleLabel.text = "VÀO TRẬN";
+                m_txtStartBattleLabel.text = UITexts.SquadStartBattle.Get();
             }
 
             if (m_scrollRect != null)
@@ -406,7 +406,7 @@ namespace NTGH.UI
         private void RefreshAll()
         {
             User.EnsureLoaded();
-            if (m_txtTitle != null) m_txtTitle.text = m_isPreBattle ? "SẮP XẾP ĐỘI HÌNH" : "ĐỘI HÌNH ĐỒNG ĐỘI";
+            if (m_txtTitle != null) m_txtTitle.text = m_isPreBattle ? UITexts.SquadTitlePreBattle.Get() : UITexts.SquadTitle.Get();
             if (m_txtGold != null && User.data != null) m_txtGold.text = $"{User.data.gold:N0} $";
 
             RefreshSquadSlots();
@@ -421,7 +421,7 @@ namespace NTGH.UI
             int equippedCount = User.data.GetEquippedTeammateCount();
             if (m_txtSquadHeader != null)
             {
-                m_txtSquadHeader.text = $"ĐỘI HÌNH XUẤT TRẬN ({equippedCount}/{UserData.MaxTeammateSlots})  •  Chạm ô để tháo";
+                m_txtSquadHeader.text = UITexts.SquadHeader.Format(equippedCount, UserData.MaxTeammateSlots);
             }
 
             for (int i = 0; i < m_squadSlotViews.Length; i++)
@@ -432,7 +432,7 @@ namespace NTGH.UI
                 string cardId = User.data.GetEquippedTeammateAt(i);
                 var card = m_database.GetCardById(cardId);
                 var theme = card != null ? m_database.GetTheme(card.CardType) : null;
-                view.Bind(card, theme, $"Ô {i + 1}");
+                view.Bind(card, theme, UITexts.CardSlot, i + 1);
                 view.SetDimmed(GetLevelLock(card) != LevelData.TeammateLockReason.None);
             }
         }
@@ -453,7 +453,7 @@ namespace NTGH.UI
             }
 
             return names.Count > 0
-                ? $"{string.Join(", ", names)} không thể ra trận ở màn này (phe địch / vắng mặt). Ô đó sẽ để trống."
+                ? UITexts.SquadLockedSlots.Format(string.Join(", ", names))
                 : string.Empty;
         }
 
@@ -585,7 +585,7 @@ namespace NTGH.UI
                 }
                 else if (equipped)
                 {
-                    actionLabel.text = "GỠ";
+                    actionLabel.text = UITexts.SquadRemove.Get();
                 }
                 else if (levelLocked)
                 {
@@ -593,7 +593,7 @@ namespace NTGH.UI
                 }
                 else
                 {
-                    actionLabel.text = "XUẤT TRẬN";
+                    actionLabel.text = UITexts.SquadDeploy.Get();
                 }
             }
 
@@ -660,8 +660,8 @@ namespace NTGH.UI
             }
 
             SetNotice(pendingNames.Count > 0
-                ? $"Chạm XUẤT TRẬN để đưa {string.Join(" và ", pendingNames)} vào đội hình. Đồng đội sẽ cùng bạn chiến đấu!"
-                : "Tuyệt vời! Đội hình đã sẵn sàng. Thẻ Tấn công tăng sát thương, thẻ Hỗ trợ giảm sát thương nhận vào. Đóng để quay lại.");
+                ? UITexts.SquadTutorialPending.Format(string.Join(UITexts.SquadNameJoin.Get(), pendingNames))
+                : UITexts.SquadTutorialDone.Get());
         }
 
         private void OnClickSquadSlot(int slotIndex)
@@ -670,7 +670,7 @@ namespace NTGH.UI
             if (User.data.UnequipTeammateAt(slotIndex))
             {
                 User.Save();
-                SetNotice($"Đã tháo đồng đội khỏi ô {slotIndex + 1}.");
+                SetNotice(UITexts.SquadRemovedSlot.Format(slotIndex + 1));
                 RefreshAll();
                 UpdateTutorialNotice();
                 m_onChanged?.Invoke();
@@ -692,7 +692,7 @@ namespace NTGH.UI
             {
                 User.data.UnequipTeammate(card.Id);
                 User.Save();
-                SetNotice($"Đã tháo {card.DisplayName} khỏi đội hình.");
+                SetNotice(UITexts.SquadRemovedCard.Format(card.DisplayName));
             }
             else if (levelLock != LevelData.TeammateLockReason.None && m_isPreBattle)
             {
@@ -702,19 +702,19 @@ namespace NTGH.UI
             }
             else if (IsAttackCardLimitReached(card))
             {
-                SetNotice($"Tối đa {BattleBalance.MaxAttackCards} thẻ CÔNG trong đội hình! Tháo bớt 1 thẻ CÔNG để thay.");
+                SetNotice(UITexts.SquadMaxAttack.Format(BattleBalance.MaxAttackCards));
                 return;
             }
             else if (User.data.TryEquipTeammate(card.Id))
             {
                 User.Save();
                 SetNotice(levelLock != LevelData.TeammateLockReason.None
-                    ? $"Đã đưa {card.DisplayName} vào đội hình. Lưu ý: {GetLockNotice(card, levelLock)}"
-                    : $"Đã đưa {card.DisplayName} vào đội hình!");
+                    ? UITexts.SquadAddedWithNotice.Format(card.DisplayName, GetLockNotice(card, levelLock))
+                    : UITexts.SquadAdded.Format(card.DisplayName));
             }
             else
             {
-                SetNotice("Đội hình đã đủ 4/4 đồng đội! Chạm vào 1 ô phía trên để tháo bớt.");
+                SetNotice(UITexts.SquadFull.Get());
             }
 
             RefreshAll();
@@ -729,9 +729,9 @@ namespace NTGH.UI
                 case CustomizeUnlockMethod.WatchAd:
                     return card.AdsRequired > 1 ? $"XEM QC {GetCardAdProgress(card)}/{card.AdsRequired}" : "XEM QC";
                 case CustomizeUnlockMethod.Free:
-                    return "NHẬN MIỄN PHÍ";
+                    return UITexts.ClaimFree.Get();
                 default:
-                    return card.PriceGold > 0 ? $"MUA {card.PriceGold:N0}$" : "NHẬN MIỄN PHÍ";
+                    return card.PriceGold > 0 ? UITexts.BuyForGold.Format(card.PriceGold) : UITexts.ClaimFree.Get();
             }
         }
 
@@ -760,8 +760,8 @@ namespace NTGH.UI
                     {
                         if (this == null) return;
                         SetNotice(unlockedNow
-                            ? $"Đã chiêu mộ {card.DisplayName}!"
-                            : $"Đã xem quảng cáo ({GetCardAdProgress(card)}/{card.AdsRequired})");
+                            ? UITexts.Recruited.Format(card.DisplayName)
+                            : UITexts.AdProgress.Format(GetCardAdProgress(card), card.AdsRequired));
                         RefreshAll();
                         m_onChanged?.Invoke();
                     }
@@ -784,7 +784,7 @@ namespace NTGH.UI
 
             GrantShopCard(card);
             User.Save();
-            SetNotice($"Đã chiêu mộ {card.DisplayName}!");
+            SetNotice(UITexts.Recruited.Format(card.DisplayName));
             RefreshAll();
             m_onChanged?.Invoke();
         }

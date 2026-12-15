@@ -189,7 +189,7 @@ namespace NTGH.UI
             int price3 = m_config.GetPriceForPack(3);
 
             if (m_titleText != null)
-                m_titleText.text = "MUA BOOSTER";
+                m_titleText.text = UITexts.BuyBoosterTitle.Get();
 
             if (m_boosterIconImage != null && m_config.icon != null)
                 m_boosterIconImage.sprite = m_config.icon;
@@ -201,7 +201,7 @@ namespace NTGH.UI
                 m_boosterDescText.text = m_config.Description;
 
             if (m_ownedCountText != null)
-                m_ownedCountText.text = $"Đang có: <color=#29EBE0>{owned}</color>";
+                m_ownedCountText.text = UITexts.OwnedCount.Format(owned);
 
             if (m_pack1PriceText != null)
                 m_pack1PriceText.text = price1.ToString("N0");

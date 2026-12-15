@@ -22,7 +22,7 @@ namespace NTGH.FreeBattle
                 m_cardView.OpenDetailOnClick = false;
                 m_cardView.PassClicksToParent();
                 var theme = card != null && database != null ? database.GetTheme(card.CardType) : null;
-                m_cardView.Bind(card, theme, "THÊM THẺ");
+                m_cardView.Bind(card, theme, UITexts.CardAdd);
             }
             if (m_removeButton != null) m_removeButton.gameObject.SetActive(card != null);
         }

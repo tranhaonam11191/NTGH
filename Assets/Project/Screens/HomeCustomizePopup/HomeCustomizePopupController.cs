@@ -175,7 +175,7 @@ namespace NTGH.UI
                 m_houseSubTabBar.SetActive(!isOutfit);
 
             if (m_titleText != null)
-                m_titleText.text = isOutfit ? OutfitTitle() : "NÂNG CẤP NHÀ CỬA";
+                m_titleText.text = isOutfit ? OutfitTitle() : UITexts.UpgradeHouseTitle.Get();
 
             UpdateHouseSubTabVisuals();
         }
@@ -244,8 +244,8 @@ namespace NTGH.UI
         {
             CharacterData card = HomeHero.CurrentCard;
             return card != null && !card.IsMainHero && !string.IsNullOrEmpty(card.DisplayName)
-                ? $"TRANG PHỤC · {card.DisplayName.ToUpperInvariant()}"
-                : "CHỌN TRANG PHỤC";
+                ? UITexts.OutfitOfHero.Format(card.DisplayName.ToUpperInvariant())
+                : UITexts.PickOutfit.Get();
         }
 
         private void PopulateOutfitCards()
@@ -291,12 +291,12 @@ namespace NTGH.UI
                 if (isEquipped)
                 {
                     vm.State = CustomizeItemVisualState.Equipped;
-                    vm.ActionText = "ĐANG MẶC";
+                    vm.ActionText = UITexts.Wearing.Get();
                 }
                 else if (isUnlocked)
                 {
                     vm.State = CustomizeItemVisualState.Unlocked;
-                    vm.ActionText = "MẶC";
+                    vm.ActionText = UITexts.Wear.Get();
                 }
                 else if (outfit.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
@@ -359,12 +359,12 @@ namespace NTGH.UI
                 if (isEquipped)
                 {
                     vm.State = CustomizeItemVisualState.Equipped;
-                    vm.ActionText = "ĐANG DÙNG";
+                    vm.ActionText = UITexts.InUse.Get();
                 }
                 else if (isUnlocked)
                 {
                     vm.State = CustomizeItemVisualState.Unlocked;
-                    vm.ActionText = "CHỌN";
+                    vm.ActionText = UITexts.Select.Get();
                 }
                 else if (spec.UnlockMethod == CustomizeUnlockMethod.WatchAd)
                 {
@@ -399,7 +399,7 @@ namespace NTGH.UI
                 if (progression.EquipOutfitByIndex(outfitIndex))
                 {
                     card.PlayUnlockPunch();
-                    ShowToast($"Đã mặc {outfit.DisplayName}");
+                    ShowToast(UITexts.Worn.Format(outfit.DisplayName));
                     RebuildGrid();
                 }
                 return;
@@ -421,8 +421,8 @@ namespace NTGH.UI
                         if (this == null) return;
                         card.PlayUnlockPunch();
                         ShowToast(unlockedNow
-                            ? $"Đã mở khóa & mặc {outfit.DisplayName}!"
-                            : $"Đã xem quảng cáo ({progression.GetAdProgress(outfit)}/{outfit.AdsRequired})");
+                            ? UITexts.UnlockedAndWorn.Format(outfit.DisplayName)
+                            : UITexts.AdProgress.Format(progression.GetAdProgress(outfit), outfit.AdsRequired));
                         RebuildGrid();
                     }
                 }, GetComponentInParent<Canvas>(), ShowToast);
@@ -433,13 +433,13 @@ namespace NTGH.UI
             {
                 m_homeController?.SetData();
                 card.PlayUnlockPunch();
-                ShowToast($"Đã mua & mặc {outfit.DisplayName}!");
+                ShowToast(UITexts.BoughtAndWorn.Format(outfit.DisplayName));
                 RebuildGrid();
             }
             else
             {
                 card.PlayErrorShake();
-                ShowToast("Không đủ tiền để mở khóa!");
+                ShowToast(UITexts.NotEnoughGoldToUnlock.Get());
             }
         }
 
@@ -455,7 +455,7 @@ namespace NTGH.UI
             {
                 houseTheme.SetPartLevel(part, level);
                 card.PlayUnlockPunch();
-                ShowToast($"Đã chọn {spec.DisplayName}");
+                ShowToast(UITexts.Picked.Format(spec.DisplayName));
                 RebuildGrid();
                 return;
             }
@@ -476,8 +476,8 @@ namespace NTGH.UI
                         if (this == null) return;
                         card.PlayUnlockPunch();
                         ShowToast(unlockedNow
-                            ? $"Đã mở khóa {spec.DisplayName}!"
-                            : $"Đã xem quảng cáo ({houseTheme.GetAdProgress(part, level)}/{spec.AdsRequired})");
+                            ? UITexts.UnlockedItem.Format(spec.DisplayName)
+                            : UITexts.AdProgress.Format(houseTheme.GetAdProgress(part, level), spec.AdsRequired));
                         RebuildGrid();
                     }
                 }, GetComponentInParent<Canvas>(), ShowToast);
@@ -488,13 +488,13 @@ namespace NTGH.UI
             {
                 m_homeController?.SetData();
                 card.PlayUnlockPunch();
-                ShowToast($"Đã nâng cấp {spec.DisplayName}!");
+                ShowToast(UITexts.Upgraded.Format(spec.DisplayName));
                 RebuildGrid();
             }
             else
             {
                 card.PlayErrorShake();
-                ShowToast("Không đủ tiền để nâng cấp!");
+                ShowToast(UITexts.NotEnoughGoldToUpgrade.Get());
             }
         }
 

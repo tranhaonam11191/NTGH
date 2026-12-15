@@ -280,7 +280,7 @@ public class StoryInlineVideoView : MonoBehaviour
         hintRect.sizeDelta = new Vector2(320f, 60f);
         var hint = hintGo.GetComponent<TextMeshProUGUI>();
         if (font != null) hint.font = font;
-        hint.text = "Chạm để bỏ qua ›";
+        hint.text = UITexts.TapToSkip.Get();
         hint.fontSize = 28f;
         hint.alignment = TextAlignmentOptions.BottomRight;
         hint.color = new Color(1f, 1f, 1f, 0.65f);

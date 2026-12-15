@@ -105,7 +105,7 @@ namespace NTGH.UI
 
             if (m_popupBase != null)
             {
-                m_popupBase.SetTitle("NHẬN TIỀN MIỄN PHÍ");
+                m_popupBase.SetTitle(UITexts.FreeGoldTitle.Get());
                 if (m_popupBase.CurrencyDisplay != null)
                 {
                     m_popupBase.CurrencyDisplay.RefreshFromUserData();
@@ -127,9 +127,7 @@ namespace NTGH.UI
         {
             if (m_messageText != null)
             {
-                m_messageText.text =
-                    $"Xem quảng cáo để nhận ngay\n" +
-                    $"<color=#FFD15C>+{m_adRewardGold:N0}</color> tiền miễn phí!";
+                m_messageText.text = UITexts.FreeGoldMessage.Format(m_adRewardGold);
             }
 
             if (m_watchAdLabel != null)
@@ -173,7 +171,7 @@ namespace NTGH.UI
 
             if (m_popupBase != null)
             {
-                m_popupBase.ShowToast($"+{m_adRewardGold:N0} tiền!");
+                m_popupBase.ShowToast(UITexts.GoldReceived.Format(m_adRewardGold));
             }
 
             m_rewardClaimed = true;
@@ -210,7 +208,7 @@ namespace NTGH.UI
             RefreshWatchAdButton();
             if (m_popupBase != null)
             {
-                m_popupBase.ShowToast("Quảng cáo chưa sẵn sàng, thử lại sau!");
+                m_popupBase.ShowToast(UITexts.AdNotReady.Get());
             }
         }
 

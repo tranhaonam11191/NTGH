@@ -24,7 +24,10 @@ namespace NTGH.Teammates
         [SerializeField] private Sprite m_typeBadgeSprite;
 
         public TeammateCardType CardType => m_cardType;
-        public string TypeLabel => m_typeLabel;
+        /// <summary>Badge text, localized through the Items content table (key CARD_THEME_&lt;ASSET&gt;_LABEL).</summary>
+        public string TypeLabel => LocalizedContent.Get(LabelKey, m_typeLabel);
+        public string SourceTypeLabel => m_typeLabel;
+        public string LabelKey => "CARD_THEME_" + LocalizedContent.Slug(name) + "_LABEL";
         public Sprite CardBackgroundSprite => m_cardBackgroundSprite;
         public Sprite CardBorderSprite => m_cardBorderSprite;
         public Color BackgroundTint => m_backgroundTint;

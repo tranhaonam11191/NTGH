@@ -316,7 +316,7 @@ public class HomeCharacterMode : MonoBehaviour
             if (index >= 0 && index < progression.Outfits.Count) outfit = progression.Outfits[index];
         }
 
-        string name = card != null && !string.IsNullOrEmpty(card.DisplayName) ? card.DisplayName : "Đầu Bự";
+        string name = card != null && !string.IsNullOrEmpty(card.DisplayName) ? card.DisplayName : UITexts.DefaultHeroName.Get();
         string subtitle = outfit != null ? outfit.DisplayName : string.Empty;
         Sprite art = m_heroView != null ? m_heroView.GetHomeSprite(card) : null;
         return new SelectableItemEntry(id, name, subtitle, art, CustomizeUnlockMethod.Free);

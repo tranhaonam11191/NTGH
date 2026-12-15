@@ -303,7 +303,7 @@ public class StoryVideoController : MonoBehaviour
 
         if (m_textTapToContinue != null)
         {
-            m_textTapToContinue.text = "Tap To Continue";
+            m_textTapToContinue.text = Localizes.GetString(LocalizedKey.TAP_TO_CONTINUE);
             m_textTapToContinue.gameObject.SetActive(true);
 
             Color c = m_textTapToContinue.color;

@@ -31,8 +31,10 @@ public static class LocalizedContent
         public const string Items = "Items";
         /// <summary>Text templates built in code (<see cref="ContentText"/>).</summary>
         public const string Common = "Common";
+        /// <summary>Interface text: <c>UITexts</c> in code and <see cref="LocalizedContentTMP"/> on prefabs and scenes.</summary>
+        public const string UI = "UI";
 
-        public static readonly string[] All = { Names, Characters, Story, VideoSubs, Items, Common };
+        public static readonly string[] All = { Names, Characters, Story, VideoSubs, Items, Common, UI };
     }
 
     static Dictionary<string, Dictionary<string, string>> rows;
