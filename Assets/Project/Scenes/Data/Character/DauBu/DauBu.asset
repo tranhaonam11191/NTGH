@@ -38,7 +38,7 @@ MonoBehaviour:
   m_faction: "\u0110\u1ED3ng La Loan"
   m_detail: "\u0110\u1EA7u B\u1EF1 \u2014 nh\xE2n v\u1EADt ch\xEDnh c\u1EE7a arc 1. M\u1EB7c trang ph\u1EE5c c\xE0ng cao c\u1EA5p th\xEC c\xE0ng tr\xE2u m\xE1u trong tr\u1EADn."
   m_skillDetail: "Nh\xE2n v\u1EADt ch\xEDnh, kh\xF4ng x\u1EBFp v\xE0o \u0111\u1ED9i h\xECnh. Trang ph\u1EE5c \u0110\u1EA7u B\u1EF1 c\u1ED9ng m\xE1u t\u1ED1i \u0111a trong tr\u1EADn."
-  m_avatar: {fileID: 21300000, guid: 41a2146e49ca4f24296354a312e599f6, type: 3}
+  m_avatar: {fileID: 21300000, guid: 0250d57a96c937741a4550a1c50b5ca9, type: 3}
   m_isMainHero: 1
   m_outfits:
   - {fileID: 11400000, guid: 05309bb35820c354f8efd834eb58373a, type: 2}
