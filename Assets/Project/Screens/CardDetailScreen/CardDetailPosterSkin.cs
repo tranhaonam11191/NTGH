@@ -18,9 +18,7 @@ namespace NTGH.UI
     /// </summary>
     public sealed class CardDetailPosterSkin
     {
-        private const float CardWidth = 650f;
-        private const float CardHeight = 1060f;
-        private const float HeroInfoOffsetX = -152f;
+        private const float HeroInfoOffsetRatio = -0.24f;
         private const float HeroInfoScale = 0.94f;
         private const float AnimDuration = 0.32f;
 
@@ -114,17 +112,17 @@ namespace NTGH.UI
                 }
             }
 
-            // Size panel to fill almost the entire portrait phone screen (2:3 poster aspect).
-            m_panel.anchorMin = new Vector2(0.5f, 0.5f);
-            m_panel.anchorMax = new Vector2(0.5f, 0.5f);
+            // Stretch panel to fill 100% of the full screen across every aspect ratio.
+            m_panel.anchorMin = Vector2.zero;
+            m_panel.anchorMax = Vector2.one;
             m_panel.pivot = new Vector2(0.5f, 0.5f);
-            m_panel.anchoredPosition = Vector2.zero;
-            m_panel.sizeDelta = new Vector2(CardWidth, CardHeight);
+            m_panel.offsetMin = Vector2.zero;
+            m_panel.offsetMax = Vector2.zero;
 
             if (m_panelBg != null)
             {
-                m_panelBg.sprite = s_roundedSprite;
-                m_panelBg.type = Image.Type.Sliced;
+                m_panelBg.sprite = null;
+                m_panelBg.type = Image.Type.Simple;
                 m_panelBg.color = new Color(0.08f, 0.09f, 0.11f, 1f);
             }
 
@@ -152,13 +150,13 @@ namespace NTGH.UI
             m_posterGlowImage.color = new Color(0.65f, 0.11f, 0.13f, 0.18f);
             m_posterGlowImage.raycastTarget = false;
 
-            // 2. Giant Faded Monochrome Background Portrait (Upper-Right)
+            // 2. Giant Faded Monochrome Background Portrait (Upper-Right, responsive full-screen scale)
             RectTransform monoRt = CreateRect("PosterMonoPortrait", clipRoot);
-            monoRt.anchorMin = new Vector2(1f, 1f);
-            monoRt.anchorMax = new Vector2(1f, 1f);
+            monoRt.anchorMin = new Vector2(0.16f, 0.28f);
+            monoRt.anchorMax = new Vector2(1.08f, 1.04f);
             monoRt.pivot = new Vector2(0.85f, 1f);
-            monoRt.anchoredPosition = new Vector2(40f, 24f);
-            monoRt.sizeDelta = new Vector2(560f, 720f);
+            monoRt.offsetMin = Vector2.zero;
+            monoRt.offsetMax = Vector2.zero;
             m_monoPortraitImage = monoRt.gameObject.AddComponent<Image>();
             m_monoPortraitImage.preserveAspect = true;
             m_monoPortraitImage.color = new Color(0.55f, 0.56f, 0.58f, 0.24f);
@@ -166,13 +164,13 @@ namespace NTGH.UI
             m_monoFitter = monoRt.gameObject.AddComponent<AspectRatioFitter>();
             m_monoFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
 
-            // 3. Foreground Character Cutout (Centered cleanly when pure art; slides left when Info opens)
+            // 3. Foreground Character Cutout (Full-height responsive showcase; slides left when Info opens)
             m_heroWrap = CreateRect("PosterHeroWrap", clipRoot);
-            m_heroWrap.anchorMin = new Vector2(0.5f, 0f);
-            m_heroWrap.anchorMax = new Vector2(0.5f, 0f);
+            m_heroWrap.anchorMin = new Vector2(0f, 0f);
+            m_heroWrap.anchorMax = new Vector2(1f, 0.92f);
             m_heroWrap.pivot = new Vector2(0.5f, 0f);
-            m_heroWrap.anchoredPosition = new Vector2(0f, -14f);
-            m_heroWrap.sizeDelta = new Vector2(620f, 940f);
+            m_heroWrap.offsetMin = new Vector2(-36f, -16f);
+            m_heroWrap.offsetMax = new Vector2(36f, 0f);
 
             RectTransform shadowRt = CreateRect("HeroShadow", m_heroWrap);
             StretchFill(shadowRt, 10f, -10f, -8f, 8f);
@@ -211,8 +209,8 @@ namespace NTGH.UI
             m_crestRoot.anchorMin = new Vector2(0f, 1f);
             m_crestRoot.anchorMax = new Vector2(0f, 1f);
             m_crestRoot.pivot = new Vector2(0f, 1f);
-            m_crestRoot.anchoredPosition = new Vector2(30f, -30f);
-            m_crestRoot.sizeDelta = new Vector2(118f, 118f);
+            m_crestRoot.anchoredPosition = new Vector2(36f, -52f);
+            m_crestRoot.sizeDelta = new Vector2(120f, 120f);
 
             RectTransform crestRingRt = CreateRect("CrestRing", m_crestRoot);
             crestRingRt.anchorMin = new Vector2(0.5f, 1f);
@@ -245,13 +243,13 @@ namespace NTGH.UI
             m_txtCrestName.fontStyle = FontStyles.Bold | FontStyles.UpperCase;
             m_txtCrestName.color = new Color(0.95f, 0.93f, 0.89f, 0.95f);
 
-            // 4b. Right Manga Poster Typography Column
+            // 4b. Right Manga Poster Typography Column (responsive full-screen layout)
             m_infoRightColumn = CreateRect("PosterRightCol", infoRoot);
-            m_infoRightColumn.anchorMin = new Vector2(1f, 0f);
-            m_infoRightColumn.anchorMax = new Vector2(1f, 1f);
+            m_infoRightColumn.anchorMin = new Vector2(0.38f, 0.09f);
+            m_infoRightColumn.anchorMax = new Vector2(0.96f, 0.87f);
             m_infoRightColumn.pivot = new Vector2(1f, 0.5f);
-            m_infoRightColumn.offsetMin = new Vector2(-396f, 96f);
-            m_infoRightColumn.offsetMax = new Vector2(-26f, -110f);
+            m_infoRightColumn.offsetMin = Vector2.zero;
+            m_infoRightColumn.offsetMax = Vector2.zero;
 
             // Nickname / Title Ribbon
             RectTransform nickRt = CreateRect("NickRibbon", m_infoRightColumn);
@@ -321,8 +319,8 @@ namespace NTGH.UI
                 sbRt.anchorMin = new Vector2(0f, 0f);
                 sbRt.anchorMax = new Vector2(0f, 0f);
                 sbRt.pivot = new Vector2(0f, 0f);
-                sbRt.anchoredPosition = new Vector2(28f, 28f);
-                sbRt.sizeDelta = new Vector2(190f, 38f);
+                sbRt.anchoredPosition = new Vector2(36f, 48f);
+                sbRt.sizeDelta = new Vector2(196f, 40f);
                 sbRt.gameObject.SetActive(true);
             }
 
@@ -352,9 +350,9 @@ namespace NTGH.UI
                 scrollRect.gameObject.SetActive(true);
             }
 
-            // 5. Crisp Double Ivory Poster Frame (Always visible on top of art & scrim)
-            CreatePosterFrame(clipRoot, "PosterFrameOuter", 12f, 4f, new Color(0.95f, 0.93f, 0.89f, 0.86f));
-            CreatePosterFrame(clipRoot, "PosterFrameInner", 20f, 1.5f, new Color(0.95f, 0.93f, 0.89f, 0.36f));
+            // 5. Crisp Double Ivory Poster Frame (Edge-to-edge full screen border)
+            CreatePosterFrame(clipRoot, "PosterFrameOuter", 14f, 4f, new Color(0.95f, 0.93f, 0.89f, 0.86f));
+            CreatePosterFrame(clipRoot, "PosterFrameInner", 22f, 1.5f, new Color(0.95f, 0.93f, 0.89f, 0.36f));
 
             // 6. Top-Right Minimalist Close Button (re-parented cleanly)
             if (btnClose != null)
@@ -364,8 +362,8 @@ namespace NTGH.UI
                 closeRt.anchorMin = new Vector2(1f, 1f);
                 closeRt.anchorMax = new Vector2(1f, 1f);
                 closeRt.pivot = new Vector2(1f, 1f);
-                closeRt.anchoredPosition = new Vector2(-26f, -26f);
-                closeRt.sizeDelta = new Vector2(54f, 54f);
+                closeRt.anchoredPosition = new Vector2(-34f, -48f);
+                closeRt.sizeDelta = new Vector2(58f, 58f);
                 closeRt.SetAsLastSibling();
 
                 Image closeImg = btnClose.GetComponent<Image>();
@@ -387,8 +385,8 @@ namespace NTGH.UI
             btnRt.anchorMin = new Vector2(1f, 0f);
             btnRt.anchorMax = new Vector2(1f, 0f);
             btnRt.pivot = new Vector2(1f, 0f);
-            btnRt.anchoredPosition = new Vector2(-28f, 28f);
-            btnRt.sizeDelta = new Vector2(68f, 68f);
+            btnRt.anchoredPosition = new Vector2(-36f, 48f);
+            btnRt.sizeDelta = new Vector2(72f, 72f);
 
             m_btnInfoRing = btnRt.gameObject.AddComponent<Image>();
             m_btnInfoRing.sprite = s_circleSprite;
@@ -538,7 +536,9 @@ namespace NTGH.UI
                     : new Color(0.95f, 0.80f, 0.42f, 0.95f);
             }
 
-            Vector2 targetHeroPos = new Vector2(visible ? HeroInfoOffsetX : 0f, -14f);
+            float panelW = m_panel != null && m_panel.rect.width > 100f ? m_panel.rect.width : 720f;
+            float heroShiftX = visible ? panelW * HeroInfoOffsetRatio : 0f;
+            Vector2 targetHeroPos = new Vector2(heroShiftX, -16f);
             Vector3 targetHeroScale = visible ? new Vector3(HeroInfoScale, HeroInfoScale, 1f) : Vector3.one;
 
             if (m_infoOverlayGroup != null)
@@ -557,11 +557,11 @@ namespace NTGH.UI
                 if (m_infoOverlayGroup != null) m_infoOverlayGroup.alpha = visible ? 1f : 0f;
                 if (m_infoRightColumn != null)
                 {
-                    m_infoRightColumn.anchoredPosition = new Vector2(visible ? 0f : 44f, m_infoRightColumn.anchoredPosition.y);
+                    m_infoRightColumn.anchoredPosition = new Vector2(visible ? 0f : 44f, 0f);
                 }
                 if (m_crestRoot != null)
                 {
-                    m_crestRoot.anchoredPosition = new Vector2(30f, visible ? -30f : -12f);
+                    m_crestRoot.anchoredPosition = new Vector2(36f, visible ? -52f : -28f);
                 }
                 return;
             }
@@ -581,7 +581,7 @@ namespace NTGH.UI
             {
                 if (visible)
                 {
-                    m_infoRightColumn.anchoredPosition = new Vector2(44f, m_infoRightColumn.anchoredPosition.y);
+                    m_infoRightColumn.anchoredPosition = new Vector2(44f, 0f);
                     m_rightSlideTween = m_infoRightColumn.DOAnchorPosX(0f, AnimDuration).SetEase(Ease.OutCubic).SetUpdate(true);
                 }
                 else
@@ -594,8 +594,8 @@ namespace NTGH.UI
             {
                 if (visible)
                 {
-                    m_crestRoot.anchoredPosition = new Vector2(30f, -12f);
-                    m_crestSlideTween = m_crestRoot.DOAnchorPosY(-30f, AnimDuration).SetEase(Ease.OutCubic).SetUpdate(true);
+                    m_crestRoot.anchoredPosition = new Vector2(36f, -28f);
+                    m_crestSlideTween = m_crestRoot.DOAnchorPosY(-52f, AnimDuration).SetEase(Ease.OutCubic).SetUpdate(true);
                 }
             }
 
