@@ -56,11 +56,6 @@ namespace NTGH.UI
         private ScrollRect m_scrollRect;
         private Image m_scrollBackdrop;
 
-        private Button m_btnInfoToggle;
-        private Image m_btnInfoBg;
-        private Image m_btnInfoRing;
-        private TextMeshProUGUI m_txtInfoBtn;
-
         private bool m_initialized;
         private bool m_infoVisible;
 
@@ -69,7 +64,6 @@ namespace NTGH.UI
         private Tween m_overlayFadeTween;
         private Tween m_rightSlideTween;
         private Tween m_crestSlideTween;
-        private Tween m_infoPulseTween;
 
         public bool IsInfoVisible => m_infoVisible;
 
@@ -374,41 +368,6 @@ namespace NTGH.UI
                     closeImg.color = new Color(0.08f, 0.09f, 0.13f, 0.78f);
                 }
             }
-
-            // 7. Small Floating Circular 'i' Info Button (Bottom-Right Corner)
-            BuildInfoToggleButton(sharedFont);
-        }
-
-        private void BuildInfoToggleButton(TMP_FontAsset sharedFont)
-        {
-            RectTransform btnRt = CreateRect("BtnToggleInfo", m_panel);
-            btnRt.anchorMin = new Vector2(1f, 0f);
-            btnRt.anchorMax = new Vector2(1f, 0f);
-            btnRt.pivot = new Vector2(1f, 0f);
-            btnRt.anchoredPosition = new Vector2(-36f, 48f);
-            btnRt.sizeDelta = new Vector2(72f, 72f);
-
-            m_btnInfoRing = btnRt.gameObject.AddComponent<Image>();
-            m_btnInfoRing.sprite = s_circleSprite;
-            m_btnInfoRing.color = new Color(0.95f, 0.80f, 0.42f, 0.95f);
-
-            RectTransform innerRt = CreateRect("Inner", btnRt);
-            StretchFill(innerRt, 4f, 4f, 4f, 4f);
-            m_btnInfoBg = innerRt.gameObject.AddComponent<Image>();
-            m_btnInfoBg.sprite = s_circleSprite;
-            m_btnInfoBg.color = new Color(0.08f, 0.09f, 0.14f, 0.92f);
-            m_btnInfoBg.raycastTarget = false;
-
-            m_txtInfoBtn = CreateLabel("TxtInfoIcon", innerRt, sharedFont, 34f, TextAlignmentOptions.Center);
-            StretchFill(m_txtInfoBtn.rectTransform, 0f, 0f, 0f, 0f);
-            m_txtInfoBtn.text = "i";
-            m_txtInfoBtn.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            m_txtInfoBtn.color = new Color(0.98f, 0.88f, 0.58f, 1f);
-
-            m_btnInfoToggle = btnRt.gameObject.AddComponent<Button>();
-            m_btnInfoToggle.targetGraphic = m_btnInfoRing;
-            m_btnInfoToggle.onClick.AddListener(ToggleInfoOverlay);
-            btnRt.SetAsLastSibling();
         }
 
         public void ApplyCard(CharacterData card, TeammateCardThemeSO theme)
@@ -489,52 +448,14 @@ namespace NTGH.UI
                 if (hasTitle) m_txtNickRibbon.text = title;
             }
 
-            // Always open in PURE ARTWORK mode (0% text) first!
-            SetInfoVisible(false, instant: true);
-            StartInfoButtonPulse();
-        }
-
-        public void ToggleInfoOverlay()
-        {
-            if (SOManager.instance != null)
-            {
-                SOManager.instance.PlayAudio("Click2");
-            }
-            SetInfoVisible(!m_infoVisible, instant: false);
+            // Open directly in INFO-VISIBLE state (info button now lives on CardViewer).
+            SetInfoVisible(true, instant: true);
         }
 
         public void SetInfoVisible(bool visible, bool instant = false)
         {
             m_infoVisible = visible;
             KillTransitionTweens();
-
-            if (visible)
-            {
-                StopInfoButtonPulse();
-            }
-
-            // Update info button visual ('i' gold when art-only -> '✕' red when text is open)
-            if (m_txtInfoBtn != null)
-            {
-                m_txtInfoBtn.text = visible ? "✕" : "i";
-                m_txtInfoBtn.fontStyle = visible ? FontStyles.Bold : (FontStyles.Bold | FontStyles.Italic);
-                m_txtInfoBtn.fontSize = visible ? 26f : 34f;
-                m_txtInfoBtn.color = visible ? Color.white : new Color(0.98f, 0.88f, 0.58f, 1f);
-            }
-
-            if (m_btnInfoBg != null)
-            {
-                m_btnInfoBg.color = visible
-                    ? new Color(0.76f, 0.14f, 0.17f, 0.96f)
-                    : new Color(0.08f, 0.09f, 0.14f, 0.92f);
-            }
-
-            if (m_btnInfoRing != null)
-            {
-                m_btnInfoRing.color = visible
-                    ? Color.white
-                    : new Color(0.95f, 0.80f, 0.42f, 0.95f);
-            }
 
             float panelW = m_panel != null && m_panel.rect.width > 100f ? m_panel.rect.width : 720f;
             float heroShiftX = visible ? panelW * HeroInfoOffsetRatio : 0f;
@@ -609,31 +530,6 @@ namespace NTGH.UI
         public void Dispose()
         {
             KillTransitionTweens();
-            StopInfoButtonPulse();
-            if (m_btnInfoToggle != null)
-            {
-                m_btnInfoToggle.onClick.RemoveListener(ToggleInfoOverlay);
-            }
-        }
-
-        private void StartInfoButtonPulse()
-        {
-            StopInfoButtonPulse();
-            if (m_btnInfoToggle == null) return;
-            Transform t = m_btnInfoToggle.transform;
-            t.localScale = Vector3.one;
-            m_infoPulseTween = t.DOScale(1.09f, 0.72f)
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo)
-                .SetUpdate(true)
-                .SetLink(m_btnInfoToggle.gameObject);
-        }
-
-        private void StopInfoButtonPulse()
-        {
-            m_infoPulseTween?.Kill();
-            m_infoPulseTween = null;
-            if (m_btnInfoToggle != null) m_btnInfoToggle.transform.localScale = Vector3.one;
         }
 
         private void KillTransitionTweens()

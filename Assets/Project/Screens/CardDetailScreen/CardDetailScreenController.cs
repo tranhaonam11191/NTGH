@@ -311,12 +311,6 @@ namespace NTGH.UI
 
         public void OnKeyBack()
         {
-            if (m_posterSkin != null && m_posterSkin.IsInfoVisible)
-            {
-                m_posterSkin.SetInfoVisible(false, instant: false);
-                return;
-            }
-
             CloseScreen();
         }
 

@@ -57,7 +57,11 @@ namespace NTGH.Teammates
         public bool OpenDetailOnClick
         {
             get => m_openDetailOnClick;
-            set => m_openDetailOnClick = value;
+            set
+            {
+                m_openDetailOnClick = value;
+                UpdateInfoButtonVisibility();
+            }
         }
 
         /// <summary>
@@ -84,6 +88,8 @@ namespace NTGH.Teammates
         private float m_portraitAreaBottomDefault = -1f;
         private bool m_artOnlyPosterMode;
         private Image m_posterEchoImage;
+        private Button m_infoButton;
+        private static Sprite s_infoCircleSprite;
 
         private void Awake()
         {
@@ -303,17 +309,121 @@ namespace NTGH.Teammates
 
             CacheBaseColors();
             ApplyArtOnlyVisuals();
+            UpdateInfoButtonVisibility();
             EvaluateFirstSeenBadge(card);
         }
 
         /// <summary>
         /// When enabled, shows pure character poster artwork with zero text clutter (no nameplate,
-        /// stat pill, or type badge text) while keeping click-to-open-detail and deployed indicator.
+        /// stat pill, or type badge text) while keeping a compact 'i' info button and deployed indicator.
         /// </summary>
         public void SetArtOnlyPosterMode(bool artOnly)
         {
             m_artOnlyPosterMode = artOnly;
             ApplyArtOnlyVisuals();
+            UpdateInfoButtonVisibility();
+        }
+
+        private void UpdateInfoButtonVisibility()
+        {
+            bool showInfo = m_artOnlyPosterMode && m_openDetailOnClick && CurrentCard != null;
+            if (!showInfo)
+            {
+                if (m_infoButton != null) m_infoButton.gameObject.SetActive(false);
+                return;
+            }
+
+            EnsureInfoButton();
+            if (m_infoButton != null)
+            {
+                m_infoButton.gameObject.SetActive(true);
+                m_infoButton.transform.SetAsLastSibling();
+            }
+        }
+
+        private void EnsureInfoButton()
+        {
+            if (m_infoButton != null) return;
+
+            if (s_infoCircleSprite == null)
+            {
+                const int sz = 48;
+                var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false)
+                {
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear
+                };
+                var pixels = new Color32[sz * sz];
+                float half = (sz - 1) * 0.5f;
+                float r = half - 1f;
+                for (int y = 0; y < sz; y++)
+                {
+                    for (int x = 0; x < sz; x++)
+                    {
+                        float d = Mathf.Sqrt((x - half) * (x - half) + (y - half) * (y - half));
+                        float a = Mathf.Clamp01(r - d + 0.5f);
+                        pixels[y * sz + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                    }
+                }
+                tex.SetPixels32(pixels);
+                tex.Apply(false, true);
+                s_infoCircleSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f), 100f);
+            }
+
+            var btnGo = new GameObject("BtnCardInfo", typeof(RectTransform));
+            var btnRt = btnGo.GetComponent<RectTransform>();
+            btnRt.SetParent(transform, false);
+            btnRt.anchorMin = new Vector2(1f, 0f);
+            btnRt.anchorMax = new Vector2(1f, 0f);
+            btnRt.pivot = new Vector2(1f, 0f);
+            btnRt.anchoredPosition = new Vector2(-8f, 8f);
+            btnRt.sizeDelta = new Vector2(34f, 34f);
+
+            var ringImg = btnGo.AddComponent<Image>();
+            ringImg.sprite = s_infoCircleSprite;
+            ringImg.color = new Color(0.95f, 0.80f, 0.42f, 0.95f);
+
+            var innerGo = new GameObject("Inner", typeof(RectTransform));
+            var innerRt = innerGo.GetComponent<RectTransform>();
+            innerRt.SetParent(btnRt, false);
+            innerRt.anchorMin = Vector2.zero;
+            innerRt.anchorMax = Vector2.one;
+            innerRt.offsetMin = new Vector2(2f, 2f);
+            innerRt.offsetMax = new Vector2(-2f, -2f);
+            var bgImg = innerGo.AddComponent<Image>();
+            bgImg.sprite = s_infoCircleSprite;
+            bgImg.color = new Color(0.08f, 0.09f, 0.14f, 0.92f);
+            bgImg.raycastTarget = false;
+
+            var txtGo = new GameObject("Label", typeof(RectTransform));
+            var txtRt = txtGo.GetComponent<RectTransform>();
+            txtRt.SetParent(innerRt, false);
+            txtRt.anchorMin = Vector2.zero;
+            txtRt.anchorMax = Vector2.one;
+            txtRt.offsetMin = Vector2.zero;
+            txtRt.offsetMax = Vector2.zero;
+            var tmp = txtGo.AddComponent<TextMeshProUGUI>();
+            if (m_txtName != null && m_txtName.font != null) tmp.font = m_txtName.font;
+            tmp.text = "i";
+            tmp.fontSize = 18f;
+            tmp.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = new Color(0.98f, 0.88f, 0.58f, 1f);
+            tmp.raycastTarget = false;
+
+            m_infoButton = btnGo.AddComponent<Button>();
+            m_infoButton.targetGraphic = ringImg;
+            m_infoButton.onClick.AddListener(OpenDetailFromInfoButton);
+        }
+
+        private void OpenDetailFromInfoButton()
+        {
+            if (CurrentCard == null) return;
+            if (SOManager.instance != null)
+            {
+                SOManager.instance.PlayAudio("Click2");
+            }
+            CardDetailScreenController.Open(CurrentCard, CurrentTheme, GetComponentInParent<Canvas>());
         }
 
         private void ApplyArtOnlyVisuals()
@@ -668,6 +778,10 @@ namespace NTGH.Teammates
         private void OnDestroy()
         {
             KillHighlightTween(restoreVisuals: false);
+            if (m_infoButton != null)
+            {
+                m_infoButton.onClick.RemoveListener(OpenDetailFromInfoButton);
+            }
         }
 
         private void ApplyEmptyState(string emptyLabel)
@@ -693,6 +807,10 @@ namespace NTGH.Teammates
             {
                 m_posterEchoImage.enabled = false;
                 m_posterEchoImage.sprite = null;
+            }
+            if (m_infoButton != null)
+            {
+                m_infoButton.gameObject.SetActive(false);
             }
             if (m_txtName != null)
             {
