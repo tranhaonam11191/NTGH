@@ -67,8 +67,9 @@ Nút TỰ DO (`BtnFreePlay`, trường `m_freePlayButton`) nằm ngay dưới C�
    - Popup tặng thẻ `TeammateFeatureGate.IntroCardIds` (`tm_han_han`), nút "TIẾP TỤC". Bấm xong: `teammate_intro_cards_claimed = true`, thẻ tự vào đội.
    - Overlay tối màn hình, khoét lỗ quanh ĐỘI HÌNH: *"Bạn vừa có đồng đội mới! Chạm ĐỘI HÌNH để xếp đội trước khi vào trận."* Bấm vào thì mở `TeammateSquadPopupController.OpenForTutorial` (thẻ intro được làm nổi bật, ẩn phần mua thẻ). Đóng popup thì `teammate_squad_tutorial_done = true`.
 2. **Nhà cửa** (sau Màn 3): overlay quanh NHÀ CỬA: *"Đã mở khóa Nhà cửa! Chạm NHÀ CỬA để dùng vàng sửa sang căn nhà."* Bấm thì vào house mode (`HomeHouseUpgradeMode.EnterHouseMode`).
-3. **Trang phục** (sau Màn 4): overlay quanh TRANG PHỤC: *"Đã mở khóa Trang phục! Chạm TRANG PHỤC để thay đồ và tăng máu khi chiến đấu."* Bấm thì mở popup chọn trang phục.
+3. **Trang phục** (sau Màn 4): overlay quanh TRANG PHỤC: *"Đã mở khóa Trang phục! Chạm TRANG PHỤC để thay đồ và chọn trang phục (chỉ làm đẹp, không đổi máu)."* Bấm thì mở popup chọn trang phục.
 4. **Vũ khí** (sau Màn 5): overlay quanh VŨ KHÍ: *"Đã mở khóa Vũ khí! Chạm VŨ KHÍ để trang bị vũ khí mạnh hơn."* Bấm thì mở popup chọn vũ khí.
+   Từ 1.7.0, trong trận ô vũ khí (hàng "Hỗ trợ phe ta") chỉ hiện khi đã trang bị vũ khí; trước Màn 5 ô này ẩn.
 5. **Đấu tự do** (sau khi xong cả 4 bước trên): nút TỰ DO hiện ra, overlay quanh nó: *"Đã mở khóa Đấu tự do! Chạm TỰ DO để tự chọn đấu thủ và thẻ cho cả hai bên."* Bấm thì ghi `free_battle_tutorial_done = true` và mở màn xếp đội hình `FreeBattleSetup` (`HomeController.RunFreePlayTutorial`).
 
 Ở bước 2–5, cờ `home_*_tutorial_done` được ghi ngay khi người chơi bấm vào nút được khoanh. Overlay (`HomeSquadTutorialOverlay`) chặn mọi chạm ngoài lỗ khoét, nên người chơi phải bấm đúng nút. Nếu tắt game giữa chừng, lần mở Home sau chạy tiếp từ bước còn dở.

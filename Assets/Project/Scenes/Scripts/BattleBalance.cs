@@ -13,6 +13,8 @@ public static class BattleBalance
     public const float DefaultEnemyAttackInterval = 1f / 0.06f; // ≈16.7s, the original fixed pace
     public const float DamageFloorPercent = 0.2f;
     public const int MaxAttackCards = 2;
+    /// <summary>Fixed bonus HP every player gets since 1.7.0 (the old top-outfit value). Outfits are cosmetic.</summary>
+    public const int PlayerBonusHealth = 250;
     public const int MaxMana = 100;
     public const int ManaPerMatch = 20;
     public const int ManaPerEnemyAttack = 20;

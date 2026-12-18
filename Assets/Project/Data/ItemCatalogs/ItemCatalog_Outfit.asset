@@ -18,7 +18,7 @@ MonoBehaviour:
   m_items:
   - m_id: outfit_lv1_tucuu
     m_displayName: "\u0110\u1ED3 B\xE1n B\xE1o"
-    m_subtitle: "T\u1EE9 C\u1EEDu \u2022 +20 HP"
+    m_subtitle: "T\u1EE9 C\u1EEDu"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: e7b0621ee0d92c90139833f68e4f7299, type: 3}
     m_unlockMethod: 0
@@ -28,7 +28,7 @@ MonoBehaviour:
     m_statValue: 20
   - m_id: outfit_lv2_hongcon
     m_displayName: "\xC1o Kho\xE1c \u0110\u01B0\u1EDDng Ph\u1ED1"
-    m_subtitle: "H\u1ED3ng C\xF4n \u2022 +50 HP"
+    m_subtitle: "H\u1ED3ng C\xF4n"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: 831d8c2179fa8a08596d1831ba13f096, type: 3}
     m_unlockMethod: 2
@@ -38,7 +38,7 @@ MonoBehaviour:
     m_statValue: 50
   - m_id: outfit_lv3_songhoa
     m_displayName: "\xC1o Kho\xE1c Da"
-    m_subtitle: "Song Hoa H\u1ED3ng C\xF4n \u2022 +90 HP"
+    m_subtitle: "Song Hoa H\u1ED3ng C\xF4n"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: f586483e64db07e03340ae88dab2d238, type: 3}
     m_unlockMethod: 2
@@ -48,7 +48,7 @@ MonoBehaviour:
     m_statValue: 90
   - m_id: outfit_lv4_nhilo
     m_displayName: Vest Xanh Navy
-    m_subtitle: "Nh\u1ECB L\u1ED9 Nguy\xEAn So\xE1i \u2022 +150 HP"
+    m_subtitle: "Nh\u1ECB L\u1ED9 Nguy\xEAn So\xE1i"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: 95350a248d95e59d2d2f8da9e7de5a38, type: 3}
     m_unlockMethod: 2
@@ -58,7 +58,7 @@ MonoBehaviour:
     m_statValue: 150
   - m_id: outfit_lv5_longdau
     m_displayName: "Vest Long \u0110\u1EA7u"
-    m_subtitle: "Long \u0110\u1EA7u \u2022 +250 HP"
+    m_subtitle: "Long \u0110\u1EA7u"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: cf12b25302d27458d550e591606d33df, type: 3}
     m_unlockMethod: 2

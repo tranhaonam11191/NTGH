@@ -6,7 +6,7 @@ namespace NTGH.Teammates
     [CreateAssetMenu(fileName = "TeammateCardDatabase", menuName = "NTGH/Teammates/Card Database")]
     public class TeammateCardDatabaseSO : ScriptableObject
     {
-        public const int MaxSquadSlots = 4;
+        public const int MaxSquadSlots = 3;
 
         [Header("Reusable Card Themes")]
         [SerializeField] private TeammateCardThemeSO m_attackTheme;

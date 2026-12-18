@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace NTGH.FreeBattle
 {
-    /// <summary>One side of a free battle: the fighter and up to 4 teammate cards.</summary>
+    /// <summary>One side of a free battle: the fighter and up to MaxSquadSlots teammate cards.</summary>
     public class FreeBattleSide
     {
         public CharacterData Fighter;
@@ -280,7 +280,7 @@ namespace NTGH.FreeBattle
             return skipped;
         }
 
-        /// <summary>NGẪU NHIÊN: a random enemy fighter and up to 4 random cards that clash with nothing.</summary>
+        /// <summary>NGẪU NHIÊN: a random enemy fighter and up to MaxSquadSlots random cards that clash with nothing.</summary>
         public void RandomizeEnemy()
         {
             Enemy.ClearCards();

@@ -30,11 +30,11 @@ namespace NTGH.EditorTools
         {
             { "Katana", (3, "Sắc bén • +3 Công") },
             { "MaLoan", (5, "Uy lực • +5 Công") },
-            { "outfit_lv1_tucuu", (20, "Tứ Cửu • +20 HP") },
-            { "outfit_lv2_hongcon", (50, "Hồng Côn • +50 HP") },
-            { "outfit_lv3_songhoa", (90, "Song Hoa Hồng Côn • +90 HP") },
-            { "outfit_lv4_nhilo", (150, "Nhị Lộ Nguyên Soái • +150 HP") },
-            { "outfit_lv5_longdau", (250, "Long Đầu • +250 HP") },
+            { "outfit_lv1_tucuu", (20, "Tứ Cửu") },
+            { "outfit_lv2_hongcon", (50, "Hồng Côn") },
+            { "outfit_lv3_songhoa", (90, "Song Hoa Hồng Côn") },
+            { "outfit_lv4_nhilo", (150, "Nhị Lộ Nguyên Soái") },
+            { "outfit_lv5_longdau", (250, "Long Đầu") },
         };
 
         struct PlayerStat { public string asset; public int atk, hp, def; }

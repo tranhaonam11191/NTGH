@@ -281,7 +281,7 @@ namespace NTGH.UI
                 CustomizeCardViewModel vm = new CustomizeCardViewModel
                 {
                     Title = outfit.DisplayName,
-                    Subtitle = outfit.BonusHealth > 0 ? $"{outfit.RankTitle} • +{outfit.BonusHealth} HP" : outfit.RankTitle,
+                    Subtitle = outfit.RankTitle, // outfits are cosmetic since 1.7.0: no HP bonus shown
                     PreviewSprite = ResolveOutfitPreview(outfit),
                     AdsWatched = adsWatched,
                     AdsRequired = adsRequired,

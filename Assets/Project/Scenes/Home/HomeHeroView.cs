@@ -29,7 +29,7 @@ public class HomeHeroView : MonoBehaviour
 
     private readonly Dictionary<CharacterData, OutfitProgression> m_cardProgressions = new Dictionary<CharacterData, OutfitProgression>();
 
-    /// <summary>Đầu Bự's rank outfits (battle HP bonus).</summary>
+    /// <summary>Đầu Bự's rank outfits (cosmetic since 1.7.0; no battle HP bonus).</summary>
     public OutfitProgression Progression { get; private set; }
 
     /// <summary>Outfits of the character standing on Home: what the TRANG PHỤC popup sells.</summary>

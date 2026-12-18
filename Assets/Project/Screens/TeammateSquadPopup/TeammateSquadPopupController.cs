@@ -27,8 +27,8 @@ namespace NTGH.UI
         [SerializeField] private TextMeshProUGUI m_txtStatusNotice;
         [SerializeField] private Button m_btnClose;
 
-        [Header("4 Equipped Squad Slots")]
-        [SerializeField] private TeammateCardView[] m_squadSlotViews = new TeammateCardView[4];
+        [Header("Equipped Squad Slots (MaxTeammateSlots)")]
+        [SerializeField] private TeammateCardView[] m_squadSlotViews = new TeammateCardView[UserData.MaxTeammateSlots];
         [SerializeField] private Button[] m_squadSlotButtons = new Button[4];
 
         [Header("Filter Tabs")]
@@ -228,6 +228,7 @@ namespace NTGH.UI
                     int slotIndex = i;
                     if (m_squadSlotButtons[i] != null)
                     {
+                        if (i >= UserData.MaxTeammateSlots) { m_squadSlotButtons[i].gameObject.SetActive(false); continue; }
                         m_squadSlotButtons[i].onClick.AddListener(() => OnClickSquadSlot(slotIndex));
                         if (m_squadSlotViews != null && i < m_squadSlotViews.Length && m_squadSlotViews[i] != null)
                         {
@@ -428,6 +429,11 @@ namespace NTGH.UI
             {
                 var view = m_squadSlotViews[i];
                 if (view == null) continue;
+
+                // Prefabs authored with 4 slots: hide the ones beyond MaxTeammateSlots (1.7.0).
+                bool slotActive = i < UserData.MaxTeammateSlots;
+                view.gameObject.SetActive(slotActive);
+                if (!slotActive) continue;
 
                 string cardId = User.data.GetEquippedTeammateAt(i);
                 var card = m_database.GetCardById(cardId);

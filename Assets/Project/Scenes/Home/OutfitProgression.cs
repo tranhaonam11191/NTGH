@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// Outfits of one Home character. Đầu Bự (no card id) keeps the rank system: outfit_rank, current_outfit_id
-/// and the battle HP bonus. Any other character (card id given) is cosmetic: the first outfit is its default,
+/// (cosmetic since 1.7.0, no battle HP bonus). Any other character (card id given) is also cosmetic: the first outfit is its default,
 /// the worn one is saved per card in home_hero_outfits, bought ones join unlocked_outfit_ids.
 /// </summary>
 public sealed class OutfitProgression
