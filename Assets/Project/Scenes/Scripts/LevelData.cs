@@ -55,8 +55,14 @@ public class LevelData : ScriptableObject
         }
     }
 
+    [Header("Stage (1.7.0)")]
+    [Tooltip("Nền sân khấu của màn (1440x800, góc máy chuẩn, xem docs/Battle/Fighter.md). Trống = nền mặc định của màn Game.")]
+    public Sprite stageBackground;
+    [Range(0f, 1f), Tooltip("Vị trí đường chân nhân vật trên nền, tính từ đáy ảnh theo tỉ lệ chiều cao (0.15 = 15%).")]
+    public float stageGroundY = 0.15f;
+
     [Header("Enemy Support")]
-    [Tooltip("Thẻ hỗ trợ của địch trong màn này (tối đa 4, để trống = địch không có support). " +
+    [Tooltip("Thẻ hỗ trợ của địch trong màn này (tối đa 3, để trống = địch không có support). " +
              "Thẻ người chơi chưa có sẽ hiện hiệu ứng mở thẻ mới và được nhận ngay đầu trận.")]
     public List<CharacterData> enemyTeammates = new List<CharacterData>();
 

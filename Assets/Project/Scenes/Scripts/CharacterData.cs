@@ -51,7 +51,7 @@ public class CharacterData : ScriptableObject
     [SerializeField] private Sprite m_avatar;
 
     [Header("Teammate Card – Home Display")]
-    [Tooltip("Nhân vật chính (Đầu Bự): có sẵn từ đầu game, không vào đội hình; trang phục theo hệ cấp và cộng máu trong trận.")]
+    [Tooltip("Nhân vật chính (Đầu Bự): có sẵn từ đầu game, không vào đội hình; trang phục theo hệ cấp, chỉ để làm đẹp ở Home (từ 1.7.0).")]
     [SerializeField] private bool m_isMainHero;
     [Tooltip("Trang phục của nhân vật (kéo OutfitData vào). Mục đầu là trang phục mặc định, có sẵn khi sở hữu thẻ. " +
              "Để trống thì không đặt ra Home được. Mua ở nút TRANG PHỤC trên Home khi nhân vật đang đứng ở Home.")]
@@ -76,6 +76,19 @@ public class CharacterData : ScriptableObject
     [SerializeField, Min(0f)] private float m_specialDamageMultiplier;
     [Tooltip("Ảnh nhân vật đang tung chiêu (nền trong suốt). Trống = theo thẻ liên kết, cuối cùng dùng avatar thẻ.")]
     [SerializeField] private Sprite m_specialMoveArt;
+
+    [Header("Fighter (1.7.0)")]
+    [Tooltip("4 pose 2D (1024x1024, quay sang phải, chân y=990). Trống = theo thẻ liên kết (linkedCard); cuối cùng không có thì trận dùng ảnh thẻ.")]
+    [SerializeField] private Sprite m_fighterIdle;
+    [SerializeField] private Sprite m_fighterAttack;
+    [SerializeField] private Sprite m_fighterSpecial;
+    [SerializeField] private Sprite m_fighterHurt;
+    [Tooltip("Màu hào quang khi tung chiêu đặc biệt.")]
+    [SerializeField] private Color m_fighterAuraColor = new Color(1f, 0.5f, 0.1f, 1f);
+    [Tooltip("Quãng lao tới khi đánh thường (px ở thang ảnh 1024). 0 = mặc định.")]
+    [SerializeField, Min(0f)] private float m_fighterAttackDash;
+    [Tooltip("Quãng lao tới khi đánh chiêu đặc biệt (px ở thang ảnh 1024). 0 = mặc định.")]
+    [SerializeField, Min(0f)] private float m_fighterSpecialDash;
 
     [Header("Teammate Card – Unlock")]
     [Tooltip("Story: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu). " +
@@ -171,6 +184,27 @@ public class CharacterData : ScriptableObject
         : SpecialFallback != null && SpecialFallback.m_specialMoveArt != null ? SpecialFallback.m_specialMoveArt
         : m_avatar != null ? m_avatar
         : SpecialFallback != null ? SpecialFallback.m_avatar : null;
+
+    /// <summary>True when this character (or its linked card) has at least an idle fighter pose.</summary>
+    public bool HasFighterArt => FighterPoses != null;
+    public Color FighterAuraColor => m_fighterAuraColor;
+    /// <summary>Attack dash in 1024-px art scale (0 = default).</summary>
+    public float FighterAttackDash => m_fighterAttackDash > 0f ? m_fighterAttackDash : (SpecialFallback != null ? SpecialFallback.m_fighterAttackDash : 0f);
+    /// <summary>Special dash in 1024-px art scale (0 = default).</summary>
+    public float FighterSpecialDash => m_fighterSpecialDash > 0f ? m_fighterSpecialDash : (SpecialFallback != null ? SpecialFallback.m_fighterSpecialDash : 0f);
+    /// <summary>Fighter poses: own sprites, else the linked card's, else null.</summary>
+    public NTGH.Battle.FighterPoseSet FighterPoses
+    {
+        get
+        {
+            if (m_fighterIdle != null)
+                return new NTGH.Battle.FighterPoseSet(m_fighterIdle, m_fighterAttack, m_fighterSpecial, m_fighterHurt);
+            CharacterData fb = SpecialFallback;
+            return fb != null && fb.m_fighterIdle != null
+                ? new NTGH.Battle.FighterPoseSet(fb.m_fighterIdle, fb.m_fighterAttack, fb.m_fighterSpecial, fb.m_fighterHurt)
+                : null;
+        }
+    }
 
     string HealRangeText => EffectValueMax > EffectValue ? $"{EffectValue}-{EffectValueMax}" : EffectValue.ToString();
 

@@ -467,9 +467,12 @@ function buildArcJsonFromSheet(embedDriveImages) {
   // Optional column (by header name): lockedCardIds = cards the player cannot bring into this level
   // (character absent per story). Cards on the enemy side are blocked automatically.
   var lockedColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'lockedcardids') : -1;
-  // Optional column (by header name): enemyCardIds = the enemy's support cards in this level (max 4, empty = none).
+  // Optional column (by header name): enemyCardIds = the enemy's support cards in this level (max 3, empty = none).
   // Without the column, hasEnemyCardIds stays false and the importer keeps the cards already on LevelData.
   var enemyCardsColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'enemycardids') : -1;
+  // Optional columns (by header name): stageBackground (file name without extension) and stageGroundY (0..1, default 0.15).
+  var stageBgColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'stagebackground') : -1;
+  var stageGroundColIdx = levelRows.length > 0 ? findHeaderIndex(levelRows[0], 'stagegroundy') : -1;
   var levels = [];
   var levelById = {};
   var defaultPlayerFallback = arcInfo.defaultPlayerId || '';
@@ -498,10 +501,12 @@ function buildArcJsonFromSheet(embedDriveImages) {
       enemyCardIds: enemyCardsColIdx >= 0
         ? splitList(levelRows[l][enemyCardsColIdx]).map(function (id) { return mapCharacterToCardId(charById, id); })
         : [],
+      stageBackground: stageBgColIdx >= 0 ? str(levelRows[l][stageBgColIdx]) : '',
+      stageGroundY: stageGroundColIdx >= 0 ? clamp01(toFloat(levelRows[l][stageGroundColIdx], 0.15)) : 0.15,
       conversations: []
     };
-    if (levelObj.enemyCardIds.length > 4) {
-      warnings.push('Levels dòng ' + (l + 1) + ': enemyCardIds có ' + levelObj.enemyCardIds.length + ' thẻ, chỉ 4 thẻ đầu được dùng.');
+    if (levelObj.enemyCardIds.length > 3) {
+      warnings.push('Levels dòng ' + (l + 1) + ': enemyCardIds có ' + levelObj.enemyCardIds.length + ' thẻ, chỉ 3 thẻ đầu được dùng.');
     }
     levels.push(levelObj);
     levelById[levelId] = levelObj;

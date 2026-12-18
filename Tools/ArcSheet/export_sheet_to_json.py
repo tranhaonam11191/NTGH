@@ -188,6 +188,8 @@ def main():
     lv_hdr = level_rows[0] if level_rows else []
     locked_idx = find_header(lv_hdr, "lockedcardids")
     enemy_cards_idx = find_header(lv_hdr, "enemycardids")
+    stage_bg_idx = find_header(lv_hdr, "stagebackground")
+    stage_ground_idx = find_header(lv_hdr, "stagegroundy")
     levels = []
     level_by_id = {}
     default_player_fallback = arc_info.get("defaultPlayerId", "DauBu")
@@ -209,6 +211,8 @@ def main():
             "lockedCardIds": [map_char_to_card(char_by_id, x) for x in split_list(cell(r, locked_idx))] if locked_idx >= 0 else [],
             "hasEnemyCardIds": enemy_cards_idx >= 0,
             "enemyCardIds": [map_char_to_card(char_by_id, x) for x in split_list(cell(r, enemy_cards_idx))] if enemy_cards_idx >= 0 else [],
+            "stageBackground": s(cell(r, stage_bg_idx)) if stage_bg_idx >= 0 else "",
+            "stageGroundY": clamp01(to_float(cell(r, stage_ground_idx), 0.15)) if stage_ground_idx >= 0 else 0.15,
             "conversations": []
         }
         levels.append(lv_obj)

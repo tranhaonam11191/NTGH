@@ -95,6 +95,9 @@ namespace NTGH.Editor
             // hasEnemyCardIds = the sheet has that column; old JSON without it keeps the cards already on LevelData.
             public bool hasEnemyCardIds;
             public List<string> enemyCardIds = new List<string>();
+            // Levels columns stageBackground / stageGroundY. Empty name = keep the background already on LevelData.
+            public string stageBackground;
+            public float stageGroundY = -1f; // -1 = column absent, keep existing
             public List<ConversationGroupJson> conversations = new List<ConversationGroupJson>();
         }
 
@@ -121,6 +124,8 @@ namespace NTGH.Editor
             public List<string> rewardCardIds = new List<string>();
         }
 
+        private const int MaxEnemyCards = 3;
+        private const string StageBackgroundFolder = "Assets/Project/Textures/StageBackgrounds";
         private const string DefaultJsonPath = "Tools/ArcSheet/Arc_DauBu_LiveExport.json";
         private const string DefaultImageSearchFolder = "Assets/Project/Textures/LevelTextures";
 
@@ -734,11 +739,23 @@ namespace NTGH.Editor
                     if (string.IsNullOrWhiteSpace(cardId)) continue;
                     var card = resolver.FindTeammateCard(cardId);
                     if (card != null && !target.enemyTeammates.Contains(card) &&
-                        target.enemyTeammates.Count < NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots)
+                        target.enemyTeammates.Count < MaxEnemyCards)
                     {
                         target.enemyTeammates.Add(card);
                     }
                 }
+            }
+
+            // Stage background (1.7.0): file name without extension in StageBackgrounds; empty cell = keep existing.
+            if (!string.IsNullOrWhiteSpace(src.stageBackground))
+            {
+                var bg = AssetDatabase.LoadAssetAtPath<Sprite>($"{StageBackgroundFolder}/{src.stageBackground.Trim()}.png");
+                if (bg != null) target.stageBackground = bg;
+                else Debug.LogWarning($"[ArcJsonImporter] {src.levelId}: không tìm thấy nền '{src.stageBackground}' trong {StageBackgroundFolder}.");
+            }
+            if (src.stageGroundY >= 0f)
+            {
+                target.stageGroundY = Mathf.Clamp01(src.stageGroundY);
             }
 
             // Keep translation keys of lines whose Vietnamese text did not change (see ConversationKeyMap).
@@ -921,8 +938,8 @@ namespace NTGH.Editor
                         else if (card.IsShopCard)
                             warnings.Add($"{lv.levelId}: '{cid}' là thẻ Shop (vàng/quảng cáo), không được nằm trong cốt truyện (enemyCardIds).");
                     }
-                    if (lv.enemyCardIds.Count > NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots)
-                        warnings.Add($"{lv.levelId}: enemyCardIds có {lv.enemyCardIds.Count} thẻ, chỉ {NTGH.Teammates.TeammateCardDatabaseSO.MaxSquadSlots} thẻ đầu được dùng.");
+                    if (lv.enemyCardIds.Count > MaxEnemyCards)
+                        warnings.Add($"{lv.levelId}: enemyCardIds có {lv.enemyCardIds.Count} thẻ, chỉ {MaxEnemyCards} thẻ đầu được dùng.");
                 }
 
                 if (lv.conversations == null) continue;

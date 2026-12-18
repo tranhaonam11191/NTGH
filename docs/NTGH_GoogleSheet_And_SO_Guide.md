@@ -66,7 +66,9 @@ flowchart LR
 | I | `textJsonName` | String | Tên file `TextAsset` cue phụ đề video nếu có |
 | J | `notes` | String | Ghi chú mục tiêu/bối cảnh (chỉ tham khảo) |
 | K | `lockedCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ người chơi **không được mang vào màn này** vì nhân vật vắng mặt theo cốt truyện (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi vào `LevelData.lockedPlayerTeammates` (ghi đè mỗi lần import). Thẻ đang ở phe địch tự động bị khóa, không cần ghi ở đây |
-| L | `enemyCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ hỗ trợ của **địch trong màn này**, tối đa 4 (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi đè `LevelData.enemyTeammates` mỗi lần import; ô trống = địch không có support. Sheet chưa có cột này thì importer giữ nguyên thẻ đang có trên LevelData. Thẻ người chơi chưa có sẽ hiện hiệu ứng mở thẻ mới và được nhận **ngay đầu trận**. Không đặt thẻ Shop ở đây (importer cảnh báo) |
+| L | `enemyCardIds` | String (phân tách bằng dấu phẩy) | *(Tùy chọn, tìm theo tên cột)* Thẻ hỗ trợ của **địch trong màn này**, tối đa 3 (nhận `Card_*`, `tm_*` hoặc `characterId` có `rewardCardId`). Importer ghi đè `LevelData.enemyTeammates` mỗi lần import; ô trống = địch không có support. Sheet chưa có cột này thì importer giữ nguyên thẻ đang có trên LevelData. Thẻ người chơi chưa có sẽ hiện hiệu ứng mở thẻ mới và được nhận **ngay đầu trận**. Không đặt thẻ Shop ở đây (importer cảnh báo) |
+| M | `stageBackground` | String | *(Tùy chọn, tìm theo tên cột, 1.7.0)* Tên file nền sân khấu không có đuôi, vd `Stage_Level01`, nằm ở `Assets/Project/Textures/StageBackgrounds/`. Importer gán vào `LevelData.stageBackground` (cảnh báo nếu không thấy file; ô trống = giữ nền đang có). Góc máy chuẩn: `docs/Battle/Fighter.md` |
+| N | `stageGroundY` | Float (`0.0` → `1.0`, mặc định `0.15`) | *(Tùy chọn, tìm theo tên cột, 1.7.0)* Đường chân nhân vật trên nền, tính từ đáy ảnh theo tỉ lệ chiều cao. Map vào `LevelData.stageGroundY` |
 
 ### 3.3. Tab `Characters` — Danh sách nhân vật & thẻ đồng đội
 | Cột | Tên cột | Kiểu / Dropdown | Mô tả |
