@@ -19,8 +19,24 @@ namespace NTGH.UI
         [Tooltip("Chỉ số chiến đấu: vũ khí = +Công, outfit = +HP. 0 = suy ra từ id/subtitle (cũ).")]
         [SerializeField, Min(0)] private int m_statValue;
 
+        [Header("Weapon (support slot)")]
+        [Tooltip("Số kiếm bay mỗi đợt. 0 = mặc định theo id (Katana 3, MaLoan 5, còn lại 3).")]
+        [SerializeField, Min(0)] private int m_weaponSwordCount;
+        [Tooltip("Hệ số sát thương mỗi kiếm so với Công. 0 = mặc định theo id (Katana 0.6, MaLoan 0.7, còn lại 0.6).")]
+        [SerializeField, Min(0f)] private float m_weaponDamageMultiplier;
+        [Tooltip("Hồi chiêu (giây). 0 = mặc định theo id (Katana 8, MaLoan 12, còn lại 8).")]
+        [SerializeField, Min(0f)] private float m_weaponCooldownSeconds;
+
         public string Id => m_id;
         public int StatValue => m_statValue;
+        public int WeaponSwordCount => m_weaponSwordCount > 0 ? m_weaponSwordCount : (HasId("maloan") ? 5 : 3);
+        public float WeaponDamageMultiplier => m_weaponDamageMultiplier > 0f ? m_weaponDamageMultiplier : (HasId("maloan") ? 0.7f : 0.6f);
+        public float WeaponCooldownSeconds => m_weaponCooldownSeconds > 0f ? m_weaponCooldownSeconds : (HasId("maloan") ? 12f : 8f);
+
+        private bool HasId(string part)
+        {
+            return !string.IsNullOrEmpty(m_id) && m_id.ToLowerInvariant().Contains(part);
+        }
         // Shown text in the current language (Items table: ITEM_<id>_NAME / _SUB / _GROUP).
         public string DisplayName => LocalizedContent.Get(LocalizedContent.ItemKey(m_id, "NAME"), m_displayName);
         public string Subtitle => LocalizedContent.Get(LocalizedContent.ItemKey(m_id, "SUB"), m_subtitle);

@@ -48,22 +48,22 @@ CATALOG_ITEMCATALOG_OUTFIT_DEFAULT,ItemCatalog_Outfit · nhãn mặc định,,TR
 CATALOG_ITEMCATALOG_OUTFIT_EQUIP,ItemCatalog_Outfit · nút chọn,,MẶC,WEAR,穿戴,ใส่,PAKAI
 CATALOG_ITEMCATALOG_OUTFIT_EQUIPPED,ItemCatalog_Outfit · trạng thái đang dùng,,ĐANG MẶC,WORN,已穿戴,ใส่อยู่,DIPAKAI
 ITEM_OUTFIT_LV1_TUCUU_NAME,ItemCatalog_Outfit · outfit_lv1_tucuu · tên,,Đồ Bán Báo,Newsboy Outfit,卖报服,ชุดขายหนังสือพิมพ์,Baju Loper Koran
-ITEM_OUTFIT_LV1_TUCUU_SUB,ItemCatalog_Outfit · outfit_lv1_tucuu · dòng phụ,,Tứ Cửu • +20 HP,Rank 49 • +20 HP,四九 • +20 生命,ซื่อจิ่ว • +20 HP,Pangkat 49 • +20 HP
+ITEM_OUTFIT_LV1_TUCUU_SUB,ItemCatalog_Outfit · outfit_lv1_tucuu · dòng phụ,,Tứ Cửu,Rank 49,四九,ซื่อจิ่ว,Pangkat 49
 ITEM_OUTFIT_LV2_HONGCON_NAME,ItemCatalog_Outfit · outfit_lv2_hongcon · tên,,Áo Khoác Đường Phố,Street Jacket,街头夹克,แจ็กเก็ตสตรีท,Jaket Jalanan
-ITEM_OUTFIT_LV2_HONGCON_SUB,ItemCatalog_Outfit · outfit_lv2_hongcon · dòng phụ,,Hồng Côn • +50 HP,Red Pole • +50 HP,红棍 • +50 生命,กระบองแดง • +50 HP,Red Pole • +50 HP
+ITEM_OUTFIT_LV2_HONGCON_SUB,ItemCatalog_Outfit · outfit_lv2_hongcon · dòng phụ,,Hồng Côn,Red Pole,红棍,กระบองแดง,Red Pole
 ITEM_OUTFIT_LV3_SONGHOA_NAME,ItemCatalog_Outfit · outfit_lv3_songhoa · tên,,Áo Khoác Da,Leather Jacket,皮夹克,แจ็กเก็ตหนัง,Jaket Kulit
-ITEM_OUTFIT_LV3_SONGHOA_SUB,ItemCatalog_Outfit · outfit_lv3_songhoa · dòng phụ,,Song Hoa Hồng Côn • +90 HP,Double-Flower Red Pole • +90 HP,双花红棍 • +90 生命,กระบองแดงดอกคู่ • +90 HP,Double-Flower Red Pole • +90 HP
+ITEM_OUTFIT_LV3_SONGHOA_SUB,ItemCatalog_Outfit · outfit_lv3_songhoa · dòng phụ,,Song Hoa Hồng Côn,Double-Flower Red Pole,双花红棍,กระบองแดงดอกคู่,Double-Flower Red Pole
 ITEM_OUTFIT_LV4_NHILO_NAME,ItemCatalog_Outfit · outfit_lv4_nhilo · tên,,Vest Xanh Navy,Navy Suit,藏青西装,สูทกรมท่า,Jas Biru Navy
-ITEM_OUTFIT_LV4_NHILO_SUB,ItemCatalog_Outfit · outfit_lv4_nhilo · dòng phụ,,Nhị Lộ Nguyên Soái • +150 HP,Deputy Marshal • +150 HP,二路元帅 • +150 生命,รองจอมทัพ • +150 HP,Wakil Panglima • +150 HP
+ITEM_OUTFIT_LV4_NHILO_SUB,ItemCatalog_Outfit · outfit_lv4_nhilo · dòng phụ,,Nhị Lộ Nguyên Soái,Deputy Marshal,二路元帅,รองจอมทัพ,Wakil Panglima
 ITEM_OUTFIT_LV5_LONGDAU_NAME,ItemCatalog_Outfit · outfit_lv5_longdau · tên,,Vest Long Đầu,Dragon Head Suit,龙头西装,สูทหัวมังกร,Jas Kepala Naga
-ITEM_OUTFIT_LV5_LONGDAU_SUB,ItemCatalog_Outfit · outfit_lv5_longdau · dòng phụ,,Long Đầu • +250 HP,Dragon Head • +250 HP,龙头 • +250 生命,หัวมังกร • +250 HP,Kepala Naga • +250 HP
+ITEM_OUTFIT_LV5_LONGDAU_SUB,ItemCatalog_Outfit · outfit_lv5_longdau · dòng phụ,,Long Đầu,Dragon Head,龙头,หัวมังกร,Kepala Naga
 CATALOG_ITEMCATALOG_WEAPON_DEFAULT,ItemCatalog_Weapon · nhãn mặc định,,VŨ KHÍ,WEAPON,武器,อาวุธ,SENJATA
 CATALOG_ITEMCATALOG_WEAPON_EQUIP,ItemCatalog_Weapon · nút chọn,,TRANG BỊ,EQUIP,装备,ติดตั้ง,PASANG
 CATALOG_ITEMCATALOG_WEAPON_EQUIPPED,ItemCatalog_Weapon · trạng thái đang dùng,,ĐANG DÙNG,EQUIPPED,已装备,ใช้อยู่,DIPAKAI
 ITEM_KATANA_NAME,ItemCatalog_Weapon · Katana · tên,,Kiếm Nhật,Katana,武士刀,ดาบคาตานะ,Katana
-ITEM_KATANA_SUB,ItemCatalog_Weapon · Katana · dòng phụ,,Sắc bén • +3 Công,Sharp • +3 ATK,锋利 • +3 攻击,คมกริบ • +3 ATK,Tajam • +3 ATK
+ITEM_KATANA_SUB,ItemCatalog_Weapon · Katana · dòng phụ,,Sắc bén • 3 kiếm / 8 giây,Sharp • 3 swords / 8s,锋利 • 3剑 / 8秒,คมกริบ • 3 ดาบ / 8 วินาที,Tajam • 3 pedang / 8 detik
 ITEM_MALOAN_NAME,ItemCatalog_Weapon · MaLoan · tên,,Mã Loan,Machete,弯刀,มีดพร้าโค้ง,Parang
-ITEM_MALOAN_SUB,ItemCatalog_Weapon · MaLoan · dòng phụ,,Uy lực • +5 Công,Mighty • +5 ATK,威猛 • +5 攻击,ทรงพลัง • +5 ATK,Dahsyat • +5 ATK
+ITEM_MALOAN_SUB,ItemCatalog_Weapon · MaLoan · dòng phụ,,Uy lực • 5 kiếm / 12 giây,Mighty • 5 swords / 12s,威猛 • 5剑 / 12秒,ทรงพลัง • 5 ดาบ / 12 วินาที,Dahsyat • 5 pedang / 12 detik
 OUTFIT_HAN_HAN_DEFAULT_NAME,trang phục OutfitData_han_han_default · tên,,Thường Ngày,Casual,日常装,ชุดลำลอง,Kasual
 OUTFIT_HAN_HAN_DEFAULT_RANK,trang phục OutfitData_han_han_default · cấp bậc,,Đường phố,Street,街头风,สตรีท,Jalanan
 OUTFIT_HAN_HAN_DENIM_FISHNET_NAME,trang phục OutfitData_han_han_denim_fishnet · tên,,Short Lưới,Mesh Shorts,网纱短裤,ขาสั้นตาข่าย,Celana Jaring

@@ -13,19 +13,25 @@ namespace NTGH.Teammates
         public string WeaponId { get; set; }
         public string WeaponName { get; set; }
         public Sprite WeaponIcon { get; set; }
+        /// <summary>Legacy flat attack of the weapon. Kept for data/UI, no longer added to Công (the weapon is a cooldown slot now).</summary>
         public int WeaponBonusAttack { get; set; }
+        /// <summary>Swords per volley of the weapon slot (0 = no weapon).</summary>
+        public int WeaponSwordCount { get; set; }
+        public float WeaponDamageMultiplier { get; set; }
+        public float WeaponCooldownSeconds { get; set; }
 
         public string OutfitId { get; set; }
         public string OutfitName { get; set; }
         public Sprite OutfitIcon { get; set; }
+        /// <summary>Bonus HP added to the character's base HP. Outfits are cosmetic since 1.7.0: for the player this is always <see cref="BattleBalance.PlayerBonusHealth"/>; enemies use CharacterData.outfitBonusHealth.</summary>
         public int OutfitBonusHealth { get; set; }
 
         public CharacterData[] Teammates { get; } = new CharacterData[TeammateCardDatabaseSO.MaxSquadSlots];
 
-        /// <summary>Weapon + attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count).</summary>
+        /// <summary>Attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count). The weapon no longer adds Công.</summary>
         public int GetTotalAttackBonus()
         {
-            int bonus = Mathf.Max(0, WeaponBonusAttack);
+            int bonus = 0;
             int attackCards = 0;
             for (int i = 0; i < Teammates.Length && attackCards < BattleBalance.MaxAttackCards; i++)
             {
@@ -124,6 +130,7 @@ namespace NTGH.Teammates
                 loadout.WeaponName = weaponEntry.DisplayName;
                 loadout.WeaponIcon = weaponEntry.PreviewSprite;
                 loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(weaponEntry);
+                ApplyWeaponSlot(loadout, weaponEntry);
             }
             else if (fallbackWeapon != null && fallbackWeapon.ItemReward != null)
             {
@@ -146,10 +153,11 @@ namespace NTGH.Teammates
                 loadout.OutfitId = outfitEntry.Id;
                 loadout.OutfitName = outfitEntry.DisplayName;
                 loadout.OutfitIcon = outfitEntry.PreviewSprite;
-                loadout.OutfitBonusHealth = ResolveOutfitBonusHealth(outfitEntry);
             }
+            // Outfits are cosmetic since 1.7.0: the player always gets the same bonus HP.
+            loadout.OutfitBonusHealth = BattleBalance.PlayerBonusHealth;
 
-            // 3. Teammates (4 slots)
+            // 3. Teammates (MaxSquadSlots)
             if (teammateDatabase != null)
             {
                 for (int i = 0; i < TeammateCardDatabaseSO.MaxSquadSlots; i++)
@@ -183,6 +191,7 @@ namespace NTGH.Teammates
                     loadout.WeaponBonusAttack = characterData.weaponBonusAttack > 0
                         ? characterData.weaponBonusAttack
                         : ResolveWeaponBonusAttack(entry);
+                    ApplyWeaponSlot(loadout, entry);
                 }
             }
             if (loadout.WeaponIcon == null && characterData.weaponIcon != null)
@@ -223,6 +232,13 @@ namespace NTGH.Teammates
                 if (item != null && item.Id == id) return item;
             }
             return null;
+        }
+
+        private static void ApplyWeaponSlot(BattleLoadout loadout, SelectableItemEntry entry)
+        {
+            loadout.WeaponSwordCount = entry.WeaponSwordCount;
+            loadout.WeaponDamageMultiplier = entry.WeaponDamageMultiplier;
+            loadout.WeaponCooldownSeconds = entry.WeaponCooldownSeconds;
         }
 
         private static int ResolveWeaponBonusAttack(SelectableItemEntry entry)

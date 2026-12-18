@@ -18,7 +18,7 @@ MonoBehaviour:
   m_items:
   - m_id: Katana
     m_displayName: "Ki\u1EBFm Nh\u1EADt"
-    m_subtitle: "S\u1EAFc b\xE9n \u2022 +3 C\xF4ng"
+    m_subtitle: "S\u1EAFc b\xE9n \u2022 3 ki\u1EBFm / 8 gi\xE2y"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: d1ddd81c967564fa6bb67f2306fb0f77, type: 3}
     m_unlockMethod: 1
@@ -26,9 +26,12 @@ MonoBehaviour:
     m_adsRequired: 1
     m_payload: Katana
     m_statValue: 3
+    m_weaponSwordCount: 3
+    m_weaponDamageMultiplier: 0.6
+    m_weaponCooldownSeconds: 8
   - m_id: MaLoan
     m_displayName: "M\xE3 Loan"
-    m_subtitle: "Uy l\u1EF1c \u2022 +5 C\xF4ng"
+    m_subtitle: "Uy l\u1EF1c \u2022 5 ki\u1EBFm / 12 gi\xE2y"
     m_groupLabel: 
     m_previewSprite: {fileID: 21300000, guid: 7083b22501b0c4a71ba3ddcec1410508, type: 3}
     m_unlockMethod: 2
@@ -36,3 +39,6 @@ MonoBehaviour:
     m_adsRequired: 1
     m_payload: MaLoan
     m_statValue: 5
+    m_weaponSwordCount: 5
+    m_weaponDamageMultiplier: 0.7
+    m_weaponCooldownSeconds: 12

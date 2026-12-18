@@ -68,7 +68,11 @@ namespace NTGH.FreeBattle
 
             for (int i = 0; i < m_slots.Length; i++)
             {
-                if (m_slots[i] != null) m_slots[i].Bind(side.Cards[i], setup.Database);
+                if (m_slots[i] == null) continue;
+                // Prefabs authored with 4 slots: hide the ones beyond MaxSquadSlots (1.7.0).
+                bool active = i < side.Cards.Length;
+                m_slots[i].gameObject.SetActive(active);
+                if (active) m_slots[i].Bind(side.Cards[i], setup.Database);
             }
         }
 
@@ -97,13 +101,15 @@ namespace NTGH.FreeBattle
                 m_imgWeapon.enabled = loadout.WeaponIcon != null;
                 m_imgWeapon.sprite = loadout.WeaponIcon;
             }
-            SetText(m_txtWeapon, UITexts.WeaponBonus.Format(loadout.WeaponBonusAttack));
+            // Weapons no longer add attack since 1.7.0: show the name only.
+            SetText(m_txtWeapon, loadout.WeaponName);
             if (m_imgOutfit != null)
             {
                 m_imgOutfit.enabled = loadout.OutfitIcon != null;
                 m_imgOutfit.sprite = loadout.OutfitIcon;
             }
-            SetText(m_txtOutfit, UITexts.OutfitBonus.Format(loadout.OutfitBonusHealth));
+            // Outfits are cosmetic since 1.7.0: show the name, not an HP bonus.
+            SetText(m_txtOutfit, loadout.OutfitName);
         }
 
         static void SetText(TextMeshProUGUI text, string value)
