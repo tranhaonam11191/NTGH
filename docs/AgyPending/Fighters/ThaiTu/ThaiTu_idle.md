@@ -1,0 +1,38 @@
+# ThaiTu_idle.png — Pending Image Prompt (Task A2)
+
+- **Nhân vật:** Thái Tử (`ThaiTu`) — Màn 7 (người chơi), 14
+- **Tư thế:** `idle`
+- **Đích lưu ảnh cuối:** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Textures\Fighters\ThaiTu\ThaiTu_idle.png`
+
+## Danh sách ảnh tham chiếu (đường dẫn tuyệt đối)
+1. **Ảnh tham chiếu nhận diện chính (đã copy vào thư mục này):** `D:\Projects_UNITY\NTGH2\ntgh\docs\AgyPending\Fighters\ThaiTu\ThaiTu.png` (gốc: `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Textures\Characters\ThaiTu.png`)
+2. **Ảnh tham chiếu phụ:** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Textures\LevelTextures\thai_tu_huan_luyen.png`
+3. **Ảnh tham chiếu phụ:** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Textures\UI\Avatars\ThaiTu.png`
+4. **Ảnh tham chiếu phụ:** `D:\NTGH\Image\ThaiTu.jpg`
+5. **Mẫu phong cách, nét vẽ & tư thế đã duyệt (`DauBu`):** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Demo\FighterDemo\Art\db_idle.png`
+6. **Mẫu phong cách đối chiếu (`TranHaoNam`):** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Demo\FighterDemo\Art\thn_idle.png`
+
+## Quy cách canvas (bắt buộc)
+- **Kích thước:** `1024 x 1024` px, PNG **RGBA** (nền trong suốt thật, 4 góc `alpha = 0`, không checkerboard, không nền đen/trắng, không chữ, không khung, không bóng đổ dưới đất).
+- **Hướng quay:** Quay mặt sang **PHẢI** màn hình (góc nghiêng 3/4, ngực hơi hướng ra người xem). Code sẽ lật ngang khi đặt bên phải sàn đấu.
+- **Tỉ lệ & căn chân:** Toàn thân từ đầu tới đế giày. Đế giày thấp nhất chạm đúng **`y = 990` px**. Trọng tâm thân người ở khoảng **`x = 420–512`**. Ở tư thế `idle`, đỉnh đầu khoảng **`y = 120`** (riêng nhân vật nữ `ThapTamMuoi` có thể thanh thoát hơn nhẹ ở khoảng `y = 145–155`, vẫn giữ đế giày `y = 990`). Cả 4 tư thế của cùng một nhân vật phải giữ **cùng một tỉ lệ người** (không zoom to/nhỏ).
+- **Biên an toàn:** Tay/chân và vệt khí ở `attack`/`special` được vươn sang nửa phải canvas nhưng **không chạm mép ảnh** (chừa lề >= 10 px).
+- **Đích lưu ảnh cuối:** `D:\Projects_UNITY\NTGH2\ntgh\Assets\Project\Textures\Fighters\ThaiTu\ThaiTu_idle.png` (KHÔNG tạo file `.meta`).
+- **Quy trình gợi ý:** Tạo `<Id>_idle.png` trước và kiểm tra căn chân `y = 990`, sau đó dùng chính `<Id>_idle.png` làm ảnh tham chiếu chính (image-to-image) khi tạo `attack`, `special`, `hurt` để khóa tuyệt đối khuôn mặt, tóc, trang phục, giày và tỉ lệ. Có thể dùng script hậu kỳ tách nền + căn trục `y = 990` sau khi sinh trên nền trắng phẳng `#FFFFFF`.
+
+## Prompt đầy đủ (English)
+
+```text
+Create a 1024x1024 2D street-fighting game character sprite of ThaiTu (Thái Tử) — IDLE pose.
+
+CHARACTER IDENTITY & DEFAULT OUTFIT:
+Hong Hung's #1 martial arts master ('Thai Tu' / War God), lean-muscular disciplined fighter, exact likeness from ThaiTu.png: short spiky swept-back black hair, sharp thick eyebrows, intense stoic handsome face with a thin diagonal scar on his left cheek. Default outfit: unzipped maroon/dark reddish-brown bomber jacket with ribbed collar and cuffs pushed up slightly on forearms over a fitted black crew-neck t-shirt, thin gold chain necklace, white cloth Muay Thai/boxing hand wraps tightly wound around both fists, wrists, and lower forearms, black leather belt, dark charcoal-brown cargo pants with side pockets, and rugged black leather combat boots.
+
+POSE & EXPRESSION (IDLE):
+Full-body 2D fighting game idle martial-arts master stance, facing RIGHT (3/4 view, chest angled toward viewer). White-wrapped fists held cleanly in a disciplined orthodox Muay Thai / kung-fu high guard, balanced athletic legs planted ready on ground line y=990, calm laser-focused gaze locked right.
+
+ART STYLE & FRAMING:
+- Match the approved Hong Kong street manhua / fighting manga style of db_idle.png and thn_idle.png EXACTLY: bold clean black ink outlines, flat cel-shaded colors with crisp hard shadows, vibrant clean coloring, gritty street-comic musculature and cloth folds.
+- Full-body head-to-toe shot facing RIGHT (3/4 view toward right edge). Feet planted on a flat invisible horizontal ground line at y = 990 px on a 1024x1024 canvas; torso center of mass horizontally around x = 420–512 px; leave generous clean margin around all edges (no cropped hair, hands, shoes, or energy effects).
+- Pure transparent background (RGBA, alpha = 0 at all corners) — or if generated on solid flat pure white (#FFFFFF) before cutout, include ZERO cast floor shadow, ZERO drop shadow, ZERO text, ZERO frame, ZERO background elements.
+```

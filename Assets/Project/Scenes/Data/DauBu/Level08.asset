@@ -18,6 +18,8 @@ MonoBehaviour:
   finalStandEnemyHealth: 0
   enemyAttackInterval: 12
   enemyAttackOnStart: 0
+  stageBackground: {fileID: 21300000, guid: 039f8ca0377825b419b1e67292d5ab34, type: 3}
+  stageGroundY: 0.15
   enemyTeammates:
   - {fileID: 11400000, guid: 08e17e54efc105448ad9dcf8536031d7, type: 2}
   conversations:
