@@ -856,60 +856,17 @@ namespace NTGH.Editor
             }
 
             ApplyToGameHud(canvas);
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
         }
 
         /// <summary>
         /// Lacquer + bronze battle HUD: bronze settings square, lacquer character panels with a red (enemy) /
         /// jade (player) level badge instead of neon outlines, bronze board rim with the Battle dragon corners.
-        /// Called by GameUILayoutBuilder too, so re-running the layout keeps the skin.
+        /// Skins the battle HUD (the Game scene layout is now authored in the scene, see docs/Battle/Layout_1.7.0.md).
         /// </summary>
         public static void ApplyToGameHud(RectTransform canvas)
         {
-            // Top bar: settings becomes the same bronze icon square as Home, as tall as the HUD pills.
-            var settings = canvas.Find("BtnSettings") as RectTransform;
-            if (settings != null)
-            {
-                // Pass the visible button itself: the hidden legacy Header holds another BtnSettings.
-                SkinFeatureButton(settings, null, -1, "icon_feat_settings", 74f, 56f);
-                settings.anchoredPosition = new Vector2(-24f, -24f);
-            }
-            var heart = canvas.Find("HeartDisplay") as RectTransform;
-            if (heart != null) heart.anchoredPosition = new Vector2(-112f, heart.anchoredPosition.y);
-
-            var debug = canvas.Find("BtnDebug");
-            if (debug != null)
-            {
-                var image = debug.GetComponent<Image>();
-                if (image != null) SetSliced(image, "btn_neutral_slate_normal", Color.white, 2f);
-                HideChildrenWithSprite(debug, "ui_neon_border_outer", "ui_neon_border_inner");
-                foreach (var text in debug.GetComponentsInChildren<TextMeshProUGUI>(true)) text.color = Cream;
-            }
-
-            var body = canvas.Find("Body");
-            if (body != null)
-            {
-                SkinCharacterPanel(body.Find("EnemyPanel"), "btn_cta_red_normal");
-                SkinCharacterPanel(body.Find("PlayerPanel"), "btn_confirm_jade_normal");
-                SkinBoardFrame(body.Find("BoardFrame") as RectTransform);
-            }
-
-            // Booster toast / targeting banner: dark plate with a thin bronze rim.
-            var footer = canvas.Find("Footer");
-            if (footer != null)
-            {
-                foreach (var name in new[] { "BoosterToast", "BoosterTargetingBanner" })
-                {
-                    var plate = footer.Find(name);
-                    var image = plate != null ? plate.GetComponent<Image>() : null;
-                    if (image == null) continue;
-                    SetSliced(image, "ui_stage_ribbon", Color.white, 1f);
-                    HideChildrenWithSprite(plate, "ui_neon_border_outer", "ui_neon_border_inner");
-                }
-            }
-
-            RecordPrefabOverrides(canvas);
+            // The old Header/PlayerPanel/EnemyPanel/Body layout no longer exists: re-running this would only break the scene.
+            Debug.Log("[UIKitApplier] Game HUD is built in Game.unity (1.7.0: TopHud/Stage/SupportRows/Board/Footer); nothing to apply.");
         }
 
         private static void SkinCharacterPanel(Transform panel, string badgeSprite)

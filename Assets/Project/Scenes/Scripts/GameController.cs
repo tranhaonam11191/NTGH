@@ -1,4 +1,5 @@
 using DG.Tweening;
+using NTGH.Battle;
 using NTGH.Teammates;
 using NTGH.UI;
 using System;
@@ -28,6 +29,9 @@ public class CharacterOnGame
     public TextMeshProUGUI m_txtName;
 
     public TextMeshProUGUI m_txtLevel;
+
+    [Tooltip("Rank / title line next to the name (chuc vu). Optional.")]
+    public TextMeshProUGUI m_txtTitle;
 
     public TextMeshProUGUI m_txtHealth;
 
@@ -77,10 +81,27 @@ public class CharacterOnGame
     }
 
     Character m_character;
+    CharacterData m_titleSource;
+
+    /// <summary>Remembers the character whose rank (chuc vu) fills the title line.</summary>
+    public void SetTitleSource(CharacterData data)
+    {
+        m_titleSource = data;
+        RefreshTitle();
+    }
+
+    void RefreshTitle()
+    {
+        if (m_txtTitle == null) return;
+        string title = m_titleSource != null ? m_titleSource.ChucVuName : string.Empty;
+        m_txtTitle.text = title;
+        m_txtTitle.gameObject.SetActive(!string.IsNullOrEmpty(title));
+    }
 
     /// <summary>Writes the fighter's name in the current language.</summary>
     public void RefreshName()
     {
+        RefreshTitle();
         if (m_txtName != null && m_character != null && !string.IsNullOrEmpty(m_character.Name))
         {
             m_txtName.text = m_character.DisplayName;
@@ -368,6 +389,19 @@ public class GameController : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] Image m_WeaponImage;
     CreateItemReward weapon;
+    [Tooltip("Weapon support slot of the player (cooldown in seconds, then a sword volley). Optional.")]
+    [SerializeField] WeaponSlotView m_playerWeaponSlot;
+    [Tooltip("Weapon support slot of the enemy. Optional.")]
+    [SerializeField] WeaponSlotView m_enemyWeaponSlot;
+
+    [Header("Stage (1.7.0)")]
+    [Tooltip("Fighters + stage background. Optional: without it the battle runs with the HUD only.")]
+    [SerializeField] NTGH.Battle.BattleStageController m_battleStage;
+
+    /// <summary>Raised when a special move lands (true = player cast it).</summary>
+    public event Action<bool> SpecialImpact;
+    /// <summary>Raised when a normal attack lands (true = player match attack, false = enemy timed attack).</summary>
+    public event Action<bool> NormalAttackImpact;
 
     struct ElevatedHudSlot
     {
@@ -692,6 +726,8 @@ public class GameController : MonoBehaviour
         RefreshStageTitle();
         SetupCharacter();
         SetupWeapon();
+        SetupWeaponSlots();
+        SetupBattleStage();
         if (m_effAttack != null)
         {
             ObjectPoolManager.Instance.Prewarm(m_effAttack, 8);
@@ -1083,9 +1119,86 @@ public class GameController : MonoBehaviour
     void SetupWeapon()
     {
         weapon = SOManager.instance.GetWeapon();
-        if(weapon != null)
+        if(weapon != null && m_WeaponImage != null)
         {
             m_WeaponImage.sprite = weapon.ItemReward.Sprite;
+        }
+    }
+
+    void SetupBattleStage()
+    {
+        if (m_battleStage == null || Data == null) return;
+        m_battleStage.Begin(Data, Data.defaultPlayer, Data.enemy,
+            Player != null && Player.m_imgAvatar != null ? Player.m_imgAvatar.sprite : null,
+            Enemy != null && Enemy.m_imgAvatar != null ? Enemy.m_imgAvatar.sprite : null);
+    }
+
+    void SetupWeaponSlots()
+    {
+        SetupWeaponSlot(m_playerWeaponSlot, m_PlayerLoadout);
+        SetupWeaponSlot(m_enemyWeaponSlot, m_EnemyLoadout);
+    }
+
+    static void SetupWeaponSlot(WeaponSlotView slot, BattleLoadout loadout)
+    {
+        if (slot == null) return;
+        if (loadout == null || loadout.WeaponSwordCount <= 0 || loadout.WeaponCooldownSeconds <= 0f)
+        {
+            slot.SetEmpty();
+            return;
+        }
+        slot.Setup(loadout.WeaponIcon, loadout.WeaponCooldownSeconds);
+    }
+
+    void TickWeaponSlots()
+    {
+        TickWeaponSlot(m_playerWeaponSlot, m_PlayerLoadout, true);
+        TickWeaponSlot(m_enemyWeaponSlot, m_EnemyLoadout, false);
+    }
+
+    void TickWeaponSlot(WeaponSlotView slot, BattleLoadout loadout, bool isPlayer)
+    {
+        if (slot == null || !slot.HasWeapon || loadout == null) return;
+        slot.Tick(Time.deltaTime);
+        if (!slot.IsReady) return;
+        slot.ResetCharge();
+        LaunchWeaponVolley(slot, isPlayer, loadout.WeaponSwordCount, loadout.WeaponDamageMultiplier);
+    }
+
+    /// <summary>Weapon slot volley: flying swords from the slot to the opponent, each dealing its own (defended) damage.</summary>
+    void LaunchWeaponVolley(WeaponSlotView slot, bool isPlayer, int count, float multiplier)
+    {
+        if (endGame || Data == null || count <= 0) return;
+        CharacterOnGame attacker = isPlayer ? Player : Enemy;
+        CharacterOnGame target = isPlayer ? Enemy : Player;
+        int power = isPlayer ? m_PlayerPower : m_EnemyPower;
+        int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
+        int damage = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
+
+        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
+        Vector3 center = slot != null && slot.transform is RectTransform slotRect
+            ? GetRectWorldPosition(slotRect, effectZ)
+            : GetAvatarWorldPosition(attacker, effectZ);
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 start = center + new Vector3((i - (count - 1) / 2f) * m_specialSwordSpread, 0f, 0f);
+            float delay = i * m_specialSwordStagger;
+            if (isPlayer)
+            {
+                LaunchAttackEffect(start, target, damage, () =>
+                {
+                    Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+                    if (m_battleStage != null) m_battleStage.PlayWeaponHit(false);
+                }, delay);
+            }
+            else
+            {
+                LaunchAttackEffect(start, target, damage, () =>
+                {
+                    Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
+                    if (m_battleStage != null) m_battleStage.PlayWeaponHit(true);
+                }, delay);
+            }
         }
     }
 
@@ -1110,6 +1223,7 @@ public class GameController : MonoBehaviour
         {
             EnemyAttack();
             TickHealOverTime();
+            if (!BlocksBoard && !endGame) TickWeaponSlots();
         }
     }
 
@@ -1132,6 +1246,8 @@ public class GameController : MonoBehaviour
             {
                 Attack(Player, ref m_PlayerHp, m_PlayerMaxHp,
                     mainDamage, ConversationTrigger.PlayerHealth);
+                if (m_battleStage != null) m_battleStage.PlayAttack(false);
+                NormalAttackImpact?.Invoke(false);
             });
 
             LaunchAttackCards(Enemy, Player);
@@ -1174,6 +1290,8 @@ public class GameController : MonoBehaviour
     {
         Player.Setup(Data.defaultPlayer.Character);
         Enemy.Setup(Data.enemy.Character);
+        Player.SetTitleSource(Data.defaultPlayer);
+        Enemy.SetTitleSource(Data.enemy);
 
         Player.ApplyLoadout(m_PlayerLoadout);
         Enemy.ApplyLoadout(m_EnemyLoadout);
@@ -1513,48 +1631,42 @@ public class GameController : MonoBehaviour
         if (m_specialCutIn != null && m_specialCutIn.gameObject.activeInHierarchy)
         {
             m_specialCutIn.Play(art, !isPlayer,
-                onImpact: () => LaunchSpecialSwords(isPlayer, swords, mult),
+                onImpact: () => ApplySpecialImpact(isPlayer, swords, mult),
                 onFinished: () => m_SpecialPlaying = false);
         }
         else
         {
-            LaunchSpecialSwords(isPlayer, swords, mult);
+            ApplySpecialImpact(isPlayer, swords, mult);
             m_SpecialPlaying = false;
         }
     }
 
-    private void LaunchSpecialSwords(bool isPlayer, int count, float multiplier)
+    /// <summary>
+    /// Special move impact: no flying swords anymore (those belong to the weapon slot). One hit dealing
+    /// count x per-sword damage, defense applied per sword.
+    /// </summary>
+    private void ApplySpecialImpact(bool isPlayer, int count, float multiplier)
     {
         if (endGame || Data == null) return;
-        CharacterOnGame attacker = isPlayer ? Player : Enemy;
         CharacterOnGame target = isPlayer ? Enemy : Player;
         int power = isPlayer ? m_PlayerPower : m_EnemyPower;
         int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
-        int damage = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
+        int perSword = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
+        int damage = perSword * Mathf.Max(1, count);
 
-        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
-        Vector3 center = attacker != null && attacker.m_imgAvatar != null
-            ? GetAvatarWorldPosition(attacker, effectZ)
-            : Vector3.zero;
-        for (int i = 0; i < count; i++)
+        if (isPlayer) Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+        else Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
+
+        Image avatar = target != null ? target.m_imgAvatar : null;
+        Canvas canvas = avatar != null && avatar.canvas != null ? avatar.canvas.rootCanvas : null;
+        if (canvas != null)
         {
-            Vector3 start = center + new Vector3((i - (count - 1) / 2f) * m_specialSwordSpread, 0f, 0f);
-            float delay = i * m_specialSwordStagger;
-            if (isPlayer)
-            {
-                LaunchAttackEffect(start, target, damage, () =>
-                {
-                    Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
-                }, delay);
-            }
-            else
-            {
-                LaunchAttackEffect(start, target, damage, () =>
-                {
-                    Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
-                }, delay);
-            }
+            var layer = (RectTransform)canvas.transform;
+            Vector3 centerWorld = avatar.rectTransform.TransformPoint(avatar.rectTransform.rect.center);
+            ShowMatchDamage(layer, layer.InverseTransformPoint(centerWorld), damage);
         }
+        if (m_battleStage != null) m_battleStage.PlaySpecial(isPlayer);
+        SpecialImpact?.Invoke(isPlayer);
     }
     #endregion
 
@@ -1677,6 +1789,8 @@ public class GameController : MonoBehaviour
         LaunchAttackEffect(boardPosition, Enemy, damage, () =>
         {
             Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+            if (m_battleStage != null) m_battleStage.PlayAttack(true);
+            NormalAttackImpact?.Invoke(true);
         });
 
         LaunchAttackCards(Player, Enemy);

@@ -38,6 +38,9 @@ public class ShapesManager : MonoBehaviour
 
     public SoundManager soundManager;
     [SerializeField] private float m_boardCenterY = -1.6f;
+    [SerializeField] private RectTransform m_boardFrame;      // UI BoardFrame (Body/BoardFrame) that wraps the world grid
+    [SerializeField] private float m_boardSideMargin = 12f;   // canvas units kept free on each side of the frame
+    private const float PixelsPerWorldUnit = 100f;            // 1 world unit = 100 canvas px at the scene camera size
 
     // Booster runtime state & concurrency guards
     private bool m_isBoosterExecuting;
@@ -222,8 +225,31 @@ public class ShapesManager : MonoBehaviour
     {
         DebugText.enabled = ShowDebugInfo;
 
-        BottomRight = new Vector2(Constants.ItemSize.x * -1 * ((Constants.Columns - 1) / 2 ),Constants.ItemSize.y * -1 * ((float)(Constants.Rows - 1) / 2 ) + m_boardCenterY);        
-    }    
+        float centerY = FitBoardToScreenWidth();
+        BottomRight = new Vector2(Constants.ItemSize.x * -1 * ((Constants.Columns - 1) / 2 ),Constants.ItemSize.y * -1 * ((float)(Constants.Rows - 1) / 2 ) + centerY);
+    }
+
+    /// <summary>
+    /// Portrait only: when the screen is narrower than the board frame (9:19 and taller), zoom the world camera out
+    /// and shrink the UI board frame by the same factor so the frame and the world-space grid stay inside the width.
+    /// Returns the world-space board centre Y that keeps the board at the same screen position.
+    /// </summary>
+    private float FitBoardToScreenWidth()
+    {
+        var cam = Camera.main;
+        if (cam == null || !cam.orthographic || m_boardFrame == null) return m_boardCenterY;
+
+        float refSize = cam.orthographicSize;
+        float canvasHeight = refSize * 2f * PixelsPerWorldUnit;
+        float canvasWidth = canvasHeight * cam.aspect;
+        float frameWidth = m_boardFrame.rect.width;
+        float fit = Mathf.Min(1f, (canvasWidth - 2f * m_boardSideMargin) / Mathf.Max(1f, frameWidth));
+        if (fit >= 0.999f) return m_boardCenterY;
+
+        cam.orthographicSize = refSize / fit;
+        m_boardFrame.localScale = new Vector3(fit, fit, 1f);
+        return m_boardCenterY / fit;
+    }
     void resetMapFollowOffset()
     {
         

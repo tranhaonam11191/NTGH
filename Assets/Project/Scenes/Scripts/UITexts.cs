@@ -34,7 +34,7 @@ public static class UITexts
     // Home: feature unlock tutorials
     public static readonly ContentText TutorialFreeBattle = T("TUTORIAL_FREE_BATTLE", "Đã mở khóa Đấu tự do!\nChạm <color=#FFD147>TỰ DO</color> để tự chọn đấu thủ và thẻ cho cả hai bên.");
     public static readonly ContentText TutorialHouse = T("TUTORIAL_HOUSE", "Đã mở khóa Nhà cửa!\nChạm <color=#FFD147>NHÀ CỬA</color> để dùng vàng sửa sang căn nhà.");
-    public static readonly ContentText TutorialOutfit = T("TUTORIAL_OUTFIT", "Đã mở khóa Trang phục!\nChạm <color=#FFD147>TRANG PHỤC</color> để thay đồ và tăng máu khi chiến đấu.");
+    public static readonly ContentText TutorialOutfit = T("TUTORIAL_OUTFIT", "Đã mở khóa Trang phục!\nChạm <color=#FFD147>TRANG PHỤC</color> để thay đồ và đổi diện mạo nhân vật ở màn Home.");
     public static readonly ContentText TutorialWeapon = T("TUTORIAL_WEAPON", "Đã mở khóa Vũ khí!\nChạm <color=#FFD147>VŨ KHÍ</color> để trang bị vũ khí mạnh hơn.");
     public static readonly ContentText TutorialSquad = T("TUTORIAL_SQUAD", "Bạn vừa có đồng đội mới!\nChạm <color=#FFD147>ĐỘI HÌNH</color> để xếp đội trước khi vào trận.");
     public static readonly ContentText HouseNextLevelSoon = T("HOUSE_NEXT_LEVEL_SOON", "Cấp nâng cấp tiếp theo sẽ sớm ra mắt!");
@@ -53,6 +53,8 @@ public static class UITexts
     public static readonly ContentText BoosterPickTarget = T("BOOSTER_PICK_TARGET", "Chọn mục tiêu trên bàn cờ");
     public static readonly ContentText BoosterUnlockAtStage = T("BOOSTER_UNLOCK_AT_STAGE", "Mở khóa ở Màn {0}!");
     public static readonly ContentText BoosterWaitForBoard = T("BOOSTER_WAIT_FOR_BOARD", "Đợi các ô rơi xong nhé!");
+    public static readonly ContentText BattleSupportAlly = T("BATTLE_SUPPORT_ALLY", "HỖ TRỢ PHE TA");
+    public static readonly ContentText BattleSupportEnemy = T("BATTLE_SUPPORT_ENEMY", "HỖ TRỢ ĐỊCH");
     public static readonly ContentText FreeBattleTitle = T("FREE_BATTLE_TITLE", "ĐẤU TỰ DO");
     public static readonly ContentText Rematch = T("REMATCH", "ĐẤU LẠI");
     public static readonly ContentText ChangeSquad = T("CHANGE_SQUAD", "ĐỔI ĐỘI HÌNH");
@@ -179,7 +181,7 @@ public static class UITexts
     public static readonly ContentText IsFighter = T("IS_FIGHTER", "ĐANG LÀ ĐẤU THỦ");
     public static readonly ContentText Selected = T("SELECTED", "ĐANG CHỌN");
     public static readonly ContentText PickEnemyFighterHint = T("PICK_ENEMY_FIGHTER_HINT", "Chọn đấu thủ đối diện · Chỉ số gốc + thẻ của đối thủ");
-    public static readonly ContentText PickAllyFighterHint = T("PICK_ALLY_FIGHTER_HINT", "Chọn nhân vật cầm quân · Vũ khí & trang phục đang dùng vẫn được cộng");
+    public static readonly ContentText PickAllyFighterHint = T("PICK_ALLY_FIGHTER_HINT", "Chọn nhân vật cầm quân · Vũ khí đang trang bị vẫn hỗ trợ trong trận");
     public static readonly ContentText CardTagSide = T("CARD_TAG_SIDE", "THẺ · {0}");
     public static readonly ContentText FighterInBattle = T("FIGHTER_IN_BATTLE", "Nhân vật này đang là đấu thủ trong trận");
     public static readonly ContentText MoveSideTitle = T("MOVE_SIDE_TITLE", "Chuyển bên");

@@ -981,11 +981,7 @@ namespace NTGH.Editor
                     dirty = true;
                 }
 
-                if (scenePath == "Assets/Project/Scenes/Game.unity")
-                {
-                    GameUILayoutBuilder.ApplyBattleHudLayout();
-                    dirty = true;
-                }
+                
 
                 if (dirty)
                 {

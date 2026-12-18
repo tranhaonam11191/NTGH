@@ -57,5 +57,5 @@ Từ trên xuống dưới trên màn hình chuẩn `720 × 1600` (Phương án 
 - `Game.unity`: `BoardFrame` `714×514` (`y = 79`), `BoardGrid` `700×500` (ô `100`, 35 cell), `ShapesManager.m_boardCenterY = 0.79`, `EnemyPanel` `704×348` (`y = -102`), `PlayerPanel` `704×348` (`y = 260`), `Knife_Enemy` `(-248, 543)`, `Knife_Player` `(-248, -314)`, `BtnDebug` dời lên hàng top bar `(-356, -39)` để không đè HP bar của Enemy.
 - `CharacterPanel.prefab`: Avatar `186×292`, ô trang bị `54×54`, `AttackTimerBar` `186×14`, HP `248×34`, MP `426×26` (MP nằm hết chiều ngang cột phải), 4 thẻ `114×230` (spacing 7).
 - 5 mảnh + 5 bonus (`Assets/MathThreeGame/Prefabs`): scale ×1.11 (`0.8 → 0.89`, `1 → 1.11`) để giữ tỉ lệ mảnh/ô.
-- `GameUILayoutBuilder` (**NTGH > UI > Apply Game Layout Battle HUD (7x5)**) đã đồng bộ số liệu board/knife mới.
+- `GameUILayoutBuilder` đã bị xóa ở bản 1.7.0; HUD trận giờ dựng thẳng trong `Game.unity` (xem `docs/Battle/Layout_1.7.0.md`).
 - Footer giữ `140 px` (đỉnh footer = đáy PlayerPanel `260`), không đổi kích thước booster.
