@@ -2,7 +2,9 @@
 
 Cập nhật 2026-12-19. Lịch chạy tự động đã tắt; chạy lại khi hạn mức tạo ảnh của agy đã reset.
 
-Mỗi lượt hạn mức chỉ tạo được khoảng 9 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); khoảng 5 giờ sau mới reset. `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
+Lượt gần nhất: 19/12 khoảng 16:00, thêm 12 pose (đã import, gán vào game, commit `07999ab`), rồi hết hạn mức ảnh. Hạn mức reset khoảng 21:00 ngày 19/12.
+
+Mỗi lượt hạn mức chỉ tạo được khoảng 9–12 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); khoảng 5 giờ sau mới reset. `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
 
 ## Còn thiếu: 29 ảnh
 
@@ -25,6 +27,24 @@ Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh c
 Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`.
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
+
+Màu khí (`m_fighterAuraColor` trong CharacterData, dùng cho hiệu ứng nổ khi ra chiêu) phải khớp vệt khí trong ảnh `special`. Menu gán pose không tự đổi màu này.
+
+| Id | Màu vệt khí trong ảnh | Màu khí trong data |
+|---|---|---|
+| `DauBu` | Cam lửa | Đã khớp (1, 0.5, 0.1) |
+| `TuongChay` | Vàng | Đã khớp (1, 0.78, 0.15) |
+| `ADung` | Xanh lá | Đã khớp (0.2, 0.9, 0.4) |
+| `ALac` | Đỏ | Đã khớp (1, 0.18, 0.15) |
+| `TranHaoNam` | Xanh dương tím | **Chưa**, đang để cam |
+| `DaiThienNhi` | Xanh dương `#1565FF` (theo prompt) | **Chưa**, chờ ảnh `special` |
+| `QuaDen` | Tím `#6A1B9A` (theo prompt) | **Chưa**, chờ ảnh |
+| `ThaiTu` | Vàng kim `#FFB300` (theo prompt) | **Chưa**, chờ ảnh |
+| `KhungLong` | Xanh ngọc `#00BFA5` (theo prompt) | **Chưa**, chờ ảnh |
+| `ThapTamMuoi` | Hồng `#F50057` (theo prompt) | **Chưa**, chờ ảnh |
+| `HanTan` | Xanh băng `#90D5FF` (theo prompt) | **Chưa**, chờ ảnh |
+
+Ảnh nổ `Fx/fx_special_burst.png` vốn màu cam và bị nhân với màu khí, nên các màu xanh dương, tím, xanh băng sẽ ra xỉn. Cần đổi ảnh nổ sang trắng xám trước khi đặt các màu này.
 
 ### Nền màn chơi: 7 ảnh
 
@@ -80,6 +100,7 @@ Log nằm ở file đầu tiên truyền cho `agy_guard.sh` (`agy_poses.log`, `a
 
 1. Xem nhanh ảnh: pose đứng đúng đường chân và cùng cỡ với `DauBu`; nền khớp góc máy với `Stage_Level01`.
 2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. Console in bảng các nhân vật/màn đã gán.
-3. Cập nhật bảng trong file này, `PENDING.md`, và dòng 100 sheet Backlog.
+3. Đặt màu khí của nhân vật vừa có ảnh `special` theo bảng màu khí ở trên.
+4. Cập nhật các bảng trong file này, `PENDING.md`, và dòng 100 sheet Backlog.
 
 Nhân vật chưa có pose vẫn chơi được: game dùng ảnh thẻ mờ chân; thiếu pose đánh/đặc biệt thì dùng pose idle. Màn chưa có nền dùng nền hẻm mặc định.

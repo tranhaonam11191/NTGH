@@ -52,7 +52,7 @@ MonoBehaviour:
   m_fighterAttack: {fileID: 21300000, guid: 28e8a009ea675db46bb73a32ee4655b3, type: 3}
   m_fighterSpecial: {fileID: 21300000, guid: c32d6ebdf05fa9149bf79b2f857ab87d, type: 3}
   m_fighterHurt: {fileID: 21300000, guid: e57a8ba3bd523d94fba0a964de4968a5, type: 3}
-  m_fighterAuraColor: {r: 1, g: 0.5, b: 0.1, a: 1}
+  m_fighterAuraColor: {r: 0.2, g: 0.9, b: 0.4, a: 1}
   m_fighterAttackDash: 0
   m_fighterSpecialDash: 0
   m_unlockSource: 0
