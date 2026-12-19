@@ -4,25 +4,25 @@ Cập nhật 2026-12-19. Lịch chạy tự động đã tắt; chạy lại khi
 
 Mỗi lượt hạn mức chỉ tạo được khoảng 9 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); khoảng 5 giờ sau mới reset. `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
 
-## Còn thiếu: 41 ảnh
+## Còn thiếu: 29 ảnh
 
-### Pose nhân vật: 34 ảnh
+### Pose nhân vật: 22 ảnh
 
 Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh có prompt `docs/AgyPending/Fighters/<Id>/<Id>_<pose>.md` và ảnh tham chiếu trong cùng thư mục.
 
 | Thứ tự | Id | Nhân vật | idle | attack | special | hurt |
 |---|---|---|---|---|---|---|
-| 1 | `TuongChay` | Tượng Chạy | Có | **Thiếu** | **Thiếu** | Có |
-| 2 | `ADung` | A Dũng | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
-| 3 | `ALac` | A Lạc | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
-| 4 | `DaiThienNhi` | Đại Thiên Nhị (nam) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 1 | `TuongChay` | Tượng Chạy | Có | Có | Có | Có |
+| 2 | `ADung` | A Dũng | Có | Có | Có | Có |
+| 3 | `ALac` | A Lạc | Có | Có | Có | Có |
+| 4 | `DaiThienNhi` | Đại Thiên Nhị (nam) | Có | **Thiếu** | **Thiếu** | Có |
 | 5 | `QuaDen` | Quạ Đen | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 | 6 | `ThaiTu` | Thái Tử | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 | 7 | `KhungLong` | Khủng Long | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 | 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 | 9 | `HanTan` | Hàn Tân | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 
-Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ).
+Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`.
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
 
