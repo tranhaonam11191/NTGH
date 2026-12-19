@@ -52,7 +52,15 @@ Từ Git Bash, ở thư mục gốc dự án. Kiểm tra hạn mức trước:
 agy usage
 ```
 
-Hai task chạy song song được (mỗi lệnh một cửa sổ). `agy_guard.sh` tự dừng khi hạn mức Gemini đạt 98% đã dùng (exit code 98) và ghi một dòng vào `PENDING.md`.
+Cách gọn nhất: giao cả file này cho agy (một task, làm pose trước rồi đến nền):
+
+```bash
+bash Tools/Agy/agy_guard.sh agy_rerun.log Rerun -- -p "Đọc và thực hiện docs/AgyPending/RERUN.md: tạo các ảnh đang ghi Thiếu trong hai bảng, pose nhân vật trước rồi đến nền, đúng quy cách và nơi lưu trong file. Kiểm tra từng ảnh trước khi lưu. Mỗi ảnh xong thì đổi ô tương ứng trong bảng thành Có và sửa số đếm ở đầu mục. Hết hạn mức ảnh (429) thì dừng, ghi lại ảnh còn thiếu trong bảng và PENDING.md." --add-dir "D:\NTGH" --add-dir "D:\Projects_UNITY\NTGH2\ntgh" --dangerously-skip-permissions
+```
+
+`agy_guard.sh` tự dừng khi hạn mức Gemini đạt 98% đã dùng (exit code 98) và ghi một dòng vào `PENDING.md`.
+
+Hoặc tách thành hai task chạy song song (mỗi lệnh một cửa sổ).
 
 Pose nhân vật:
 
