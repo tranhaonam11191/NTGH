@@ -1,0 +1,77 @@
+# Ảnh agy còn thiếu (1.7.0): chạy lại bằng tay
+
+Cập nhật 2026-12-19. Lịch chạy tự động đã tắt; chạy lại khi hạn mức tạo ảnh của agy đã reset.
+
+Mỗi lượt hạn mức chỉ tạo được khoảng 9 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); khoảng 5 giờ sau mới reset. `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
+
+## Còn thiếu: 41 ảnh
+
+### Pose nhân vật: 34 ảnh
+
+Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh có prompt `docs/AgyPending/Fighters/<Id>/<Id>_<pose>.md` và ảnh tham chiếu trong cùng thư mục.
+
+| Thứ tự | Id | Nhân vật | idle | attack | special | hurt |
+|---|---|---|---|---|---|---|
+| 1 | `TuongChay` | Tượng Chạy | Có | **Thiếu** | **Thiếu** | Có |
+| 2 | `ADung` | A Dũng | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 3 | `ALac` | A Lạc | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 4 | `DaiThienNhi` | Đại Thiên Nhị (nam) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 5 | `QuaDen` | Quạ Đen | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 6 | `ThaiTu` | Thái Tử | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 7 | `KhungLong` | Khủng Long | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 9 | `HanTan` | Hàn Tân | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+
+Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ).
+
+Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
+
+### Nền màn chơi: 7 ảnh
+
+Lưu vào `Assets/Project/Textures/StageBackgrounds/Stage_LevelXX.png`. Prompt: `docs/AgyPending/StageBackgrounds/Stage_LevelXX.md`; tham chiếu góc máy: `Stage_Level01.png`.
+
+| Nền | Bối cảnh |
+|---|---|
+| `Stage_Level07` | Đông Anh vs Hồng Hưng (xem prompt) |
+| `Stage_Level10` | Quán bar / phòng VIP của Hàn Tân ban đêm |
+| `Stage_Level11` | Bến tàu ven cảng đêm mưa bão |
+| `Stage_Level12` | Quảng trường và hẻm cũ Macau đêm mưa |
+| `Stage_Level13` | Khu phố Du Ma Địa đêm hỗn chiến |
+| `Stage_Level14` | Thái Tử Quyền Quán lúc hoàng hôn |
+| `Stage_Level15` | Nhà thi đấu, võ đài chung kết ban đêm |
+
+Tùy chọn: `Stage_Level09` đang khá giống `Stage_Level01`, có thể tạo lại.
+
+Quy cách (chi tiết trong `docs/ANTIGRAVITY_STAGE_BACKGROUNDS_TASK.md`): PNG 1440×800, ngang tầm mắt, ống kính 35 mm, một điểm tụ ở giữa (x=720), đường chân nhân vật y=680 phải nằm trên mặt sàn, khoảng 900 px ở giữa để trống. Phải khớp góc máy với `Stage_Level01.png`; các nền đã có đều có điểm tụ ở khoảng y≈490.
+
+## Cách chạy
+
+Từ Git Bash, ở thư mục gốc dự án. Kiểm tra hạn mức trước:
+
+```bash
+agy usage
+```
+
+Hai task chạy song song được (mỗi lệnh một cửa sổ). `agy_guard.sh` tự dừng khi hạn mức Gemini đạt 98% đã dùng (exit code 98) và ghi một dòng vào `PENDING.md`.
+
+Pose nhân vật:
+
+```bash
+bash Tools/Agy/agy_guard.sh agy_poses.log Poses -- -p "Tiếp tục task docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md: tạo các pose còn thiếu theo bảng trong docs/AgyPending/RERUN.md, đúng thứ tự (TuongChay attack/special trước). Dùng prompt và ảnh tham chiếu sẵn ở docs/AgyPending/Fighters/<Id>/. Đại Thiên Nhị là NAM. Đúng quy cách 1024x1024 RGBA nền trong, quay phải, chân y=990, cùng tỉ lệ với DauBu. Lưu vào Assets/Project/Textures/Fighters/<Id>/. Hết hạn mức ảnh thì dừng, cập nhật bảng trong docs/AgyPending/RERUN.md và dòng A2 trong PENDING.md." --add-dir "D:\NTGH" --add-dir "D:\Projects_UNITY\NTGH2\ntgh" --dangerously-skip-permissions
+```
+
+Nền màn chơi:
+
+```bash
+bash Tools/Agy/agy_guard.sh agy_stages.log Stages -- -p "Tiếp tục task docs/ANTIGRAVITY_STAGE_BACKGROUNDS_TASK.md: tạo các nền còn thiếu theo bảng trong docs/AgyPending/RERUN.md. Dùng prompt ở docs/AgyPending/StageBackgrounds/ và Stage_Level01.png làm tham chiếu góc máy (chồng ảnh mới lên Level01 để so). PNG 1440x800, điểm tụ giữa, đường chân y=680 nằm trên mặt sàn, giữa để trống. Lưu vào Assets/Project/Textures/StageBackgrounds/. Không sửa Google Sheet. Hết hạn mức ảnh thì dừng, cập nhật bảng trong docs/AgyPending/RERUN.md và dòng A1 trong PENDING.md." --add-dir "D:\Projects_UNITY\NTGH2\ntgh" --dangerously-skip-permissions
+```
+
+Log nằm ở file đầu tiên truyền cho `agy_guard.sh` (`agy_poses.log`, `agy_stages.log`); đừng commit hai file này.
+
+## Sau khi ảnh về
+
+1. Xem nhanh ảnh: pose đứng đúng đường chân và cùng cỡ với `DauBu`; nền khớp góc máy với `Stage_Level01`.
+2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. Console in bảng các nhân vật/màn đã gán.
+3. Cập nhật bảng trong file này, `PENDING.md`, và dòng 100 sheet Backlog.
+
+Nhân vật chưa có pose vẫn chơi được: game dùng ảnh thẻ mờ chân; thiếu pose đánh/đặc biệt thì dùng pose idle. Màn chưa có nền dùng nền hẻm mặc định.
