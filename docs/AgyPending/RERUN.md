@@ -1,14 +1,14 @@
 # Ảnh agy còn thiếu (1.7.0): chạy lại bằng tay
 
-Cập nhật 2026-12-20. Lịch chạy tự động đã tắt; chạy lại khi hạn mức tạo ảnh của agy đã reset.
+Cập nhật 2026-12-20. **Đã đủ ảnh, không còn gì phải chạy lại.**
 
-Lượt gần nhất: 20/12 khoảng 08:12–08:18, thêm 6 pose (hoàn tất `ThaiTu` `attack/hurt` — đủ 4/4, và đủ 4/4 `KhungLong` `idle/attack/special/hurt`), rồi hết hạn mức ảnh (`RESOURCE_EXHAUSTED`, HTTP 429). Hạn mức reset sau `134h54m` (khoảng 23:12 ngày 25/12).
+Lượt gần nhất: 20/12 khoảng 13:30, agy hết hạn mức tới 25/12 nên dùng Meshy API (`nano-banana-pro`) tạo nốt 15 ảnh: `ThapTamMuoi` × 4, `HanTan` × 4 và 7 nền. Cách chạy: xem mục "Chạy bằng Meshy API".
 
 Mỗi lượt hạn mức chỉ tạo được khoảng 9–12 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); thường khoảng 5 giờ sau mới reset, nhưng có lượt phải chờ nhiều ngày (lượt 20/12: 134 giờ). `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
 
-## Còn thiếu: 15 ảnh
+## Còn thiếu: 0 ảnh
 
-### Pose nhân vật: 8 ảnh
+### Pose nhân vật: đủ
 
 Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh có prompt `docs/AgyPending/Fighters/<Id>/<Id>_<pose>.md` và ảnh tham chiếu trong cùng thư mục.
 
@@ -21,10 +21,10 @@ Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh c
 | 5 | `QuaDen` | Quạ Đen | Có | Có | Có | Có |
 | 6 | `ThaiTu` | Thái Tử | Có | Có | Có | Có |
 | 7 | `KhungLong` | Khủng Long | Có | Có | Có | Có |
-| 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
-| 9 | `HanTan` | Hàn Tân | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | Có | Có | Có | Có |
+| 9 | `HanTan` | Hàn Tân | Có | Có | Có | Có |
 
-Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`, `DaiThienNhi`, `QuaDen`, `ThaiTu`, `KhungLong`.
+Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`, `DaiThienNhi`, `QuaDen`, `ThaiTu`, `KhungLong`, `ThapTamMuoi`, `HanTan`.
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
 
@@ -41,12 +41,12 @@ Màu khí (`m_fighterAuraColor` trong CharacterData, dùng cho hiệu ứng nổ
 | `QuaDen` | Tím `#6A1B9A` | Đã khớp (0.6, 0.2, 0.95), sáng hơn ảnh để hiệu ứng nổ không bị tối |
 | `ThaiTu` | Vàng kim `#FFB300` | Đã khớp (1, 0.7, 0.05) |
 | `KhungLong` | Xanh ngọc `#00BFA5` | Đã khớp (0, 0.75, 0.65) |
-| `ThapTamMuoi` | Hồng `#F50057` (theo prompt) | **Chưa**, chờ ảnh |
-| `HanTan` | Xanh băng `#90D5FF` (theo prompt) | **Chưa**, chờ ảnh |
+| `ThapTamMuoi` | Hồng `#F50057` | Đã khớp (1, 0.15, 0.5) |
+| `HanTan` | Xanh băng `#90D5FF` | Đã khớp (0.565, 0.835, 1) |
 
 Ảnh nổ `Fx/fx_special_burst.png` đã đổi sang trắng xám (19/12) nên nhận đúng mọi màu khí.
 
-### Nền màn chơi: 7 ảnh
+### Nền màn chơi: đủ
 
 Lưu vào `Assets/Project/Textures/StageBackgrounds/Stage_LevelXX.png`. Prompt: `docs/AgyPending/StageBackgrounds/Stage_LevelXX.md`; tham chiếu góc máy: `Stage_Level01.png`.
 
@@ -64,7 +64,18 @@ Tùy chọn: `Stage_Level09` đang khá giống `Stage_Level01`, có thể tạo
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_STAGE_BACKGROUNDS_TASK.md`): PNG 1440×800, ngang tầm mắt, ống kính 35 mm, một điểm tụ ở giữa (x=720), đường chân nhân vật y=680 phải nằm trên mặt sàn, khoảng 900 px ở giữa để trống. Phải khớp góc máy với `Stage_Level01.png`; các nền đã có đều có điểm tụ ở khoảng y≈490.
 
-## Cách chạy
+## Chạy bằng Meshy API (khi agy hết hạn mức)
+
+```bash
+python Tools/Meshy/meshy_image.py jobs.json
+```
+
+- Khóa đọc từ biến môi trường `MESHY_API_KEY`. `nano-banana-pro` tốn 9 credit một ảnh. File `out` đã có thì bỏ qua, không tốn credit.
+- Phải để `background: "opaque"` (script đã đặt sẵn). Mặc định của API là tự tách nền, làm mất phong cảnh và viền đen.
+- Pose: yêu cầu nền xanh lá `#00FF00` rồi tách nền sau, tham chiếu là ảnh nhân vật và pose tương ứng của `DauBu` (dán lên nền xanh). Tạo `idle` trước, dùng nó làm tham chiếu cho 3 pose còn lại.
+- Nền: tham chiếu `Stage_Level01.png`, tỉ lệ 16:9 rồi cắt về 1440×800. Trong prompt, sửa đường chân trời từ y=300 thành y=490. Nếu cảnh cũng là phố Hong Kong thì dùng nền khác làm tham chiếu, kẻo ảnh ra giống hệt Level01.
+
+## Cách chạy bằng agy
 
 Từ Git Bash, ở thư mục gốc dự án. Kiểm tra hạn mức trước:
 
@@ -99,7 +110,7 @@ Log nằm ở file đầu tiên truyền cho `agy_guard.sh` (`agy_poses.log`, `a
 ## Sau khi ảnh về
 
 1. Xem nhanh ảnh: pose đứng đúng đường chân và cùng cỡ với `DauBu`; nền khớp góc máy với `Stage_Level01`. Soi khoảng hở giữa tay và thân xem còn sót nền trắng không (đã sửa ở `KhungLong_special`, `ALac_special`, `TuongChay_special`, `TuongChay_hurt`).
-2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. 14 pose của hai lượt 22:30 ngày 19/12 và 08:12 ngày 20/12 đã gán thẳng vào file `.asset` và `.meta` vì Unity của dự án không mở; chạy lại menu đầu tiên một lần để xác nhận. Console in bảng các nhân vật/màn đã gán.
+2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. 22 pose và 7 nền từ lượt 22:30 ngày 19/12 trở đi đã gán thẳng vào file `.asset` và `.meta` vì Unity của dự án không mở; chạy lại hai menu một lần để xác nhận. Console in bảng các nhân vật/màn đã gán.
 3. Đặt màu khí của nhân vật vừa có ảnh `special` theo bảng màu khí ở trên.
 4. Cập nhật các bảng trong file này, `PENDING.md`, và dòng 100 sheet Backlog.
 

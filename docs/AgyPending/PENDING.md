@@ -2,7 +2,7 @@
 
 | Ngày | Task | Số ảnh còn thiếu | Thư mục | Ghi chú |
 |---|---|---|---|---|
-| 2026-12-19 | A1 (`ANTIGRAVITY_STAGE_BACKGROUNDS_TASK.md`) | 7 (`Stage_Level07`, `Stage_Level10`, `Stage_Level11`, `Stage_Level12`, `Stage_Level13`, `Stage_Level14`, `Stage_Level15`) | `docs/AgyPending/StageBackgrounds/` | Đã tạo thêm 7 nền (`Stage_Level02`, `Stage_Level03`, `Stage_Level04`, `Stage_Level05`, `Stage_Level06`, `Stage_Level08`, `Stage_Level09`) đạt chuẩn 1440×800 RGB PNG và khớp góc máy với `Stage_Level01.png`; dừng do hết hạn mức Nano Banana (`RESOURCE_EXHAUSTED`, HTTP 429, reset sau ~4h56m). Prompt tiếng Anh & 3 ảnh tham chiếu vẫn có sẵn trong thư mục. Lưu ý tùy chọn: `Stage_Level09.png` giữ nhiều khung phố/sạp báo của `Stage_Level01.png` (lần tạo lại #2 bị 429), có thể tạo lại ở đợt sau nếu muốn khác biệt hơn. |
-| 2026-12-20 | A2 (`ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`) | 8 (`ThapTamMuoi`, `HanTan` × `idle/attack/special/hurt`) | `docs/AgyPending/Fighters/` | Lượt 08:12–08:18 ngày 20/12 đã tạo, kiểm duyệt & lưu thêm 6 ảnh đạt chuẩn 1024×1024 RGBA nền trong suốt, chân `y = 990`, khớp tỉ lệ `DauBu`: hoàn tất `ThaiTu` (`attack`, `hurt` — đủ 4/4) và đủ 4/4 `KhungLong` (`idle`, `attack`, `special` — vệt khí xanh ngọc lam `#00BFA5`, `hurt`). Dừng do hết hạn mức tạo ảnh Nano Banana (`RESOURCE_EXHAUSTED`, HTTP 429, reset sau `134h54m`, khoảng 23:12 ngày 25/12). Lần chạy kế tiếp ưu tiên tạo `ThapTamMuoi` (NỮ, đủ 4/4), `HanTan` (đủ 4/4), rồi 7 nền A1. |
+| 2026-12-20 | A1 (`ANTIGRAVITY_STAGE_BACKGROUNDS_TASK.md`) | 0 | `docs/AgyPending/StageBackgrounds/` | Đủ 15 nền. 7 nền cuối (07, 10–15) tạo bằng Meshy API. Tùy chọn: `Stage_Level09` khá giống `Stage_Level01`, có thể tạo lại. |
+| 2026-12-20 | A2 (`ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`) | 0 | `docs/AgyPending/Fighters/` | Đủ 4 pose cho cả 9 nhân vật. `ThapTamMuoi` và `HanTan` tạo bằng Meshy API. |
 
 Danh sách ảnh còn thiếu và lệnh chạy lại bằng tay: [RERUN.md](RERUN.md). Lịch chạy tự động đã tắt.
