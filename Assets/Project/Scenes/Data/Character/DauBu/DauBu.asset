@@ -57,9 +57,12 @@ MonoBehaviour:
   m_fighterAttack: {fileID: 21300000, guid: 250646cd9d24ea843a9b0d87a56442f4, type: 3}
   m_fighterSpecial: {fileID: 21300000, guid: febb1d32c507bb84ea4bc9dbe3029149, type: 3}
   m_fighterHurt: {fileID: 21300000, guid: 0252d03752f2f754e9f474973dd3673b, type: 3}
+  m_fighterAttack2: {fileID: 21300000, guid: 0aba0b6bbe1d4f169972b576692c46c7, type: 3}
+  m_fighterAttack2Move: 1
   m_fighterAuraColor: {r: 1, g: 0.5, b: 0.1, a: 1}
   m_fighterAttackDash: 0
   m_fighterSpecialDash: 0
+  m_fighterAttack2Dash: 161
   m_unlockSource: 0
   m_unlockMethod: 1
   m_priceGold: 300

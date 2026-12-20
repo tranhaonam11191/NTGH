@@ -29,6 +29,8 @@ namespace NTGH.Battle
 
         [Header("Feel")]
         [SerializeField] private float m_weaponHitMinInterval = 0.25f;
+        [Tooltip("Chance that a normal attack uses the fighter's signature move instead of the default one.")]
+        [SerializeField, Range(0f, 1f)] private float m_signatureChance = 0.5f;
 
         private float m_lastWeaponHitTime = -10f;
         private bool m_ready;
@@ -57,6 +59,8 @@ namespace NTGH.Battle
             if (m_fx != null) m_fx.Configure(m_hitSpark, m_specialBurst, m_slash);
 
             m_stage.Setup(bg, groundY, m_playerFighter, m_enemyFighter, DashOf(player), DashOf(enemy));
+            SetSignature(m_playerFighter, player);
+            SetSignature(m_enemyFighter, enemy);
             m_playerFighter.ResetState();
             m_enemyFighter.ResetState();
             m_ready = true;
@@ -85,14 +89,27 @@ namespace NTGH.Battle
             return data != null ? new Vector2(data.FighterAttackDash, data.FighterSpecialDash) : Vector2.zero;
         }
 
-        /// <summary>Normal attack: the attacker lunges, the target is hurt at impact.</summary>
+        private static void SetSignature(FighterView fighter, CharacterData data)
+        {
+            if (data == null) return;
+            fighter.SetSignature(data.FighterAttack2Move, data.FighterAttack2Dash);
+        }
+
+        /// <summary>
+        /// Normal attack: plays the default move or the fighter's signature move at random; the target is hurt at impact.
+        /// Visual only: damage is applied once by <see cref="GameController"/>, even when the move has several hits.
+        /// </summary>
         public void PlayAttack(bool attackerIsPlayer)
         {
             if (!m_ready) return;
             FighterView attacker = attackerIsPlayer ? m_playerFighter : m_enemyFighter;
             FighterView target = attackerIsPlayer ? m_enemyFighter : m_playerFighter;
             attacker.transform.SetAsLastSibling();
-            attacker.PlayAttack(target, () => Impact(attacker, target, false));
+            Action onImpact = () => Impact(attacker, target, false);
+            if (attacker.HasSignatureAttack && UnityEngine.Random.value < m_signatureChance)
+                attacker.PlaySignatureAttack(target, onImpact);
+            else
+                attacker.PlayAttack(target, onImpact);
         }
 
         /// <summary>Special move: the attacker plays the special pose, the target takes a heavy hit.</summary>

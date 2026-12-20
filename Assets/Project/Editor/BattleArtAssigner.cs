@@ -9,7 +9,7 @@ namespace NTGH.Battle.Editor
 {
     /// <summary>
     /// Assigns fighter pose sprites to CharacterData and stage backgrounds to LevelData by file name.
-    /// Poses:   Assets/Project/Textures/Fighters/&lt;baseId&gt;/&lt;baseId&gt;_{idle,attack,special,hurt}.png
+    /// Poses:   Assets/Project/Textures/Fighters/&lt;baseId&gt;/&lt;baseId&gt;_{idle,attack,special,hurt,attack2}.png
     /// Stages:  Assets/Project/Textures/StageBackgrounds/Stage_&lt;LevelXX&gt;.png
     /// See docs/Battle/Fighter.md.
     /// </summary>
@@ -17,12 +17,14 @@ namespace NTGH.Battle.Editor
     {
         private const string FighterRoot = "Assets/Project/Textures/Fighters";
         private const string StageRoot = "Assets/Project/Textures/StageBackgrounds";
-        private static readonly string[] PoseNames = { "idle", "attack", "special", "hurt" };
+        private static readonly string[] PoseNames = { "idle", "attack", "special", "hurt", "attack2" };
 
         // Dash formula constants (1024-px art scale).
         private const float ReferenceSpacing = 600f;  // distance between the two fighters' art centers at default layout
         private const float FistGap = 40f;            // fist stops this far before the opponent's front
         private const float MaxDash = 500f;
+        private const float MinAttack2Dash = 160f;    // the signature move always travels, even when the leg already reaches
+        private const float ChestInset = 60f;         // the signature move lands this far before the opponent's center
         private const byte OpaqueAlpha = 40;
 
         private static readonly Regex VariantSuffix = new Regex(@"_L\d+.*$", RegexOptions.Compiled);
@@ -31,7 +33,7 @@ namespace NTGH.Battle.Editor
         public static void AssignFighterPoses()
         {
             var sb = new StringBuilder("[BattleArtAssigner] Fighter poses\n");
-            sb.AppendLine("asset | baseId | idle atk spc hurt | attackDash | specialDash");
+            sb.AppendLine("asset | baseId | idle atk spc hurt atk2 | attackDash | specialDash | attack2Dash");
             int touched = 0;
 
             foreach (string guid in AssetDatabase.FindAssets("t:CharacterData"))
@@ -44,9 +46,9 @@ namespace NTGH.Battle.Editor
                 string folder = $"{FighterRoot}/{baseId}";
                 if (!AssetDatabase.IsValidFolder(folder)) continue;
 
-                var sprites = new Sprite[4];
-                var files = new string[4];
-                for (int i = 0; i < 4; i++)
+                var sprites = new Sprite[PoseNames.Length];
+                var files = new string[PoseNames.Length];
+                for (int i = 0; i < PoseNames.Length; i++)
                 {
                     files[i] = $"{folder}/{baseId}_{PoseNames[i]}.png";
                     sprites[i] = ImportSprite(files[i]);
@@ -56,6 +58,7 @@ namespace NTGH.Battle.Editor
                 float idleFront = FrontEdge(files[0]);
                 float attackDash = sprites[1] != null ? ComputeDash(idleFront, FrontEdge(files[1])) : 0f;
                 float specialDash = sprites[2] != null ? ComputeDash(idleFront, FrontEdge(files[2])) : 0f;
+                float attack2Dash = sprites[4] != null ? ComputeAttack2Dash(FrontEdge(files[4])) : 0f;
 
                 var so = new SerializedObject(cd);
                 bool changed = false;
@@ -63,8 +66,10 @@ namespace NTGH.Battle.Editor
                 changed |= SetSprite(so, "m_fighterAttack", sprites[1]);
                 changed |= SetSprite(so, "m_fighterSpecial", sprites[2]);
                 changed |= SetSprite(so, "m_fighterHurt", sprites[3]);
+                changed |= SetSprite(so, "m_fighterAttack2", sprites[4]);
                 changed |= SetFloat(so, "m_fighterAttackDash", attackDash);
                 changed |= SetFloat(so, "m_fighterSpecialDash", specialDash);
+                changed |= SetFloat(so, "m_fighterAttack2Dash", attack2Dash);
                 if (changed)
                 {
                     Undo.RecordObject(cd, "Assign Fighter Poses");
@@ -73,7 +78,7 @@ namespace NTGH.Battle.Editor
                     touched++;
                 }
 
-                sb.AppendLine($"{cd.name} | {baseId} | {Mark(sprites[0])} {Mark(sprites[1])} {Mark(sprites[2])} {Mark(sprites[3])} | {attackDash:0} | {specialDash:0}{(changed ? " (updated)" : "")}");
+                sb.AppendLine($"{cd.name} | {baseId} | {Mark(sprites[0])} {Mark(sprites[1])} {Mark(sprites[2])} {Mark(sprites[3])} {Mark(sprites[4])} | {attackDash:0} | {specialDash:0} | {attack2Dash:0}{(changed ? " (updated)" : "")}");
             }
 
             AssetDatabase.SaveAssets();
@@ -213,6 +218,14 @@ namespace NTGH.Battle.Editor
             if (idleFront <= 0f || strikeFront <= 0f) return 0f;
             float dash = ReferenceSpacing - (idleFront - 512f) - (strikeFront - 512f) - FistGap;
             return Mathf.Clamp(Mathf.Round(dash), 0f, MaxDash);
+        }
+
+        /// <summary>Signature move dash (1024-px art scale): the strike reaches the opponent's chest at the default spacing.</summary>
+        private static float ComputeAttack2Dash(float strikeFront)
+        {
+            if (strikeFront <= 0f) return 0f;
+            float dash = ReferenceSpacing - ChestInset - (strikeFront - 512f);
+            return Mathf.Clamp(Mathf.Round(dash), MinAttack2Dash, MaxDash);
         }
     }
 }

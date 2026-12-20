@@ -35,6 +35,8 @@ namespace NTGH.Battle
         [SerializeField] private float m_specialDash = 320f;
 
         private FighterPoseSet m_poses;
+        private FighterMove m_move = FighterMove.Lunge;
+        private float m_attack2DashArt = 220f;
         private RectTransform m_rect;
         private RectTransform m_visual;
         private FighterPose m_pose = FighterPose.Idle;
@@ -50,10 +52,14 @@ namespace NTGH.Battle
         public bool FacingRight { get => m_facingRight; set { m_facingRight = value; ApplyFacing(); } }
         public Vector2 HomePosition => m_home;
         public Vector2 BodySize => m_bodySize;
+        public bool HasSignatureAttack => m_poses != null && m_poses.HasAttack2;
         public bool HasPoses => m_poses != null && m_poses.Idle != null;
 
         /// <summary>Distance from the bottom of the body rect to the feet line, at the current body size.</summary>
         public float FeetInset => (ArtSize - ArtFeetY) / ArtSize * m_bodySize.y;
+
+        /// <summary>Signature dash at the current body size, so it follows stage relayouts.</summary>
+        private float Attack2Dash => m_attack2DashArt * m_bodySize.y / ArtSize;
 
         private float Dir => m_facingRight ? 1f : -1f;
 
@@ -126,6 +132,13 @@ namespace NTGH.Battle
             SetMetrics(new Vector2(bodySize, bodySize), attackDash, specialDash);
         }
 
+        /// <summary>Movement and dash distance (1024-px art scale) of the signature attack.</summary>
+        public void SetSignature(FighterMove move, float dashArt)
+        {
+            m_move = move;
+            m_attack2DashArt = dashArt;
+        }
+
         public void CaptureHome()
         {
             if (m_rect == null) m_rect = (RectTransform)transform;
@@ -153,6 +166,7 @@ namespace NTGH.Battle
                     case FighterPose.Attack: s = m_poses.Attack; break;
                     case FighterPose.Special: s = m_poses.Special; break;
                     case FighterPose.Hurt: s = m_poses.Hurt; break;
+                    case FighterPose.Attack2: s = m_poses.Attack2; break;
                 }
             }
             if (s == null) s = idle;
@@ -180,6 +194,23 @@ namespace NTGH.Battle
         public Sequence PlayAttack(FighterView target, Action onImpact)
         {
             return BuildStrike(FighterPose.Attack, m_attackDash, 0.09f, 0.12f, 0.18f, 0.25f, false, onImpact);
+        }
+
+        /// <summary>
+        /// Signature attack (attack2 pose). <paramref name="onImpact"/> runs once per hit: three times for
+        /// <see cref="FighterMove.Combo"/>, once for the others. Without the pose it plays the default attack.
+        /// </summary>
+        public Sequence PlaySignatureAttack(FighterView target, Action onImpact)
+        {
+            if (!HasSignatureAttack) return PlayAttack(target, onImpact);
+            switch (m_move)
+            {
+                case FighterMove.Combo: return BuildCombo(onImpact);
+                case FighterMove.Leap: return BuildLeap(onImpact);
+                case FighterMove.Spin: return BuildSpin(onImpact);
+                case FighterMove.Rise: return BuildRise(onImpact);
+                default: return BuildStrike(FighterPose.Attack2, Attack2Dash, 0.09f, 0.12f, 0.18f, 0.25f, false, onImpact);
+            }
         }
 
         public Sequence PlaySpecial(FighterView target, Action onImpact)
@@ -259,6 +290,115 @@ namespace NTGH.Battle
             seq.AppendCallback(EndAction);
             m_actionSeq = seq;
             return seq;
+        }
+
+        /// <summary>Crouch before a signature attack: back off and squash.</summary>
+        private Sequence BeginSignature(float backOff, float squash, float time)
+        {
+            BeginAction();
+            float dir = Dir;
+            var seq = DOTween.Sequence().SetLink(gameObject);
+            seq.Append(m_rect.DOAnchorPos(m_home + new Vector2(-dir * backOff, 0f), time).SetEase(Ease.OutQuad));
+            seq.Join(m_visual.DOScale(new Vector3(dir * (2f - squash), squash, 1f), time).SetEase(Ease.OutQuad));
+            return seq;
+        }
+
+        /// <summary>Back to idle and to the home position.</summary>
+        private Sequence FinishSignature(Sequence seq, float returnTime)
+        {
+            seq.AppendCallback(() => SetPose(FighterPose.Idle));
+            seq.Append(m_rect.DOAnchorPos(m_home, returnTime).SetEase(Ease.OutQuad));
+            seq.AppendCallback(EndAction);
+            m_actionSeq = seq;
+            return seq;
+        }
+
+        private Sequence BuildCombo(Action onImpact)
+        {
+            const int hits = 3;
+            float dir = Dir;
+            Sequence seq = BeginSignature(25f, 0.96f, 0.1f);
+            for (int i = 0; i < hits; i++)
+            {
+                bool last = i == hits - 1;
+                FighterPose pose = i % 2 == 0 ? FighterPose.Attack2 : FighterPose.Attack;
+                float reach = Attack2Dash * (0.8f + 0.1f * i);
+                if (i > 0)
+                {
+                    // pull back a little between punches so each one reads as a new hit
+                    seq.Append(m_rect.DOAnchorPos(m_home + new Vector2(dir * (reach - Attack2Dash * 0.25f), 0f), 0.05f).SetEase(Ease.OutQuad));
+                }
+                seq.AppendCallback(() => SetPose(pose));
+                seq.Append(m_rect.DOAnchorPos(m_home + new Vector2(dir * reach, 0f), i == 0 ? 0.09f : 0.05f).SetEase(Ease.OutQuad));
+                seq.Join(m_visual.DOScale(new Vector3(dir, 1f, 1f), 0.05f));
+                seq.AppendCallback(() => onImpact?.Invoke());
+                seq.AppendInterval(last ? 0.16f : 0.06f);
+            }
+            return FinishSignature(seq, 0.25f);
+        }
+
+        private Sequence BuildLeap(Action onImpact)
+        {
+            float dir = Dir;
+            float height = m_bodySize.y * 0.14f;
+            Sequence seq = BeginSignature(35f, 0.9f, 0.12f);
+            seq.AppendCallback(() => SetPose(FighterPose.Attack2));
+            // up and forward, hit near the top, then drop to the ground
+            seq.Append(m_rect.DOAnchorPosX(m_home.x + dir * Attack2Dash, 0.2f).SetEase(Ease.OutSine));
+            seq.Join(m_visual.DOAnchorPosY(height, 0.2f).SetEase(Ease.OutQuad));
+            seq.Join(m_visual.DOScale(new Vector3(dir, 1f, 1f), 0.1f));
+            seq.Join(m_visual.DOLocalRotate(new Vector3(0f, 0f, -dir * 6f), 0.2f).SetEase(Ease.OutQuad));
+            seq.AppendCallback(() => onImpact?.Invoke());
+            seq.AppendInterval(0.1f);
+            seq.Append(m_visual.DOAnchorPosY(0f, 0.14f).SetEase(Ease.InQuad));
+            seq.Join(m_visual.DOLocalRotate(Vector3.zero, 0.14f));
+            return FinishSignature(seq, 0.25f);
+        }
+
+        private Sequence BuildSpin(Action onImpact)
+        {
+            const float spinTime = 0.24f;
+            float dir = Dir;
+            Sequence seq = BeginSignature(20f, 0.95f, 0.1f);
+            // a flat sprite turns around by squeezing its width: front, edge, back, edge, front
+            bool struck = false;
+            seq.Append(DOVirtual.Float(0f, 1f, spinTime, t =>
+            {
+                float c = Mathf.Cos(t * Mathf.PI * 2f);
+                float width = Mathf.Max(0.12f, Mathf.Abs(c)) * (c < 0f ? -1f : 1f);
+                m_visual.localScale = new Vector3(dir * width, 1f, 1f);
+                if (!struck && t >= 0.75f)
+                {
+                    struck = true;
+                    SetPose(FighterPose.Attack2);
+                }
+            }).SetEase(Ease.InOutSine));
+            seq.Join(m_rect.DOAnchorPos(m_home + new Vector2(dir * Attack2Dash, 0f), spinTime).SetEase(Ease.InQuad));
+            seq.AppendCallback(() =>
+            {
+                m_visual.localScale = new Vector3(dir, 1f, 1f);
+                SetPose(FighterPose.Attack2);
+                onImpact?.Invoke();
+            });
+            seq.AppendInterval(0.2f);
+            return FinishSignature(seq, 0.25f);
+        }
+
+        private Sequence BuildRise(Action onImpact)
+        {
+            float dir = Dir;
+            float height = m_bodySize.y * 0.06f;
+            Sequence seq = BeginSignature(15f, 0.88f, 0.14f);
+            // slide in low, then stretch upward into the punch
+            seq.Append(m_rect.DOAnchorPos(m_home + new Vector2(dir * Attack2Dash, 0f), 0.09f).SetEase(Ease.OutQuad));
+            seq.AppendCallback(() => SetPose(FighterPose.Attack2));
+            seq.Append(m_visual.DOScale(new Vector3(dir * 0.97f, 1.05f, 1f), 0.07f).SetEase(Ease.OutQuad));
+            seq.Join(m_visual.DOAnchorPosY(height, 0.07f).SetEase(Ease.OutQuad));
+            seq.AppendCallback(() => onImpact?.Invoke());
+            seq.AppendInterval(0.14f);
+            seq.Append(m_visual.DOAnchorPosY(0f, 0.1f).SetEase(Ease.InQuad));
+            seq.Join(m_visual.DOScale(new Vector3(dir, 1f, 1f), 0.1f));
+            return FinishSignature(seq, 0.25f);
         }
 
         // ---------------------------------------------------------------- Internals

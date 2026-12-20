@@ -83,12 +83,18 @@ public class CharacterData : ScriptableObject
     [SerializeField] private Sprite m_fighterAttack;
     [SerializeField] private Sprite m_fighterSpecial;
     [SerializeField] private Sprite m_fighterHurt;
+    [Tooltip("Đòn riêng của nhân vật. Trong trận, đòn thường chọn ngẫu nhiên giữa attack và attack2. Trống = chỉ dùng attack.")]
+    [SerializeField] private Sprite m_fighterAttack2;
+    [Tooltip("Kiểu di chuyển của đòn riêng: Combo = đấm liên hoàn, Leap = bay người, Spin = xoay người, Rise = móc hất.")]
+    [SerializeField] private NTGH.Battle.FighterMove m_fighterAttack2Move;
     [Tooltip("Màu hào quang khi tung chiêu đặc biệt.")]
     [SerializeField] private Color m_fighterAuraColor = new Color(1f, 0.5f, 0.1f, 1f);
     [Tooltip("Quãng lao tới khi đánh thường (px ở thang ảnh 1024). 0 = mặc định.")]
     [SerializeField, Min(0f)] private float m_fighterAttackDash;
     [Tooltip("Quãng lao tới khi đánh chiêu đặc biệt (px ở thang ảnh 1024). 0 = mặc định.")]
     [SerializeField, Min(0f)] private float m_fighterSpecialDash;
+    [Tooltip("Quãng lao tới khi đánh đòn riêng (px ở thang ảnh 1024). 0 = mặc định.")]
+    [SerializeField, Min(0f)] private float m_fighterAttack2Dash;
 
     [Header("Teammate Card – Unlock")]
     [Tooltip("Story: chỉ nhận qua cốt truyện (thoại tặng thẻ, thẻ intro, thẻ hỗ trợ của địch gặp lần đầu). " +
@@ -192,16 +198,22 @@ public class CharacterData : ScriptableObject
     public float FighterAttackDash => m_fighterAttackDash > 0f ? m_fighterAttackDash : (SpecialFallback != null ? SpecialFallback.m_fighterAttackDash : 0f);
     /// <summary>Special dash in 1024-px art scale (0 = default).</summary>
     public float FighterSpecialDash => m_fighterSpecialDash > 0f ? m_fighterSpecialDash : (SpecialFallback != null ? SpecialFallback.m_fighterSpecialDash : 0f);
+    const float DefaultAttack2Dash = 220f;
+    /// <summary>The asset whose fighter art is used: this one, or its linked card when it has no idle pose.</summary>
+    CharacterData FighterSource => m_fighterIdle == null && SpecialFallback != null ? SpecialFallback : this;
+    public NTGH.Battle.FighterMove FighterAttack2Move => FighterSource.m_fighterAttack2Move;
+    /// <summary>Signature attack dash in 1024-px art scale.</summary>
+    public float FighterAttack2Dash => FighterSource.m_fighterAttack2Dash > 0f ? FighterSource.m_fighterAttack2Dash : DefaultAttack2Dash;
     /// <summary>Fighter poses: own sprites, else the linked card's, else null.</summary>
     public NTGH.Battle.FighterPoseSet FighterPoses
     {
         get
         {
             if (m_fighterIdle != null)
-                return new NTGH.Battle.FighterPoseSet(m_fighterIdle, m_fighterAttack, m_fighterSpecial, m_fighterHurt);
+                return new NTGH.Battle.FighterPoseSet(m_fighterIdle, m_fighterAttack, m_fighterSpecial, m_fighterHurt, m_fighterAttack2);
             CharacterData fb = SpecialFallback;
             return fb != null && fb.m_fighterIdle != null
-                ? new NTGH.Battle.FighterPoseSet(fb.m_fighterIdle, fb.m_fighterAttack, fb.m_fighterSpecial, fb.m_fighterHurt)
+                ? new NTGH.Battle.FighterPoseSet(fb.m_fighterIdle, fb.m_fighterAttack, fb.m_fighterSpecial, fb.m_fighterHurt, fb.m_fighterAttack2)
                 : null;
         }
     }

@@ -23,8 +23,9 @@ Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh c
 | 7 | `KhungLong` | Khủng Long | Có | Có | Có | Có |
 | 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | Có | Có | Có | Có |
 | 9 | `HanTan` | Hàn Tân | Có | Có | Có | Có |
+| 10 | `DaiPhi` | Đại Phi | Có | Có | Có | Có |
 
-Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`, `DaiThienNhi`, `QuaDen`, `ThaiTu`, `KhungLong`, `ThapTamMuoi`, `HanTan`.
+Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`, `DaiThienNhi`, `QuaDen`, `ThaiTu`, `KhungLong`, `ThapTamMuoi`, `HanTan`, `DaiPhi`. Ảnh đòn riêng `attack2`: xem `docs/Battle/Fighter.md`.
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
 
@@ -43,6 +44,7 @@ Màu khí (`m_fighterAuraColor` trong CharacterData, dùng cho hiệu ứng nổ
 | `KhungLong` | Xanh ngọc `#00BFA5` | Đã khớp (0, 0.75, 0.65) |
 | `ThapTamMuoi` | Hồng `#F50057` | Đã khớp (1, 0.15, 0.5) |
 | `HanTan` | Xanh băng `#90D5FF` | Đã khớp (0.565, 0.835, 1) |
+| `DaiPhi` | Trắng bạc `#DCE6F5` | Đã khớp (0.86, 0.9, 0.96) |
 
 Ảnh nổ `Fx/fx_special_burst.png` đã đổi sang trắng xám (19/12) nên nhận đúng mọi màu khí.
 
