@@ -49,10 +49,10 @@ MonoBehaviour:
   m_specialDamageMultiplier: 0
   m_specialMoveArt: {fileID: 0}
   m_fighterIdle: {fileID: 21300000, guid: 6cdfbfd22738a0f45a4af510b6dcddd0, type: 3}
-  m_fighterAttack: {fileID: 0}
-  m_fighterSpecial: {fileID: 0}
+  m_fighterAttack: {fileID: 21300000, guid: fda8216188c743578865806d6267f592, type: 3}
+  m_fighterSpecial: {fileID: 21300000, guid: a32a49d44c9a4d1fb7d7f6d36cb8e59e, type: 3}
   m_fighterHurt: {fileID: 21300000, guid: c45118ffa528d8f45a3d7d7ca286cc1d, type: 3}
-  m_fighterAuraColor: {r: 1, g: 0.5, b: 0.1, a: 1}
+  m_fighterAuraColor: {r: 0.08, g: 0.4, b: 1, a: 1}
   m_fighterAttackDash: 0
   m_fighterSpecialDash: 0
   m_unlockSource: 0

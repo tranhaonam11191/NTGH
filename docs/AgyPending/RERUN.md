@@ -1,14 +1,14 @@
 # Ảnh agy còn thiếu (1.7.0): chạy lại bằng tay
 
-Cập nhật 2026-12-19. Lịch chạy tự động đã tắt; chạy lại khi hạn mức tạo ảnh của agy đã reset.
+Cập nhật 2026-12-20. Lịch chạy tự động đã tắt; chạy lại khi hạn mức tạo ảnh của agy đã reset.
 
-Lượt gần nhất: 19/12 khoảng 16:00, thêm 12 pose (đã import, gán vào game, commit `07999ab`), rồi hết hạn mức ảnh. Hạn mức reset khoảng 21:00 ngày 19/12.
+Lượt gần nhất: 20/12 khoảng 08:12–08:18, thêm 6 pose (hoàn tất `ThaiTu` `attack/hurt` — đủ 4/4, và đủ 4/4 `KhungLong` `idle/attack/special/hurt`), rồi hết hạn mức ảnh (`RESOURCE_EXHAUSTED`, HTTP 429). Hạn mức reset sau `134h54m` (khoảng 23:12 ngày 25/12).
 
-Mỗi lượt hạn mức chỉ tạo được khoảng 9–12 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); khoảng 5 giờ sau mới reset. `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
+Mỗi lượt hạn mức chỉ tạo được khoảng 9–12 ảnh rồi báo `RESOURCE_EXHAUSTED` (HTTP 429); thường khoảng 5 giờ sau mới reset, nhưng có lượt phải chờ nhiều ngày (lượt 20/12: 134 giờ). `agy usage` không cho biết hạn mức tạo ảnh, chỉ cho biết hạn mức Gemini.
 
-## Còn thiếu: 29 ảnh
+## Còn thiếu: 15 ảnh
 
-### Pose nhân vật: 22 ảnh
+### Pose nhân vật: 8 ảnh
 
 Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh có prompt `docs/AgyPending/Fighters/<Id>/<Id>_<pose>.md` và ảnh tham chiếu trong cùng thư mục.
 
@@ -17,14 +17,14 @@ Lưu vào `Assets/Project/Textures/Fighters/<Id>/<Id>_<pose>.png`. Mỗi ảnh c
 | 1 | `TuongChay` | Tượng Chạy | Có | Có | Có | Có |
 | 2 | `ADung` | A Dũng | Có | Có | Có | Có |
 | 3 | `ALac` | A Lạc | Có | Có | Có | Có |
-| 4 | `DaiThienNhi` | Đại Thiên Nhị (nam) | Có | **Thiếu** | **Thiếu** | Có |
-| 5 | `QuaDen` | Quạ Đen | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
-| 6 | `ThaiTu` | Thái Tử | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
-| 7 | `KhungLong` | Khủng Long | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
+| 4 | `DaiThienNhi` | Đại Thiên Nhị (nam) | Có | Có | Có | Có |
+| 5 | `QuaDen` | Quạ Đen | Có | Có | Có | Có |
+| 6 | `ThaiTu` | Thái Tử | Có | Có | Có | Có |
+| 7 | `KhungLong` | Khủng Long | Có | Có | Có | Có |
 | 8 | `ThapTamMuoi` | Thập Tam Muội (nữ) | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 | 9 | `HanTan` | Hàn Tân | **Thiếu** | **Thiếu** | **Thiếu** | **Thiếu** |
 
-Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`.
+Đã có đủ 4 pose: `DauBu`, `TranHaoNam` (dùng làm mẫu tỉ lệ), `TuongChay`, `ADung`, `ALac`, `DaiThienNhi`, `QuaDen`, `ThaiTu`, `KhungLong`.
 
 Quy cách (chi tiết trong `docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md`): PNG 1024×1024 RGBA, nền trong suốt, quay mặt sang phải, chân chạm y=990, cùng chiều cao với mẫu `DauBu`. Làm đủ 4 pose của một nhân vật rồi mới sang nhân vật kế; pose sau lấy `<Id>_idle.png` làm tham chiếu khóa mặt và trang phục.
 
@@ -36,15 +36,15 @@ Màu khí (`m_fighterAuraColor` trong CharacterData, dùng cho hiệu ứng nổ
 | `TuongChay` | Vàng | Đã khớp (1, 0.78, 0.15) |
 | `ADung` | Xanh lá | Đã khớp (0.2, 0.9, 0.4) |
 | `ALac` | Đỏ | Đã khớp (1, 0.18, 0.15) |
-| `TranHaoNam` | Xanh dương tím | **Chưa**, đang để cam |
-| `DaiThienNhi` | Xanh dương `#1565FF` (theo prompt) | **Chưa**, chờ ảnh `special` |
-| `QuaDen` | Tím `#6A1B9A` (theo prompt) | **Chưa**, chờ ảnh |
-| `ThaiTu` | Vàng kim `#FFB300` (theo prompt) | **Chưa**, chờ ảnh |
-| `KhungLong` | Xanh ngọc `#00BFA5` (theo prompt) | **Chưa**, chờ ảnh |
+| `TranHaoNam` | Xanh dương tím | Đã khớp (0.35, 0.4, 1) |
+| `DaiThienNhi` | Xanh dương `#1565FF` | Đã khớp (0.08, 0.4, 1) |
+| `QuaDen` | Tím `#6A1B9A` | Đã khớp (0.6, 0.2, 0.95), sáng hơn ảnh để hiệu ứng nổ không bị tối |
+| `ThaiTu` | Vàng kim `#FFB300` | Đã khớp (1, 0.7, 0.05) |
+| `KhungLong` | Xanh ngọc `#00BFA5` | Đã khớp (0, 0.75, 0.65) |
 | `ThapTamMuoi` | Hồng `#F50057` (theo prompt) | **Chưa**, chờ ảnh |
 | `HanTan` | Xanh băng `#90D5FF` (theo prompt) | **Chưa**, chờ ảnh |
 
-Ảnh nổ `Fx/fx_special_burst.png` vốn màu cam và bị nhân với màu khí, nên các màu xanh dương, tím, xanh băng sẽ ra xỉn. Cần đổi ảnh nổ sang trắng xám trước khi đặt các màu này.
+Ảnh nổ `Fx/fx_special_burst.png` đã đổi sang trắng xám (19/12) nên nhận đúng mọi màu khí.
 
 ### Nền màn chơi: 7 ảnh
 
@@ -85,7 +85,7 @@ Hoặc tách thành hai task chạy song song (mỗi lệnh một cửa sổ).
 Pose nhân vật:
 
 ```bash
-bash Tools/Agy/agy_guard.sh agy_poses.log Poses -- -p "Tiếp tục task docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md: tạo các pose còn thiếu theo bảng trong docs/AgyPending/RERUN.md, đúng thứ tự (TuongChay attack/special trước). Dùng prompt và ảnh tham chiếu sẵn ở docs/AgyPending/Fighters/<Id>/. Đại Thiên Nhị là NAM. Đúng quy cách 1024x1024 RGBA nền trong, quay phải, chân y=990, cùng tỉ lệ với DauBu. Lưu vào Assets/Project/Textures/Fighters/<Id>/. Hết hạn mức ảnh thì dừng, cập nhật bảng trong docs/AgyPending/RERUN.md và dòng A2 trong PENDING.md." --add-dir "D:\NTGH" --add-dir "D:\Projects_UNITY\NTGH2\ntgh" --dangerously-skip-permissions
+bash Tools/Agy/agy_guard.sh agy_poses.log Poses -- -p "Tiếp tục task docs/ANTIGRAVITY_FIGHTER_POSES_ALL_TASK.md: tạo các pose còn thiếu theo bảng trong docs/AgyPending/RERUN.md, đúng thứ tự (ThapTamMuoi trước, rồi HanTan). Dùng prompt và ảnh tham chiếu sẵn ở docs/AgyPending/Fighters/<Id>/. Thập Tam Muội là NỮ. Đúng quy cách 1024x1024 RGBA nền trong, quay phải, chân y=990, cùng tỉ lệ với DauBu. Lưu vào Assets/Project/Textures/Fighters/<Id>/. Hết hạn mức ảnh thì dừng, cập nhật bảng trong docs/AgyPending/RERUN.md và dòng A2 trong PENDING.md." --add-dir "D:\NTGH" --add-dir "D:\Projects_UNITY\NTGH2\ntgh" --dangerously-skip-permissions
 ```
 
 Nền màn chơi:
@@ -98,8 +98,8 @@ Log nằm ở file đầu tiên truyền cho `agy_guard.sh` (`agy_poses.log`, `a
 
 ## Sau khi ảnh về
 
-1. Xem nhanh ảnh: pose đứng đúng đường chân và cùng cỡ với `DauBu`; nền khớp góc máy với `Stage_Level01`.
-2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. Console in bảng các nhân vật/màn đã gán.
+1. Xem nhanh ảnh: pose đứng đúng đường chân và cùng cỡ với `DauBu`; nền khớp góc máy với `Stage_Level01`. Soi khoảng hở giữa tay và thân xem còn sót nền trắng không (đã sửa ở `KhungLong_special`, `ALac_special`, `TuongChay_special`, `TuongChay_hurt`).
+2. Trong Unity: **NTGH > Battle > Assign Fighter Poses** và **NTGH > Battle > Assign Stage Backgrounds**. 14 pose của hai lượt 22:30 ngày 19/12 và 08:12 ngày 20/12 đã gán thẳng vào file `.asset` và `.meta` vì Unity của dự án không mở; chạy lại menu đầu tiên một lần để xác nhận. Console in bảng các nhân vật/màn đã gán.
 3. Đặt màu khí của nhân vật vừa có ảnh `special` theo bảng màu khí ở trên.
 4. Cập nhật các bảng trong file này, `PENDING.md`, và dòng 100 sheet Backlog.
 

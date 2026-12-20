@@ -48,6 +48,13 @@ MonoBehaviour:
   m_specialSwordCount: 5
   m_specialDamageMultiplier: 1.2
   m_specialMoveArt: {fileID: 0}
+  m_fighterIdle: {fileID: 21300000, guid: aaeb5006827a42c1959fd9fefad5b3f8, type: 3}
+  m_fighterAttack: {fileID: 21300000, guid: 4d77f176e5894efdb0ccd5f4459f9103, type: 3}
+  m_fighterSpecial: {fileID: 21300000, guid: 1f236afd269c4a53adb87257b526c60b, type: 3}
+  m_fighterHurt: {fileID: 21300000, guid: 57edb2137ede4f0dbee35a16b9b5465d, type: 3}
+  m_fighterAuraColor: {r: 0.6, g: 0.2, b: 0.95, a: 1}
+  m_fighterAttackDash: 0
+  m_fighterSpecialDash: 0
   m_unlockSource: 1
   m_unlockMethod: 1
   m_priceGold: 800
