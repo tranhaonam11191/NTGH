@@ -1162,43 +1162,40 @@ public class GameController : MonoBehaviour
         slot.Tick(Time.deltaTime);
         if (!slot.IsReady) return;
         slot.ResetCharge();
-        LaunchWeaponVolley(slot, isPlayer, loadout.WeaponSwordCount, loadout.WeaponDamageMultiplier);
+        slot.PlayFire();
+        LaunchWeaponVolley(slot, isPlayer, loadout);
     }
 
-    /// <summary>Weapon slot volley: flying swords from the slot to the opponent, each dealing its own (defended) damage.</summary>
-    void LaunchWeaponVolley(WeaponSlotView slot, bool isPlayer, int count, float multiplier)
+    /// <summary>
+    /// Weapon slot volley: the match-3 attack effect with the sword replaced by the equipped weapon's image, flying
+    /// from the slot to the opponent. Each one deals its own (defended) damage.
+    /// </summary>
+    void LaunchWeaponVolley(WeaponSlotView slot, bool isPlayer, BattleLoadout loadout)
     {
+        int count = loadout.WeaponSwordCount;
         if (endGame || Data == null || count <= 0) return;
-        CharacterOnGame attacker = isPlayer ? Player : Enemy;
         CharacterOnGame target = isPlayer ? Enemy : Player;
         int power = isPlayer ? m_PlayerPower : m_EnemyPower;
         int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
-        int damage = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
+        int damage = BattleBalance.ApplyDefense(
+            BattleBalance.SpecialSwordDamage(power, loadout.WeaponDamageMultiplier), defense);
+
+        Action onHit = () =>
+        {
+            if (isPlayer) Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
+            else Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
+            if (m_battleStage != null) m_battleStage.PlayWeaponHit(!isPlayer);
+        };
 
         float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
-        Vector3 center = slot != null && slot.transform is RectTransform slotRect
-            ? GetRectWorldPosition(slotRect, effectZ)
-            : GetAvatarWorldPosition(attacker, effectZ);
+        Vector3 center = GetRectWorldPosition(slot.transform as RectTransform, effectZ);
+        // The slot sits at the screen edge: line the weapons up toward the middle so none starts off-screen.
+        float inward = isPlayer ? 1f : -1f;
         for (int i = 0; i < count; i++)
         {
-            Vector3 start = center + new Vector3((i - (count - 1) / 2f) * m_specialSwordSpread, 0f, 0f);
-            float delay = i * m_specialSwordStagger;
-            if (isPlayer)
-            {
-                LaunchAttackEffect(start, target, damage, () =>
-                {
-                    Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
-                    if (m_battleStage != null) m_battleStage.PlayWeaponHit(false);
-                }, delay);
-            }
-            else
-            {
-                LaunchAttackEffect(start, target, damage, () =>
-                {
-                    Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
-                    if (m_battleStage != null) m_battleStage.PlayWeaponHit(true);
-                }, delay);
-            }
+            Vector3 start = center + new Vector3(inward * (1f + i * 0.5f * m_specialSwordSpread), 0f, 0f);
+            LaunchAttackEffect(start, target, damage, onHit, i * m_specialSwordStagger,
+                loadout.WeaponIcon, loadout.WeaponTipAngle);
         }
     }
 
@@ -1900,14 +1897,15 @@ public class GameController : MonoBehaviour
         return worldPos;
     }
 
-    private void LaunchAttackEffect(Vector3 startPosition, CharacterOnGame target, int damageAmount, Action onHit, float startDelay = 0f)
+    private void LaunchAttackEffect(Vector3 startPosition, CharacterOnGame target, int damageAmount, Action onHit, float startDelay = 0f,
+        Sprite weaponSprite = null, float weaponTipAngle = SwordTipAngle)
     {
         if (startDelay > 0f)
         {
             DOVirtual.DelayedCall(startDelay, () =>
             {
                 if (endGame) return;
-                LaunchAttackEffect(startPosition, target, damageAmount, onHit, 0f);
+                LaunchAttackEffect(startPosition, target, damageAmount, onHit, 0f, weaponSprite, weaponTipAngle);
             }).SetLink(gameObject);
             return;
         }
@@ -1935,7 +1933,7 @@ public class GameController : MonoBehaviour
             if (endGame) return;
             onHit?.Invoke();
             if (layer != null) ShowMatchDamage(layer, targetLocal, damageAmount);
-        });
+        }, weaponSprite, weaponTipAngle);
         if (!launched)
         {
             onHit?.Invoke();
@@ -1943,12 +1941,21 @@ public class GameController : MonoBehaviour
         }
     }
 
-    /// <summary>Throws one pooled sword effect from start to target. Returns false when no effect could be spawned.</summary>
-    private bool FlySword(Vector3 startWorld, Vector3 targetWorld, Action onArrive)
+    /// <summary>The BuffAttack_01 sword texture points straight up.</summary>
+    private const float SwordTipAngle = 90f;
+
+    /// <summary>
+    /// Throws one pooled sword effect from start to target. With <paramref name="weaponSprite"/> the sword layers show
+    /// that weapon instead (its tip points at <paramref name="tipAngle"/> degrees in the image).
+    /// Returns false when no effect could be spawned.
+    /// </summary>
+    private bool FlySword(Vector3 startWorld, Vector3 targetWorld, Action onArrive,
+        Sprite weaponSprite = null, float tipAngle = SwordTipAngle)
     {
         Vector2 dir = new Vector2(targetWorld.x - startWorld.x, targetWorld.y - startWorld.y);
-        // BuffAttack_01 sword texture points straight up (+Y); Billboard startRotation is clockwise in radians.
+        // Atan2(x, y) aims an image that points straight up; Billboard startRotation is clockwise in radians.
         float swordRotationRad = dir.sqrMagnitude > 0.0001f ? Mathf.Atan2(dir.x, dir.y) : 0f;
+        swordRotationRad += (tipAngle - SwordTipAngle) * Mathf.Deg2Rad;
 
         ParticleSystem effect = ObjectPoolManager.Instance.Rent(m_effAttack, startWorld, m_effAttack.transform.rotation);
         if (effect == null) return false;
@@ -1965,6 +1972,7 @@ public class GameController : MonoBehaviour
             if (ps == effect || ps.name == "Sword")
             {
                 main.startRotation = swordRotationRad;
+                SetSwordSprite(ps, weaponSprite);
             }
         }
         if (!effect.TryGetComponent<PooledParticleAutoReturn>(out _))
@@ -1986,6 +1994,18 @@ public class GameController : MonoBehaviour
             .AppendCallback(() => onArrive?.Invoke())
             .Append(effect.transform.DOMove(recoilWorld, 0.12f).SetEase(Ease.OutBack));
         return true;
+    }
+
+    /// <summary>Shows a weapon image on a sword layer, or the material's own sword when null (instances are pooled).</summary>
+    private static void SetSwordSprite(ParticleSystem ps, Sprite weaponSprite)
+    {
+        var sheet = ps.textureSheetAnimation;
+        sheet.enabled = weaponSprite != null;
+        if (weaponSprite == null) return;
+        // Sprite mode also works when the icon is packed in an atlas.
+        sheet.mode = ParticleSystemAnimationMode.Sprites;
+        if (sheet.spriteCount == 0) sheet.AddSprite(weaponSprite);
+        else sheet.SetSprite(0, weaponSprite);
     }
 
     private void ShowMatchDamage(RectTransform layer, Vector2 target, int amount)

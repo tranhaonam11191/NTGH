@@ -26,12 +26,16 @@ namespace NTGH.UI
         [SerializeField, Min(0f)] private float m_weaponDamageMultiplier;
         [Tooltip("Hồi chiêu (giây). 0 = mặc định theo id (Katana 8, MaLoan 12, còn lại 8).")]
         [SerializeField, Min(0f)] private float m_weaponCooldownSeconds;
+        [Tooltip("Hướng mũi vũ khí trong ảnh, tính bằng độ (0 = sang phải, 45 = chéo lên phải, 90 = lên trên). Dùng để xoay mũi về phía đối thủ khi bay.")]
+        [SerializeField] private float m_weaponTipAngle = 45f;
 
         public string Id => m_id;
         public int StatValue => m_statValue;
         public int WeaponSwordCount => m_weaponSwordCount > 0 ? m_weaponSwordCount : (HasId("maloan") ? 5 : 3);
         public float WeaponDamageMultiplier => m_weaponDamageMultiplier > 0f ? m_weaponDamageMultiplier : (HasId("maloan") ? 0.7f : 0.6f);
         public float WeaponCooldownSeconds => m_weaponCooldownSeconds > 0f ? m_weaponCooldownSeconds : (HasId("maloan") ? 12f : 8f);
+
+        public float WeaponTipAngle => m_weaponTipAngle;
 
         private bool HasId(string part)
         {

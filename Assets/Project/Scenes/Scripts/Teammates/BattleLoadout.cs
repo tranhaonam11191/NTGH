@@ -19,6 +19,8 @@ namespace NTGH.Teammates
         public int WeaponSwordCount { get; set; }
         public float WeaponDamageMultiplier { get; set; }
         public float WeaponCooldownSeconds { get; set; }
+        /// <summary>Direction of the tip in the weapon image, in degrees (0 = right, 90 = up).</summary>
+        public float WeaponTipAngle { get; set; }
 
         public string OutfitId { get; set; }
         public string OutfitName { get; set; }
@@ -239,6 +241,7 @@ namespace NTGH.Teammates
             loadout.WeaponSwordCount = entry.WeaponSwordCount;
             loadout.WeaponDamageMultiplier = entry.WeaponDamageMultiplier;
             loadout.WeaponCooldownSeconds = entry.WeaponCooldownSeconds;
+            loadout.WeaponTipAngle = entry.WeaponTipAngle;
         }
 
         private static int ResolveWeaponBonusAttack(SelectableItemEntry entry)

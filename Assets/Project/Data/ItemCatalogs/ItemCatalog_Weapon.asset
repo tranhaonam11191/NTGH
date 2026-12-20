@@ -29,6 +29,7 @@ MonoBehaviour:
     m_weaponSwordCount: 3
     m_weaponDamageMultiplier: 0.6
     m_weaponCooldownSeconds: 8
+    m_weaponTipAngle: 44
   - m_id: MaLoan
     m_displayName: "M\xE3 Loan"
     m_subtitle: "Uy l\u1EF1c \u2022 5 ki\u1EBFm / 12 gi\xE2y"
@@ -42,3 +43,4 @@ MonoBehaviour:
     m_weaponSwordCount: 5
     m_weaponDamageMultiplier: 0.7
     m_weaponCooldownSeconds: 12
+    m_weaponTipAngle: 42

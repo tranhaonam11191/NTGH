@@ -74,6 +74,14 @@ namespace NTGH.Battle
             Refresh();
         }
 
+        /// <summary>Short punch when the weapon attacks. Call after <see cref="ResetCharge"/>.</summary>
+        public void PlayFire()
+        {
+            StopPulse();
+            CacheScale();
+            m_pulse = transform.DOPunchScale(m_baseScale * 0.35f, 0.3f, 6, 0.6f).SetLink(gameObject);
+        }
+
         /// <summary>Advances the charge. Call every frame while the battle is running.</summary>
         public void Tick(float dt)
         {
