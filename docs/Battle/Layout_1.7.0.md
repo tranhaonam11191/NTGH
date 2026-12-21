@@ -8,7 +8,7 @@ Bản 1.7.0 đổi màn đánh theo concept `Concept_ver_1.7.0.png`: hai nhân v
 |---|---|
 | Hình nhân vật | Mỗi nhân vật 4 pose của **trang phục mặc định**: đứng, đánh, đòn đặc biệt, bị thương. Đổi pose + tween + VFX, không rig xương |
 | Trang phục | Chỉ còn làm đẹp ở Home, không hiện trong trận. Người chơi **luôn được +250 HP** (`BattleBalance.PlayerBonusHealth`), mức của trang phục cao nhất, dù mặc bộ nào |
-| Vũ khí | Không cầm trên tay. Là **slot vũ khí riêng** cạnh hàng thẻ, **hồi chiêu tính theo giây**: đầy thì phóng loạt kiếm bay (hiệu ứng kiếm hiện tại) vào đối thủ. Bỏ cộng Công cố định |
+| Vũ khí | *(Đã đổi: vũ khí không tự tấn công, chỉ cộng Công và làm địch đánh chậm hơn; xem `Weapon.md`.)* Không cầm trên tay. Là **slot vũ khí riêng** cạnh hàng thẻ, **hồi chiêu tính theo giây**: đầy thì phóng loạt kiếm bay (hiệu ứng kiếm hiện tại) vào đối thủ. Bỏ cộng Công cố định |
 | Chiêu đặc biệt (mana) | Bỏ kiếm bay. Chỉ còn anim pose đặc biệt + cut-in + nổ, tổng sát thương giữ như cũ (số kiếm × sát thương mỗi kiếm) |
 | Thẻ hỗ trợ | **3 thẻ mỗi bên** (trước là 4) + 1 slot vũ khí |
 | Nền sân khấu | **Mỗi màn một nền**, cùng một góc máy chuẩn (bên dưới). Ghi vào tab `Levels` của sheet Arc (cột `stageBackground`, `stageGroundY`); importer gán vào `LevelData`. Chân nhân vật đặt đúng mặt đường, có bóng đổ |

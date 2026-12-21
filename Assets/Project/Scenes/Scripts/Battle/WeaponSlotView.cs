@@ -1,5 +1,3 @@
-using System;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,144 +5,43 @@ using UnityEngine.UI;
 namespace NTGH.Battle
 {
     /// <summary>
-    /// Weapon support slot: charges over time (seconds), becomes ready, then GameController launches a sword volley
-    /// and calls <see cref="ResetCharge"/>. Only advances when <see cref="Tick"/> is called.
+    /// Shows the equipped weapon's icon under the health bar. The weapon never attacks on its own: it adds Công
+    /// (and slows an enemy's attacks), and the player's match swords take its image.
     /// </summary>
     public class WeaponSlotView : MonoBehaviour
     {
         [SerializeField] Image m_icon;
-        [Tooltip("Radial fill (Image Type = Filled, Radial 360) showing the charge.")]
+        [Tooltip("Old cooldown ring, hidden since the weapon stopped attacking on its own.")]
         [SerializeField] Image m_cooldownRing;
+        [Tooltip("Old cooldown text, cleared since the weapon stopped attacking on its own.")]
         [SerializeField] TextMeshProUGUI m_txtRemaining;
-        [SerializeField] float m_readyPulseScale = 1.12f;
 
-        float m_cooldown;
-        float m_elapsed;
-        bool m_hasWeapon;
-        bool m_readyShown;
-        int m_lastShownSeconds = -1;
-        Tween m_pulse;
-        Vector3 m_baseScale = Vector3.one;
-        bool m_scaleCached;
+        public bool HasWeapon { get; private set; }
 
-        /// <summary>Raised once each time the charge reaches full (before the owner resets it).</summary>
-        public event Action Fired;
-
-        public bool HasWeapon => m_hasWeapon;
-        public bool IsReady => m_hasWeapon && m_elapsed >= m_cooldown;
-        public float Progress => m_hasWeapon && m_cooldown > 0f ? Mathf.Clamp01(m_elapsed / m_cooldown) : 0f;
-
-        public void Setup(Sprite icon, float cooldownSeconds)
+        /// <summary>Shows the icon, or hides the slot when there is no weapon.</summary>
+        public void Setup(Sprite icon)
         {
-            CacheScale();
-            if (cooldownSeconds <= 0f)
+            if (m_cooldownRing != null) m_cooldownRing.gameObject.SetActive(false);
+            if (m_txtRemaining != null) m_txtRemaining.text = string.Empty;
+
+            HasWeapon = icon != null;
+            if (!HasWeapon)
             {
                 SetEmpty();
                 return;
             }
-            m_hasWeapon = true;
-            m_cooldown = cooldownSeconds;
             gameObject.SetActive(true);
             if (m_icon != null)
             {
                 m_icon.sprite = icon;
-                m_icon.enabled = icon != null;
+                m_icon.enabled = true;
             }
-            ResetCharge();
         }
 
         public void SetEmpty()
         {
-            CacheScale();
-            m_hasWeapon = false;
-            m_cooldown = 0f;
-            m_elapsed = 0f;
-            StopPulse();
-            if (m_cooldownRing != null) m_cooldownRing.fillAmount = 0f;
-            if (m_txtRemaining != null) m_txtRemaining.text = string.Empty;
+            HasWeapon = false;
             gameObject.SetActive(false);
-        }
-
-        public void ResetCharge()
-        {
-            m_elapsed = 0f;
-            m_readyShown = false;
-            m_lastShownSeconds = -1;
-            StopPulse();
-            Refresh();
-        }
-
-        /// <summary>Short punch when the weapon attacks. Call after <see cref="ResetCharge"/>.</summary>
-        public void PlayFire()
-        {
-            StopPulse();
-            CacheScale();
-            m_pulse = transform.DOPunchScale(m_baseScale * 0.35f, 0.3f, 6, 0.6f).SetLink(gameObject);
-        }
-
-        /// <summary>Advances the charge. Call every frame while the battle is running.</summary>
-        public void Tick(float dt)
-        {
-            if (!m_hasWeapon || dt <= 0f) return;
-            if (m_elapsed < m_cooldown)
-            {
-                m_elapsed = Mathf.Min(m_cooldown, m_elapsed + dt);
-                if (m_elapsed >= m_cooldown && !m_readyShown)
-                {
-                    m_readyShown = true;
-                    StartPulse();
-                    Fired?.Invoke();
-                }
-            }
-            Refresh();
-        }
-
-        void Refresh()
-        {
-            if (m_cooldownRing != null) m_cooldownRing.fillAmount = Progress;
-            if (m_txtRemaining != null)
-            {
-                int remaining = m_hasWeapon ? Mathf.CeilToInt(Mathf.Max(0f, m_cooldown - m_elapsed)) : 0;
-                if (remaining != m_lastShownSeconds)
-                {
-                    m_lastShownSeconds = remaining;
-                    m_txtRemaining.text = remaining > 0 ? remaining.ToString() : string.Empty;
-                }
-            }
-        }
-
-        void CacheScale()
-        {
-            if (m_scaleCached) return;
-            m_baseScale = transform.localScale;
-            m_scaleCached = true;
-        }
-
-        void StartPulse()
-        {
-            StopPulse();
-            CacheScale();
-            m_pulse = transform.DOScale(m_baseScale * m_readyPulseScale, 0.35f)
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo)
-                .SetLink(gameObject);
-        }
-
-        void StopPulse()
-        {
-            if (m_pulse != null && m_pulse.IsActive()) m_pulse.Kill();
-            m_pulse = null;
-            if (m_scaleCached) transform.localScale = m_baseScale;
-        }
-
-        void OnDisable()
-        {
-            StopPulse();
-        }
-
-        void OnDestroy()
-        {
-            StopPulse();
         }
     }
 }

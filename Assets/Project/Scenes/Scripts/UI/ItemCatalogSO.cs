@@ -19,21 +19,15 @@ namespace NTGH.UI
         [Tooltip("Chỉ số chiến đấu: vũ khí = +Công, outfit = +HP. 0 = suy ra từ id/subtitle (cũ).")]
         [SerializeField, Min(0)] private int m_statValue;
 
-        [Header("Weapon (support slot)")]
-        [Tooltip("Số kiếm bay mỗi đợt. 0 = mặc định theo id (Katana 3, MaLoan 5, còn lại 3).")]
-        [SerializeField, Min(0)] private int m_weaponSwordCount;
-        [Tooltip("Hệ số sát thương mỗi kiếm so với Công. 0 = mặc định theo id (Katana 0.6, MaLoan 0.7, còn lại 0.6).")]
-        [SerializeField, Min(0f)] private float m_weaponDamageMultiplier;
-        [Tooltip("Hồi chiêu (giây). 0 = mặc định theo id (Katana 8, MaLoan 12, còn lại 8).")]
-        [SerializeField, Min(0f)] private float m_weaponCooldownSeconds;
+        [Header("Weapon")]
+        [Tooltip("Giây cộng thêm vào khoảng cách giữa 2 đòn đánh của địch khi địch cầm vũ khí này (vũ khí nặng đánh chậm hơn). Không ảnh hưởng player. 0 = mặc định theo id (Katana 1, MaLoan 2, còn lại 1).")]
+        [SerializeField, Min(0f)] private float m_weaponAttackIntervalBonus;
         [Tooltip("Hướng mũi vũ khí trong ảnh, tính bằng độ (0 = sang phải, 45 = chéo lên phải, 90 = lên trên). Dùng để xoay mũi về phía đối thủ khi bay.")]
         [SerializeField] private float m_weaponTipAngle = 45f;
 
         public string Id => m_id;
         public int StatValue => m_statValue;
-        public int WeaponSwordCount => m_weaponSwordCount > 0 ? m_weaponSwordCount : (HasId("maloan") ? 5 : 3);
-        public float WeaponDamageMultiplier => m_weaponDamageMultiplier > 0f ? m_weaponDamageMultiplier : (HasId("maloan") ? 0.7f : 0.6f);
-        public float WeaponCooldownSeconds => m_weaponCooldownSeconds > 0f ? m_weaponCooldownSeconds : (HasId("maloan") ? 12f : 8f);
+        public float WeaponAttackIntervalBonus => m_weaponAttackIntervalBonus > 0f ? m_weaponAttackIntervalBonus : (HasId("maloan") ? 2f : 1f);
 
         public float WeaponTipAngle => m_weaponTipAngle;
 

@@ -6,6 +6,7 @@ using UnityEngine;
 /// - Thủ (defense) = character defence + support cards.
 /// - Match damage  = Công × multiplier (3 tiles ×1, 4 tiles ×1.5, 5+ tiles ×2), then reduced by the target's Thủ.
 /// - Every hit deals at least <see cref="DamageFloorPercent"/> of its raw damage.
+/// - An enemy holding a weapon waits that weapon's extra seconds between attacks (GameController.EnemyAttackInterval).
 /// - Mana (0..<see cref="MaxMana"/>): the player gains it per match, the enemy per attack; a full bar auto-casts a special move of several swords.
 /// </summary>
 public static class BattleBalance

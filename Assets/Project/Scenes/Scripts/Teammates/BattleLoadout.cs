@@ -13,12 +13,10 @@ namespace NTGH.Teammates
         public string WeaponId { get; set; }
         public string WeaponName { get; set; }
         public Sprite WeaponIcon { get; set; }
-        /// <summary>Legacy flat attack of the weapon. Kept for data/UI, no longer added to Công (the weapon is a cooldown slot now).</summary>
+        /// <summary>Flat attack of the weapon, added to Công. The weapon never attacks on its own.</summary>
         public int WeaponBonusAttack { get; set; }
-        /// <summary>Swords per volley of the weapon slot (0 = no weapon).</summary>
-        public int WeaponSwordCount { get; set; }
-        public float WeaponDamageMultiplier { get; set; }
-        public float WeaponCooldownSeconds { get; set; }
+        /// <summary>Seconds added to the enemy's time between attacks when an enemy holds this weapon (unused for the player).</summary>
+        public float WeaponAttackIntervalBonus { get; set; }
         /// <summary>Direction of the tip in the weapon image, in degrees (0 = right, 90 = up).</summary>
         public float WeaponTipAngle { get; set; }
 
@@ -30,10 +28,10 @@ namespace NTGH.Teammates
 
         public CharacterData[] Teammates { get; } = new CharacterData[TeammateCardDatabaseSO.MaxSquadSlots];
 
-        /// <summary>Attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count). The weapon no longer adds Công.</summary>
+        /// <summary>Weapon + attack cards (only the first <see cref="BattleBalance.MaxAttackCards"/> count).</summary>
         public int GetTotalAttackBonus()
         {
-            int bonus = 0;
+            int bonus = Mathf.Max(0, WeaponBonusAttack);
             int attackCards = 0;
             for (int i = 0; i < Teammates.Length && attackCards < BattleBalance.MaxAttackCards; i++)
             {
@@ -132,7 +130,7 @@ namespace NTGH.Teammates
                 loadout.WeaponName = weaponEntry.DisplayName;
                 loadout.WeaponIcon = weaponEntry.PreviewSprite;
                 loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(weaponEntry);
-                ApplyWeaponSlot(loadout, weaponEntry);
+                ApplyWeaponStats(loadout, weaponEntry);
             }
             else if (fallbackWeapon != null && fallbackWeapon.ItemReward != null)
             {
@@ -141,6 +139,7 @@ namespace NTGH.Teammates
                 loadout.WeaponIcon = fallbackWeapon.ItemReward.Sprite;
                 int fallbackPrice = NTGH.Economy.CurrencyConfig.GetItemPrice(fallbackWeapon.ItemReward.ID, fallbackWeapon.ItemReward.Price);
                 loadout.WeaponBonusAttack = ResolveWeaponBonusAttack(fallbackWeapon.ItemReward.ID, fallbackPrice);
+                loadout.WeaponTipAngle = 45f; // the catalog's default tip direction
             }
 
             // 2. Outfit
@@ -193,7 +192,7 @@ namespace NTGH.Teammates
                     loadout.WeaponBonusAttack = characterData.weaponBonusAttack > 0
                         ? characterData.weaponBonusAttack
                         : ResolveWeaponBonusAttack(entry);
-                    ApplyWeaponSlot(loadout, entry);
+                    ApplyWeaponStats(loadout, entry);
                 }
             }
             if (loadout.WeaponIcon == null && characterData.weaponIcon != null)
@@ -236,11 +235,9 @@ namespace NTGH.Teammates
             return null;
         }
 
-        private static void ApplyWeaponSlot(BattleLoadout loadout, SelectableItemEntry entry)
+        private static void ApplyWeaponStats(BattleLoadout loadout, SelectableItemEntry entry)
         {
-            loadout.WeaponSwordCount = entry.WeaponSwordCount;
-            loadout.WeaponDamageMultiplier = entry.WeaponDamageMultiplier;
-            loadout.WeaponCooldownSeconds = entry.WeaponCooldownSeconds;
+            loadout.WeaponAttackIntervalBonus = entry.WeaponAttackIntervalBonus;
             loadout.WeaponTipAngle = entry.WeaponTipAngle;
         }
 

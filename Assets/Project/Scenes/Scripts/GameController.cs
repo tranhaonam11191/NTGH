@@ -389,9 +389,9 @@ public class GameController : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] Image m_WeaponImage;
     CreateItemReward weapon;
-    [Tooltip("Weapon support slot of the player (cooldown in seconds, then a sword volley). Optional.")]
+    [Tooltip("Icon of the player's equipped weapon under the health bar. Optional.")]
     [SerializeField] WeaponSlotView m_playerWeaponSlot;
-    [Tooltip("Weapon support slot of the enemy. Optional.")]
+    [Tooltip("Icon of the enemy's equipped weapon. Optional.")]
     [SerializeField] WeaponSlotView m_enemyWeaponSlot;
 
     [Header("Stage (1.7.0)")]
@@ -1139,64 +1139,11 @@ public class GameController : MonoBehaviour
         SetupWeaponSlot(m_enemyWeaponSlot, m_EnemyLoadout);
     }
 
+    /// <summary>The weapon is a stat item (Công, enemy attack pace): the slot only shows its icon.</summary>
     static void SetupWeaponSlot(WeaponSlotView slot, BattleLoadout loadout)
     {
         if (slot == null) return;
-        if (loadout == null || loadout.WeaponSwordCount <= 0 || loadout.WeaponCooldownSeconds <= 0f)
-        {
-            slot.SetEmpty();
-            return;
-        }
-        slot.Setup(loadout.WeaponIcon, loadout.WeaponCooldownSeconds);
-    }
-
-    void TickWeaponSlots()
-    {
-        TickWeaponSlot(m_playerWeaponSlot, m_PlayerLoadout, true);
-        TickWeaponSlot(m_enemyWeaponSlot, m_EnemyLoadout, false);
-    }
-
-    void TickWeaponSlot(WeaponSlotView slot, BattleLoadout loadout, bool isPlayer)
-    {
-        if (slot == null || !slot.HasWeapon || loadout == null) return;
-        slot.Tick(Time.deltaTime);
-        if (!slot.IsReady) return;
-        slot.ResetCharge();
-        slot.PlayFire();
-        LaunchWeaponVolley(slot, isPlayer, loadout);
-    }
-
-    /// <summary>
-    /// Weapon slot volley: the match-3 attack effect with the sword replaced by the equipped weapon's image, flying
-    /// from the slot to the opponent. Each one deals its own (defended) damage.
-    /// </summary>
-    void LaunchWeaponVolley(WeaponSlotView slot, bool isPlayer, BattleLoadout loadout)
-    {
-        int count = loadout.WeaponSwordCount;
-        if (endGame || Data == null || count <= 0) return;
-        CharacterOnGame target = isPlayer ? Enemy : Player;
-        int power = isPlayer ? m_PlayerPower : m_EnemyPower;
-        int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
-        int damage = BattleBalance.ApplyDefense(
-            BattleBalance.SpecialSwordDamage(power, loadout.WeaponDamageMultiplier), defense);
-
-        Action onHit = () =>
-        {
-            if (isPlayer) Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
-            else Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
-            if (m_battleStage != null) m_battleStage.PlayWeaponHit(!isPlayer);
-        };
-
-        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
-        Vector3 center = GetRectWorldPosition(slot.transform as RectTransform, effectZ);
-        // The slot sits at the screen edge: line the weapons up toward the middle so none starts off-screen.
-        float inward = isPlayer ? 1f : -1f;
-        for (int i = 0; i < count; i++)
-        {
-            Vector3 start = center + new Vector3(inward * (1f + i * 0.5f * m_specialSwordSpread), 0f, 0f);
-            LaunchAttackEffect(start, target, damage, onHit, i * m_specialSwordStagger,
-                loadout.WeaponIcon, loadout.WeaponTipAngle);
-        }
+        slot.Setup(loadout != null ? loadout.WeaponIcon : null);
     }
 
     private void Update()
@@ -1220,17 +1167,20 @@ public class GameController : MonoBehaviour
         {
             EnemyAttack();
             TickHealOverTime();
-            if (!BlocksBoard && !endGame) TickWeaponSlots();
         }
     }
 
     [SerializeField] WeaponScripts enemyWeapon;
 
+    /// <summary>Seconds between enemy hits: the level's pace plus the enemy weapon's extra time.</summary>
+    float EnemyAttackInterval =>
+        Data.EnemyAttackInterval + (m_EnemyLoadout != null ? Mathf.Max(0f, m_EnemyLoadout.WeaponAttackIntervalBonus) : 0f);
+
     void EnemyAttack()
     {
         if (m_EnemyAttackProgress > 0f)
         {
-            m_EnemyAttackProgress = Mathf.Max(0f, m_EnemyAttackProgress - Time.deltaTime / Data.EnemyAttackInterval);
+            m_EnemyAttackProgress = Mathf.Max(0f, m_EnemyAttackProgress - Time.deltaTime / EnemyAttackInterval);
         }
         else
         {
@@ -1777,18 +1727,23 @@ public class GameController : MonoBehaviour
         PlayerHitEnemy(clearedItems, boardPosition);
     }
 
-    /// <summary>Damage = Công × match multiplier, reduced by the enemy's Thủ (see BattleBalance).</summary>
+    /// <summary>
+    /// Damage = Công (weapon included) × match multiplier, reduced by the enemy's Thủ (see BattleBalance).
+    /// The sword flying from the board shows the equipped weapon's image (the default sword when none).
+    /// </summary>
     private void PlayerHitEnemy(int clearedItems, Vector3 boardPosition)
     {
         int raw = BattleBalance.MatchDamage(m_PlayerPower, clearedItems);
         int damage = BattleBalance.ApplyDefense(raw, m_EnemyDefense);
 
+        Sprite weaponSprite = m_PlayerLoadout != null ? m_PlayerLoadout.WeaponIcon : null;
+        float tipAngle = weaponSprite != null ? m_PlayerLoadout.WeaponTipAngle : SwordTipAngle;
         LaunchAttackEffect(boardPosition, Enemy, damage, () =>
         {
             Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
             if (m_battleStage != null) m_battleStage.PlayAttack(true);
             NormalAttackImpact?.Invoke(true);
-        });
+        }, 0f, weaponSprite, tipAngle);
 
         LaunchAttackCards(Player, Enemy);
     }
