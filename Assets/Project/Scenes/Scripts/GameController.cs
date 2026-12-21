@@ -1592,29 +1592,38 @@ public class GameController : MonoBehaviour
     }
 
     /// <summary>
-    /// Special move impact: no flying swords anymore (those belong to the weapon slot). One hit dealing
-    /// count x per-sword damage, defense applied per sword.
+    /// Special move impact: a volley of <paramref name="count"/> swords from the attacker to the target, each showing
+    /// the attacker's weapon (the default sword when none) and dealing its own per-sword damage, defense applied per
+    /// sword. Total damage = count x per-sword damage.
     /// </summary>
     private void ApplySpecialImpact(bool isPlayer, int count, float multiplier)
     {
         if (endGame || Data == null) return;
+        CharacterOnGame attacker = isPlayer ? Player : Enemy;
         CharacterOnGame target = isPlayer ? Enemy : Player;
         int power = isPlayer ? m_PlayerPower : m_EnemyPower;
         int defense = isPlayer ? m_EnemyDefense : m_PlayerDefense;
         int perSword = BattleBalance.ApplyDefense(BattleBalance.SpecialSwordDamage(power, multiplier), defense);
-        int damage = perSword * Mathf.Max(1, count);
+        count = Mathf.Max(1, count);
 
-        if (isPlayer) Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, damage, ConversationTrigger.EnemyHealth);
-        else Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, damage, ConversationTrigger.PlayerHealth);
-
-        Image avatar = target != null ? target.m_imgAvatar : null;
-        Canvas canvas = avatar != null && avatar.canvas != null ? avatar.canvas.rootCanvas : null;
-        if (canvas != null)
+        BattleLoadout loadout = isPlayer ? m_PlayerLoadout : m_EnemyLoadout;
+        Sprite weaponSprite = loadout != null ? loadout.WeaponIcon : null;
+        float tipAngle = weaponSprite != null ? loadout.WeaponTipAngle : SwordTipAngle;
+        Action onHit = () =>
         {
-            var layer = (RectTransform)canvas.transform;
-            Vector3 centerWorld = avatar.rectTransform.TransformPoint(avatar.rectTransform.rect.center);
-            ShowMatchDamage(layer, layer.InverseTransformPoint(centerWorld), damage);
+            if (isPlayer) Attack(Enemy, ref m_EnemyHp, m_EnemyMaxHp, perSword, ConversationTrigger.EnemyHealth);
+            else Attack(Player, ref m_PlayerHp, m_PlayerMaxHp, perSword, ConversationTrigger.PlayerHealth);
+            if (m_battleStage != null) m_battleStage.PlayWeaponHit(!isPlayer);
+        };
+
+        float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
+        Vector3 center = GetAvatarWorldPosition(attacker, effectZ);
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 start = center + new Vector3((i - (count - 1) / 2f) * m_specialSwordSpread, 0f, 0f);
+            LaunchAttackEffect(start, target, perSword, onHit, i * m_specialSwordStagger, weaponSprite, tipAngle);
         }
+
         if (m_battleStage != null) m_battleStage.PlaySpecial(isPlayer);
         SpecialImpact?.Invoke(isPlayer);
     }

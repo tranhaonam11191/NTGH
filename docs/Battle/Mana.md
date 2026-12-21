@@ -6,7 +6,7 @@
 - Địch được `ManaPerEnemyAttack` (20) mỗi đòn đánh (`GameController.EnemyAttack`).
 - Thẻ **Tăng Mana** (`TeammateCardType.ManaBoost` = 4) cộng thêm `EffectValue` mỗi lần tích, tính cho cả hai bên. Hân Hân: +5 mỗi lần, nên đầy sau 4 lần thay vì 5.
 - Khi đầy, chiêu tự kích hoạt lúc bàn cờ không bị chặn (thoại, popup). Người chơi được ưu tiên trước; nếu cả hai cùng đầy, bên kia chờ chiêu đầu chạy xong. Trong lúc cut-in chạy, `BlocksBoard` chặn bàn cờ và dừng đồng hồ đánh của địch.
-- Chiêu **không còn bắn kiếm bay** (vũ khí không tự tấn công, xem `Weapon.md`). Khi cut-in chạm đỉnh, gây MỘT đòn duy nhất = `SpecialSwordCount × ApplyDefense(SpecialSwordDamage(Công, hệ số), Thủ đối thủ)` (Thủ trừ riêng cho từng "kiếm"), kèm hiệu ứng trúng đòn. `GameController.SpecialImpact(bool isPlayer)` được bắn lúc này.
+- Khi cut-in chạm đỉnh, chiêu phóng `SpecialSwordCount` kiếm bay từ avatar người ra chiêu sang đối thủ (cách nhau `m_specialSwordSpread`, lệch giờ `m_specialSwordStagger`). Mỗi kiếm mang **hình vũ khí người ra chiêu đang cầm** (không có vũ khí thì kiếm mặc định) và gây `ApplyDefense(SpecialSwordDamage(Công, hệ số), Thủ đối thủ)` khi trúng; tổng = số kiếm × mức đó. `GameController.SpecialImpact(bool isPlayer)` được bắn lúc cut-in chạm đỉnh.
 
 ## Dữ liệu trên `CharacterData` (mục "Special Move (Mana)")
 | Field | Ý nghĩa | 0 / trống |

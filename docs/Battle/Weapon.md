@@ -6,7 +6,7 @@
 - **Địch cầm vũ khí đánh chậm hơn:** khoảng cách giữa 2 đòn của địch = `LevelData.EnemyAttackInterval` + `WeaponAttackIntervalBonus` của vũ khí (`GameController.EnemyAttackInterval`). Không áp dụng cho player (player đánh bằng match 3).
 - **Hiệu ứng player:** khi match 3 (và booster), kiếm bay từ các ô match lên địch mang **hình vũ khí đang dùng** (`PlayerHitEnemy` → `LaunchAttackEffect` với `WeaponIcon`, `WeaponTipAngle`). Không có vũ khí thì là kiếm mặc định.
 - **Hiệu ứng địch:** kiếm bay từ avatar địch sang player cũng mang **hình vũ khí của địch** (`EnemyAttack`); địch không có vũ khí thì là kiếm mặc định.
-- Special move (mana) không đổi, xem `Mana.md`.
+- **Chiêu đặc biệt (mana):** loạt kiếm của chiêu cũng mang hình vũ khí người ra chiêu đang cầm, xem `Mana.md`.
 
 ## Dữ liệu (`SelectableItemEntry` trong `ItemCatalogSO`)
 | Field | Ý nghĩa | Mặc định (khi asset = 0) |
