@@ -198,6 +198,7 @@ namespace NTGH.Teammates
             if (loadout.WeaponIcon == null && characterData.weaponIcon != null)
             {
                 loadout.WeaponIcon = characterData.weaponIcon;
+                loadout.WeaponTipAngle = 45f; // the catalog's default tip direction
                 loadout.WeaponBonusAttack = Mathf.Max(0, characterData.weaponBonusAttack);
             }
 

@@ -5,7 +5,7 @@
 - **Tăng damage:** `WeaponBonusAttack` (`m_statValue` của vũ khí, hoặc `CharacterData.weaponBonusAttack` của địch) được cộng vào Công (`BattleLoadout.GetPower`) cho cả player và địch.
 - **Địch cầm vũ khí đánh chậm hơn:** khoảng cách giữa 2 đòn của địch = `LevelData.EnemyAttackInterval` + `WeaponAttackIntervalBonus` của vũ khí (`GameController.EnemyAttackInterval`). Không áp dụng cho player (player đánh bằng match 3).
 - **Hiệu ứng player:** khi match 3 (và booster), kiếm bay từ các ô match lên địch mang **hình vũ khí đang dùng** (`PlayerHitEnemy` → `LaunchAttackEffect` với `WeaponIcon`, `WeaponTipAngle`). Không có vũ khí thì là kiếm mặc định.
-- **Hiệu ứng địch:** giữ nguyên (kiếm mặc định bay từ avatar địch).
+- **Hiệu ứng địch:** kiếm bay từ avatar địch sang player cũng mang **hình vũ khí của địch** (`EnemyAttack`); địch không có vũ khí thì là kiếm mặc định.
 - Special move (mana) không đổi, xem `Mana.md`.
 
 ## Dữ liệu (`SelectableItemEntry` trong `ItemCatalogSO`)
@@ -18,7 +18,7 @@
 Địch lấy vũ khí qua `CharacterData.equippedWeaponId`. Các field cũ `m_weaponSwordCount`, `m_weaponDamageMultiplier`, `m_weaponCooldownSeconds` đã bỏ.
 
 ## Hiệu ứng tấn công
-Dùng chung particle effect của đòn match 3 (`GameController.m_effAttack`, prefab `2D_BoostAttack_01`). Với player, hai lớp hình kiếm (gốc và `Sword`) được thay bằng ảnh vũ khí qua `GameController.SetSwordSprite` (Texture Sheet Animation, chế độ Sprites), xoay theo `m_weaponTipAngle`.
+Dùng chung particle effect của đòn match 3 (`GameController.m_effAttack`, prefab `2D_BoostAttack_01`). Ở đòn thường của cả hai bên, hai lớp hình kiếm (gốc và `Sword`) được thay bằng ảnh vũ khí qua `GameController.SetSwordSprite` (Texture Sheet Animation, chế độ Sprites), xoay theo `m_weaponTipAngle`.
 
 ### Thêm vũ khí mới
 1. Import ảnh vũ khí (Sprite, nền trong suốt) vào `Assets/Project/Textures/UI/Weapons/`.

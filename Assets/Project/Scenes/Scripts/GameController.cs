@@ -1189,13 +1189,16 @@ public class GameController : MonoBehaviour
 
             float effectZ = m_effAttack != null ? m_effAttack.transform.position.z : 0f;
             Vector3 enemyStartWorld = GetAvatarWorldPosition(Enemy, effectZ);
+            // Same as the player: the flying sword shows the enemy's weapon (the default sword when none).
+            Sprite weaponSprite = m_EnemyLoadout != null ? m_EnemyLoadout.WeaponIcon : null;
+            float tipAngle = weaponSprite != null ? m_EnemyLoadout.WeaponTipAngle : SwordTipAngle;
             LaunchAttackEffect(enemyStartWorld, Player, mainDamage, () =>
             {
                 Attack(Player, ref m_PlayerHp, m_PlayerMaxHp,
                     mainDamage, ConversationTrigger.PlayerHealth);
                 if (m_battleStage != null) m_battleStage.PlayAttack(false);
                 NormalAttackImpact?.Invoke(false);
-            });
+            }, 0f, weaponSprite, tipAngle);
 
             LaunchAttackCards(Enemy, Player);
             HealOnMatch(m_EnemyLoadout, Enemy, ref m_EnemyHp, m_EnemyMaxHp);
