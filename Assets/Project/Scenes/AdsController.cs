@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GoogleMobileAds.Api;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AdsController : MonoBehaviour
 {
@@ -80,10 +81,15 @@ public class AdsController : MonoBehaviour
 
     private Action m_interstitialClosedCallback;
 
-    // Load state and retry backoff: a failed load (no network, no fill) used to leave the ad
-    // unloaded for the whole session, so every "watch ad" button fell back to a simulated reward.
-    private const float MaxRetryDelaySeconds = 60f;
+    // Load state and retry backoff. Retries are capped: an endless retry loop on no-fill sends
+    // unmatched requests all session and drags the AdMob match rate down.
+    private static readonly float[] RetryDelaysSeconds = { 10f, 30f, 60f };
+    // AdMob error code for an invalid request (bad ad unit ID, app ID...): retrying cannot help.
+    private const int ErrorCodeInvalidRequest = 1;
+    // Minimum gap between two requests of the same format that were not triggered by a retry.
+    private const float OnDemandReloadCooldownSeconds = 60f;
     private bool m_rewardLoading;
+    private float m_rewardLastRequestTime = float.NegativeInfinity;
     // Bumped on every load so a result arriving for a superseded request is discarded.
     private int m_rewardLoadId;
     private int m_rewardRetryAttempt;
@@ -92,6 +98,7 @@ public class AdsController : MonoBehaviour
     private int m_interstitialLoadId;
     private int m_interstitialRetryAttempt;
     private Coroutine m_interstitialRetryRoutine;
+    private float m_interstitialLastRequestTime = float.NegativeInfinity;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoInitialize()
@@ -133,6 +140,38 @@ public class AdsController : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         ResolveAdUnitIds();
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        ReloadIdleAdsIfDue();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (!paused) ReloadIdleAdsIfDue();
+    }
+
+    /// <summary>
+    /// After the capped retries give up, try once more on natural moments (scene change, app resume),
+    /// never more often than OnDemandReloadCooldownSeconds per format.
+    /// </summary>
+    private void ReloadIdleAdsIfDue()
+    {
+        if (!m_initialized || !HasNetwork()) return;
+
+        if (!checkReward() && !m_rewardLoading && m_rewardRetryRoutine == null &&
+            !string.IsNullOrWhiteSpace(adReward) && IsCooldownOver(m_rewardLastRequestTime))
+        {
+            CreateAndLoadRewardedAd();
+        }
+
+        if (!IsInterstitialReady() && !m_interstitialLoading && m_interstitialRetryRoutine == null &&
+            !string.IsNullOrWhiteSpace(adInterstitial) && IsCooldownOver(m_interstitialLastRequestTime))
+        {
+            CreateAndLoadInterstitial();
+        }
     }
 
     private void Start()
@@ -190,6 +229,7 @@ public class AdsController : MonoBehaviour
     {
         if (instance == this)
         {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             DestroyBanner();
             DestroyRewardedAd();
             DestroyInterstitial();
@@ -262,8 +302,16 @@ public class AdsController : MonoBehaviour
 
         // Ads may already have been requested with fallback IDs; reload with the real ones.
         if (!m_initialized) return;
-        if (oldReward != adReward) CreateAndLoadRewardedAd();
-        if (oldInterstitial != adInterstitial) CreateAndLoadInterstitial();
+        if (oldReward != adReward)
+        {
+            m_rewardRetryAttempt = 0;
+            CreateAndLoadRewardedAd();
+        }
+        if (oldInterstitial != adInterstitial)
+        {
+            m_interstitialRetryAttempt = 0;
+            CreateAndLoadInterstitial();
+        }
         if (oldBanner != adBanner && bannerView != null)
         {
             bool visible = m_bannerShouldBeVisible;
@@ -415,6 +463,7 @@ public class AdsController : MonoBehaviour
         }
 
         m_rewardLoading = true;
+        m_rewardLastRequestTime = Time.realtimeSinceStartup;
 
         int loadId = ++m_rewardLoadId;
         RewardedAd.Load(adReward, new AdRequest(), (ad, error) =>
@@ -454,11 +503,22 @@ public class AdsController : MonoBehaviour
         m_rewardLoading = false;
         if (error != null || ad == null)
         {
-            LastRewardedErrorCode = error?.GetCode();
-            float delay = NextRetryDelay(ref m_rewardRetryAttempt);
-            Debug.LogWarning($"[AdsController] Rewarded ad failed to load (code {error?.GetCode()}): {error?.GetMessage()}. Retrying in {delay:0}s.");
+            int? code = error?.GetCode();
+            LastRewardedErrorCode = code;
             StopRetry(ref m_rewardRetryRoutine);
-            m_rewardRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadRewardedAd));
+            if (TryGetRetryDelay(code, ref m_rewardRetryAttempt, out float delay))
+            {
+                Debug.LogWarning($"[AdsController] Rewarded ad failed to load (code {code}): {error?.GetMessage()}. Retry {m_rewardRetryAttempt}/{RetryDelaysSeconds.Length} in {delay:0}s.");
+                m_rewardRetryRoutine = StartCoroutine(RetryAfter(delay, () =>
+                {
+                    m_rewardRetryRoutine = null;
+                    CreateAndLoadRewardedAd();
+                }));
+            }
+            else
+            {
+                Debug.LogWarning($"[AdsController] Rewarded ad failed to load (code {code}): {error?.GetMessage()}. No more automatic retries.");
+            }
             NotifyRewardedAvailability();
             return;
         }
@@ -541,8 +601,9 @@ public class AdsController : MonoBehaviour
             return true;
         }
 
-        // Not ready: start a fresh load now instead of waiting for the backoff timer.
-        if (m_initialized && !m_rewardLoading)
+        // Not ready: start a fresh load if no retry is pending and the cooldown has passed.
+        if (m_initialized && !m_rewardLoading && m_rewardRetryRoutine == null &&
+            HasNetwork() && IsCooldownOver(m_rewardLastRequestTime))
         {
             CreateAndLoadRewardedAd();
         }
@@ -566,6 +627,7 @@ public class AdsController : MonoBehaviour
         }
 
         m_interstitialLoading = true;
+        m_interstitialLastRequestTime = Time.realtimeSinceStartup;
 
         int loadId = ++m_interstitialLoadId;
         InterstitialAd.Load(adInterstitial, new AdRequest(), (ad, error) =>
@@ -594,7 +656,8 @@ public class AdsController : MonoBehaviour
             return;
         }
 
-        if (m_initialized && !m_interstitialLoading)
+        if (m_initialized && !m_interstitialLoading && m_interstitialRetryRoutine == null &&
+            HasNetwork() && IsCooldownOver(m_interstitialLastRequestTime))
         {
             CreateAndLoadInterstitial();
         }
@@ -613,10 +676,21 @@ public class AdsController : MonoBehaviour
         m_interstitialLoading = false;
         if (error != null || ad == null)
         {
-            float delay = NextRetryDelay(ref m_interstitialRetryAttempt);
-            Debug.LogWarning($"[AdsController] Interstitial ad failed to load (code {error?.GetCode()}): {error?.GetMessage()}. Retrying in {delay:0}s.");
+            int? code = error?.GetCode();
             StopRetry(ref m_interstitialRetryRoutine);
-            m_interstitialRetryRoutine = StartCoroutine(RetryAfter(delay, CreateAndLoadInterstitial));
+            if (TryGetRetryDelay(code, ref m_interstitialRetryAttempt, out float delay))
+            {
+                Debug.LogWarning($"[AdsController] Interstitial ad failed to load (code {code}): {error?.GetMessage()}. Retry {m_interstitialRetryAttempt}/{RetryDelaysSeconds.Length} in {delay:0}s.");
+                m_interstitialRetryRoutine = StartCoroutine(RetryAfter(delay, () =>
+                {
+                    m_interstitialRetryRoutine = null;
+                    CreateAndLoadInterstitial();
+                }));
+            }
+            else
+            {
+                Debug.LogWarning($"[AdsController] Interstitial ad failed to load (code {code}): {error?.GetMessage()}. No more automatic retries.");
+            }
             return;
         }
 
@@ -661,12 +735,26 @@ public class AdsController : MonoBehaviour
 
     #region HELPERS
 
-    private static float NextRetryDelay(ref int attempt)
+    /// <summary>
+    /// Next automatic retry delay (10s, 30s, 60s), or false once the retries are used up or the
+    /// error cannot be fixed by retrying. The attempt count resets only on a successful load.
+    /// </summary>
+    private static bool TryGetRetryDelay(int? errorCode, ref int attempt, out float delay)
     {
+        delay = 0f;
+        if (errorCode == ErrorCodeInvalidRequest) return false;
+        if (attempt >= RetryDelaysSeconds.Length) return false;
+
+        delay = RetryDelaysSeconds[attempt];
         attempt++;
-        // 2s, 4s, 8s, ... capped at MaxRetryDelaySeconds.
-        return Mathf.Min(MaxRetryDelaySeconds, Mathf.Pow(2f, Mathf.Min(attempt, 6)));
+        return true;
     }
+
+    private static bool HasNetwork() =>
+        Application.internetReachability != NetworkReachability.NotReachable;
+
+    private static bool IsCooldownOver(float lastRequestTime) =>
+        Time.realtimeSinceStartup - lastRequestTime >= OnDemandReloadCooldownSeconds;
 
     private void StopRetry(ref Coroutine routine)
     {
@@ -679,6 +767,11 @@ public class AdsController : MonoBehaviour
     {
         // Realtime: gameplay may pause Time.timeScale while a popup is open.
         yield return new WaitForSecondsRealtime(delay);
+        // Offline: hold the retry until the network is back instead of sending a request that will fail.
+        while (!HasNetwork())
+        {
+            yield return new WaitForSecondsRealtime(5f);
+        }
         action?.Invoke();
     }
 
